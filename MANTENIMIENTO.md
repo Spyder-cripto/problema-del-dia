@@ -4,7 +4,8 @@ Guía para retomar y mantener el proyecto en frío. Todo vive en un único **`in
 
 - **Repo:** `Spyder-cripto/problema-del-dia`
 - **Live:** https://spyder-cripto.github.io/problema-del-dia/ (GitHub Pages, rama `main`, raíz)
-- **Local:** `C:\Proyectos\TRIPLEX\problema-del-dia\`
+- **Local:** `C:\Proyectos\problema-del-dia\` (rama `main`; desde el 2026-11-29). La copia de `C:\Proyectos\TRIPLEX\problema-del-dia\` está en una rama vieja de una sesión en la nube (`ccr-31a185a8-8tectq`, 86 commits por detrás de `main`): no trabajar en ella.
+- **Correo de los commits:** `273578028+Spyder-cripto@users.noreply.github.com` (puesto en la configuración local del repo), nunca el Gmail.
 - **Serie iniciada:** 2026-06-17 (día 1 = "La herencia de las ovejas"). La constante `INICIO` en `index.html` fija el día 1.
 
 ## Qué es
