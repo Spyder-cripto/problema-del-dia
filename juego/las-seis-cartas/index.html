@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Las seis cartas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Idea: una mesa índigo con puntos tenues, cartas planas de colores vivos y un título que grita en seis colores. */
+  --ink: #14102b;
+  --ink-2: #211b47;
+  --paper: #fff8ea;
+  --text: #f6f1ff;
+  --muted: #bdb6de;
+  --red: #e63946;
+  --orange: #ff8a3d;
+  --yellow: #ffc83d;
+  --green: #22c065;
+  --blue: #2f6df0;
+  --violet: #9b6bff;
+  --display: 'Bowlby One', 'Arial Black', Impact, sans-serif;
+  --body: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background-color: var(--ink);
+  background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.6px);
+  background-size: 24px 24px;
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.5;
+}
+main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 28px 16px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+header { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+
+.level {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 6px 14px 6px 12px; border-radius: 99px;
+  background: var(--ink-2); border: 1px solid rgba(255,255,255,.16);
+  font-weight: 800; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase;
+}
+.dots { display: flex; gap: 4px; }
+.dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--yellow); }
+
+h1 {
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(2.7rem, 12vw, 5.2rem); line-height: .95;
+  margin: 0; text-transform: uppercase; text-wrap: balance; letter-spacing: .01em;
+}
+h1 span:nth-child(6n+1) { color: var(--red); }
+h1 span:nth-child(6n+2) { color: var(--orange); }
+h1 span:nth-child(6n+3) { color: var(--yellow); }
+h1 span:nth-child(6n+4) { color: var(--green); }
+h1 span:nth-child(6n+5) { color: var(--blue); }
+h1 span:nth-child(6n+6) { color: var(--violet); }
+
+.strip { display: flex; width: 100%; height: 8px; border-radius: 99px; overflow: hidden; }
+.strip i { flex: 1; }
+.strip i:nth-child(1) { background: var(--red); }
+.strip i:nth-child(2) { background: var(--orange); }
+.strip i:nth-child(3) { background: var(--yellow); }
+.strip i:nth-child(4) { background: var(--green); }
+.strip i:nth-child(5) { background: var(--blue); }
+.strip i:nth-child(6) { background: var(--violet); }
+
+.intro { margin: 0; font-size: 1.12rem; max-width: 62ch; }
+.intro b { font-weight: 800; }
+
+h2 {
+  margin: 0 0 12px; font-size: .8rem; font-weight: 800;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+}
+
+/* Reglas */
+.rules { display: grid; gap: 12px; }
+.rule {
+  display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center;
+  background: var(--ink-2); border: 1px solid rgba(255,255,255,.12);
+  border-radius: 18px; padding: 14px 16px;
+}
+.badge {
+  display: grid; place-items: center; width: 46px; height: 46px; border-radius: 13px;
+  font-family: var(--display); font-size: 1.5rem; color: var(--ink);
+}
+.rule.a .badge { background: var(--yellow); }
+.rule.b .badge { background: var(--violet); }
+.rule p { margin: 0; font-size: 1.15rem; font-weight: 600; line-height: 1.35; }
+.rule em { font-style: normal; font-weight: 800; }
+.rule.a em { background: linear-gradient(transparent 62%, rgba(255,200,61,.5) 62%); }
+.rule.b em { background: linear-gradient(transparent 62%, rgba(155,107,255,.6) 62%); }
+
+/* Cartas */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 12px; padding-top: 20px; }
+.card {
+  position: relative; display: block; width: 100%; padding: 0; border: 0; background: none;
+  aspect-ratio: 2 / 3; perspective: 900px; cursor: pointer;
+  container-type: inline-size; color: inherit; font: inherit;
+  transition: transform .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.card:focus-visible { outline: 3px solid var(--yellow); outline-offset: 5px; border-radius: 16px; }
+.card[aria-pressed="true"] { transform: translateY(-8px); }
+.inner {
+  position: absolute; inset: 0; display: block;
+  transform-style: preserve-3d; transition: transform .65s cubic-bezier(.3,.7,.2,1);
+}
+.cards.reveal .inner { transform: rotateY(180deg); }
+.cards.reveal .card { cursor: default; transform: none; }
+.face, .back {
+  position: absolute; inset: 0; display: block; border-radius: 14px; overflow: hidden;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.face { box-shadow: 0 6px 0 rgba(0,0,0,.28), 0 10px 22px rgba(0,0,0,.35); }
+.card[aria-pressed="true"] .face { box-shadow: 0 0 0 3px var(--yellow), 0 14px 26px rgba(0,0,0,.5); }
+.cards.won .card[aria-pressed="true"] .face { box-shadow: 0 0 0 3px var(--green), 0 14px 26px rgba(0,0,0,.5); }
+.face::after {
+  content: ""; position: absolute; inset: 5px; border-radius: 9px; pointer-events: none;
+  border: 1.5px solid rgba(255,255,255,.5);
+}
+.f-roja  { --c: #e63946; --c2: #b52330; --on: #ffffff; }
+.f-azul  { --c: #2f6df0; --c2: #1f4fba; --on: #ffffff; }
+.f-verde { --c: #22c065; --c2: #148a49; --on: #06281a; }
+.f-roja, .f-azul, .f-verde { background: var(--c); color: var(--on); }
+.f-num { background: var(--paper); color: var(--ink); }
+.f-num::after { border-color: rgba(20,16,43,.2); }
+.ix {
+  position: absolute; display: block; font-weight: 800; letter-spacing: .08em;
+  text-transform: uppercase; font-size: 12px; line-height: 1;
+}
+.f-num .ix { font-family: var(--display); font-weight: 400; letter-spacing: 0; font-size: 16px; }
+.ix.tl { left: 11px; top: 11px; }
+.ix.br { right: 11px; bottom: 11px; transform: rotate(180deg); }
+.orb {
+  position: absolute; left: 50%; top: 50%; width: 52%; aspect-ratio: 1; border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 34% 28%, rgba(255,255,255,.55), rgba(255,255,255,0) 52%), var(--c2);
+}
+.big {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-family: var(--display); font-size: 62px; line-height: 1;
+}
+.tag {
+  position: absolute; z-index: 3; top: -24px; left: 50%; transform: translateX(-50%);
+  display: none; align-items: center; gap: 5px; white-space: nowrap;
+  padding: 4px 11px 4px 8px; border-radius: 99px;
+  background: var(--yellow); color: var(--ink);
+  font-weight: 800; font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
+  box-shadow: 0 3px 8px rgba(0,0,0,.4);
+}
+.tag svg { width: 14px; height: 14px; }
+.card[aria-pressed="true"] .tag { display: inline-flex; }
+.cards.reveal .tag { display: none !important; }
+.cards.won .tag { background: var(--green); color: #06281a; }
+
+.back {
+  transform: rotateY(180deg); background: var(--ink-2);
+  border: 2px dashed rgba(255,255,255,.35);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 8px; padding: 8px; text-align: center; box-shadow: 0 6px 0 rgba(0,0,0,.28);
+}
+.back.go { border: 2px solid var(--yellow); }
+.stamp {
+  font-weight: 800; font-size: 11px; letter-spacing: .07em; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 99px; white-space: nowrap;
+}
+.back.go .stamp { background: var(--yellow); color: var(--ink); }
+.back.stay .stamp { border: 1.5px solid rgba(255,255,255,.4); color: var(--muted); }
+.cap { font-size: 11px; font-weight: 600; line-height: 1.15; color: var(--muted); }
+.val { font-weight: 800; font-size: 17px; line-height: 1.08; overflow-wrap: anywhere; }
+@supports (width: 1cqw) {
+  .ix { font-size: 11cqw; } .f-num .ix { font-size: 15cqw; }
+  .ix.tl { left: 10cqw; top: 9cqw; } .ix.br { right: 10cqw; bottom: 9cqw; }
+  .big { font-size: 56cqw; }
+  .back { gap: 3cqw; padding: 6cqw; }
+  .stamp { font-size: 10cqw; padding: 1.5cqw 6cqw; }
+  .cap { font-size: 10.5cqw; }
+  .val { font-size: 16cqw; }
+}
+
+/* Controles */
+.ask {
+  margin: 0; font-family: var(--display); font-weight: 400;
+  font-size: clamp(1.3rem, 5.4vw, 1.8rem); line-height: 1.2; text-wrap: balance;
+}
+.count { margin: 0 0 12px; color: var(--muted); font-weight: 600; min-height: 1.5em; }
+.bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 52px; padding: 0 10px; border-radius: 14px;
+  border: 2px solid rgba(255,255,255,.24); background: transparent; color: var(--text);
+  font: 800 1rem var(--body); cursor: pointer;
+}
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn:hover { background: rgba(255,255,255,.08); }
+.btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.btn:active { transform: translateY(2px); }
+.btn[disabled] { opacity: .45; cursor: default; }
+.btn.primary {
+  grid-column: 1 / -1; background: var(--yellow); border-color: var(--yellow); color: var(--ink);
+  box-shadow: 0 5px 0 #b88a12; font-size: 1.1rem;
+}
+.btn.primary:hover { background: #ffd35f; }
+.btn.primary:active { transform: translateY(3px); box-shadow: 0 2px 0 #b88a12; }
+.btn[aria-pressed="true"] { background: var(--violet); border-color: var(--violet); color: var(--ink); }
+.btn .slash { display: none; }
+.btn[aria-pressed="true"] .slash { display: block; }
+
+.fb {
+  margin: 14px 0 0; padding: 14px 16px; border-radius: 14px;
+  background: var(--ink-2); border-left: 6px solid var(--violet); font-weight: 600;
+}
+.fb.ok { border-left-color: var(--green); }
+.fb.no { border-left-color: var(--orange); }
+.hints { margin: 12px 0 0; padding: 14px 16px 14px 36px; border-radius: 14px; background: rgba(255,200,61,.1); border: 1px dashed rgba(255,200,61,.5); display: grid; gap: 8px; }
+.hints[hidden], .sol[hidden] { display: none; }
+
+/* Solución */
+.sol {
+  display: grid; gap: 14px; padding: 18px 16px; border-radius: 20px;
+  background: var(--ink-2); border: 1px solid rgba(255,255,255,.14);
+}
+.sol h2 { margin: 0; }
+.lead { margin: 0; font-family: var(--display); font-size: 1.35rem; line-height: 1.2; }
+.row { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; }
+.mini {
+  position: relative; display: grid; place-items: center; width: 44px; height: 64px;
+  border-radius: 8px; font-family: var(--display); font-size: 1.5rem; line-height: 1;
+}
+.mini.f-num { border: 1px solid rgba(20,16,43,.25); }
+.row p { margin: 4px 0 0; }
+.row strong { font-weight: 800; }
+.verdict {
+  display: inline-block; margin-right: 8px; padding: 1px 9px; border-radius: 99px;
+  font-size: .72rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; vertical-align: 2px;
+}
+.verdict.go { background: var(--yellow); color: var(--ink); }
+.verdict.stay { border: 1.5px solid rgba(255,255,255,.4); color: var(--muted); }
+.traps { margin: 0; padding: 14px 16px 14px 34px; border-radius: 14px; background: rgba(155,107,255,.14); display: grid; gap: 6px; }
+
+#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; display: none; z-index: 50; }
+
+@media (min-width: 760px) {
+  main { padding-top: 44px; gap: 34px; }
+  .cards { grid-template-columns: repeat(6, 1fr); gap: 24px 16px; padding-top: 24px; }
+  .bar { grid-template-columns: 1.6fr 1fr 1fr 1fr; }
+  .btn.primary { grid-column: auto; }
+  .rule p { font-size: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inner, .card, .btn { transition: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="level"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Muy difícil</span>
+    <h1>Las seis cartas</h1>
+    <div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </header>
+
+  <p class="intro">Seis cartas. Cada una tiene un <b>color</b> por un lado (roja, azul o verde) y un <b>número del&nbsp;1 al&nbsp;9</b> por el otro.</p>
+
+  <section aria-labelledby="h-reglas">
+    <h2 id="h-reglas">Te dicen</h2>
+    <div class="rules">
+      <div class="rule a"><span class="badge" aria-hidden="true">A</span><p>Una carta es roja <em>solo si</em> su número es par.</p></div>
+      <div class="rule b"><span class="badge" aria-hidden="true">B</span><p>Toda carta que <em>no</em> sea azul tiene un número <em>mayor que 5</em>.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-cartas">
+    <h2 id="h-cartas">Lo que se ve</h2>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section aria-labelledby="h-juego">
+    <p class="ask" id="h-juego">¿Qué cartas necesitas girar, y solo esas, para comprobar que se cumplen las dos reglas?</p>
+    <p class="count" id="count" aria-live="polite" style="margin-top:16px">Toca las cartas que quieras girar.</p>
+    <div class="bar">
+      <button class="btn primary" id="check" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+        Comprobar
+      </button>
+      <button class="btn" id="hint" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>
+        <span id="hint-label">Pista</span>
+      </button>
+      <button class="btn" id="eye" type="button" aria-pressed="false" aria-controls="sol">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg>
+        <span id="eye-label">Solución</span>
+      </button>
+      <button class="btn" id="reset" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        Reiniciar
+      </button>
+    </div>
+    <p class="fb" id="fb" role="status" aria-live="polite">Marca las cartas y pulsa Comprobar.</p>
+    <ol class="hints" id="hints" hidden></ol>
+  </section>
+
+  <section class="sol" id="sol" hidden aria-labelledby="h-sol">
+    <h2 id="h-sol">Solución</h2>
+    <p class="lead" id="lead"></p>
+    <div id="rows" style="display:grid;gap:16px"></div>
+    <ol class="traps">
+      <li>Leer «solo si» como «si y solo si» y girar el 6 para buscar rojo.</li>
+      <li>Girar la azul solo porque aparece en la regla B.</li>
+      <li>Olvidar el 4, que por B obliga a que detrás haya azul.</li>
+    </ol>
+  </section>
+</main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<noscript><p style="padding:16px">Este acertijo necesita JavaScript para poder jugarse.</p></noscript>
+
+<script>
+(() => {
+  /* ---- Modelo: la solución se calcula probando todos los reversos posibles ---- */
+  const COLORS = ['roja', 'azul', 'verde'];
+  const NUMS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+  const ruleA = (c, n) => c !== 'roja' || n % 2 === 0;   // roja solo si par
+  const ruleB = (c, n) => c === 'azul' || n > 5;         // no azul => mayor que 5
+  const valid = (c, n) => ruleA(c, n) && ruleB(c, n);
+
+  const CARDS = [
+    { id: 'roja',  kind: 'color', value: 'roja',  label: 'Roja',  aria: 'la carta roja' },
+    { id: 'azul',  kind: 'color', value: 'azul',  label: 'Azul',  aria: 'la carta azul' },
+    { id: 'verde', kind: 'color', value: 'verde', label: 'Verde', aria: 'la carta verde' },
+    { id: 'n4', kind: 'num', value: 4, label: '4', aria: 'la carta con el 4' },
+    { id: 'n6', kind: 'num', value: 6, label: '6', aria: 'la carta con el 6' },
+    { id: 'n7', kind: 'num', value: 7, label: '7', aria: 'la carta con el 7' }
+  ];
+  const backsOf = c => c.kind === 'color' ? NUMS.map(n => [c.value, n]) : COLORS.map(k => [k, c.value]);
+  const mustTurn = c => backsOf(c).some(([k, n]) => !valid(k, n));
+  const SOLUTION = new Set(CARDS.filter(mustTurn).map(c => c.id));
+
+  const BACK = { roja: '6 u 8', azul: 'cualquier número', verde: 'de 6 a 9', n4: 'azul', n6: 'cualquier color', n7: 'azul o verde' };
+  const WHY = {
+    roja:  'Detrás tiene que haber un número par (A) y, como no es azul, mayor que 5 (B). Solo sirven el 6 y el 8. Cualquier otro número rompe una regla.',
+    azul:  'Ninguna regla le pone condiciones. A solo habla de las rojas y B la nombra como excepción. Sea lo que sea lo que haya detrás, se cumple todo.',
+    verde: 'No es azul, así que su número tiene que ser mayor que 5 (B). Si detrás hubiera un 2, la regla B fallaría.',
+    n4:    'Es la trampa. «Solo si» no dice que todo par sea rojo. Lo que manda es B: el 4 es menor que 6, así que detrás tiene que ser azul. Roja o verde romperían B.',
+    n6:    'Parece la más comprometida, pero no hace falta. Es par y mayor que 5: detrás puede haber roja, azul o verde y se cumplen A y B.',
+    n7:    'Es impar, así que por A detrás no puede haber roja. Azul o verde sí valdrían, y la roja es justo lo que hay que descartar.'
+  };
+
+  /* ---- Estado ---- */
+  const state = { sel: [], hints: 0, reveal: false };
+  const HINTS = [
+    '«Solo si» no es «si y solo si». A dice que una carta roja tiene número par, pero no dice nada de los pares que no son rojos.',
+    'Dale la vuelta a B: si el número es 5 o menos, la carta tiene que ser azul.',
+    'Para cada carta, piensa si hay algún reverso posible que rompa una regla. Si lo hay, gírala. Si ninguno la rompe, déjala.'
+  ];
+
+  const $ = id => document.getElementById(id);
+  const grid = $('cards'), count = $('count'), fb = $('fb'), hintsEl = $('hints'),
+        hintBtn = $('hint'), hintLabel = $('hint-label'), eye = $('eye'), eyeLabel = $('eye-label'), sol = $('sol');
+
+  /* ---- Título con letras de colores ---- */
+  const h1 = document.querySelector('h1');
+  const title = h1.textContent;
+  h1.setAttribute('aria-label', title);
+  h1.textContent = '';
+  [...title].forEach(ch => {
+    if (ch === ' ') { h1.appendChild(document.createTextNode(' ')); return; }
+    const s = document.createElement('span'); s.textContent = ch; s.setAttribute('aria-hidden', 'true'); h1.appendChild(s);
+  });
+
+  /* ---- Cartas ---- */
+  const ICON_TURN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>';
+  grid.innerHTML = CARDS.map(c => {
+    const turn = SOLUTION.has(c.id);
+    const front = c.kind === 'color'
+      ? `<span class="face f-${c.value}"><span class="ix tl">${c.label}</span><span class="orb"></span><span class="ix br">${c.label}</span></span>`
+      : `<span class="face f-num"><span class="ix tl">${c.label}</span><span class="big">${c.label}</span><span class="ix br">${c.label}</span></span>`;
+    const back = `<span class="back ${turn ? 'go' : 'stay'}"><span class="stamp">${turn ? 'Girar' : 'No girar'}</span><span class="cap">${turn ? 'Detrás debe haber' : 'Detrás puede haber'}</span><span class="val">${BACK[c.id]}</span></span>`;
+    return `<button class="card" type="button" data-id="${c.id}" aria-pressed="false" aria-label="Girar ${c.aria}"><span class="inner">${front}${back}</span><span class="tag" aria-hidden="true">${ICON_TURN}Girar</span></button>`;
+  }).join('');
+
+  /* ---- Solución desplegable ---- */
+  const names = ids => CARDS.filter(c => ids.has(c.id)).map(c => c.kind === 'color' ? 'la ' + c.label.toLowerCase() : 'el ' + c.label);
+  const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1];
+  $('lead').textContent = 'Se giran ' + list(names(SOLUTION)) + '.';
+  $('rows').innerHTML = CARDS.map(c => {
+    const turn = SOLUTION.has(c.id);
+    const mini = c.kind === 'color' ? `<span class="mini f-${c.value}" aria-hidden="true"></span>` : `<span class="mini f-num" aria-hidden="true">${c.label}</span>`;
+    const nm = c.kind === 'color' ? c.label : 'El ' + c.label;
+    return `<div class="row">${mini}<p><span class="verdict ${turn ? 'go' : 'stay'}">${turn ? 'Girar' : 'No girar'}</span><strong>${nm}.</strong> ${WHY[c.id]}</p></div>`;
+  }).join('');
+
+  /* ---- Pintar estado ---- */
+  function paint() {
+    grid.querySelectorAll('.card').forEach(b => b.setAttribute('aria-pressed', String(state.sel.includes(b.dataset.id))));
+    grid.classList.toggle('reveal', state.reveal);
+    sol.hidden = !state.reveal;
+    eye.setAttribute('aria-pressed', String(state.reveal));
+    eyeLabel.textContent = state.reveal ? 'Ocultar' : 'Solución';
+    const chosen = CARDS.filter(c => state.sel.includes(c.id)).map(c => c.label);
+    count.textContent = chosen.length ? 'Marcadas: ' + chosen.join(' · ') : 'Toca las cartas que quieras girar.';
+    hintsEl.hidden = state.hints === 0;
+    hintsEl.innerHTML = HINTS.slice(0, state.hints).map(h => '<li>' + h + '</li>').join('');
+    hintBtn.disabled = state.hints >= HINTS.length;
+    hintLabel.textContent = state.hints >= HINTS.length ? 'Sin más' : state.hints ? 'Pista ' + (state.hints + 1) : 'Pista';
+  }
+  function say(text, kind) { fb.textContent = text; fb.className = 'fb' + (kind ? ' ' + kind : ''); }
+
+  grid.addEventListener('click', e => {
+    const b = e.target.closest('.card');
+    if (!b || state.reveal) return;
+    const id = b.dataset.id, i = state.sel.indexOf(id);
+    if (i >= 0) state.sel.splice(i, 1); else state.sel.push(id);
+    grid.classList.remove('won');
+    say('Marca las cartas y pulsa Comprobar.');
+    paint();
+  });
+
+  $('check').addEventListener('click', () => {
+    if (state.reveal) { state.reveal = false; paint(); }
+    if (!state.sel.length) { say('Marca al menos una carta antes de comprobar.', 'no'); return; }
+    const sel = new Set(state.sel);
+    const extra = [...sel].filter(id => !SOLUTION.has(id)).length;
+    const missing = [...SOLUTION].filter(id => !sel.has(id)).length;
+    if (!extra && !missing) {
+      grid.classList.add('won');
+      say('¡Correcto! Giras ' + list(names(SOLUTION)) + ', y solo esas. Pulsa Solución para ver el porqué.', 'ok');
+      fanfare(); confetti();
+    } else {
+      grid.classList.remove('won');
+      if (extra && missing) say('Todavía no. Te sobra alguna carta y te falta alguna.', 'no');
+      else if (extra) say('Casi. Te sobra alguna carta.', 'no');
+      else say('Casi. Te falta alguna carta.', 'no');
+    }
+  });
+  hintBtn.addEventListener('click', () => { if (state.hints < HINTS.length) { state.hints++; paint(); } });
+  eye.addEventListener('click', () => { state.reveal = !state.reveal; paint(); });
+  $('reset').addEventListener('click', () => {
+    state.sel = []; state.hints = 0; state.reveal = false;
+    grid.classList.remove('won'); say('Marca las cartas y pulsa Comprobar.'); paint();
+  });
+
+  /* ---- Fanfarria y confeti (solo tras pulsar Comprobar) ---- */
+  function fanfare() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+      const t0 = ctx.currentTime + 0.03;
+      notes.forEach((f, i) => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'triangle'; o.frequency.value = f;
+        const t = t0 + i * 0.12, d = i === notes.length - 1 ? 0.6 : 0.11;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.22, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(t); o.stop(t + d + 0.05);
+      });
+    } catch (e) { /* sin sonido */ }
+  }
+  function confetti() {
+    try {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const cv = $('fx'), g = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; cv.style.display = 'block';
+      const cols = ['#e63946', '#ff8a3d', '#ffc83d', '#22c065', '#2f6df0', '#9b6bff'];
+      const P = Array.from({ length: 150 }, () => ({
+        x: Math.random() * cv.width, y: -Math.random() * cv.height * 0.6,
+        w: (6 + Math.random() * 8) * dpr, h: (10 + Math.random() * 10) * dpr,
+        vx: (Math.random() - .5) * 2 * dpr, vy: (2 + Math.random() * 4) * dpr,
+        r: Math.random() * 6.28, vr: (Math.random() - .5) * .3, c: cols[Math.floor(Math.random() * cols.length)]
+      }));
+      const t0 = performance.now();
+      (function frame(t) {
+        g.clearRect(0, 0, cv.width, cv.height);
+        P.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.vy += 0.04 * dpr; p.r += p.vr;
+          g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); g.restore();
+        });
+        if (t - t0 < 3200) requestAnimationFrame(frame);
+        else { g.clearRect(0, 0, cv.width, cv.height); cv.style.display = 'none'; }
+      })(t0);
+    } catch (e) { /* sin confeti */ }
+  }
+
+  /* ---- Conservar la partida al republicar ---- */
+  function start(data) {
+    if (data && Array.isArray(data.sel)) {
+      state.sel = data.sel.filter(id => CARDS.some(c => c.id === id));
+      state.hints = Math.min(+data.hints || 0, HINTS.length);
+      state.reveal = !!data.reveal;
+    }
+    paint();
+  }
+  window.claude?.hot?.snapshot(() => state);
+  window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+})();
+</script>
+</body>
+</html>
