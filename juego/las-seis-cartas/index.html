@@ -55,6 +55,7 @@ header { display: flex; flex-direction: column; align-items: flex-start; gap: 14
 }
 .dots { display: flex; gap: 4px; }
 .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--yellow); }
+.dots i.off { opacity: .28; }
 
 h1 {
   font-family: var(--display); font-weight: 400;
@@ -266,7 +267,7 @@ h2 {
 <body>
 <main>
   <header>
-    <span class="level"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Muy difícil</span>
+    <span class="level"><span class="dots" aria-hidden="true"><i></i><i></i><i class="off"></i><i class="off"></i></span>Media</span>
     <h1>Las seis cartas</h1>
     <div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   </header>
