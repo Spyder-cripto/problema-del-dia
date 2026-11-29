@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="es" data-estilo="3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caballeros, escuderos y normales</title>
+<meta name="description" content="Tres habitantes de una isla: uno siempre dice la verdad, otro siempre miente y el tercero unas veces sí y otras no. Cada uno dice una frase. ¿Quién es quién?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* ---------- Estilos (se elige uno con data-estilo; ?estilo=N lo cambia para comparar) ---------- */
+:root, [data-estilo="1"] {
+  /* Isla multicolor: crema claro, letras de seis colores */
+  --bg: #fff6e6; --dot: rgba(160, 110, 40, .13); --card: #ffffff; --line: #f0dcbd; --text: #2b1d0e; --muted: #7d6950;
+  --a1: #e63946; --a2: #ff8a3d; --a3: #f2b41b; --a4: #22b35e; --a5: #2f6df0; --a6: #9b6bff;
+  --primary: #2f6df0; --primary-ink: #ffffff; --primary-edge: #1d4bb0;
+  --ok: #22b35e; --no: #ff8a3d; --hint: rgba(242, 180, 27, .14); --hint-line: rgba(200, 140, 10, .5);
+  --tc: #2f6df0; --te: #e63946; --tn: #f2b41b; --tn-ink: #3a2a00;
+  --display: 'Bowlby One', 'Arial Black', Impact, sans-serif; --body: 'Figtree', system-ui, 'Segoe UI', sans-serif;
+  --h1-case: uppercase; --h1-size: clamp(2.2rem, 9.5vw, 4.4rem); --multicolor: 1;
+  color-scheme: light;
+}
+[data-estilo="2"] {
+  /* Cielo azul: la paleta azul de los juegos de Fali */
+  --bg: #e8f1fb; --dot: rgba(31, 58, 99, .10); --card: #ffffff; --line: #cfe0f5; --text: #14233b; --muted: #4a5f7d;
+  --a1: #1f3a63; --a2: #e8590c; --a3: #0e9f6e; --a4: #d6336c; --a5: #5b86c2; --a6: #1f3a63;
+  --primary: #e8590c; --primary-ink: #ffffff; --primary-edge: #b84508;
+  --ok: #0e9f6e; --no: #d6336c; --hint: rgba(91, 134, 194, .12); --hint-line: rgba(91, 134, 194, .55);
+  --tc: #1f3a63; --te: #d6336c; --tn: #e8590c; --tn-ink: #ffffff;
+  --display: 'Fredoka', 'Arial Rounded MT Bold', system-ui, sans-serif; --body: 'Nunito', system-ui, 'Segoe UI', sans-serif;
+  --h1-case: none; --h1-size: clamp(2.3rem, 9vw, 4.2rem);
+  color-scheme: light;
+}
+[data-estilo="3"] {
+  /* Noche índigo: como Las seis cartas */
+  --bg: #14102b; --dot: rgba(255, 255, 255, .07); --card: #211b47; --line: rgba(255, 255, 255, .14); --text: #f6f1ff; --muted: #bdb6de;
+  --a1: #e63946; --a2: #ff8a3d; --a3: #ffc83d; --a4: #22c065; --a5: #2f6df0; --a6: #9b6bff;
+  --primary: #ffc83d; --primary-ink: #14102b; --primary-edge: #b88a12;
+  --ok: #22c065; --no: #ff8a3d; --hint: rgba(255, 200, 61, .10); --hint-line: rgba(255, 200, 61, .5);
+  --tc: #2f6df0; --te: #e63946; --tn: #ffc83d; --tn-ink: #14102b;
+  --display: 'Bowlby One', 'Arial Black', Impact, sans-serif; --body: 'Figtree', system-ui, 'Segoe UI', sans-serif;
+  --h1-case: uppercase; --h1-size: clamp(2.2rem, 9.5vw, 4.4rem);
+  color-scheme: dark;
+}
+[data-estilo="4"] {
+  /* Pergamino: colores de escudo de armas */
+  --bg: #f5ead0; --dot: rgba(120, 80, 20, .12); --card: #fffaf0; --line: #dcc79c; --text: #3b2a14; --muted: #7a6542;
+  --a1: #b3261e; --a2: #1d4e89; --a3: #b8860b; --a4: #2e7d32; --a5: #b3261e; --a6: #1d4e89;
+  --primary: #1d4e89; --primary-ink: #fffaf0; --primary-edge: #12345c;
+  --ok: #2e7d32; --no: #b3261e; --hint: rgba(184, 134, 11, .12); --hint-line: rgba(184, 134, 11, .55);
+  --tc: #1d4e89; --te: #b3261e; --tn: #b8860b; --tn-ink: #fffaf0;
+  --display: 'Cinzel', Georgia, 'Times New Roman', serif; --body: 'Figtree', system-ui, 'Segoe UI', sans-serif;
+  --h1-case: none; --h1-size: clamp(2rem, 8.5vw, 3.9rem);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background-color: var(--bg);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1.6px); background-size: 24px 24px;
+  color: var(--text); font-family: var(--body); font-size: 17px; line-height: 1.5;
+  font-variant-ligatures: none;
+}
+button { font-variant-ligatures: inherit; }
+main { max-width: 880px; margin: 0 auto; padding: 28px 16px 72px; display: flex; flex-direction: column; gap: 26px; }
+header { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+
+.level {
+  display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 12px; border-radius: 99px;
+  background: var(--card); border: 1px solid var(--line);
+  font-weight: 800; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase;
+}
+.dots { display: flex; gap: 4px; }
+.dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--a2); }
+h1 {
+  font-family: var(--display); font-weight: 400; font-size: var(--h1-size); line-height: 1;
+  margin: 0; text-transform: var(--h1-case); text-wrap: balance; letter-spacing: .01em;
+}
+[data-estilo="2"] h1, [data-estilo="4"] h1 { font-weight: 700; }
+h1 span:nth-child(6n+1) { color: var(--a1); } h1 span:nth-child(6n+2) { color: var(--a2); }
+h1 span:nth-child(6n+3) { color: var(--a3); } h1 span:nth-child(6n+4) { color: var(--a4); }
+h1 span:nth-child(6n+5) { color: var(--a5); } h1 span:nth-child(6n+6) { color: var(--a6); }
+[data-estilo="2"] h1 span, [data-estilo="4"] h1 span { color: inherit; }
+[data-estilo="2"] h1 { color: var(--a1); } [data-estilo="4"] h1 { color: var(--a1); }
+.strip { display: flex; width: 100%; height: 8px; border-radius: 99px; overflow: hidden; }
+.strip i { flex: 1; }
+.strip i:nth-child(1) { background: var(--a1); } .strip i:nth-child(2) { background: var(--a2); }
+.strip i:nth-child(3) { background: var(--a3); } .strip i:nth-child(4) { background: var(--a4); }
+.strip i:nth-child(5) { background: var(--a5); } .strip i:nth-child(6) { background: var(--a6); }
+
+.intro { margin: 0; font-size: 1.12rem; max-width: 62ch; }
+.intro b { font-weight: 800; }
+h2 { margin: 0 0 12px; font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+/* Las tres clases */
+.tipos { display: grid; gap: 10px; }
+.tipo {
+  display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center;
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px;
+}
+.tipo .ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: #fff; }
+.tipo .ic svg { width: 26px; height: 26px; }
+.tipo.C .ic { background: var(--tc); } .tipo.E .ic { background: var(--te); } .tipo.N .ic { background: var(--tn); color: var(--tn-ink); }
+.tipo p { margin: 0; font-size: 1.05rem; line-height: 1.3; }
+.tipo b { font-weight: 800; }
+.reparto { margin: 0; padding: 12px 14px; border-radius: 14px; border: 2px dashed var(--line); font-weight: 600; }
+.reparto b { font-weight: 800; }
+.lectura { margin: 0; padding: 0 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
+.lectura summary { cursor: pointer; padding: 12px 0; font-weight: 800; }
+.lectura ul { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 6px; }
+
+/* Personajes */
+.pjs { display: grid; gap: 14px; }
+.pj {
+  display: grid; grid-template-columns: 96px 1fr; gap: 6px 14px; align-items: center;
+  background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 14px;
+}
+.pj .fig { grid-row: span 2; width: 96px; height: 112px; display: grid; place-items: center; position: relative; }
+.pj .fig svg { width: 96px; height: 112px; display: block; }
+.pj .nom { font-family: var(--display); font-size: 1.35rem; line-height: 1.1; }
+[data-estilo="2"] .pj .nom, [data-estilo="4"] .pj .nom { font-weight: 700; }
+.bocadillo {
+  position: relative; margin: 0; padding: 10px 14px; border-radius: 14px; background: var(--bg);
+  border: 2px solid var(--line); font-size: 1.12rem; font-weight: 600; line-height: 1.35;
+}
+.marcas { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+.marca {
+  min-height: 44px; padding: 0 6px; border-radius: 12px; border: 2px solid var(--line); background: transparent;
+  color: var(--text); font: 800 .92rem var(--body); font-variant-ligatures: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  -webkit-tap-highlight-color: transparent;
+}
+.marca svg { width: 18px; height: 18px; flex: none; }
+.marca:hover { border-color: var(--muted); }
+.marca:focus-visible { outline: 3px solid var(--a5); outline-offset: 2px; }
+.marca[aria-pressed="true"].C { background: var(--tc); border-color: var(--tc); color: #fff; }
+.marca[aria-pressed="true"].E { background: var(--te); border-color: var(--te); color: #fff; }
+.marca[aria-pressed="true"].N { background: var(--tn); border-color: var(--tn); color: var(--tn-ink); }
+.pjs.reveal .marca { cursor: default; }
+.sello {
+  position: absolute; left: 50%; bottom: -4px; transform: translateX(-50%); display: none; white-space: nowrap;
+  padding: 3px 10px; border-radius: 99px; color: #fff; font-weight: 800; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase;
+}
+.pjs.reveal .sello { display: block; }
+.sello.C { background: var(--tc); } .sello.E { background: var(--te); } .sello.N { background: var(--tn); color: var(--tn-ink); }
+
+/* Controles */
+.ask { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(1.4rem, 5.6vw, 1.9rem); line-height: 1.2; }
+[data-estilo="2"] .ask, [data-estilo="4"] .ask { font-weight: 700; }
+.bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 10px;
+  border-radius: 14px; border: 2px solid var(--line); background: var(--card); color: var(--text);
+  font: 800 1rem var(--body); font-variant-ligatures: none; cursor: pointer;
+}
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn:hover { border-color: var(--muted); }
+.btn:focus-visible { outline: 3px solid var(--a5); outline-offset: 3px; }
+.btn:active { transform: translateY(2px); }
+.btn[disabled] { opacity: .45; cursor: default; }
+.btn.primary { grid-column: 1 / -1; background: var(--primary); border-color: var(--primary); color: var(--primary-ink); box-shadow: 0 4px 0 var(--primary-edge); font-size: 1.1rem; }
+.btn.primary:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--primary-edge); }
+.btn[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+.btn .slash { display: none; } .btn[aria-pressed="true"] .slash { display: block; }
+.fb { margin: 14px 0 0; padding: 14px 16px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--a5); font-weight: 600; }
+.fb.ok { border-left-color: var(--ok); } .fb.no { border-left-color: var(--no); }
+.hints { margin: 12px 0 0; padding: 14px 16px 14px 36px; border-radius: 14px; background: var(--hint); border: 1px dashed var(--hint-line); display: grid; gap: 8px; }
+.hints[hidden], .sol[hidden] { display: none; }
+
+/* Solución */
+.sol { display: grid; gap: 14px; padding: 18px 16px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); }
+.sol h2 { margin: 0; }
+.lead { margin: 0; font-family: var(--display); font-size: 1.3rem; line-height: 1.25; }
+[data-estilo="2"] .lead, [data-estilo="4"] .lead { font-weight: 700; }
+.fila { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; }
+.fila .pill { margin-top: 3px; padding: 2px 10px; border-radius: 99px; color: #fff; font-weight: 800; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.fila .pill.C { background: var(--tc); } .fila .pill.E { background: var(--te); } .fila .pill.N { background: var(--tn); color: var(--tn-ink); }
+.fila p { margin: 0; }
+.traps { margin: 0; padding: 14px 16px 14px 34px; border-radius: 14px; background: var(--hint); display: grid; gap: 6px; }
+
+#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; display: none; z-index: 50; }
+
+@media (min-width: 760px) {
+  main { padding-top: 44px; gap: 30px; }
+  .tipos { grid-template-columns: repeat(3, 1fr); }
+  .pjs { grid-template-columns: repeat(3, 1fr); }
+  .pj { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+  .pj .marcas { margin-top: auto; padding-top: 6px; }
+  .pj .fig { grid-row: auto; }
+  .bocadillo { width: 100%; }
+  .bocadillo::before {
+    content: ""; position: absolute; left: 50%; top: -11px; width: 18px; height: 18px; transform: translateX(-50%) rotate(45deg);
+    background: var(--bg); border-left: 2px solid var(--line); border-top: 2px solid var(--line);
+  }
+  .marcas { grid-template-columns: 1fr; width: 100%; }
+  .bar { grid-template-columns: 1.6fr 1fr 1fr 1fr; }
+  .btn.primary { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="level"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Muy difícil</span>
+    <h1 id="titulo">Caballeros, escuderos y normales</h1>
+    <div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </header>
+
+  <p class="intro">En una isla viven tres clases de habitantes:</p>
+  <section class="tipos" aria-label="Las tres clases">
+    <div class="tipo C"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.6 12l2.4 2.4 4.4-4.8"/></svg></span><p><b>Caballero:</b> siempre dice la verdad.</p></div>
+    <div class="tipo E"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9.5 9.5l5 5M14.5 9.5l-5 5"/></svg></span><p><b>Escudero:</b> siempre miente.</p></div>
+    <div class="tipo N"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.5 12.5c1.2-1.6 2.3-1.6 3.5 0s2.3 1.6 3.5 0"/></svg></span><p><b>Normal:</b> unas veces dice la verdad y otras miente.</p></div>
+  </section>
+  <p class="reparto" id="reparto"></p>
+  <details class="lectura" id="lectura"><summary>Cómo se leen las frases</summary><ul id="defs"></ul></details>
+
+  <section aria-labelledby="h-pjs">
+    <h2 id="h-pjs">Lo que dicen</h2>
+    <div class="pjs" id="pjs"></div>
+  </section>
+
+  <section aria-labelledby="h-juego">
+    <p class="ask" id="h-juego">¿Quién es quién?</p>
+    <div class="bar">
+      <button class="btn primary" id="check" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+        Comprobar
+      </button>
+      <button class="btn" id="hint" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>
+        <span id="hint-label">Pista</span>
+      </button>
+      <button class="btn" id="eye" type="button" aria-pressed="false" aria-controls="sol">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg>
+        <span id="eye-label">Solución</span>
+      </button>
+      <button class="btn" id="reset" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        Reiniciar
+      </button>
+    </div>
+    <p class="fb" id="fb" role="status" aria-live="polite">Marca qué es cada uno y pulsa Comprobar.</p>
+    <ol class="hints" id="hints" hidden></ol>
+  </section>
+
+  <section class="sol" id="sol" hidden aria-labelledby="h-sol">
+    <h2 id="h-sol">Solución</h2>
+    <p class="lead" id="lead"></p>
+    <div id="filas" style="display:grid;gap:14px"></div>
+    <ol class="traps" id="traps"></ol>
+  </section>
+</main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<noscript><p style="padding:16px">Este acertijo necesita JavaScript para poder jugarse.</p></noscript>
+
+<script>
+// Motor de «Caballeros, escuderos y normales».
+// Sirve en Node (require) y en el navegador (window.Motor).
+//
+// Tipos: 'C' caballero (siempre dice la verdad), 'E' escudero (siempre miente),
+//        'N' normal (puede decir verdad o mentira).
+// Un caso: { nombres:[...], modo:'uno-de-cada'|'un-normal'|'libre'|'sin-normales', frases:[{quien, dice}] }
+// «dice» es un árbol:
+//   {t:'es', p, tipo}            p es de ese tipo
+//   {t:'no', a}                  negación
+//   {t:'y'|'o'|'xo'|'si'|'solo'|'sii'|'ni', a, b}
+//        o = o inclusivo; xo = «o… o…, pero no las dos»; si = si a, entonces b;
+//        solo = a solo si b (equivale a: si a, entonces b); sii = si y solo si; ni = ni a ni b
+//   {t:'verdad', p}              lo que dice p es verdad (p no puede ser quien habla)
+//   {t:'mismo', p, q}            p y q son del mismo tipo
+(function (raiz) {
+  'use strict';
+  const TIPOS = ['C', 'E', 'N'];
+  const NOMBRE_TIPO = { C: 'caballero', E: 'escudero', N: 'normal' };
+
+  function repartos(n, modo) {
+    const out = [];
+    const tipos = modo === 'sin-normales' ? ['C', 'E'] : TIPOS;
+    const rec = (pref) => {
+      if (pref.length === n) { out.push(pref.slice()); return; }
+      for (const t of tipos) { pref.push(t); rec(pref); pref.pop(); }
+    };
+    rec([]);
+    return out.filter((r) => {
+      if (modo === 'uno-de-cada') return new Set(r).size === r.length && r.length === 3;
+      if (modo === 'un-normal') return r.filter((t) => t === 'N').length === 1;
+      return true;
+    });
+  }
+
+  // Lecturas: la correcta y las equivocadas que usa el modelo de trampas.
+  //   correcta    : la lógica de verdad
+  //   si-sii      : «si a, b» leído como «a si y solo si b»
+  //   solo-al-reves: «a solo si b» leído como «si b, entonces a»
+  //   o-exclusivo : «a o b» leído como «a o b, pero no las dos»
+  //   miente-tipo : «lo que dice p es verdad/falso» leído como «p es caballero/escudero»
+  //   ni-no-y     : «ni a ni b» leído como «no (a y b)»
+  //   solo-sii    : «a solo si b» leído como «a si y solo si b» (propuesta de Cowork, 29-nov)
+  //   normal-miente: «el normal tiene que mentir» (en coherente)
+  //   respalda-mismo: «X dice que lo de Y es verdad, luego son del mismo tipo; si dice que es falso, uno es
+  //                   caballero y el otro escudero» (en coherente)
+  function evaluar(nodo, r, caso, lectura, pila) {
+    lectura = lectura || 'correcta';
+    pila = pila || [];
+    const ev = (x) => evaluar(x, r, caso, lectura, pila);
+    switch (nodo.t) {
+      case 'es': return r[nodo.p] === nodo.tipo;
+      case 'no': return !ev(nodo.a);
+      case 'y': return ev(nodo.a) && ev(nodo.b);
+      case 'o': return lectura === 'o-exclusivo' ? ev(nodo.a) !== ev(nodo.b) : ev(nodo.a) || ev(nodo.b);
+      case 'xo': return ev(nodo.a) !== ev(nodo.b);
+      case 'si':
+        if (lectura === 'si-sii') return ev(nodo.a) === ev(nodo.b);
+        return !ev(nodo.a) || ev(nodo.b);
+      case 'solo':
+        if (lectura === 'solo-al-reves') return !ev(nodo.b) || ev(nodo.a);
+        if (lectura === 'solo-sii') return ev(nodo.a) === ev(nodo.b);
+        return !ev(nodo.a) || ev(nodo.b);
+      case 'sii': return ev(nodo.a) === ev(nodo.b);
+      case 'ni':
+        if (lectura === 'ni-no-y') return !(ev(nodo.a) && ev(nodo.b));
+        return !ev(nodo.a) && !ev(nodo.b);
+      case 'mismo': return r[nodo.p] === r[nodo.q];
+      case 'verdad': {
+        if (lectura === 'miente-tipo') return r[nodo.p] === 'C';
+        if (pila.includes(nodo.p)) throw new Error('referencia circular a la frase de ' + nodo.p);
+        const f = caso.frases.find((x) => x.quien === nodo.p);
+        if (!f) throw new Error('nadie con indice ' + nodo.p + ' ha hablado');
+        return evaluar(f.dice, r, caso, lectura, pila.concat([nodo.p]));
+      }
+      default: throw new Error('nodo desconocido: ' + nodo.t);
+    }
+  }
+
+  // En la lectura «miente-tipo», «lo que dice p es falso» = no(verdad p) pasa a «p es escudero».
+  function evaluarFrase(f, r, caso, lectura) {
+    if (lectura === 'miente-tipo' && f.dice.t === 'no' && f.dice.a.t === 'verdad') return r[f.dice.a.p] === 'E';
+    return evaluar(f.dice, r, caso, lectura);
+  }
+
+  function coherente(f, r, caso, lectura) {
+    const t = r[f.quien];
+    if (lectura === 'respalda-mismo') {
+      const d = f.dice;
+      if (d.t === 'verdad') return t === r[d.p];
+      if (d.t === 'no' && d.a.t === 'verdad') return [t, r[d.a.p]].sort().join('') === 'CE';
+    }
+    const v = evaluarFrase(f, r, caso, lectura);
+    if (t === 'C') return v;
+    if (t === 'E') return !v;
+    return lectura === 'normal-miente' ? !v : true;
+  }
+
+  function soluciones(caso, opciones) {
+    opciones = opciones || {};
+    const lectura = opciones.lectura || 'correcta';
+    const frases = opciones.sinFrase == null ? caso.frases : caso.frases.filter((_, k) => k !== opciones.sinFrase);
+    const sub = Object.assign({}, caso, { frases: caso.frases });
+    return repartos(caso.nombres.length, caso.modo).filter((r) => frases.every((f) => coherente(f, r, sub, lectura)));
+  }
+
+  // Modelo humano (convenios acordados con Cowork el 29-nov):
+  //   - los dominios se ajustan a los repartos VÁLIDOS que caben en ellos (variante «reparto»);
+  //   - T1: se aplica una frase y los dominios pasan a lo que permiten los repartos válidos coherentes con ella;
+  //   - T2: lo mismo con dos frases juntas (solo si ninguna T1 cambia nada);
+  //   - pasosT1 / pasosT2: cuántas aplicaciones cambian algo hasta el punto fijo;
+  //   - suposiciones: profundidad mínima de suposiciones anidadas (0-3) para resolverlo; null si no se resuelve;
+  //   - resuelto: suposiciones vale 0 o 1.
+  function modeloHumano(caso) {
+    const n = caso.nombres.length;
+    const todos = repartos(n, caso.modo);
+    const frases = caso.frases.slice().sort((a, b) => a.quien - b.quien);
+    const validos = (d) => todos.filter((r) => r.every((t, i) => d[i].has(t)));
+    const proy = (rs) => Array.from({ length: n }, (_, i) => new Set(rs.map((r) => r[i])));
+    const igual = (a, b) => a.every((s, i) => s.size === b[i].size && [...s].every((x) => b[i].has(x)));
+    const vacio = (d) => d.some((s) => s.size === 0);
+    const resuelto = (d) => d.every((s) => s.size === 1);
+    const aplicar = (d, fs) => proy(validos(d).filter((r) => fs.every((f) => coherente(f, r, caso))));
+    const cerrar = (d0, usarT2) => {
+      let d = proy(validos(d0));
+      const usos = { T1: 0, T2: 0 };
+      let cambio = true;
+      while (cambio && !vacio(d)) {
+        cambio = false;
+        for (const f of frases) {
+          const nd = aplicar(d, [f]);
+          if (!igual(nd, d)) { d = nd; cambio = true; usos.T1++; break; }
+        }
+        if (cambio || !usarT2) continue;
+        for (let a = 0; a < frases.length && !cambio; a++) {
+          for (let b = a + 1; b < frases.length; b++) {
+            const nd = aplicar(d, [frases[a], frases[b]]);
+            if (!igual(nd, d)) { d = nd; cambio = true; usos.T2++; break; }
+          }
+        }
+      }
+      return { d, usos };
+    };
+    const conSup = (d0, prof) => {
+      let d = cerrar(d0, true).d;
+      if (vacio(d) || resuelto(d) || prof === 0) return d;
+      let cambio = true;
+      while (cambio && !resuelto(d) && !vacio(d)) {
+        cambio = false;
+        fuera: for (let i = 0; i < n; i++) {
+          if (d[i].size < 2) continue;
+          for (const t of [...d[i]].sort()) {
+            const prueba = d.map((s, k) => (k === i ? new Set([t]) : new Set(s)));
+            if (vacio(conSup(prueba, prof - 1))) {
+              d = d.map((s) => new Set(s));
+              d[i].delete(t);
+              d = cerrar(d, true).d;
+              cambio = true;
+              break fuera;
+            }
+          }
+        }
+      }
+      return d;
+    };
+    const ini = Array.from({ length: n }, () => new Set(caso.modo === 'sin-normales' ? ['C', 'E'] : TIPOS));
+    const ini0 = proy(validos(ini));
+    const c1 = cerrar(ini, false);
+    const c2 = cerrar(ini, true);
+    let prof = null;
+    for (let p = 0; p <= 3; p++) if (resuelto(conSup(ini, p))) { prof = p; break; }
+    return {
+      soloT1: resuelto(c1.d),
+      primerPasoT1: frases.some((f) => !igual(aplicar(ini0, [f]), ini0)),
+      conT2: resuelto(c2.d),
+      suposiciones: prof,
+      resuelto: prof !== null && prof <= 1,
+      pasosT1: c1.usos.T1,
+      pasosT2: c2.usos.T2,
+    };
+  }
+
+  const LECTURAS_ERRONEAS = ['si-sii', 'solo-al-reves', 'solo-sii', 'o-exclusivo', 'miente-tipo', 'ni-no-y', 'normal-miente', 'respalda-mismo'];
+  // Construcción que dispara cada lectura (null = siempre). Las trampas se cuentan por construcción.
+  const DISPARO = {
+    'si-sii': 'si', 'solo-al-reves': 'solo', 'solo-sii': 'solo', 'o-exclusivo': 'o', 'miente-tipo': 'verdad',
+    'ni-no-y': 'ni', 'normal-miente': null, 'respalda-mismo': 'verdad',
+  };
+  // Construcciones con trampa justa (no definidas en la web) y sus lecturas equivocadas.
+  const CONSTRUCCIONES = { solo: ['solo-al-reves', 'solo-sii'], verdad: ['miente-tipo'], ni: ['ni-no-y'] };
+
+  function usa(nodo, t) {
+    return !!nodo && (nodo.t === t || usa(nodo.a, t) || usa(nodo.b, t));
+  }
+
+  function informe(caso) {
+    const sol = soluciones(caso);
+    const clave = (r) => r.join('');
+    // Una frase a la que otra se refiere («lo que dice X…») no se puede quitar: cuenta como necesaria.
+    const referida = (k) => caso.frases.some((f) => JSON.stringify(f.dice).includes('"t":"verdad","p":' + caso.frases[k].quien));
+    const necesarias = caso.frases.map((_, k) => referida(k) || soluciones(caso, { sinFrase: k }).length > 1);
+    const trampas = {};
+    for (const l of LECTURAS_ERRONEAS) {
+      const d = DISPARO[l];
+      if (d && !caso.frases.some((f) => usa(f.dice, d))) continue;
+      if (l === 'normal-miente' && caso.modo === 'sin-normales') continue;
+      const s = soluciones(caso, { lectura: l });
+      let efecto;
+      if (s.length === 0) efecto = 'ninguna';
+      else if (s.length > 1) efecto = 'varias';
+      else efecto = sol.length === 1 && clave(s[0]) === clave(sol[0]) ? 'igual' : 'otra-solucion';
+      trampas[l] = { efecto, soluciones: s.length };
+    }
+    // Trampas justas por construcción: «otra-solucion» si alguna de sus lecturas lleva a otra respuesta única.
+    const construcciones = {};
+    for (const [c, ls] of Object.entries(CONSTRUCCIONES)) {
+      const ef = ls.filter((l) => trampas[l]).map((l) => trampas[l].efecto);
+      if (!ef.length) continue;
+      if (ef.includes('otra-solucion')) construcciones[c] = 'otra-solucion';
+      else if (ef.some((e) => e === 'varias' || e === 'ninguna')) construcciones[c] = 'varias';
+      else construcciones[c] = 'igual';
+    }
+    const v = Object.values(construcciones);
+    const otra = v.filter((e) => e === 'otra-solucion').length;
+    const rara = v.filter((e) => e === 'varias').length;
+    const trampasJustas = { otra, rara, pasa: otra >= 2 || (otra >= 1 && rara >= 1) };
+    // Casi-soluciones: repartos que descarta UNA sola frase.
+    const todos = repartos(caso.nombres.length, caso.modo);
+    const casiSoluciones = todos.filter((r) => caso.frases.filter((f) => !coherente(f, r, caso)).length === 1).length;
+    return {
+      repartosPosibles: todos.length,
+      numSoluciones: sol.length,
+      soluciones: sol.map(clave),
+      necesarias,
+      trampas,
+      construcciones,
+      trampasJustas,
+      casiSoluciones,
+      humano: modeloHumano(caso),
+    };
+  }
+
+  // ---------- texto en castellano ----------
+  function texto(nodo, quien, nombres) {
+    const sujeto = (p) => (p === quien ? null : nombres[p]);
+    const atomo = (n) => {
+      if (n.t === 'es') return sujeto(n.p) ? `${nombres[n.p]} es ${NOMBRE_TIPO[n.tipo]}` : `soy ${NOMBRE_TIPO[n.tipo]}`;
+      if (n.t === 'no' && n.a.t === 'es') return sujeto(n.a.p) ? `${nombres[n.a.p]} no es ${NOMBRE_TIPO[n.a.tipo]}` : `no soy ${NOMBRE_TIPO[n.a.tipo]}`;
+      if (n.t === 'verdad') return `lo que dice ${nombres[n.p]} es verdad`;
+      if (n.t === 'no' && n.a.t === 'verdad') return `lo que dice ${nombres[n.a.p]} es falso`;
+      if (n.t === 'mismo') {
+        const [x, y] = [n.p, n.q];
+        if (x === quien || y === quien) return `${nombres[x === quien ? y : x]} y yo somos del mismo tipo`;
+        return `${nombres[x]} y ${nombres[y]} son del mismo tipo`;
+      }
+      if (n.t === 'no' && n.a.t === 'mismo') {
+        const [x, y] = [n.a.p, n.a.q];
+        if (x === quien || y === quien) return `${nombres[x === quien ? y : x]} y yo somos de tipos distintos`;
+        return `${nombres[x]} y ${nombres[y]} son de tipos distintos`;
+      }
+      return null;
+    };
+    const t = (n) => {
+      const a = atomo(n);
+      if (a) return a;
+      switch (n.t) {
+        case 'no': return `no es cierto que ${t(n.a)}`;
+        case 'y': return `${t(n.a)} y ${t(n.b)}`;
+        case 'o': return `${t(n.a)} o ${t(n.b)}`;
+        case 'xo': return `o bien ${t(n.a)}, o bien ${t(n.b)}, pero no las dos cosas`;
+        case 'si': return `si ${t(n.a)}, ${t(n.b)}`;
+        case 'solo': return `${t(n.a)} solo si ${t(n.b)}`;
+        case 'sii': return `${t(n.a)} si y solo si ${t(n.b)}`;
+        case 'ni': return `ni ${t(n.a)} ni ${t(n.b)}`;
+        default: return '?';
+      }
+    };
+    const s = t(nodo);
+    return s.charAt(0).toUpperCase() + s.slice(1) + '.';
+  }
+
+  const api = { TIPOS, NOMBRE_TIPO, repartos, evaluar, coherente, soluciones, modeloHumano, informe, texto, usa, LECTURAS_ERRONEAS, DISPARO, CONSTRUCCIONES };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else raiz.Motor = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+(() => {
+  /* ---------- El caso (las frases son datos; la solución la calcula el motor) ---------- */
+  const CASO = {"nombres":["Andrés","Bruno","Ciro"],"modo":"uno-de-cada","frases":[{"quien":0,"dice":{"t":"o","a":{"t":"es","p":0,"tipo":"N"},"b":{"t":"es","p":1,"tipo":"N"}}},{"quien":1,"dice":{"t":"verdad","p":0}},{"quien":2,"dice":{"t":"solo","a":{"t":"es","p":1,"tipo":"C"},"b":{"t":"es","p":0,"tipo":"C"}}}]};
+  const TEXTOS = {"porque":["Como solo hay un normal, «soy normal o Bruno es normal» es lo mismo que decir que el normal no es Ciro. Y es verdad: si Ciro fuera el normal, Andrés y Bruno dirían los dos algo falso, y uno de ellos tendría que ser el caballero. Andrés es el normal, y esta vez dice la verdad.","Dice que lo de Andrés es verdad, y lo es. Así que Bruno no puede ser el escudero. La frase de Ciro, que es el escudero, dice en el fondo que Bruno no es caballero; como es mentira, Bruno es el caballero.","Andrés y Bruno dicen la verdad, así que ninguno de los dos es el escudero: lo es Ciro. Su frase parece inofensiva, pero como no puede haber dos caballeros, «Bruno es caballero solo si Andrés es caballero» solo se cumple si Bruno no es caballero. Y Ciro miente."],"trampas":["Leer «lo que dice Andrés es verdad» como «Andrés es caballero». Habla de la frase, no de quién la dice: un normal también puede decir la verdad. Con esa lectura sale, mal, que Bruno es escudero y Ciro caballero.","Leer «Bruno es caballero solo si Andrés es caballero» al revés, como «si Andrés es caballero, Bruno también». Con esa lectura sale, también mal, que Andrés es caballero y Bruno normal.","Leerla como «si y solo si»: entonces quedan dos repartos posibles y no hay forma de decidir."],"pistas":["Solo hay un caballero y un normal. Con eso en mente, ¿qué dice de verdad la frase de Andrés? ¿Y la de Ciro?","Pregúntate quién es el normal. Si fuera Ciro, ¿qué pasaría con las frases de Andrés y de Bruno?","Cuidado con dos lecturas: «lo que dice Andrés es verdad» habla de la frase, no de qué es Andrés; y «P solo si Q» no es lo mismo que «si Q, P»."]};
+
+  const M = window.Motor;
+  const NOMBRE = { C: 'caballero', E: 'escudero', N: 'normal' };
+  const SOLS = M.soluciones(CASO);
+  if (SOLS.length !== 1) throw new Error('el caso no tiene solución única: ' + SOLS.length);
+  const SOL = SOLS[0];
+
+  const qs = new URLSearchParams(location.search);
+  if (/^[1-4]$/.test(qs.get('estilo') || '')) document.documentElement.dataset.estilo = qs.get('estilo');
+
+  const $ = (id) => document.getElementById(id);
+  const ICON = { C: "\u003csvg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003cpath d=\"M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z\"/>\u003cpath d=\"M8.6 12l2.4 2.4 4.4-4.8\"/>\u003c/svg>", E: "\u003csvg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003cpath d=\"M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z\"/>\u003cpath d=\"M9.5 9.5l5 5M14.5 9.5l-5 5\"/>\u003c/svg>", N: "\u003csvg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003cpath d=\"M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z\"/>\u003cpath d=\"M8.5 12.5c1.2-1.6 2.3-1.6 3.5 0s2.3 1.6 3.5 0\"/>\u003c/svg>" };
+  const FIG = ["\u003csvg viewBox=\"0 0 96 112\" aria-hidden=\"true\">\u003cpath d=\"M18 112c2-22 14-34 30-34s28 12 30 34z\" fill=\"#2a9d8f\"/>\u003cpath d=\"M40 79l8 9 8-9z\" fill=\"#f4efe6\"/>\u003crect x=\"42\" y=\"58\" width=\"12\" height=\"16\" rx=\"4\" fill=\"#f1c7a3\"/>\u003ccircle cx=\"48\" cy=\"46\" r=\"18\" fill=\"#f1c7a3\"/>\u003cpath d=\"M31 42c1-8 8-12 17-12s16 4 17 12c-5-3-11-4-17-4s-12 1-17 4z\" fill=\"#6b4226\"/>\u003cellipse cx=\"48\" cy=\"31\" rx=\"31\" ry=\"6\" fill=\"#d8b26e\"/>\u003cpath d=\"M34 31c0-10 6-16 14-16s14 6 14 16z\" fill=\"#d8b26e\"/>\u003crect x=\"34\" y=\"25\" width=\"28\" height=\"4\" fill=\"#a87a35\"/>\u003ccircle cx=\"41.5\" cy=\"47\" r=\"2.3\" fill=\"#2b1d0e\"/>\u003ccircle cx=\"54.5\" cy=\"47\" r=\"2.3\" fill=\"#2b1d0e\"/>\u003cpath d=\"M42.5 54q5.5 4.5 11 0\" stroke=\"#2b1d0e\" stroke-width=\"2.3\" fill=\"none\" stroke-linecap=\"round\"/>\u003c/svg>","\u003csvg viewBox=\"0 0 96 112\" aria-hidden=\"true\">\u003cpath d=\"M16 112c2-22 15-34 32-34s30 12 32 34z\" fill=\"#6a8d3a\"/>\u003cpath d=\"M40 79l8 10 8-10z\" fill=\"#f4efe6\"/>\u003crect x=\"42\" y=\"58\" width=\"12\" height=\"16\" rx=\"4\" fill=\"#c98b5e\"/>\u003ccircle cx=\"48\" cy=\"46\" r=\"18\" fill=\"#c98b5e\"/>\u003cpath d=\"M30.5 46c0-10 7-16 17.5-16s17.5 6 17.5 16c-4-4-10-6-17.5-6s-13.5 2-17.5 6z\" fill=\"#2d2018\"/>\u003cpath d=\"M30 39c0-11 8-17 18-17s18 6 18 17z\" fill=\"#4f6b2a\"/>\u003cpath d=\"M50 36h24c0 3-3 5-6 5H50z\" fill=\"#4f6b2a\"/>\u003ccircle cx=\"41.5\" cy=\"47\" r=\"2.3\" fill=\"#2b1d0e\"/>\u003ccircle cx=\"54.5\" cy=\"47\" r=\"2.3\" fill=\"#2b1d0e\"/>\u003cpath d=\"M42.5 54q5.5 4.5 11 0\" stroke=\"#2b1d0e\" stroke-width=\"2.3\" fill=\"none\" stroke-linecap=\"round\"/>\u003c/svg>","\u003csvg viewBox=\"0 0 96 112\" aria-hidden=\"true\">\u003cpath d=\"M18 112c2-22 14-34 30-34s28 12 30 34z\" fill=\"#f4efe6\"/>\u003cpath d=\"M18 112c2-22 14-34 30-34l-9 34z\" fill=\"#7b5cd6\"/>\u003cpath d=\"M78 112c-2-22-14-34-30-34l9 34z\" fill=\"#7b5cd6\"/>\u003crect x=\"42\" y=\"58\" width=\"12\" height=\"16\" rx=\"4\" fill=\"#e0ac7e\"/>\u003ccircle cx=\"48\" cy=\"46\" r=\"18\" fill=\"#e0ac7e\"/>\u003cpath d=\"M29 44c0-14 8-22 19-22s19 8 19 22c-6-3-12-4-19-4s-13 1-19 4z\" fill=\"#7b5cd6\"/>\u003ccircle cx=\"68\" cy=\"34\" r=\"5\" fill=\"#7b5cd6\"/>\u003cpath d=\"M70 36l8 10-6 1z\" fill=\"#7b5cd6\"/>\u003ccircle cx=\"41.5\" cy=\"47\" r=\"2.3\" fill=\"#2b1d0e\"/>\u003ccircle cx=\"54.5\" cy=\"47\" r=\"2.3\" fill=\"#2b1d0e\"/>\u003cpath d=\"M40.5 53.5q3.8-3 7.5 0q3.7-3 7.5 0q-3.7 3.2-7.5 1.2q-3.8 2-7.5-1.2z\" fill=\"#3b2a1a\"/>\u003c/svg>"];
+
+  /* Título con letras de colores */
+  const h1 = $('titulo'), titulo = h1.textContent;
+  h1.setAttribute('aria-label', titulo); h1.textContent = '';
+  [...titulo].forEach((ch) => {
+    if (ch === ' ') { h1.appendChild(document.createTextNode(' ')); return; }
+    const s = document.createElement('span'); s.textContent = ch; s.setAttribute('aria-hidden', 'true'); h1.appendChild(s);
+  });
+
+  /* Reparto y definiciones */
+  const lista = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1]);
+  const n = CASO.nombres;
+  $('reparto').innerHTML = CASO.modo === 'uno-de-cada'
+    ? `Te encuentras con ${lista(n)}. Entre los tres hay <b>exactamente un caballero, un escudero y un normal</b>. Cada uno dice una sola frase, y la del normal puede ser verdad o mentira.`
+    : `Te encuentras con ${lista(n)}. Entre los tres hay <b>exactamente un normal</b>; los otros dos pueden ser caballeros o escuderos. Cada uno dice una sola frase, y la del normal puede ser verdad o mentira.`;
+  const usa = (nodo, t) => nodo && (nodo.t === t || usa(nodo.a, t) || usa(nodo.b, t));
+  const DEF = {
+    o: '«P o Q» es verdad si se cumple al menos una de las dos (o las dos).',
+    si: '«Si P, Q» solo es falso cuando P es verdad y Q es falso. Si P es falso, la frase es verdad.',
+    xo: '«O bien P, o bien Q, pero no las dos cosas» es verdad si se cumple exactamente una.',
+    sii: '«P si y solo si Q» es verdad cuando las dos son verdad o las dos son falsas.',
+  };
+  const defs = Object.keys(DEF).filter((t) => CASO.frases.some((f) => usa(f.dice, t)));
+  $('defs').innerHTML = defs.map((t) => `<li>${DEF[t]}</li>`).join('');
+  $('lectura').hidden = defs.length === 0;
+
+  /* Personajes */
+  const pjs = $('pjs');
+  pjs.innerHTML = CASO.frases.map((f) => {
+    const i = f.quien;
+    const marcas = ['C', 'E', 'N'].map((t) => `<button class="marca ${t}" type="button" data-i="${i}" data-t="${t}" aria-pressed="false" aria-label="${n[i]} es ${NOMBRE[t]}">${ICON[t]}${NOMBRE[t][0].toUpperCase() + NOMBRE[t].slice(1)}</button>`).join('');
+    return `<article class="pj" aria-label="${n[i]}">
+      <div class="fig" aria-hidden="true">${FIG[i]}<span class="sello ${SOL[i]}">${NOMBRE[SOL[i]]}</span></div>
+      <div class="nom">${n[i]}</div>
+      <p class="bocadillo">«${M.texto(f.dice, i, n)}»</p>
+      <div class="marcas" role="group" aria-label="¿Qué es ${n[i]}?">${marcas}</div>
+    </article>`;
+  }).join('');
+
+  /* Solución desplegable */
+  $('lead').textContent = lista(n.map((x, i) => `${x} es ${NOMBRE[SOL[i]]}`)) + '.';
+  $('filas').innerHTML = n.map((x, i) => `<div class="fila"><span class="pill ${SOL[i]}">${NOMBRE[SOL[i]]}</span><p><strong>${x}.</strong> ${TEXTOS.porque[i]}</p></div>`).join('');
+  $('traps').innerHTML = TEXTOS.trampas.map((t) => `<li>${t}</li>`).join('');
+
+  /* Estado */
+  const state = { marca: [null, null, null], pistas: 0, reveal: false, intentos: 0, ganado: false };
+  const fb = $('fb'), hintsEl = $('hints'), hintBtn = $('hint'), hintLabel = $('hint-label'), eye = $('eye'), eyeLabel = $('eye-label'), sol = $('sol');
+  function paint() {
+    pjs.querySelectorAll('.marca').forEach((b) => b.setAttribute('aria-pressed', String(state.marca[+b.dataset.i] === b.dataset.t)));
+    pjs.classList.toggle('reveal', state.reveal);
+    sol.hidden = !state.reveal;
+    eye.setAttribute('aria-pressed', String(state.reveal));
+    eyeLabel.textContent = state.reveal ? 'Ocultar' : 'Solución';
+    hintsEl.hidden = state.pistas === 0;
+    hintsEl.innerHTML = TEXTOS.pistas.slice(0, state.pistas).map((h) => '<li>' + h + '</li>').join('');
+    hintBtn.disabled = state.pistas >= TEXTOS.pistas.length;
+    hintLabel.textContent = state.pistas >= TEXTOS.pistas.length ? 'Sin más' : state.pistas ? 'Pista ' + (state.pistas + 1) : 'Pista';
+  }
+  const say = (t, k) => { fb.textContent = t; fb.className = 'fb' + (k ? ' ' + k : ''); };
+
+  pjs.addEventListener('click', (e) => {
+    const b = e.target.closest('.marca');
+    if (!b || state.reveal) return;
+    const i = +b.dataset.i, t = b.dataset.t;
+    state.marca[i] = state.marca[i] === t ? null : t;
+    state.ganado = false;
+    say('Marca qué es cada uno y pulsa Comprobar.');
+    paint();
+  });
+
+  $('check').addEventListener('click', () => {
+    if (state.reveal) { state.reveal = false; paint(); }
+    if (state.marca.some((m) => !m)) { say('Marca a los tres antes de comprobar.', 'no'); return; }
+    if (CASO.modo === 'uno-de-cada' && new Set(state.marca).size !== 3) { say('Recuerda: hay exactamente un caballero, un escudero y un normal.', 'no'); return; }
+    if (CASO.modo === 'un-normal' && state.marca.filter((m) => m === 'N').length !== 1) { say('Recuerda: hay exactamente un normal.', 'no'); return; }
+    if (state.ganado) return;
+    state.intentos++;
+    if (state.marca.join('') === SOL.join('')) {
+      state.ganado = true;
+      say(state.intentos === 1 ? '¡Correcto, y a la primera! Pulsa Solución para ver el porqué.'
+        : `¡Correcto! Lo has sacado en ${state.intentos} intentos. Pulsa Solución para ver el porqué.`, 'ok');
+      fanfarria(); confeti();
+    } else {
+      say('No es así: con ese reparto, alguna de las frases no cuadra.', 'no');
+    }
+  });
+  hintBtn.addEventListener('click', () => { if (state.pistas < TEXTOS.pistas.length) { state.pistas++; paint(); } });
+  eye.addEventListener('click', () => { state.reveal = !state.reveal; paint(); });
+  $('reset').addEventListener('click', () => {
+    Object.assign(state, { marca: [null, null, null], pistas: 0, reveal: false, intentos: 0, ganado: false });
+    say('Marca qué es cada uno y pulsa Comprobar.'); paint();
+  });
+
+  /* Fanfarria y confeti */
+  function fanfarria() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      const ctx = new AC(), notas = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5], t0 = ctx.currentTime + 0.03;
+      notas.forEach((f, i) => {
+        const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'triangle'; o.frequency.value = f;
+        const t = t0 + i * 0.12, d = i === notas.length - 1 ? 0.6 : 0.11;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.22, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+        o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + d + 0.05);
+      });
+    } catch (e) { /* sin sonido */ }
+  }
+  function confeti() {
+    try {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const cv = $('fx'), g = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; cv.style.display = 'block';
+      const css = getComputedStyle(document.documentElement);
+      const cols = ['--a1', '--a2', '--a3', '--a4', '--a5', '--a6'].map((v) => css.getPropertyValue(v).trim());
+      const P = Array.from({ length: 150 }, () => ({
+        x: Math.random() * cv.width, y: -Math.random() * cv.height * 0.6, w: (6 + Math.random() * 8) * dpr, h: (10 + Math.random() * 10) * dpr,
+        vx: (Math.random() - .5) * 2 * dpr, vy: (2 + Math.random() * 4) * dpr, r: Math.random() * 6.28, vr: (Math.random() - .5) * .3,
+        c: cols[Math.floor(Math.random() * cols.length)],
+      }));
+      const t0 = performance.now();
+      (function frame(t) {
+        g.clearRect(0, 0, cv.width, cv.height);
+        P.forEach((p) => { p.x += p.vx; p.y += p.vy; p.vy += 0.04 * dpr; p.r += p.vr; g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); g.restore(); });
+        if (t - t0 < 3200) requestAnimationFrame(frame); else { g.clearRect(0, 0, cv.width, cv.height); cv.style.display = 'none'; }
+      })(t0);
+    } catch (e) { /* sin confeti */ }
+  }
+  paint();
+})();
+</script>
+</body>
+</html>
