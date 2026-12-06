@@ -2,6 +2,7 @@
 //   - juego/coloca-123/preview.jpg (1200×630, tarjeta del enlace)
 //   - estado_coloca_123.png en la raíz (1080×1920, estado de WhatsApp)
 //   - estado_coloca_123_maestro.png en la raíz (1080×1920, estado del nivel Maestro con el Maestro 1)
+//   - estado_coloca_123_reto.png en la raíz (1080×1920, estado del reto del día; vale para cualquier día: el enlace ?reto abre el de hoy)
 // Uso: node juego/coloca-123/tarjetas.cjs   (necesita Playwright; .cjs porque juego/package.json es "type": "module")
 // Estados de WhatsApp: arriba tapa el nombre y la hora (~13 %) y abajo el pie (~20 %), así que el contenido va
 // entre los 300 y los 1480 px.
@@ -111,9 +112,47 @@ function niveles(escala) {
     <div class="boton" style="font-size:48px;padding:20px 48px">👇 Enlace para jugar 👇</div>
   </div></div></body></html>`;
 
+  // ---------- estado del reto del día 1080×1920 ----------
+  // El tablero es decorativo: un relleno al azar a medio hacer, que no es ninguno de los puzzles del juego.
+  const deco = G.solucionAlAzar(5, 3, G.rng(20261207));
+  const verDeco = new Set([0, 2, 6, 8, 11, 13, 17, 19, 21, 24]);   // casillas que se enseñan con su número
+  const interrog = new Set([4, 12, 20]);                           // casillas con «?»
+  const miniTab = `<div class="mini">${deco.map((v, i) => verDeco.has(i) && v
+    ? `<div class="mc lleno" style="background:linear-gradient(160deg,${COL[v]}cc,${COL[v]})">${v}</div>`
+    : interrog.has(i) ? `<div class="mc preg">?</div>` : `<div class="mc"></div>`).join('')}</div>`;
+  const SEMANA = [['L', 'facil'], ['M', 'medio'], ['X', 'medio'], ['J', 'dificil'], ['V', 'dificil'], ['S', 'maestro'], ['D', 'maestro']];
+  const NOM = { facil: 'Fácil', medio: 'Medio', dificil: 'Difícil', maestro: 'Maestro' };
+  const estadoReto = `<!DOCTYPE html><html><head><meta charset="utf-8">${fuentes}<style>${CSS}
+    .lienzo{width:1080px;height:1920px;background:#0b1836;background-image:radial-gradient(rgba(255,255,255,.07) 1.4px,transparent 2px),radial-gradient(900px 700px at 50% 42%,rgba(47,109,240,.40),transparent 65%),radial-gradient(700px 500px at 85% 8%,rgba(255,200,61,.20),transparent 60%),radial-gradient(700px 600px at 10% 95%,rgba(34,192,101,.18),transparent 60%);background-size:30px 30px,auto,auto,auto}
+    .zona{position:absolute;left:0;right:0;top:300px;height:1180px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+    .cal{position:relative;width:560px;background:#fffdf8;border-radius:34px;box-shadow:0 24px 60px rgba(0,0,0,.5);overflow:visible;transform:rotate(-2deg)}
+    .cal .cab{height:118px;border-radius:34px 34px 0 0;background:linear-gradient(100deg,#e63946,#ff8a3d 30%,#ffc83d 50%,#22c065 70%,#2f6df0);display:flex;align-items:center;justify-content:center;gap:16px;color:#fff;font-family:'Bowlby One',sans-serif;font-size:54px;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+    .cal .anilla{position:absolute;top:-26px;width:26px;height:62px;border-radius:13px;background:#2b2b3a;box-shadow:inset 0 -6px 0 rgba(0,0,0,.35),0 0 0 6px #0b1836}
+    .mini{display:grid;grid-template-columns:repeat(5,70px);gap:8px;padding:34px 0 38px;justify-content:center}
+    .mc{width:70px;height:70px;border-radius:14px;background:#efe6d6}
+    .mc.lleno{display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Bowlby One',sans-serif;font-size:38px;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+    .mc.preg{display:flex;align-items:center;justify-content:center;color:#9b6bff;font-family:'Bowlby One',sans-serif;font-size:40px;background:#f1e9ff;border:4px dashed #9b6bff}
+    .semana{display:flex;gap:12px}
+    .dia{width:124px;border-radius:22px;border:4px solid;background:rgba(255,255,255,.07);display:flex;flex-direction:column;align-items:center;padding:12px 0 12px}
+    .dia b{font-family:'Bowlby One',sans-serif;font-size:46px;line-height:1}
+    .dia small{font-weight:900;font-size:21px;margin-top:6px}
+  </style></head><body><div class="lienzo"><div class="zona">
+    <div class="pill" style="font-size:30px;padding:12px 30px">🧩 El problema del día</div>
+    <div style="text-align:center;font-size:84px">${titulo(['Coloca 1, 2 y 3'])}</div>
+    <div class="cal">
+      <span class="anilla" style="left:120px"></span><span class="anilla" style="right:120px"></span>
+      <div class="cab">🗓️ Reto del día</div>
+      ${miniTab}
+    </div>
+    <div class="semana">${SEMANA.map(([d, id]) => `<div class="dia" style="border-color:${NIVEL_COL[id]}"><b style="color:${NIVEL_COL[id]}">${d}</b><small style="color:${NIVEL_COL[id]}">${NOM[id]}</small></div>`).join('')}</div>
+    <div style="font-size:40px;font-weight:900;text-align:center;line-height:1.25">Un puzzle nuevo cada día,<br>el mismo para todos. <span style="color:#ffc83d">¡No rompas la racha! 🔥</span></div>
+    <div class="boton" style="font-size:48px;padding:20px 48px">👇 Enlace para jugar 👇</div>
+  </div></div></body></html>`;
+
   for (const [html, w, hgt, salida, tipo] of [
     [estado, 1080, 1920, path.join(RAIZ, 'estado_coloca_123.png'), 'png'],
     [estadoMaestro, 1080, 1920, path.join(RAIZ, 'estado_coloca_123_maestro.png'), 'png'],
+    [estadoReto, 1080, 1920, path.join(RAIZ, 'estado_coloca_123_reto.png'), 'png'],
     [preview, 1200, 630, path.join(DIR, 'preview.jpg'), 'jpeg'],
   ]) {
     const page = await browser.newPage({ viewport: { width: w, height: hgt }, deviceScaleFactor: 1 });
