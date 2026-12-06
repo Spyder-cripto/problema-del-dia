@@ -1,6 +1,7 @@
 // coloca-123/tarjetas.cjs — imágenes para compartir:
 //   - juego/coloca-123/preview.jpg (1200×630, tarjeta del enlace)
 //   - estado_coloca_123.png en la raíz (1080×1920, estado de WhatsApp)
+//   - estado_coloca_123_maestro.png en la raíz (1080×1920, estado del nivel Maestro con el Maestro 1)
 // Uso: node juego/coloca-123/tarjetas.cjs   (necesita Playwright; .cjs porque juego/package.json es "type": "module")
 // Estados de WhatsApp: arriba tapa el nombre y la hora (~13 %) y abajo el pie (~20 %), así que el contenido va
 // entre los 300 y los 1480 px.
@@ -15,8 +16,8 @@ const fuentes = `<link href="https://fonts.googleapis.com/css2?family=Bowlby+One
 const titulo = (lineas) => lineas.map(l => `<div class="tl">${[...l].map((ch, i) => `<span style="color:${['#e63946', '#ff8a3d', '#ffc83d', '#22c065', '#4f86ff', '#a77bff'][i % 6]}">${ch === ' ' ? '&nbsp;' : ch}</span>`).join('')}</div>`).join('');
 
 // Tablero con pistas. cel = lado de casilla; valores opcionales para enseñar alguna casilla rellena.
-function tablero(p, cel, valores = {}) {
-  const n = p.n, pc = Math.round(cel * 0.7);
+function tablero(p, cel, valores = {}, proporcion = 0.7) {
+  const n = p.n, pc = Math.round(cel * proporcion);
   const circ = v => v ? `<div class="pcir" style="width:${pc * .88}px;height:${pc * .88}px;font-size:${pc * .56}px;color:${COL[v]};border-color:${COL[v]}">${v}</div>` : '';
   let s = `<div class="tab" style="grid-template-columns:${pc}px repeat(${n},${cel}px) ${pc}px;grid-template-rows:${pc}px repeat(${n},${cel}px) ${pc}px">`;
   for (let i = 0; i < n; i++) {
@@ -93,8 +94,26 @@ function niveles(escala) {
     ${tablero(orig, 70)}
   </div></body></html>`;
 
+  // ---------- estado del nivel Maestro 1080×1920 ----------
+  const mae = G.PUZLES.maestro[0];
+  const estadoMaestro = `<!DOCTYPE html><html><head><meta charset="utf-8">${fuentes}<style>${CSS}
+    .lienzo{width:1080px;height:1920px;background:#2a0712;background-image:radial-gradient(rgba(255,255,255,.07) 1.4px,transparent 2px),radial-gradient(1000px 800px at 50% 45%,rgba(230,57,70,.38),transparent 65%),radial-gradient(900px 600px at 90% 5%,rgba(255,138,61,.22),transparent 60%);background-size:30px 30px,auto,auto}
+    .pcir{background:#3a0d1b;border-width:4px}
+    .rej{box-shadow:0 20px 60px rgba(0,0,0,.55),0 0 0 4px #e63946,0 0 40px rgba(230,57,70,.55)}
+    .zona{position:absolute;left:0;right:0;top:300px;height:1180px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+    .sello{display:inline-flex;align-items:center;gap:16px;background:#e63946;color:#fff;border-radius:18px;padding:10px 26px;font-family:'Bowlby One',sans-serif;font-size:46px;letter-spacing:.03em;box-shadow:0 6px 0 rgba(0,0,0,.3);transform:rotate(-2deg)}
+  </style></head><body><div class="lienzo"><div class="zona">
+    <div class="pill" style="font-size:30px;padding:12px 30px">🧩 El problema del día · Nivel Maestro</div>
+    <div style="text-align:center;font-size:84px">${titulo(['Coloca 1, 2 y 3'])}</div>
+    <div class="sello">Nivel Maestro · 8×8</div>
+    ${tablero(mae, 70, {}, 0.86)}
+    <div style="font-size:40px;font-weight:900;text-align:center;line-height:1.25">Cuatro vacías por fila. ${G.cuentaPistas(mae.pistas)} pistas.<br>Una sola solución. <span style="color:#ffc83d">¿Te atreves?</span></div>
+    <div class="boton" style="font-size:48px;padding:20px 48px">👇 Enlace para jugar 👇</div>
+  </div></div></body></html>`;
+
   for (const [html, w, hgt, salida, tipo] of [
     [estado, 1080, 1920, path.join(RAIZ, 'estado_coloca_123.png'), 'png'],
+    [estadoMaestro, 1080, 1920, path.join(RAIZ, 'estado_coloca_123_maestro.png'), 'png'],
     [preview, 1200, 630, path.join(DIR, 'preview.jpg'), 'jpeg'],
   ]) {
     const page = await browser.newPage({ viewport: { width: w, height: hgt }, deviceScaleFactor: 1 });
