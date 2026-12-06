@@ -220,6 +220,21 @@ Colección de **10 acertijos de balanzas** de dificultad máxima, al estilo de l
 
 **Añadir una lámina:** copiar un `pN_*.py` como plantilla, añadir su entrada en `datos.py` (con `svg="svg/NN-id.svg"`) y en `MODULOS` de `generar.py`, y la unidad (el objeto que vale 1) en `UNIDADES`. Ejecutar `generar.py`: solo publica si la nueva lámina tiene solución única y todas sus ecuaciones hacen falta.
 
+## Coloca 1, 2 y 3 (`juego/coloca-123/`)
+
+Puzzle tipo «Easy as ABC» (URL `…/problema-del-dia/juego/coloca-123/`), enlazado desde la tarjeta 1️⃣ de «Acertijos clásicos» en `juego/index.html`. Cada fila y columna lleva los números 1..k una vez; el resto de casillas quedan vacías. Las pistas del borde dicen el primer número que se ve desde ese lado. Estética propia multicolor (Bowlby One + Figtree, como Caballeros), con modo oscuro automático; NO usa `_engine/style.css`.
+
+- **Niveles (`NIVELES` en `game.js`):** Fácil 5×5 con 1-3 · Medio 6×6 con 1-4 · Difícil 7×7 con 1-5 · **Maestro 8×8 con 1-4** (cuatro vacías por línea). Con 7×7/1-5 y 8×8/1-6 las pistas del borde casi nunca dan solución única; 8×8/1-5 tampoco (0 de 1500 tableros al azar), por eso el Maestro usa 1-4.
+- **El Fácil 1 es el acertijo original** (Junio Puzzles, 6-12-2026). Los demás (6 por nivel, 24 en total) los genera `genera.mjs` y los escribe en el bloque `PUZLES` de `game.js`: no se editan a mano.
+- **Archivos:** `game.js` = lógica pura (solucionador, generador, calificador, pista razonada, `revisa`); `main.js` = interfaz; `worker.js` = genera en segundo plano (Web Worker de módulo; si falla, se genera en el hilo principal); `test.mjs` = batería (`node juego/coloca-123/test.mjs`, ~590 pruebas); `tarjetas.cjs` = `preview.jpg` + `estado_coloca_123.png` (raíz, 1080×1920, contenido dentro de 300-1480 px; falla si se sale).
+- **Solucionador:** máscaras de candidatos por casilla (bit 0 = vacía) + propagación (repetidos, único sitio, vacías contadas, pistas) + **análisis completo de cada línea** (`analizaLinea`: todos los rellenos de la línea compatibles con sus pistas, con memo) + búsqueda. `test.mjs` compara `analizaLinea` con fuerza bruta.
+- **Dificultad (`califica`):** nivel 1 = sale con la propagación; nivel 2 = hace falta suponer (probar un valor, llegar a contradicción, descartarlo); `suposiciones` = cuántas veces. `CRITERIOS` fija qué vale para cada nivel (Fácil: nivel 1 + 3 pistas de regalo; Medio: nivel 1 o ≤2 suposiciones; Difícil: 2-14; Maestro: ≥8, se elige el más duro de 3).
+- **Reto del día:** `retoDelDia(fecha)` → semilla = hash de la fecha local y nivel por día de la semana (L fácil, M-X medio, J-V difícil, S-D maestro). Se genera en el navegador y es el mismo para todo el mundo (el generador es determinista: no usa tiempos). Racha de días seguidos en `localStorage`.
+- **Al azar:** `?nivel=medio&azar=12345` reproduce el mismo puzzle (enlace compartible). Fijos: `?nivel=dificil&n=3`. Reto: `?reto`.
+- **Pista razonada:** si hay una casilla mal, la señala; si no, da la siguiente deducción con su porqué (regla, pista del borde o «mira solo esta fila»), y si hace falta, el paso de suposición. El test comprueba que encadenando pistas se resuelven los 24 sin revelar nada a ciegas.
+- **Otras funciones:** notas (lápiz), ✕ para marcar vacías (no es obligatorio: una línea con todos sus números cuenta el resto como vacío), deshacer/rehacer, ayuda en vivo, comprobar sin destripar, estrellas (3 sin pistas, 2 con 1-2, 1 con más), récord de tiempo, guardado del progreso por puzzle (`localStorage`, clave `coloca-123-v1`), compartir (Web Share o portapapeles), confeti.
+- **Cambiar los puzzles fijos:** tocar `CRITERIOS`/semillas y ejecutar `node juego/coloca-123/genera.mjs` y después `test.mjs`. Si cambia `game.js` o `main.js`, subir el `?v=` de los `import` (en `main.js`, `worker.js` e `index.html`) para saltarse la caché.
+
 ## Reabastecer problemas
 
 Antes de que el ciclo de ~62 días repita demasiado, minar más acertijos de la biblioteca (`D:\libros_maravillosos\Matemáticas`: Perelman, Gardner, Sam Loyd/Dudeney, Malba Tahan, Ignátiev, Yaglom, Steinhaus, Guik, Lucas, Paenza…). Adaptar (reescribir, no copiar; respeta copyright) y seguir el procedimiento de "Cómo añadir un problema".
