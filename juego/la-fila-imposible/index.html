@@ -25,7 +25,8 @@ a{color:#4c1d95;font-weight:700}
 .teclas{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
 .teclas button{margin:0;padding:12px 0;font-size:1.25rem;background:#ece2ff;color:#4c1d95;touch-action:manipulation}
 .teclas #menos{background:#ffd1e3;color:#9d174d}.teclas #menos[aria-pressed="true"]{background:#d81b60;color:#fff}
-.teclas #deshacer{grid-column:span 4;font-size:1rem;background:#dce8ff}
+.teclas #reiniciar{grid-column:span 2;font-size:1rem;background:#ffe9b0;color:#7a3d00}
+.teclas #deshacer{grid-column:span 2;font-size:1rem;background:#dce8ff}
 </style>
 </head>
 <body>
@@ -56,6 +57,8 @@ for(const d of '1234567890')boton(d,'',()=>{previos.push(f.value);const a=f.valu
 const menos=boton('−','menos',()=>signo(!neg));signo(false);
 boton('↩ Deshacer','deshacer',()=>{if(neg){signo(false);return}
 if(previos.length)pon(previos.pop());else pon(f.value.trim().split(/\s+/).slice(0,-1).join(' '))});
+boton('⟲ Reiniciar','reiniciar',()=>{previos.length=0;signo(false);pon('');
+vistas=0;document.getElementById('p1').hidden=true;document.getElementById('p2').hidden=true;document.getElementById('bp').textContent='💡 Pista 1 de 2'});
 document.getElementById('ok').onclick=()=>{const r=document.getElementById('res');r.hidden=false;
 const t=f.value.trim().replace(/−/g,'-').split(/[\s,;]+/).filter(x=>x);
 if(!t.length||t.some(x=>!/^[+-]?\d+$/.test(x))){r.textContent='Escribe solo números enteros separados por espacios.';return}
