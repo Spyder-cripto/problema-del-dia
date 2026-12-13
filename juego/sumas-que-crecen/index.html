@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sumas que crecen</title>
+<meta property="og:title" content="Sumas que crecen">
+<meta property="og:description" content="Acertijo de nivel 2.º de Bachillerato, con pistas.">
+<meta property="og:url" content="https://spyder-cripto.github.io/problema-del-dia/juego/sumas-que-crecen/">
+<meta property="og:image" content="https://spyder-cripto.github.io/problema-del-dia/juego/sumas-que-crecen/preview.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(160deg,#ffd1e3,#ffe0b8 18%,#fff3a6 34%,#c9f5b0 50%,#b5ecff 68%,#d9c8ff 84%,#ffd1f0);color:#1f2a44;font:17px/1.5 system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:24px 14px 48px;text-align:center}
+h1{font:800 2.8rem/1.05 Georgia,serif;color:#6d28d9;margin:8px 0 16px}
+.card{background:#ffffffe6;border-radius:22px;padding:18px 14px;margin-bottom:16px;box-shadow:0 8px 0 #0000000f}
+.fila{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:14px 0}
+.fila input{width:100%;min-width:0;height:48px;border:2px solid #8e44ff;border-radius:9px;background:#f8f2ff;color:#4c1d95;font:800 1.2rem system-ui;text-align:center;padding:0}
+button{font:800 1rem system-ui;border:0;border-radius:12px;padding:12px 18px;margin:5px;cursor:pointer;background:#ffcf4d;color:#6b3500}
+#ok{background:#d81b60;color:#fff}
+.caja{margin-top:12px;padding:10px 12px;border-radius:12px;background:#e8f1ff}
+a{color:#4c1d95;font-weight:700}
+.teclas{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
+.teclas button{margin:0;padding:12px 0;font-size:1.25rem;background:#ece2ff;color:#4c1d95;touch-action:manipulation}
+.teclas #menos{background:#ffd1e3;color:#9d174d}.teclas #menos[aria-pressed="true"]{background:#d81b60;color:#fff}
+.teclas #reiniciar{grid-column:span 2;font-size:1rem;background:#ffe9b0;color:#7a3d00}
+.teclas #deshacer{grid-column:span 2;font-size:1rem;background:#dce8ff}
+.t{width:100%;table-layout:fixed;border-collapse:collapse;background:#fff}.t td{border:1px solid #8e44ff;padding:4px 0;font-size:.95rem}
+#bd{background:#c9f5b0;color:#14532d}
+</style>
+</head>
+<body>
+<main>
+<h1>Sumas que crecen<br><small style="font-size:.5em">2.º de Bachillerato</small></h1>
+<div class="card">
+<p>En una sucesión, para todo n ≥ 1:</p><p style="font-size:1.25rem"><b>a<sub>n</sub> + a<sub>n+1</sub> + a<sub>n+2</sub> = n²</b></p><p>Sabiendo que a<sub>1</sub> = 1 y a<sub>2</sub> = 2, ¿cuánto vale <b>a<sub>2026</sub></b>?</p>
+<input id="resp" inputmode="none" aria-label="Tu respuesta" autocomplete="off" style="width:100%;font:800 1.4rem system-ui;text-align:center;padding:12px;margin-bottom:8px;border:2px solid #8e44ff;border-radius:10px">
+<div class="teclas" id="teclas"></div>
+<button id="ok">Comprobar</button><button id="bp">💡 Pista 1 de 3</button><button id="bd">📐 Ver solución</button>
+<div class="caja" id="res" role="status" hidden></div>
+<div class="caja" id="p1" hidden><b>Pista 1.</b> Escribe la igualdad para n y para n + 1, y réstalas.</div>
+<div class="caja" id="p2" hidden><b>Pista 2.</b> Obtienes a<sub>n+3</sub> − a<sub>n</sub> = 2n + 1: puedes avanzar de 3 en 3.</div>
+<div class="caja" id="p3" hidden><b>Pista 3.</b> 2026 = 1 + 3 · 675. Suma los 675 saltos desde a<sub>1</sub>.</div>
+<div class="caja" id="demo" hidden><p>Restando las igualdades de n + 1 y de n: a<sub>n+3</sub> − a<sub>n</sub> = (n+1)² − n² = 2n + 1.</p><p>Con n = 3k + 1 el salto vale 6k + 3. Como 2026 = 1 + 3 · 675:</p><p>a<sub>2026</sub> = 1 + Σ<sub>k=0</sub><sup>674</sup> (6k + 3) = 1 + 3 · 675² = <b>1366876</b>.</p><p>El dato a<sub>2</sub> = 2 no hace falta.</p></div>
+</div>
+<a href="../../">← El problema del día</a>
+</main>
+<script>
+const $=i=>document.getElementById(i),f=$('resp'),previos=[];let vistas=0;
+const pon=v=>{f.value=v;$('res').hidden=true};
+f.oninput=()=>{$('res').hidden=true};
+const boton=(t,id,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(id)b.id=id;b.onclick=fn;$('teclas').appendChild(b)};
+for(const d of '1234567890')boton(d,'',()=>{if(f.value.length<8){previos.push(f.value);pon(f.value+d)}});
+const pistas=()=>{for(let i=1;i<=3;i++)$('p'+i).hidden=vistas<i;$('bp').textContent=vistas<3?'💡 Pista '+(vistas+1)+' de 3':'🙈 Ocultar pistas'};
+const verDemo=v=>{$('demo').hidden=!v;$('bd').textContent=v?'🙈 Ocultar solución':'📐 Ver solución'};
+boton('↩ Deshacer','deshacer',()=>pon(previos.length?previos.pop():f.value.slice(0,-1)));
+boton('⟲ Reiniciar','reiniciar',()=>{previos.length=0;pon('');vistas=0;pistas();verDemo(false)});
+$('bp').onclick=()=>{vistas=(vistas+1)%4;pistas()};
+$('bd').onclick=()=>verDemo($('demo').hidden);
+$('ok').onclick=()=>{const r=$('res'),v=f.value.trim();r.hidden=false;
+r.textContent=v===''?'Escribe un número.':v==='1366876'?'🎉 ¡Correcto!':'No es '+v+'. Inténtalo de nuevo.'};
+</script>
+</body>
+</html>
