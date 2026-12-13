@@ -33,8 +33,9 @@ a{color:#4c1d95;font-weight:700}
 <p>¿Cuál es la fila <b>más larga</b> posible? Escríbela, separando los números con espacios.</p>
 <input id="fila" aria-label="Tu fila de números" autocomplete="off" style="width:100%;font:800 1.2rem system-ui;text-align:center;padding:12px;margin:8px 0;border:2px solid #8e44ff;border-radius:10px">
 <p>Reto final: <b>demuestra</b> en papel que no puede ser más larga.</p>
-<button id="ok">Comprobar</button><button id="bp" aria-expanded="false">💡 Ver pista</button>
-<div class="caja" id="pista" hidden>Para la demostración: coloca grupos de 7 números seguidos en una tabla, uno por fila, desplazando cada fila una posición respecto a la anterior. ¿Cuántas filas necesitas para que las columnas sean grupos de 5? Suma la tabla de dos maneras.</div>
+<button id="ok">Comprobar</button><button id="bp">💡 Pista 1 de 2</button>
+<div class="caja" id="p1" hidden><b>Pista 1.</b> La fila no puede ser infinita. Para entender por qué, prueba con reglas más pequeñas: 2 seguidos suman positivo y 3 seguidos, negativo.</div>
+<div class="caja" id="p2" hidden><b>Pista 2.</b> Para la demostración: coloca grupos de 7 números seguidos en una tabla, uno por fila, desplazando cada fila una posición respecto a la anterior. ¿Cuántas filas necesitas para que las columnas sean grupos de 5? Suma la tabla de dos maneras.</div>
 <div class="caja" id="res" role="status" hidden></div>
 </div>
 <a href="../../">← El problema del día</a>
@@ -49,7 +50,11 @@ const v=t.map(Number),n=v.length;
 if(n<7){r.textContent='Con menos de 7 números es demasiado fácil: alarga la fila.';return}
 for(const [k,s,nom] of [[5,1,'positivo'],[7,-1,'negativo']])for(let i=0;i+k<=n;i++){if(v.slice(i,i+k).reduce((a,b)=>a+b,0)*s<=0){r.textContent='Los '+k+' números desde el '+(i+1)+'.º no suman '+nom+'.';return}}
 r.textContent=n<10?'Cumple las reglas con '+n+' números, pero se puede alargar.':'🎉 ¡Correcto! Es la más larga posible. Ahora, a demostrarlo.'};
-document.getElementById('bp').onclick=function(){const p=document.getElementById('pista');p.hidden=!p.hidden;this.textContent=p.hidden?'💡 Ver pista':'🙈 Ocultar pista';this.setAttribute('aria-expanded',!p.hidden)};
+let vistas=0;
+document.getElementById('bp').onclick=function(){
+if(vistas===2){vistas=0}else{vistas++}
+document.getElementById('p1').hidden=vistas<1;document.getElementById('p2').hidden=vistas<2;
+this.textContent=['💡 Pista 1 de 2','💡 Pista 2 de 2','🙈 Ocultar pistas'][vistas]};
 </script>
 </body>
 </html>
