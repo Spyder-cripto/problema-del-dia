@@ -27,6 +27,8 @@ a{color:#4c1d95;font-weight:700}
 .teclas #menos{background:#ffd1e3;color:#9d174d}.teclas #menos[aria-pressed="true"]{background:#d81b60;color:#fff}
 .teclas #reiniciar{grid-column:span 2;font-size:1rem;background:#ffe9b0;color:#7a3d00}
 .teclas #deshacer{grid-column:span 2;font-size:1rem;background:#dce8ff}
+.t{width:100%;table-layout:fixed;border-collapse:collapse;background:#fff}.t td{border:1px solid #8e44ff;padding:4px 0;font-size:.95rem}
+#bd{background:#c9f5b0;color:#14532d}
 </style>
 </head>
 <body>
@@ -42,6 +44,12 @@ a{color:#4c1d95;font-weight:700}
 <button id="ok">Comprobar</button><button id="bp">💡 Pista 1 de 2</button>
 <div class="caja" id="p1" hidden><b>Pista 1.</b> La fila no puede ser infinita. Para entender por qué, prueba con reglas más pequeñas: 2 seguidos suman positivo y 3 seguidos, negativo.</div>
 <div class="caja" id="p2" hidden><b>Pista 2.</b> Para la demostración: coloca grupos de 7 números seguidos en una tabla, uno por fila, desplazando cada fila una posición respecto a la anterior. ¿Cuántas filas necesitas para que las columnas sean grupos de 5? Suma la tabla de dos maneras.</div>
+<button id="bd">📐 Ver demostración</button>
+<div class="caja" id="demo" hidden><p><b>No puede haber 11 números.</b> Supón que los hay: a<sub>1</sub>, a<sub>2</sub>, …, a<sub>11</sub>. Colócalos así:</p>
+<table class="t"><tr><td>a<sub>1</sub></td><td>a<sub>2</sub></td><td>a<sub>3</sub></td><td>a<sub>4</sub></td><td>a<sub>5</sub></td><td>a<sub>6</sub></td><td>a<sub>7</sub></td></tr><tr><td>a<sub>2</sub></td><td>a<sub>3</sub></td><td>a<sub>4</sub></td><td>a<sub>5</sub></td><td>a<sub>6</sub></td><td>a<sub>7</sub></td><td>a<sub>8</sub></td></tr><tr><td>a<sub>3</sub></td><td>a<sub>4</sub></td><td>a<sub>5</sub></td><td>a<sub>6</sub></td><td>a<sub>7</sub></td><td>a<sub>8</sub></td><td>a<sub>9</sub></td></tr><tr><td>a<sub>4</sub></td><td>a<sub>5</sub></td><td>a<sub>6</sub></td><td>a<sub>7</sub></td><td>a<sub>8</sub></td><td>a<sub>9</sub></td><td>a<sub>10</sub></td></tr><tr><td>a<sub>5</sub></td><td>a<sub>6</sub></td><td>a<sub>7</sub></td><td>a<sub>8</sub></td><td>a<sub>9</sub></td><td>a<sub>10</sub></td><td>a<sub>11</sub></td></tr></table>
+<p>Cada <b>fila</b> son 7 seguidos: suma negativo. Sumando las 5 filas, la tabla entera da <b>negativo</b>.</p>
+<p>Cada <b>columna</b> son 5 seguidos: suma positivo. Sumando las 7 columnas, la tabla entera da <b>positivo</b>.</p>
+<p>La misma suma no puede ser las dos cosas. Contradicción: la fila tiene como mucho <b>10</b> números. ∎</p></div>
 <div class="caja" id="res" role="status" hidden></div>
 </div>
 <a href="../../">← El problema del día</a>
@@ -57,7 +65,10 @@ for(const d of '1234567890')boton(d,'',()=>{previos.push(f.value);const a=f.valu
 const menos=boton('−','menos',()=>signo(!neg));signo(false);
 boton('↩ Deshacer','deshacer',()=>{if(neg){signo(false);return}
 if(previos.length)pon(previos.pop());else pon(f.value.trim().split(/\s+/).slice(0,-1).join(' '))});
-boton('⟲ Reiniciar','reiniciar',()=>{previos.length=0;signo(false);pon('');
+const bd=document.getElementById('bd'),demo=document.getElementById('demo');
+const verDemo=v=>{demo.hidden=!v;bd.textContent=v?'🙈 Ocultar demostración':'📐 Ver demostración'};
+bd.onclick=()=>verDemo(demo.hidden);
+boton('⟲ Reiniciar','reiniciar',()=>{previos.length=0;signo(false);pon('');verDemo(false);
 vistas=0;document.getElementById('p1').hidden=true;document.getElementById('p2').hidden=true;document.getElementById('bp').textContent='💡 Pista 1 de 2'});
 document.getElementById('ok').onclick=()=>{const r=document.getElementById('res');r.hidden=false;
 const t=f.value.trim().replace(/−/g,'-').split(/[\s,;]+/).filter(x=>x);
