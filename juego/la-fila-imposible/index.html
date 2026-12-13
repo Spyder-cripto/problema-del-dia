@@ -22,6 +22,10 @@ button{font:800 1rem system-ui;border:0;border-radius:12px;padding:12px 18px;mar
 #ok{background:#d81b60;color:#fff}
 .caja{margin-top:12px;padding:10px 12px;border-radius:12px;background:#e8f1ff}
 a{color:#4c1d95;font-weight:700}
+.teclas{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
+.teclas button{margin:0;padding:12px 0;font-size:1.25rem;background:#ece2ff;color:#4c1d95;touch-action:manipulation}
+.teclas #menos{background:#ffd1e3;color:#9d174d}.teclas #menos[aria-pressed="true"]{background:#d81b60;color:#fff}
+.teclas #deshacer{grid-column:span 4;font-size:1rem;background:#dce8ff}
 </style>
 </head>
 <body>
@@ -30,8 +34,9 @@ a{color:#4c1d95;font-weight:700}
 <div class="card">
 <p>Escribe una fila de números enteros tal que:</p>
 <p><b>5 seguidos</b> cualesquiera sumen un número <b>positivo</b>.<br><b>7 seguidos</b> cualesquiera sumen un número <b>negativo</b>.</p>
-<p>¿Cuál es la fila <b>más larga</b> posible? Escríbela, separando los números con espacios.</p>
-<input id="fila" aria-label="Tu fila de números" autocomplete="off" style="width:100%;font:800 1.2rem system-ui;text-align:center;padding:12px;margin:8px 0;border:2px solid #8e44ff;border-radius:10px">
+<p>¿Cuál es la fila <b>más larga</b> posible? Escríbela con los botones. Para un número negativo, pulsa antes <b>−</b>.</p>
+<input id="fila" inputmode="none" aria-label="Tu fila de números" autocomplete="off" style="width:100%;font:800 1.2rem system-ui;text-align:center;padding:12px;margin:8px 0;border:2px solid #8e44ff;border-radius:10px">
+<div class="teclas" id="teclas"></div>
 <p>Reto final: <b>demuestra</b> en papel que no puede ser más larga.</p>
 <button id="ok">Comprobar</button><button id="bp">💡 Pista 1 de 2</button>
 <div class="caja" id="p1" hidden><b>Pista 1.</b> La fila no puede ser infinita. Para entender por qué, prueba con reglas más pequeñas: 2 seguidos suman positivo y 3 seguidos, negativo.</div>
@@ -43,6 +48,14 @@ a{color:#4c1d95;font-weight:700}
 <script>
 const f=document.getElementById('fila');
 f.oninput=()=>{document.getElementById('res').hidden=true};
+let neg=false;const previos=[];const teclas=document.getElementById('teclas');
+const boton=(txt,id,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=txt;if(id)b.id=id;b.onclick=fn;teclas.appendChild(b);return b};
+const signo=v=>{neg=v;menos.setAttribute('aria-pressed',v)};
+const pon=v=>{f.value=v;f.oninput();f.scrollLeft=f.scrollWidth};
+for(const d of '1234567890')boton(d,'',()=>{previos.push(f.value);const a=f.value.trim();pon((a?a+' ':'')+(neg&&d!=='0'?'-':'')+d+' ');signo(false)});
+const menos=boton('−','menos',()=>signo(!neg));signo(false);
+boton('↩ Deshacer','deshacer',()=>{if(neg){signo(false);return}
+if(previos.length)pon(previos.pop());else pon(f.value.trim().split(/\s+/).slice(0,-1).join(' '))});
 document.getElementById('ok').onclick=()=>{const r=document.getElementById('res');r.hidden=false;
 const t=f.value.trim().replace(/−/g,'-').split(/[\s,;]+/).filter(x=>x);
 if(!t.length||t.some(x=>!/^[+-]?\d+$/.test(x))){r.textContent='Escribe solo números enteros separados por espacios.';return}
