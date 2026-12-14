@@ -29,6 +29,10 @@ a{color:#4c1d95;font-weight:700}
 .teclas #deshacer{grid-column:span 2;font-size:1rem;background:#dce8ff}
 .t{width:100%;table-layout:fixed;border-collapse:collapse;background:#fff}.t td{border:1px solid #8e44ff;padding:4px 0;font-size:.95rem}
 #bd{background:#c9f5b0;color:#14532d}
+.tab{background:#fff;border-radius:16px;padding:12px;margin:14px 0;box-shadow:0 2px 10px #0002}.tab h3{margin:4px 0 8px;font-size:1.05rem}
+.rej{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}.rej button{font:800 1.05rem system-ui;padding:9px 0;border-radius:9px;border:2px solid var(--c);background:#fff;color:#1f2a44;margin:0;width:auto;position:relative}
+.rej button.x{background:#e6e6ee;color:#a0a3b5;border-color:#c9cbd8;text-decoration:line-through}
+.tab .ayuda{font-size:.85rem;color:#666;margin:6px 0 0}.tab .rb{background:#eee;color:#333;font-size:.9rem;padding:8px 12px;margin-top:8px;width:auto}
 </style>
 </head>
 <body>
@@ -48,6 +52,11 @@ a{color:#4c1d95;font-weight:700}
 <div class="caja" id="p3" hidden><b>Pista 3.</b> En el último «No lo sé», A tiene que poder tener un número que sea la mitad del de B.</div>
 <div class="caja" id="demo" hidden><p><b>1. B no sabe si b = 2a.</b> Si b fuera impar, contestaría «no». Luego b es par: 2, 4, …, 30.</p><p><b>2. A no sabe si a = 2b.</b> Como b es par, 2b es múltiplo de 4. Si a no lo fuera, A contestaría «no». Luego a ∈ {4, 8, 12, 16, 20, 24, 28}.</p><p><b>3. B no sabe si b = a/2.</b> a/2 es par y vale como mucho 14. Si b pasara de 14, B diría «no». Luego b ∈ {2, 4, …, 14}.</p><p><b>4. A no sabe si a = b/2.</b> b/2 vale como mucho 7, y a es múltiplo de 4. El único que puede ser b/2 es el 4. Con 8 o más, A diría «no».</p><p>Así que A eligió el <b>4</b>, y B lo deduce porque es el único número que hace posible ese último «No lo sé».</p></div>
 </div>
+<div class="tab" id="tachar"><h3>✏️ Tacha números</h3>
+<p class="ayuda">Toca un número para tacharlo; tócalo otra vez para recuperarlo.</p>
+<h3 style="color:#1565c0">Números posibles de A</h3><div class="rej" id="rA" style="--c:#1565c0"></div>
+<h3 style="color:#d81b60;margin-top:12px">Números posibles de B</h3><div class="rej" id="rB" style="--c:#d81b60"></div>
+<button class="rb" id="limpiar">↺ Quitar tachones</button></div>
 <p><a href="../teoria-filas/?r=los-dos-logicos" style="display:inline-block;background:#6d28d9;color:#fff;border-radius:12px;padding:12px 18px;text-decoration:none">📘 Teoría de este reto</a></p>
 <a href="../retos/">← Todos los retos</a>
 </main>
@@ -67,5 +76,9 @@ $('bd').onclick=()=>verDemo($('demo').hidden);
 $('ok').onclick=()=>{const r=$('res'),v=f.value.trim();r.hidden=false;
 r.textContent=v===''?'Escribe un número.':igual(v,RESP)?'🎉 ¡Correcto!':'No es '+v+'. Inténtalo de nuevo.'};
 </script>
+<script>(()=>{const K='dos-logicos-tachar';let s={};try{s=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}};
+for(const w of['A','B']){const r=document.getElementById('r'+w);for(let n=1;n<=30;n++){const b=document.createElement('button');b.type='button';b.textContent=n;const k=w+n;if(s[k])b.classList.add('x');b.onclick=()=>{s[k]=!s[k];b.classList.toggle('x',s[k]);save()};r.appendChild(b)}}
+document.getElementById('limpiar').onclick=()=>{s={};save();document.querySelectorAll('.rej button').forEach(b=>b.classList.remove('x'))}})()</script>
 </body>
 </html>
