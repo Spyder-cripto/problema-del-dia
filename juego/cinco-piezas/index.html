@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cinco piezas · El problema del día</title>
-<meta name="description" content="Coloca reina, torre, alfil, rey y caballo en un tablero 5×5 con muros: todas las casillas blancas cubiertas y ninguna pieza atacando a otra. Una sola solución.">
+<meta name="description" content="Coloca dama, torre, alfil, rey y caballo en un tablero 5×5 con muros: todas las casillas blancas cubiertas y ninguna pieza atacando a otra. Una sola solución.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cinco piezas · dificultad máxima">
-<meta property="og:description" content="Reina, torre, alfil, rey y caballo en un 5×5 con muros. Que todo quede cubierto y nadie se ataque. Solo hay una manera. ¿La encuentras?">
+<meta property="og:description" content="Dama, torre, alfil, rey y caballo en un 5×5 con muros. Que todo quede cubierto y nadie se ataque. Solo hay una manera. ¿La encuentras?">
 <meta property="og:url" content="https://spyder-cripto.github.io/problema-del-dia/juego/cinco-piezas/">
-<meta property="og:image" content="https://spyder-cripto.github.io/problema-del-dia/juego/cinco-piezas/preview.jpg?v=5">
+<meta property="og:image" content="https://spyder-cripto.github.io/problema-del-dia/juego/cinco-piezas/preview.jpg?v=6">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -157,14 +157,14 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
 <body>
 <main>
   <header>
-    <span class="antetitulo">♟ Reto de piezas</span>
+    <span class="antetitulo">♟ Reto de ajedrez</span>
     <h1>Cinco piezas</h1>
   </header>
 
   <section class="reglas" aria-label="Reglas">
-    <div class="regla"><span class="n">1</span><div>La <b>reina</b> ya está puesta en B1 (la pieza <b>subrayada</b>) y no se mueve. Coloca <b>1 torre, 1 alfil, 1 rey y 1 caballo</b> en casillas blancas.</div></div>
+    <div class="regla"><span class="n">1</span><div>La <b>dama</b> ya está puesta en B1 (la pieza <b>subrayada</b>) y no se mueve. Coloca <b>1 torre, 1 alfil, 1 rey y 1 caballo</b> en casillas blancas.</div></div>
     <div class="regla"><span class="n">2</span><div>Cada casilla blanca debe quedar <b>ocupada</b> por una pieza o <b>atacada</b> por al menos una.</div></div>
-    <div class="regla"><span class="n">3</span><div><b>Ninguna pieza puede atacar a otra.</b> Los muros <span class="muro-mini"></span> cortan la visión de reina, torre y alfil. El caballo salta por encima.</div></div>
+    <div class="regla"><span class="n">3</span><div><b>Ninguna pieza puede atacar a otra.</b> Los muros <span class="muro-mini"></span> cortan la visión de dama, torre y alfil. El caballo salta por encima.</div></div>
   </section>
 
   <div class="datos">
@@ -197,7 +197,7 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
   <details>
     <summary>♞ Cómo ataca cada pieza</summary>
     <ul>
-      <li><b><span class="pz">♛</span> Reina:</b> en línea recta y en diagonal, todas las casillas que quiera hasta chocar con un muro o una pieza.</li>
+      <li><b><span class="pz">♛</span> Dama:</b> en línea recta y en diagonal, todas las casillas que quiera hasta chocar con un muro o una pieza.</li>
       <li><b><span class="pz">♜</span> Torre:</b> en línea recta (filas y columnas), hasta un muro o una pieza.</li>
       <li><b><span class="pz">♝</span> Alfil:</b> en diagonal, hasta un muro o una pieza.</li>
       <li><b><span class="pz">♚</span> Rey:</b> las ocho casillas de alrededor.</li>
@@ -207,7 +207,7 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
   </details>
 
   <footer>
-    Basado en un reto de <b>Kurchan Puzzles</b>. Tal como está planteado tiene 144 soluciones; con la reina fija en B1 solo queda <b>una</b> (comprobado por ordenador).
+    Basado en un reto de <b>Kurchan Puzzles</b>. Tal como está planteado tiene 144 soluciones; con la dama fija en B1 solo queda <b>una</b> (comprobado por ordenador).
   </footer>
 </main>
 
@@ -227,7 +227,7 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
   var FIJA = { id: 'Q', k: 'B1' };
   var SOLUCION = { Q: 'B1', R: 'E5', B: 'B4', K: 'D3', N: 'A4' };
   var PIEZAS = [
-    { id: 'Q', nombre: 'Reina', glifo: '♛' },
+    { id: 'Q', nombre: 'Dama', glifo: '♛' },
     { id: 'R', nombre: 'Torre', glifo: '♜' },
     { id: 'B', nombre: 'Alfil', glifo: '♝' },
     { id: 'K', nombre: 'Rey', glifo: '♚' },
@@ -406,7 +406,7 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
     pintaTiempo();
     return info;
   }
-  function art(id) { return ({ Q: 'la reina', R: 'la torre', B: 'el alfil', K: 'el rey', N: 'el caballo' })[id]; }
+  function art(id) { return ({ Q: 'la dama', R: 'la torre', B: 'el alfil', K: 'el rey', N: 'el caballo' })[id]; }
 
   // ---------- reloj ----------
   function mmss(ms) { var s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
@@ -426,8 +426,8 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
   // ---------- jugadas ----------
   function coloca(id, k) {
     if (esMuro[k]) { aviso('Eso es un muro: ahí no va nada.'); return false; }
-    if (id === FIJA.id) { aviso('La reina es fija: no se puede mover.'); return false; }
-    if (k === FIJA.k) { aviso('Ahí está la reina, que es fija. Elige otra casilla.'); return false; }
+    if (id === FIJA.id) { aviso('La dama es fija: no se puede mover.'); return false; }
+    if (k === FIJA.k) { aviso('Ahí está la dama, que es fija. Elige otra casilla.'); return false; }
     var info = analiza(est.pos), otra = info.ocupadas[k];
     if (otra && otra !== id) est.pos[otra] = null;
     if (otra && otra !== id) est.orden = est.orden.filter(function (x) { return x !== otra; });
@@ -457,7 +457,7 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
   function tocaCasilla(k) {
     if (esMuro[k]) return;
     var id = analiza(est.pos).ocupadas[k];
-    if (id === FIJA.id) { aviso('La reina es fija: está ahí desde el principio y no se mueve.'); return; }
+    if (id === FIJA.id) { aviso('La dama es fija: está ahí desde el principio y no se mueve.'); return; }
     if (est.sel) {
       if (id === est.sel) { est.sel = null; pinta(); return; }
       if (id && !est.pos[est.sel]) { coloca(est.sel, k); return; }
@@ -469,7 +469,7 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
     else aviso('Elige antes una pieza de abajo.');
   }
   function tocaHueco(id) {
-    if (id === FIJA.id) { aviso('La reina es fija: ya está en ' + FIJA.k + '.'); return; }
+    if (id === FIJA.id) { aviso('La dama es fija: ya está en ' + FIJA.k + '.'); return; }
     if (est.pos[id]) { devuelve(id); return; }
     est.sel = est.sel === id ? null : id;
     pinta();
@@ -570,7 +570,7 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
   });
 
   var PISTAS = [
-    '<p>La reina en B1 cubre muy poco: <b>A1, C1, A2 y B2</b> (el muro D1 la corta por la derecha y el B3 por abajo). Fíjate en <b>E1</b>: está aislada detrás del muro D1. ¿Quién puede llegar a ella?</p>',
+    '<p>La dama en B1 cubre muy poco: <b>A1, C1, A2 y B2</b> (el muro D1 la corta por la derecha y el B3 por abajo). Fíjate en <b>E1</b>: está aislada detrás del muro D1. ¿Quién puede llegar a ella?</p>',
     '<p>A E1 solo se llega así: el <b>caballo</b> desde D3, el <b>rey</b> desde D2 o E2, la <b>torre</b> desde E2 o E3, o el <b>alfil</b> por la diagonal larga E1-D2-C3-B4 (el A5 es muro). Con un alfil lejos en esa diagonal se cubren de paso C3 y D2.</p>',
     '<p>El <b><span class="pz">♝</span> alfil va en B4</b> y el <b><span class="pz">♚</span> rey en D3</b>: entre los dos cubren casi todo el centro. Para la fila 5 hace falta una pieza que barra la fila desde una esquina…</p>'
   ];
@@ -588,14 +588,14 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
   var SOL_HTML =
     '<p><b>💡 Solución</b></p>' +
     '<ul>' +
-    '<li><b><span class="pz">♛</span> Reina en B1</b> (fija): cubre A1, C1, A2 y B2.</li>' +
+    '<li><b><span class="pz">♛</span> Dama en B1</b> (fija): cubre A1, C1, A2 y B2.</li>' +
     '<li><b><span class="pz">♝</span> Alfil en B4</b>: por la diagonal larga C3, D2 y E1 (la casilla aislada); y también A3 y C5.</li>' +
     '<li><b><span class="pz">♚</span> Rey en D3</b>: D2, E2, C3, E3, C4 y D4.</li>' +
     '<li><b><span class="pz">♞</span> Caballo en A4</b>: B2, C3 y C5.</li>' +
     '<li><b><span class="pz">♜</span> Torre en E5</b>: D5, C5 y B5 (el muro E4 le tapa la columna).</li>' +
     '</ul>' +
-    '<p>Así quedan cubiertas las 20 casillas blancas y nadie ataca a nadie: los muros B3 y C2 protegen a la reina, y el E4 separa la torre del resto.</p>' +
-    '<p>¿Por qué es la única? Lo hemos comprobado por ordenador probando todas las colocaciones posibles. Sin la reina fija habría 144 soluciones; con ella en B1 solo queda esta.</p>';
+    '<p>Así quedan cubiertas las 20 casillas blancas y nadie ataca a nadie: los muros B3 y C2 protegen a la dama, y el E4 separa la torre del resto.</p>' +
+    '<p>¿Por qué es la única? Lo hemos comprobado por ordenador probando todas las colocaciones posibles. Sin la dama fija habría 144 soluciones; con ella en B1 solo queda esta.</p>';
   $('bSolucion').addEventListener('click', function () {
     var panel = $('panelSol');
     if (!panel.hidden) { panel.hidden = true; this.textContent = '💡 Ver solución'; return; }
@@ -620,7 +620,7 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
     else prompt('Copia el enlace:', todo);
   }
   $('bCompartir').addEventListener('click', function () {
-    comparte('♟ Cinco piezas: reina, torre, alfil, rey y caballo en un 5×5 con muros. Todo cubierto y nadie se ataca. Solo hay una manera. ¿La encuentras?');
+    comparte('♟ Cinco piezas: dama, torre, alfil, rey y caballo en un 5×5 con muros. Todo cubierto y nadie se ataca. Solo hay una manera. ¿La encuentras?');
   });
 
   // ---------- victoria ----------
@@ -632,7 +632,7 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
       '<div class="botones"><button class="btn on" id="vComp">🔗 Retar a alguien</button><button class="btn" id="vCerrar">Cerrar</button></div>';
     $('capa').hidden = false;
     $('vCerrar').onclick = cierra;
-    $('vComp').onclick = function () { comparte('♟ He resuelto «Cinco piezas» en ' + mmss(t) + '. Reina, torre, alfil, rey y caballo en un 5×5 con muros, y solo hay una solución. ¿Puedes tú?'); };
+    $('vComp').onclick = function () { comparte('♟ He resuelto «Cinco piezas» en ' + mmss(t) + '. Dama, torre, alfil, rey y caballo en un 5×5 con muros, y solo hay una solución. ¿Puedes tú?'); };
     $('vCerrar').focus();
     confeti();
   }

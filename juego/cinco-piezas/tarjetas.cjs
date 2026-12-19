@@ -9,9 +9,9 @@ const { chromium } = require('playwright');
 
 const DIR = __dirname, RAIZ = path.resolve(DIR, '..', '..');
 const MUROS = ['D1', 'C2', 'B3', 'E4', 'A5'];
-const FIJA = { glifo: '♛', k: 'B1' };   // la reina fija de salida (la página la pone igual)
+const FIJA = { glifo: '♛', k: 'B1' };   // la dama fija de salida (la página la pone igual)
 const FICHA = '#2f5bd8';   // todas las piezas del mismo color, como en la página
-const PIEZAS = [['♛', 'Reina', FICHA], ['♜', 'Torre', FICHA], ['♝', 'Alfil', FICHA], ['♚', 'Rey', FICHA], ['♞', 'Caballo', FICHA]];
+const PIEZAS = [['♛', 'Dama', FICHA], ['♜', 'Torre', FICHA], ['♝', 'Alfil', FICHA], ['♚', 'Rey', FICHA], ['♞', 'Caballo', FICHA]];
 
 const fuentes = `<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@600;800;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Symbols+2&text=%E2%99%9A%E2%99%9B%E2%99%9C%E2%99%9D%E2%99%9E&display=block" rel="stylesheet">`;
@@ -67,7 +67,7 @@ const estado = `<!DOCTYPE html><html><head><meta charset="utf-8">${fuentes}<styl
   ${tablero(82)}
   ${fichas(84, false)}
   <div class="reglas">
-    <div class="regla"><span class="n">1</span><div>La <b>reina</b> (subrayada) ya está. <b>Coloca las otras 4.</b></div></div>
+    <div class="regla"><span class="n">1</span><div>La <b>dama</b> (subrayada) ya está. <b>Coloca las otras 4.</b></div></div>
     <div class="regla"><span class="n">2</span><div>Todas las casillas blancas, <b>ocupadas o atacadas</b>.</div></div>
     <div class="regla"><span class="n">3</span><div><b>Nadie ataca a nadie.</b> Los muros tapan; el caballo salta.</div></div>
   </div>
@@ -82,7 +82,7 @@ const preview = `<!DOCTYPE html><html><head><meta charset="utf-8">${fuentes}<sty
   <div class="izq">
     <div class="pill" style="font-size:19px;padding:7px 20px">♟ El problema del día</div>
     <div class="titulo" style="font-size:96px">Cinco piezas</div>
-    <div style="font-size:27px;font-weight:600;line-height:1.3">Que todo quede cubierto y <b style="font-weight:900">nadie se ataque</b>.<br>La reina ya está puesta. Solo hay una manera.</div>
+    <div style="font-size:27px;font-weight:600;line-height:1.3">Que todo quede cubierto y <b style="font-weight:900">nadie se ataque</b>.<br>La dama ya está puesta. Solo hay una manera.</div>
     ${fichas(64, false)}
   </div>
   ${tablero(86)}
