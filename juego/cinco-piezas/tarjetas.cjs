@@ -62,7 +62,7 @@ const estado = `<!DOCTYPE html><html><head><meta charset="utf-8">${fuentes}<styl
   .regla{font-size:31px;line-height:1.2}
   .regla .n{width:50px;height:50px;font-size:28px}
 </style></head><body><div class="lienzo"><div class="zona">
-  <div class="pill" style="font-size:28px;padding:10px 30px">♟ El problema del día</div>
+  <div class="pill" style="font-size:28px;padding:10px 30px">♟ Reto de ajedrez</div>
   <div class="titulo" style="font-size:122px">Cinco piezas</div>
   ${tablero(82)}
   ${fichas(84, false)}
@@ -80,7 +80,7 @@ const preview = `<!DOCTYPE html><html><head><meta charset="utf-8">${fuentes}<sty
   .fichas{gap:14px}
 </style></head><body><div class="lienzo">
   <div class="izq">
-    <div class="pill" style="font-size:19px;padding:7px 20px">♟ El problema del día</div>
+    <div class="pill" style="font-size:19px;padding:7px 20px">♟ Reto de ajedrez</div>
     <div class="titulo" style="font-size:96px">Cinco piezas</div>
     <div style="font-size:27px;font-weight:600;line-height:1.3">Que todo quede cubierto y <b style="font-weight:900">nadie se ataque</b>.<br>La dama ya está puesta. Solo hay una manera.</div>
     ${fichas(64, false)}

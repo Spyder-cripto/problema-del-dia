@@ -9,14 +9,19 @@
 <meta property="og:title" content="Cinco piezas · dificultad máxima">
 <meta property="og:description" content="Dama, torre, alfil, rey y caballo en un 5×5 con muros. Que todo quede cubierto y nadie se ataque. Solo hay una manera. ¿La encuentras?">
 <meta property="og:url" content="https://spyder-cripto.github.io/problema-del-dia/juego/cinco-piezas/">
-<meta property="og:image" content="https://spyder-cripto.github.io/problema-del-dia/juego/cinco-piezas/preview.jpg?v=6">
+<meta property="og:image" content="https://spyder-cripto.github.io/problema-del-dia/juego/cinco-piezas/preview.jpg?v=7">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121528">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;800;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Symbols+2&text=%E2%99%9A%E2%99%9B%E2%99%9C%E2%99%9D%E2%99%9E&display=block" rel="stylesheet">
+<script>
+  // tema guardado (por defecto, oscuro); se pone antes de pintar para que no parpadee
+  (function () { var t = 'oscuro'; try { t = localStorage.getItem('cinco-piezas-tema') || 'oscuro'; } catch (e) {} document.documentElement.dataset.tema = t; })();
+</script>
 <style>
 :root {
   --bg: #f5efe3; --bg2: #ebe2d0; --card: #fffdf8; --line: #e4d8c2; --text: #1d2340; --muted: #6f6a5e;
@@ -29,12 +34,11 @@
   --pieza: 'Noto Sans Symbols 2', 'Segoe UI Symbol', 'DejaVu Sans', 'Arial Unicode MS', serif;
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #121528; --bg2: #1a1e38; --card: #1d2241; --line: rgba(255,255,255,.14); --text: #f2efe6; --muted: #aaa8b8;
-    --ficha: #4f7bff; --muro: #05060f; --celda: #2a3058; --marco: #ff9a5c;
-    color-scheme: dark;
-  }
+/* tema oscuro (el de salida); el botón 🌙/☀️ cambia entre oscuro y claro */
+html[data-tema="oscuro"] {
+  --bg: #121528; --bg2: #1a1e38; --card: #1d2241; --line: rgba(255,255,255,.14); --text: #f2efe6; --muted: #aaa8b8;
+  --ficha: #4f7bff; --muro: #05060f; --celda: #2a3058; --marco: #ff9a5c;
+  color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -48,7 +52,9 @@ main { max-width: 620px; margin: 0 auto; padding: 16px 14px 64px; display: flex;
 a { color: var(--R); }
 
 /* ---------- cabecera ---------- */
-header { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+header { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.tema { position: absolute; top: 0; right: 0; width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--line); background: var(--card); box-shadow: 0 3px 0 var(--line); cursor: pointer; font-size: 1.4rem; line-height: 1; display: flex; align-items: center; justify-content: center; padding: 0; font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; }
+.tema:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
 .antetitulo { display: inline-block; background: var(--card); border: 2px solid var(--line); border-radius: 99px; padding: 4px 16px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; font-size: .8rem; color: var(--acento); }
 h1 { font-family: var(--display); font-weight: 800; margin: 0; font-size: clamp(2.8rem, 14vw, 4.6rem); line-height: .95; letter-spacing: -.02em; }
 .reglas { background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
@@ -157,6 +163,7 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
 <body>
 <main>
   <header>
+    <button class="tema" id="bTema" type="button"></button>
     <span class="antetitulo">♟ Reto de ajedrez</span>
     <h1>Cinco piezas</h1>
   </header>
@@ -650,6 +657,22 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
       if (t - t0 < 3500) requestAnimationFrame(paso); else cx.clearRect(0, 0, W, H);
     })(t0);
   }
+
+  // ---------- tema oscuro / claro ----------
+  function pintaTema() {
+    var oscuro = document.documentElement.dataset.tema !== 'claro', b = $('bTema');
+    b.textContent = oscuro ? '🌙' : '☀️';
+    b.title = oscuro ? 'Modo oscuro (toca para pasar a claro)' : 'Modo claro (toca para pasar a oscuro)';
+    b.setAttribute('aria-label', b.title);
+    var mc = document.querySelector('meta[name=theme-color]'); if (mc) mc.content = oscuro ? '#121528' : '#f5efe3';
+  }
+  $('bTema').addEventListener('click', function () {
+    var t = document.documentElement.dataset.tema === 'claro' ? 'oscuro' : 'claro';
+    document.documentElement.dataset.tema = t;
+    try { localStorage.setItem('cinco-piezas-tema', t); } catch (e) {}
+    pintaTema();
+  });
+  pintaTema();
 
   // ---------- arranque ----------
   pinta();
