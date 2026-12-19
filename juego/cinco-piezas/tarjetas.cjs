@@ -9,7 +9,7 @@ const { chromium } = require('playwright');
 
 const DIR = __dirname, RAIZ = path.resolve(DIR, '..', '..');
 const MUROS = ['D1', 'C2', 'B3', 'E4', 'A5'];
-const PUNTOS = ['B1', 'A2', 'B2', 'D2', 'E2', 'C3', 'A4', 'B4', 'D4', 'B5', 'D5'];
+const FIJA = { glifo: '♛', k: 'B1' };   // la reina fija de salida (la página la pone igual)
 const FICHA = '#2f5bd8';   // todas las piezas del mismo color, como en la página
 const PIEZAS = [['♛', 'Reina', FICHA], ['♜', 'Torre', FICHA], ['♝', 'Alfil', FICHA], ['♚', 'Rey', FICHA], ['♞', 'Caballo', FICHA]];
 
@@ -22,13 +22,15 @@ function tablero(cel) {
   s += `<div class="rej" style="grid-column:2/span 5;grid-row:2/span 5">`;
   for (let r = 1; r <= 5; r++) for (const l of 'ABCDE') {
     const k = l + r;
-    s += MUROS.includes(k) ? '<div class="c muro"></div>' : `<div class="c${PUNTOS.includes(k) ? '' : ' libre'}"></div>`;
+    s += MUROS.includes(k) ? '<div class="c muro"></div>'
+      : k === FIJA.k ? `<div class="c"><span class="ficha fija" style="width:${cel * .78}px;height:${cel * .78}px;font-size:${cel * .5}px;background:${FICHA}">${FIJA.glifo}<b style="font-size:${cel * .17}px">🔒</b></span></div>`
+      : '<div class="c"></div>';
   }
   s += '</div>';
   for (let r = 1; r <= 5; r++) s += `<div class="co" style="grid-column:1;grid-row:${r + 1};font-size:${cel * .26}px">${r}</div>`;
   return s + '</div>';
 }
-const fichas = (t, nombres) => `<div class="fichas">${PIEZAS.map(([g, n, c]) => `<div class="fi"><span class="ficha" style="width:${t}px;height:${t}px;font-size:${t * .62}px;background:${c}">${g}</span>${nombres ? `<small style="font-size:${t * .3}px">${n}</small>` : ''}</div>`).join('')}</div>`;
+const fichas = (t, nombres) => `<div class="fichas">${PIEZAS.slice(1).map(([g, n, c]) => `<div class="fi"><span class="ficha" style="width:${t}px;height:${t}px;font-size:${t * .62}px;background:${c}">${g}</span>${nombres ? `<small style="font-size:${t * .3}px">${n}</small>` : ''}</div>`).join('')}</div>`;
 
 const CSS = `
 *{box-sizing:border-box;margin:0}
@@ -41,7 +43,7 @@ body{font-family:'Figtree',system-ui,sans-serif;color:#1d2340;-webkit-font-smoot
 .co{display:flex;align-items:center;justify-content:center;font-weight:800;color:#6f6a5e}
 .rej{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);gap:5px;padding:5px;margin:-5px;background:#1d2340;border-radius:22px;box-shadow:0 18px 40px rgba(20,20,50,.25)}
 .c{background:#fff;border-radius:13px;display:flex;align-items:center;justify-content:center}
-.c{position:relative}.c.libre::before{content:'';position:absolute;inset:6%;border:5px solid #ff7a2f;border-radius:10px}
+.ficha.fija{position:relative;box-shadow:0 4px 0 rgba(0,0,0,.22),0 0 0 3px #fff,0 0 0 6px #2f5bd8}.ficha.fija b{position:absolute;right:-10%;bottom:-10%;width:42%;height:42%;border-radius:50%;background:#fffdf8;display:flex;align-items:center;justify-content:center;font-family:'Noto Color Emoji',sans-serif;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .c.muro{background:#1d2340;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 9px,transparent 9px 18px)}
 .fichas{display:flex;gap:22px;justify-content:center}
 .fi{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;color:#6f6a5e}
@@ -66,7 +68,7 @@ const estado = `<!DOCTYPE html><html><head><meta charset="utf-8">${fuentes}<styl
   ${tablero(82)}
   ${fichas(84, false)}
   <div class="reglas">
-    <div class="regla"><span class="n">1</span><div>Una pieza de cada, <b>solo en casillas enmarcadas</b>.</div></div>
+    <div class="regla"><span class="n">1</span><div>La <b>reina</b> ya está puesta 🔒. <b>Coloca las otras cuatro.</b></div></div>
     <div class="regla"><span class="n">2</span><div>Todas las casillas blancas, <b>ocupadas o atacadas</b>.</div></div>
     <div class="regla"><span class="n">3</span><div><b>Nadie ataca a nadie.</b> Los muros tapan; el caballo salta.</div></div>
   </div>
@@ -82,7 +84,7 @@ const preview = `<!DOCTYPE html><html><head><meta charset="utf-8">${fuentes}<sty
     <div class="pill" style="font-size:19px;padding:7px 20px">♟ El problema del día</div>
     <div class="titulo" style="font-size:96px">Cinco piezas</div>
     <div class="sello" style="font-size:26px;padding:6px 20px">¡Dificultad máxima!</div>
-    <div style="font-size:27px;font-weight:600;line-height:1.3">Que todo quede cubierto y <b style="font-weight:900">nadie se ataque</b>.<br>Solo hay una manera.</div>
+    <div style="font-size:27px;font-weight:600;line-height:1.3">Que todo quede cubierto y <b style="font-weight:900">nadie se ataque</b>.<br>La reina ya está puesta. Solo hay una manera.</div>
     ${fichas(64, false)}
   </div>
   ${tablero(86)}

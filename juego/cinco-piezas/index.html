@@ -9,7 +9,7 @@
 <meta property="og:title" content="Cinco piezas · dificultad máxima">
 <meta property="og:description" content="Reina, torre, alfil, rey y caballo en un 5×5 con muros. Que todo quede cubierto y nadie se ataque. Solo hay una manera. ¿La encuentras?">
 <meta property="og:url" content="https://spyder-cripto.github.io/problema-del-dia/juego/cinco-piezas/">
-<meta property="og:image" content="https://spyder-cripto.github.io/problema-del-dia/juego/cinco-piezas/preview.jpg?v=3">
+<meta property="og:image" content="https://spyder-cripto.github.io/problema-del-dia/juego/cinco-piezas/preview.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -58,7 +58,6 @@ h1 { font-family: var(--display); font-weight: 800; margin: 0; font-size: clamp(
 .regla .n { flex: 0 0 30px; height: 30px; border-radius: 50%; border: 2.5px solid var(--text); display: flex; align-items: center; justify-content: center; font-weight: 900; font-family: var(--display); }
 .regla b { font-weight: 800; }
 .regla .muro-mini { display: inline-block; width: .95em; height: .95em; background: var(--muro); border-radius: 3px; vertical-align: -2px; }
-.regla .marco-mini { display: inline-block; width: 1em; height: 1em; border: 2.5px solid var(--marco); border-radius: 4px; vertical-align: -3px; margin: 0 2px; }
 .regla .ataque-mini { display: inline-block; width: .5em; height: .5em; background: var(--Q); border-radius: 50%; vertical-align: 1px; margin: 0 2px; }
 
 /* ---------- barra de datos ---------- */
@@ -86,7 +85,9 @@ h1 { font-family: var(--display); font-weight: 800; margin: 0; font-size: clamp(
 }
 .c:focus-visible { outline: 3px solid var(--acento); outline-offset: -3px; }
 .c.muro { background: var(--muro); cursor: default; background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 6px, transparent 6px 12px); }
-.c.libre::before { content: ''; position: absolute; inset: 6%; border: 3px solid var(--marco); border-radius: 7px; pointer-events: none; }
+.ficha.fija { cursor: default; box-shadow: 0 4px 0 rgba(0,0,0,.22), inset 0 -4px 0 rgba(0,0,0,.15), 0 0 0 3px var(--celda), 0 0 0 6px var(--ficha); }
+.ficha.fija::before { content: '🔒'; position: absolute; bottom: -10%; right: -10%; width: 40%; height: 40%; border-radius: 50%; background: var(--card); display: flex; align-items: center; justify-content: center; font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; font-size: calc(var(--cel) * .17); text-shadow: none; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+.hueco.fija { display: none; }
 .c.previa { background: color-mix(in srgb, var(--acento) 16%, var(--celda)); }
 .c.destino:hover { background: color-mix(in srgb, var(--acento) 10%, var(--celda)); }
 .pips { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; max-width: 80%; pointer-events: none; }
@@ -166,8 +167,8 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
   </header>
 
   <section class="reglas" aria-label="Reglas">
-    <div class="regla"><span class="n">1</span><div>Coloca <b>1 reina, 1 torre, 1 alfil, 1 rey y 1 caballo</b> en las <b>casillas enmarcadas</b> <span class="marco-mini"></span>.</div></div>
-    <div class="regla"><span class="n">2</span><div>Cada casilla blanca, <b>enmarcada o no</b>, debe quedar <b>ocupada</b> por una pieza o <b>atacada</b> por al menos una.</div></div>
+    <div class="regla"><span class="n">1</span><div>La <b>reina</b> ya está puesta en B1 🔒 y no se mueve. Coloca <b>1 torre, 1 alfil, 1 rey y 1 caballo</b> en casillas blancas.</div></div>
+    <div class="regla"><span class="n">2</span><div>Cada casilla blanca debe quedar <b>ocupada</b> por una pieza o <b>atacada</b> por al menos una.</div></div>
     <div class="regla"><span class="n">3</span><div><b>Ninguna pieza puede atacar a otra.</b> Los muros <span class="muro-mini"></span> cortan la visión de reina, torre y alfil. El caballo salta por encima.</div></div>
   </section>
 
@@ -212,7 +213,7 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
   </details>
 
   <footer>
-    Basado en un reto de <b>Kurchan Puzzles</b>. En el original hay 11 casillas marcadas que no se explican: si las piezas pudieran ir en cualquier casilla blanca habría 144 soluciones; dejándolas solo en las 9 enmarcadas, la solución es <b>única</b> (comprobado por ordenador).<br>
+    Basado en un reto de <b>Kurchan Puzzles</b>. Tal como está planteado tiene 144 soluciones; con la reina fija en B1 solo queda <b>una</b> (comprobado por ordenador).<br>
     <a href="../">Más juegos</a> · <a href="../../">El problema del día</a>
   </footer>
 </main>
@@ -229,8 +230,9 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
   // ---------- datos del puzzle ----------
   var LETRAS = 'ABCDE';
   var MUROS = ['D1', 'C2', 'B3', 'E4', 'A5'];
-  var PUNTOS = ['B1', 'A2', 'B2', 'D2', 'E2', 'C3', 'A4', 'B4', 'D4', 'B5', 'D5'];
-  var SOLUCION = { Q: 'C4', R: 'E5', B: 'C1', K: 'A1', N: 'E1' };
+  // pieza fija de salida: con ella la solución es única (sin ella habría 144)
+  var FIJA = { id: 'Q', k: 'B1' };
+  var SOLUCION = { Q: 'B1', R: 'E5', B: 'B4', K: 'D3', N: 'A4' };
   var PIEZAS = [
     { id: 'Q', nombre: 'Reina', glifo: '♛' },
     { id: 'R', nombre: 'Torre', glifo: '♜' },
@@ -241,11 +243,10 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
   var POR_ID = {}; PIEZAS.forEach(function (p) { POR_ID[p.id] = p; });
   // todas las piezas y sus puntos de ataque van del mismo color
   var COLOR = { Q: 'var(--ficha)', R: 'var(--ficha)', B: 'var(--ficha)', K: 'var(--ficha)', N: 'var(--ficha)' };
-  var CLAVE = 'cinco-piezas-v1';
+  var CLAVE = 'cinco-piezas-v2';
 
-  var esMuro = {}, esPunto = {};
+  var esMuro = {};
   MUROS.forEach(function (k) { esMuro[k] = true; });
-  PUNTOS.forEach(function (k) { esPunto[k] = true; });
   var BLANCAS = [];
   for (var r = 0; r < 5; r++) for (var c = 0; c < 5; c++) { var k0 = LETRAS[c] + (r + 1); if (!esMuro[k0]) BLANCAS.push(k0); }
 
@@ -306,12 +307,12 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
   }
 
   // ---------- estado ----------
-  var est = { pos: { Q: null, R: null, B: null, K: null, N: null }, sel: null, inicio: null, fin: null, resuelto: false, conSolucion: false, ataques: true, orden: [] };
+  var est = { pos: { Q: FIJA.k, R: null, B: null, K: null, N: null }, sel: null, inicio: null, fin: null, resuelto: false, conSolucion: false, ataques: true, orden: [] };
   var mejor = null;
   try {
     var g = JSON.parse(localStorage.getItem(CLAVE) || 'null');
     if (g && g.pos) {
-      PIEZAS.forEach(function (p) { var v = g.pos[p.id]; if (v && BLANCAS.indexOf(v) >= 0 && !esPunto[v]) est.pos[p.id] = v; });
+      PIEZAS.forEach(function (p) { var v = g.pos[p.id]; if (p.id !== FIJA.id && v && v !== FIJA.k && BLANCAS.indexOf(v) >= 0) est.pos[p.id] = v; });
       est.inicio = g.inicio || null; est.fin = g.fin || null; est.resuelto = !!g.resuelto; est.conSolucion = !!g.conSolucion;
       if (g.ataques === false) est.ataques = false;
       mejor = g.mejor || null;
@@ -336,7 +337,7 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
       var k = clave(fc, fr), b = document.createElement('button');
       b.className = 'c'; b.dataset.k = k; b.type = 'button';
       if (esMuro[k]) { b.classList.add('muro'); b.tabIndex = -1; b.setAttribute('aria-label', k + ', muro'); }
-      else b.setAttribute('aria-label', k + (esPunto[k] ? '' : ', enmarcada'));
+      else b.setAttribute('aria-label', k);
       celdas[k] = b; rej.appendChild(b);
     }
   }
@@ -368,18 +369,18 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
     BLANCAS.forEach(function (k) {
       var b = celdas[k];
       b.innerHTML = '';
-      b.classList.toggle('libre', !esPunto[k]);
-      b.classList.toggle('destino', !!est.sel && !esPunto[k]);
+      b.classList.toggle('destino', !!est.sel && k !== FIJA.k);
       b.classList.toggle('previa', !!(previa && previa.indexOf(k) >= 0));
       var id = info.ocupadas[k];
       if (id) {
         var f = ficha(id);
         if (info.choques[id]) f.classList.add('choque');
+        if (id === FIJA.id) f.classList.add('fija');
         if (est.sel === id) f.classList.add('sel');
         b.appendChild(f);
-        b.setAttribute('aria-label', k + ', ' + POR_ID[id].nombre + (info.choques[id] ? ' (atacada)' : ''));
+        b.setAttribute('aria-label', k + ', ' + POR_ID[id].nombre + (id === FIJA.id ? ' (fija)' : '') + (info.choques[id] ? ' (atacada)' : ''));
       } else {
-        b.setAttribute('aria-label', k + (esPunto[k] ? '' : ', enmarcada') + (info.atq[k] ? ', atacada' : ''));
+        b.setAttribute('aria-label', k + (info.atq[k] ? ', atacada' : ''));
       }
       if (info.atq[k] && !id) {
         // un solo punto por casilla: el de la primera pieza (de las que hay ahora) que empezó a atacarla
@@ -396,8 +397,10 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
       var puesta = !!est.pos[p.id];
       h.classList.toggle('puesta', puesta);
       h.classList.toggle('activo', est.sel === p.id);
+      h.classList.toggle('fija', p.id === FIJA.id);
       if (!puesta) { var f = ficha(p.id); if (est.sel === p.id) f.classList.add('sel'); sitio.appendChild(f); }
-      h.setAttribute('aria-label', p.nombre + (puesta ? ' (en ' + est.pos[p.id] + '; toca para devolverla)' : ''));
+      h.lastChild.textContent = p.id === FIJA.id ? p.nombre + ' · fija' : p.nombre;
+      h.setAttribute('aria-label', p.nombre + (p.id === FIJA.id ? ' (fija en ' + FIJA.k + ')' : '') + (p.id !== FIJA.id && puesta ? ' (en ' + est.pos[p.id] + '; toca para devolverla)' : ''));
     });
     $('dPiezas').innerHTML = 'Piezas <b>' + info.colocadas + '/5</b>';
     $('dCub').innerHTML = 'Cubiertas <b>' + info.cubiertas + '/' + BLANCAS.length + '</b>';
@@ -407,8 +410,8 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
     var ay = $('ayudaCaja');
     if (est.sel) ay.textContent = est.pos[est.sel]
       ? 'Toca otra casilla para mover ' + art(est.sel) + ', o su hueco de abajo para devolverla.'
-      : 'Ahora toca una casilla enmarcada.';
-    else ay.textContent = info.colocadas ? 'Toca una pieza del tablero para moverla.' : 'Toca una pieza y luego una casilla, o arrástrala.';
+      : 'Ahora toca una casilla blanca.';
+    else ay.textContent = info.colocadas > 1 ? 'Toca una pieza del tablero para moverla.' : 'Toca una pieza y luego una casilla, o arrástrala.';
     pintaTiempo();
     return info;
   }
@@ -432,7 +435,8 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
   // ---------- jugadas ----------
   function coloca(id, k) {
     if (esMuro[k]) { aviso('Eso es un muro: ahí no va nada.'); return false; }
-    if (esPunto[k]) { aviso('Las piezas solo van en las casillas enmarcadas. Esta solo hay que atacarla.'); return false; }
+    if (id === FIJA.id) { aviso('La reina es fija: no se puede mover.'); return false; }
+    if (k === FIJA.k) { aviso('Ahí está la reina, que es fija. Elige otra casilla.'); return false; }
     var info = analiza(est.pos), otra = info.ocupadas[k];
     if (otra && otra !== id) est.pos[otra] = null;
     if (otra && otra !== id) est.orden = est.orden.filter(function (x) { return x !== otra; });
@@ -443,7 +447,7 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
     despues();
     return true;
   }
-  function devuelve(id) { est.pos[id] = null; est.orden = est.orden.filter(function (x) { return x !== id; }); est.sel = null; despues(); }
+  function devuelve(id) { if (id === FIJA.id) return; est.pos[id] = null; est.orden = est.orden.filter(function (x) { return x !== id; }); est.sel = null; despues(); }
 
   function despues() {
     var info = pinta();
@@ -462,6 +466,7 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
   function tocaCasilla(k) {
     if (esMuro[k]) return;
     var id = analiza(est.pos).ocupadas[k];
+    if (id === FIJA.id) { aviso('La reina es fija: está ahí desde el principio y no se mueve.'); return; }
     if (est.sel) {
       if (id === est.sel) { est.sel = null; pinta(); return; }
       if (id && !est.pos[est.sel]) { coloca(est.sel, k); return; }
@@ -470,10 +475,10 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
       return;
     }
     if (id) { est.sel = id; pinta(); }
-    else if (esPunto[k]) aviso('Las piezas solo van en las casillas enmarcadas. Esta solo hay que atacarla.');
     else aviso('Elige antes una pieza de abajo.');
   }
   function tocaHueco(id) {
+    if (id === FIJA.id) { aviso('La reina es fija: ya está en ' + FIJA.k + '.'); return; }
     if (est.pos[id]) { devuelve(id); return; }
     est.sel = est.sel === id ? null : id;
     pinta();
@@ -487,7 +492,7 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
     var k = b.dataset.k;
     if (k === ultimaPrevia) return;
     ultimaPrevia = k;
-    if (esMuro[k] || esPunto[k]) { pinta(); return; }
+    if (esMuro[k] || k === FIJA.k) { pinta(); return; }
     var pos = Object.assign({}, est.pos); pos[est.sel] = k;
     var ocup = {}; Object.keys(pos).forEach(function (id) { if (pos[id] && id !== est.sel) ocup[pos[id]] = id; });
     pinta(ataques(est.sel, k, ocup));
@@ -513,7 +518,7 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
       var bajo = document.elementFromPoint(e.clientX, e.clientY);
       var b = bajo && bajo.closest && bajo.closest('.c');
       var k = b && b.dataset.k;
-      if (k && !esMuro[k] && !esPunto[k]) {
+      if (k && !esMuro[k] && k !== FIJA.k) {
         var pos = Object.assign({}, est.pos); pos[arr.id] = k;
         var ocup = {}; Object.keys(pos).forEach(function (id) { if (pos[id] && id !== arr.id) ocup[pos[id]] = id; });
         if (arr.k !== k) { arr.k = k; pinta(ataques(arr.id, k, ocup)); }
@@ -541,7 +546,7 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
   rej.addEventListener('pointerdown', function (e) {
     var b = e.target.closest('.c'); if (!b || b.classList.contains('muro')) return;
     var f = e.target.closest('.ficha');
-    if (f) { e.preventDefault(); inicioPuntero(e, f.dataset.id, b.dataset.k); }
+    if (f && f.dataset.id !== FIJA.id) { e.preventDefault(); inicioPuntero(e, f.dataset.id, b.dataset.k); }
   });
   caja.addEventListener('pointerdown', function (e) {
     var f = e.target.closest('.ficha');
@@ -550,7 +555,7 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
   // clics normales (teclado y casillas vacías): los de fichas los gestiona el puntero
   rej.addEventListener('click', function (e) {
     var b = e.target.closest('.c'); if (!b) return;
-    if (e.target.closest('.ficha') && e.detail) return;
+    if (e.target.closest('.ficha:not(.fija)') && e.detail) return;
     tocaCasilla(b.dataset.k);
   });
   caja.addEventListener('click', function (e) {
@@ -570,18 +575,18 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
     guarda(); pinta();
   });
   $('bReiniciar').addEventListener('click', function () {
-    if (!PIEZAS.some(function (p) { return est.pos[p.id]; })) return;
+    if (!PIEZAS.some(function (p) { return p.id !== FIJA.id && est.pos[p.id]; })) return;
     if (!est.resuelto && !confirm('¿Quitar todas las piezas y empezar de nuevo?')) return;
-    PIEZAS.forEach(function (p) { est.pos[p.id] = null; });
-    est.orden = [];
+    PIEZAS.forEach(function (p) { est.pos[p.id] = p.id === FIJA.id ? FIJA.k : null; });
+    est.orden = [FIJA.id];
     est.sel = null; est.inicio = null; est.fin = null; est.resuelto = false; est.conSolucion = false;
     guarda(); pinta();
   });
 
   var PISTAS = [
-    '<p>Solo <b>9 casillas</b> pueden llevar pieza: <b>A1, C1, E1, A3, D3, E3, C4, C5 y E5</b>. Ninguna casilla de la fila 2 está enmarcada, así que hay que cubrirla entera «a distancia».</p><p>Ojo con el caballo: desde A1 no ataca <i>nada</i> (sus dos saltos caen en muros).</p>',
-    '<p>Mira la esquina de arriba a la izquierda: <b>B1</b> y <b>A2</b> solo pueden quedar atacadas desde A1, C1 o A3. Una pieza en <b>A1</b> que cubra a la vez B1, A2 y B2 sin meterse en líos… ¿cuál será?</p>',
-    '<p>El <b><span class="pz">♚</span> rey va en A1</b> y el <b><span class="pz">♝</span> alfil en C1</b>: el alfil cubre A3, D2 y E3 de un golpe. Te quedan la reina, la torre y el caballo para el resto. El caballo, en una esquina.</p>'
+    '<p>La reina en B1 cubre muy poco: <b>A1, C1, A2 y B2</b> (el muro D1 la corta por la derecha y el B3 por abajo). Fíjate en <b>E1</b>: está aislada detrás del muro D1. ¿Quién puede llegar a ella?</p>',
+    '<p>A E1 solo se llega así: el <b>caballo</b> desde D3, el <b>rey</b> desde D2 o E2, la <b>torre</b> desde E2 o E3, o el <b>alfil</b> por la diagonal larga E1-D2-C3-B4 (el A5 es muro). Con un alfil lejos en esa diagonal se cubren de paso C3 y D2.</p>',
+    '<p>El <b><span class="pz">♝</span> alfil va en B4</b> y el <b><span class="pz">♚</span> rey en D3</b>: entre los dos cubren casi todo el centro. Para la fila 5 hace falta una pieza que barra la fila desde una esquina…</p>'
   ];
   var pistaAbierta = -1;
   document.querySelectorAll('[data-pista]').forEach(function (bt) {
@@ -597,14 +602,14 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
   var SOL_HTML =
     '<p><b>💡 Solución</b></p>' +
     '<ul>' +
-    '<li><b><span class="pz">♚</span> Rey en A1</b>: cubre B1, A2 y B2.</li>' +
-    '<li><b><span class="pz">♝</span> Alfil en C1</b>: cubre B2 y A3 por un lado, D2 y E3 por el otro.</li>' +
-    '<li><b><span class="pz">♞</span> Caballo en E1</b>: solo llega a D3 (el otro salto cae en el muro C2).</li>' +
-    '<li><b><span class="pz">♛</span> Reina en C4</b>: toda la fila 4 (A4, B4, D4), C3 y C5, y las diagonales B5, D5, D3 y E2.</li>' +
+    '<li><b><span class="pz">♛</span> Reina en B1</b> (fija): cubre A1, C1, A2 y B2.</li>' +
+    '<li><b><span class="pz">♝</span> Alfil en B4</b>: por la diagonal larga C3, D2 y E1 (la casilla aislada); y también A3 y C5.</li>' +
+    '<li><b><span class="pz">♚</span> Rey en D3</b>: D2, E2, C3, E3, C4 y D4.</li>' +
+    '<li><b><span class="pz">♞</span> Caballo en A4</b>: B2, C3 y C5.</li>' +
     '<li><b><span class="pz">♜</span> Torre en E5</b>: D5, C5 y B5 (el muro E4 le tapa la columna).</li>' +
     '</ul>' +
-    '<p>Así quedan cubiertas las 20 casillas blancas y nadie ataca a nadie: el muro C2 corta a la reina hacia arriba y el E4 separa la torre del caballo.</p>' +
-    '<p>¿Por qué es la única? Lo hemos comprobado por ordenador probando todas las colocaciones posibles: usando solo las casillas enmarcadas sale esta y nada más. Si se pudiera usar cualquier casilla blanca habría 144.</p>';
+    '<p>Así quedan cubiertas las 20 casillas blancas y nadie ataca a nadie: los muros B3 y C2 protegen a la reina, y el E4 separa la torre del resto.</p>' +
+    '<p>¿Por qué es la única? Lo hemos comprobado por ordenador probando todas las colocaciones posibles. Sin la reina fija habría 144 soluciones; con ella en B1 solo queda esta.</p>';
   $('bSolucion').addEventListener('click', function () {
     var panel = $('panelSol');
     if (!panel.hidden) { panel.hidden = true; this.textContent = '💡 Ver solución'; return; }
@@ -613,7 +618,7 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
     if (!est.resuelto) {
       est.conSolucion = true;
       PIEZAS.forEach(function (p) { est.pos[p.id] = SOLUCION[p.id]; });
-      est.orden = ['K', 'B', 'N', 'Q', 'R'];
+      est.orden = ['Q', 'K', 'B', 'N', 'R'];
       if (!est.inicio) est.inicio = Date.now();
       est.sel = null; est.resuelto = true; est.fin = Date.now();
       guarda(); pinta();
@@ -663,7 +668,7 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
   // ---------- arranque ----------
   $('bAtaques').classList.toggle('on', est.ataques); $('bAtaques').setAttribute('aria-pressed', est.ataques);
   pinta();
-  window.__cinco = { analiza: analiza, ataques: ataques, BLANCAS: BLANCAS, PUNTOS: PUNTOS, SOLUCION: SOLUCION };
+  window.__cinco = { analiza: analiza, ataques: ataques, BLANCAS: BLANCAS, FIJA: FIJA, SOLUCION: SOLUCION };
 })();
 </script>
 </body>
