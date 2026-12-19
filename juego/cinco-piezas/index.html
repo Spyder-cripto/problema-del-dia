@@ -94,7 +94,6 @@ h1 { font-family: var(--display); font-weight: 800; margin: 0; font-size: clamp(
 .pips i { flex: none; width: calc(var(--cel) * .2); height: calc(var(--cel) * .2); border-radius: 50%; box-shadow: 0 2px 0 rgba(0,0,0,.15); }
 .pips.nuevo i { animation: aparece .3s cubic-bezier(.3,1.6,.5,1); }
 @keyframes aparece { from { transform: scale(0); } to { transform: scale(1); } }
-.ocultar-ataques .pips { display: none; }
 
 /* ---------- fichas ---------- */
 .ficha {
@@ -187,7 +186,6 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
   <p class="ayuda-caja" id="ayudaCaja">Toca una pieza y luego una casilla, o arrástrala.</p>
 
   <div class="botones">
-    <button class="btn on" id="bAtaques" aria-pressed="true">👁 Ver ataques</button>
     <button class="btn" id="bReiniciar">🔄 Empezar de nuevo</button>
     <button class="btn" id="bCompartir">🔗 Compartir</button>
   </div>
@@ -209,7 +207,7 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
       <li><b><span class="pz">♚</span> Rey:</b> las ocho casillas de alrededor.</li>
       <li><b><span class="pz">♞</span> Caballo:</b> en «L» (dos y una), saltando lo que haya en medio, muros incluidos.</li>
     </ul>
-    <p>Con <b>👁 Ver ataques</b> encendido, cada casilla atacada lleva un punto azul (aunque la ataquen varias piezas, el punto no se repite). Una pieza atacada se marca en rojo.</p>
+    <p>Cada casilla atacada lleva un punto azul (aunque la ataquen varias piezas, el punto no se repite). Los puntos de una pieza solo desaparecen al quitarla o moverla. Una pieza atacada se marca en rojo.</p>
   </details>
 
   <footer>
@@ -307,21 +305,20 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
   }
 
   // ---------- estado ----------
-  var est = { pos: { Q: FIJA.k, R: null, B: null, K: null, N: null }, sel: null, inicio: null, fin: null, resuelto: false, conSolucion: false, ataques: true, orden: [] };
+  var est = { pos: { Q: FIJA.k, R: null, B: null, K: null, N: null }, sel: null, inicio: null, fin: null, resuelto: false, conSolucion: false, orden: [] };
   var mejor = null;
   try {
     var g = JSON.parse(localStorage.getItem(CLAVE) || 'null');
     if (g && g.pos) {
       PIEZAS.forEach(function (p) { var v = g.pos[p.id]; if (p.id !== FIJA.id && v && v !== FIJA.k && BLANCAS.indexOf(v) >= 0) est.pos[p.id] = v; });
       est.inicio = g.inicio || null; est.fin = g.fin || null; est.resuelto = !!g.resuelto; est.conSolucion = !!g.conSolucion;
-      if (g.ataques === false) est.ataques = false;
       mejor = g.mejor || null;
       if (Array.isArray(g.orden)) est.orden = g.orden.filter(function (id) { return est.pos[id]; });
       PIEZAS.forEach(function (p) { if (est.pos[p.id] && est.orden.indexOf(p.id) < 0) est.orden.push(p.id); });
     }
   } catch (e) {}
   function guarda() {
-    try { localStorage.setItem(CLAVE, JSON.stringify({ pos: est.pos, inicio: est.inicio, fin: est.fin, resuelto: est.resuelto, conSolucion: est.conSolucion, ataques: est.ataques, orden: est.orden, mejor: mejor })); } catch (e) {}
+    try { localStorage.setItem(CLAVE, JSON.stringify({ pos: est.pos, inicio: est.inicio, fin: est.fin, resuelto: est.resuelto, conSolucion: est.conSolucion, orden: est.orden, mejor: mejor })); } catch (e) {}
   }
 
   // ---------- construir el tablero ----------
@@ -365,7 +362,6 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
   }
   function pinta(previa) {
     var info = analiza(est.pos);
-    rej.classList.toggle('ocultar-ataques', !est.ataques);
     BLANCAS.forEach(function (k) {
       var b = celdas[k];
       b.innerHTML = '';
@@ -569,11 +565,6 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
   });
 
   // ---------- botones ----------
-  $('bAtaques').addEventListener('click', function () {
-    est.ataques = !est.ataques;
-    this.classList.toggle('on', est.ataques); this.setAttribute('aria-pressed', est.ataques);
-    guarda(); pinta();
-  });
   $('bReiniciar').addEventListener('click', function () {
     if (!PIEZAS.some(function (p) { return p.id !== FIJA.id && est.pos[p.id]; })) return;
     if (!est.resuelto && !confirm('¿Quitar todas las piezas y empezar de nuevo?')) return;
@@ -666,7 +657,6 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
   }
 
   // ---------- arranque ----------
-  $('bAtaques').classList.toggle('on', est.ataques); $('bAtaques').setAttribute('aria-pressed', est.ataques);
   pinta();
   window.__cinco = { analiza: analiza, ataques: ataques, BLANCAS: BLANCAS, FIJA: FIJA, SOLUCION: SOLUCION };
 })();
