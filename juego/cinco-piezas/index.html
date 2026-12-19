@@ -9,7 +9,7 @@
 <meta property="og:title" content="Cinco piezas · dificultad máxima">
 <meta property="og:description" content="Reina, torre, alfil, rey y caballo en un 5×5 con muros. Que todo quede cubierto y nadie se ataque. Solo hay una manera. ¿La encuentras?">
 <meta property="og:url" content="https://spyder-cripto.github.io/problema-del-dia/juego/cinco-piezas/">
-<meta property="og:image" content="https://spyder-cripto.github.io/problema-del-dia/juego/cinco-piezas/preview.jpg?v=4">
+<meta property="og:image" content="https://spyder-cripto.github.io/problema-del-dia/juego/cinco-piezas/preview.jpg?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,10 +49,8 @@ a { color: var(--R); }
 
 /* ---------- cabecera ---------- */
 header { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
-.volver { align-self: flex-start; font-size: .92rem; text-decoration: none; font-weight: 700; }
 .antetitulo { display: inline-block; background: var(--card); border: 2px solid var(--line); border-radius: 99px; padding: 4px 16px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; font-size: .8rem; color: var(--acento); }
 h1 { font-family: var(--display); font-weight: 800; margin: 0; font-size: clamp(2.8rem, 14vw, 4.6rem); line-height: .95; letter-spacing: -.02em; }
-.sello { display: inline-block; background: var(--rojo); color: #fff; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; border-radius: 12px; padding: 5px 16px; font-size: .95rem; transform: rotate(-2deg); box-shadow: 0 4px 0 rgba(0,0,0,.18); }
 .reglas { background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
 .regla { display: flex; gap: 12px; align-items: flex-start; font-size: .98rem; }
 .regla .n { flex: 0 0 30px; height: 30px; border-radius: 50%; border: 2.5px solid var(--text); display: flex; align-items: center; justify-content: center; font-weight: 900; font-family: var(--display); }
@@ -85,8 +83,8 @@ h1 { font-family: var(--display); font-weight: 800; margin: 0; font-size: clamp(
 }
 .c:focus-visible { outline: 3px solid var(--acento); outline-offset: -3px; }
 .c.muro { background: var(--muro); cursor: default; background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 6px, transparent 6px 12px); }
-.ficha.fija { cursor: default; box-shadow: 0 4px 0 rgba(0,0,0,.22), inset 0 -4px 0 rgba(0,0,0,.15), 0 0 0 3px var(--celda), 0 0 0 6px var(--ficha); }
-.ficha.fija::before { content: '🔒'; position: absolute; bottom: -10%; right: -10%; width: 40%; height: 40%; border-radius: 50%; background: var(--card); display: flex; align-items: center; justify-content: center; font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; font-size: calc(var(--cel) * .17); text-shadow: none; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+.ficha.fija { cursor: default; width: 70%; height: 70%; margin-bottom: 10%; }
+.ficha.fija::before { content: ''; position: absolute; left: 6%; right: 6%; bottom: -16%; height: 8%; border-radius: 99px; background: var(--ficha); }
 .hueco.fija { display: none; }
 .c.previa { background: color-mix(in srgb, var(--acento) 16%, var(--celda)); }
 .c.destino:hover { background: color-mix(in srgb, var(--acento) 10%, var(--celda)); }
@@ -159,14 +157,12 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
 <body>
 <main>
   <header>
-    <a class="volver" href="../">← Más juegos</a>
     <span class="antetitulo">♟ Reto de piezas</span>
     <h1>Cinco piezas</h1>
-    <span class="sello">¡Dificultad máxima!</span>
   </header>
 
   <section class="reglas" aria-label="Reglas">
-    <div class="regla"><span class="n">1</span><div>La <b>reina</b> ya está puesta en B1 🔒 y no se mueve. Coloca <b>1 torre, 1 alfil, 1 rey y 1 caballo</b> en casillas blancas.</div></div>
+    <div class="regla"><span class="n">1</span><div>La <b>reina</b> ya está puesta en B1 (la pieza <b>subrayada</b>) y no se mueve. Coloca <b>1 torre, 1 alfil, 1 rey y 1 caballo</b> en casillas blancas.</div></div>
     <div class="regla"><span class="n">2</span><div>Cada casilla blanca debe quedar <b>ocupada</b> por una pieza o <b>atacada</b> por al menos una.</div></div>
     <div class="regla"><span class="n">3</span><div><b>Ninguna pieza puede atacar a otra.</b> Los muros <span class="muro-mini"></span> cortan la visión de reina, torre y alfil. El caballo salta por encima.</div></div>
   </section>
@@ -211,8 +207,7 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
   </details>
 
   <footer>
-    Basado en un reto de <b>Kurchan Puzzles</b>. Tal como está planteado tiene 144 soluciones; con la reina fija en B1 solo queda <b>una</b> (comprobado por ordenador).<br>
-    <a href="../">Más juegos</a> · <a href="../../">El problema del día</a>
+    Basado en un reto de <b>Kurchan Puzzles</b>. Tal como está planteado tiene 144 soluciones; con la reina fija en B1 solo queda <b>una</b> (comprobado por ordenador).
   </footer>
 </main>
 
