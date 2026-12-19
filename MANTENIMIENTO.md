@@ -235,6 +235,15 @@ Puzzle tipo «Easy as ABC» (URL `…/problema-del-dia/juego/coloca-123/`), enla
 - **Otras funciones:** notas (lápiz), ✕ para marcar vacías (no es obligatorio: una línea con todos sus números cuenta el resto como vacío), deshacer/rehacer, ayuda en vivo, comprobar sin destripar, estrellas (3 sin pistas, 2 con 1-2, 1 con más), récord de tiempo, guardado del progreso por puzzle (`localStorage`, clave `coloca-123-v1`), compartir (Web Share o portapapeles), confeti.
 - **Cambiar los puzzles fijos:** tocar `CRITERIOS`/semillas y ejecutar `node juego/coloca-123/genera.mjs` y después `test.mjs`. Si cambia `game.js` o `main.js`, subir el `?v=` de los `import` (en `main.js`, `worker.js` e `index.html`) para saltarse la caché.
 
+## Cinco piezas (`juego/cinco-piezas/`)
+
+Puzzle de ajedrez en solitario (URL `…/problema-del-dia/juego/cinco-piezas/`), enlazado desde la tarjeta ♟️ de `juego/index.html`. Basado en un reto de **Kurchan Puzzles**: tablero 5×5 con muros en D1, C2, B3, E4 y A5; hay que poner reina, torre, alfil, rey y caballo para que todas las casillas blancas queden ocupadas o atacadas sin que ninguna pieza ataque a otra. Los muros cortan a reina, torre y alfil; el caballo salta.
+
+- **La regla de los puntos:** el original pinta un punto en 11 casillas (B1, A2, B2, D2, E2, C3, A4, B4, D4, B5, D5) sin explicarlo y dice que la solución es única. Sin los puntos hay **144 soluciones**; con la regla «en una casilla con punto no se puede poner pieza (pero hay que atacarla)» hay **una sola**: ♚A1 ♝C1 ♞E1 ♛C4 ♜E5. La página usa esa regla y lo explica en el pie.
+- **Página:** un único `index.html` (HTML + CSS + JS, sin dependencias salvo Google Fonts: Bricolage Grotesque, Figtree y Noto Sans Symbols 2 recortada a los cinco glifos de las piezas). Tocar pieza → tocar casilla, o arrastrar (eventos de puntero). Tocar una pieza del tablero la elige para moverla; tocar su hueco de abajo la devuelve. «👁 Ver ataques» colorea las casillas atacadas con un puntito por atacante; las piezas atacadas salen en rojo. Con ratón, al pasar por encima se ve la vista previa de ataques. 3 pistas (cada vez más claras), solución con confirmación, reloj, mejor marca y progreso en `localStorage` (clave `cinco-piezas-v1`), confeti y compartir.
+- **Comprobar la unicidad en la propia página:** `window.__cinco` expone `analiza`, `ataques`, `BLANCAS`, `PUNTOS` y `SOLUCION`; recorrer todas las colocaciones en las casillas sin punto debe dar exactamente 1 resuelta.
+- **Imágenes:** `node juego/cinco-piezas/tarjetas.cjs` genera `juego/cinco-piezas/preview.jpg` (1200×630) y `estado_cinco_piezas.png` (raíz, 1080×1920, contenido entre 300 y 1480 px; falla si se sale). El estado no enseña la solución. Si se cambia `preview.jpg`, subir el `?v=` de `og:image`.
+
 ## Reabastecer problemas
 
 Antes de que el ciclo de ~62 días repita demasiado, minar más acertijos de la biblioteca (`D:\libros_maravillosos\Matemáticas`: Perelman, Gardner, Sam Loyd/Dudeney, Malba Tahan, Ignátiev, Yaglom, Steinhaus, Guik, Lucas, Paenza…). Adaptar (reescribir, no copiar; respeta copyright) y seguir el procedimiento de "Cómo añadir un problema".

@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinco piezas · El problema del día</title>
+<meta name="description" content="Coloca reina, torre, alfil, rey y caballo en un tablero 5×5 con muros: todas las casillas blancas cubiertas y ninguna pieza atacando a otra. Una sola solución.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cinco piezas · dificultad máxima">
+<meta property="og:description" content="Reina, torre, alfil, rey y caballo en un 5×5 con muros. Que todo quede cubierto y nadie se ataque. Solo hay una manera. ¿La encuentras?">
+<meta property="og:url" content="https://spyder-cripto.github.io/problema-del-dia/juego/cinco-piezas/">
+<meta property="og:image" content="https://spyder-cripto.github.io/problema-del-dia/juego/cinco-piezas/preview.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Symbols+2&text=%E2%99%9A%E2%99%9B%E2%99%9C%E2%99%9D%E2%99%9E&display=block" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5efe3; --bg2: #ebe2d0; --card: #fffdf8; --line: #e4d8c2; --text: #1d2340; --muted: #6f6a5e;
+  --muro: #1d2340; --celda: #ffffff; --punto: #b9b2a2; --cubierta: #fff3dc;
+  --acento: #ff7a2f; --rojo: #c8322b; --ok: #1f9d55;
+  --Q: #e0457b; --R: #2f6df0; --B: #1f9d55; --K: #e39a00; --N: #8b5cf6;
+  --display: 'Bricolage Grotesque', 'Arial Black', system-ui, sans-serif;
+  --body: 'Figtree', system-ui, 'Segoe UI', sans-serif;
+  --pieza: 'Noto Sans Symbols 2', 'Segoe UI Symbol', 'DejaVu Sans', 'Arial Unicode MS', serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121528; --bg2: #1a1e38; --card: #1d2241; --line: rgba(255,255,255,.14); --text: #f2efe6; --muted: #aaa8b8;
+    --muro: #05060f; --celda: #2a3058; --punto: #6c7199; --cubierta: #3a3560;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text); font-family: var(--body); font-size: 17px; line-height: 1.45;
+  background-image: linear-gradient(135deg, transparent 47%, var(--bg2) 47%, var(--bg2) 53%, transparent 53%);
+  background-size: 46px 46px; -webkit-tap-highlight-color: transparent;
+}
+button { font-family: inherit; color: inherit; }
+main { max-width: 620px; margin: 0 auto; padding: 16px 14px 64px; display: flex; flex-direction: column; gap: 16px; }
+a { color: var(--R); }
+
+/* ---------- cabecera ---------- */
+header { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.volver { align-self: flex-start; font-size: .92rem; text-decoration: none; font-weight: 700; }
+.antetitulo { display: inline-block; background: var(--card); border: 2px solid var(--line); border-radius: 99px; padding: 4px 16px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; font-size: .8rem; color: var(--acento); }
+h1 { font-family: var(--display); font-weight: 800; margin: 0; font-size: clamp(2.8rem, 14vw, 4.6rem); line-height: .95; letter-spacing: -.02em; }
+.sello { display: inline-block; background: var(--rojo); color: #fff; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; border-radius: 12px; padding: 5px 16px; font-size: .95rem; transform: rotate(-2deg); box-shadow: 0 4px 0 rgba(0,0,0,.18); }
+.reglas { background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.regla { display: flex; gap: 12px; align-items: flex-start; font-size: .98rem; }
+.regla .n { flex: 0 0 30px; height: 30px; border-radius: 50%; border: 2.5px solid var(--text); display: flex; align-items: center; justify-content: center; font-weight: 900; font-family: var(--display); }
+.regla b { font-weight: 800; }
+.regla .muro-mini { display: inline-block; width: .95em; height: .95em; background: var(--muro); border-radius: 3px; vertical-align: -2px; }
+.regla .punto-mini { display: inline-block; width: .5em; height: .5em; background: var(--punto); border-radius: 50%; vertical-align: 1px; margin: 0 2px; }
+
+/* ---------- barra de datos ---------- */
+.datos { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 8px; }
+.dato { background: var(--card); border: 1.5px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: .86rem; color: var(--muted); font-weight: 600; }
+.dato b { color: var(--text); font-weight: 800; font-variant-numeric: tabular-nums; }
+.dato.mal b { color: var(--rojo); }
+.dato.bien b { color: var(--ok); }
+
+/* ---------- tablero ---------- */
+.zona { display: flex; justify-content: center; }
+.tablero {
+  --cel: min(calc((100vw - 64px) / 5.5), 84px); --pc: calc(var(--cel) * .5);
+  display: grid; grid-template-columns: var(--pc) repeat(5, var(--cel)); grid-template-rows: var(--pc) repeat(5, var(--cel));
+  user-select: none; -webkit-user-select: none; touch-action: manipulation;
+}
+.coord { display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--muted); font-size: calc(var(--cel) * .22); }
+.rejilla {
+  grid-column: 2 / span 5; grid-row: 2 / span 5; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(5, 1fr);
+  gap: 3px; padding: 3px; margin: -3px; background: var(--muro); border-radius: 16px; box-shadow: 0 10px 26px rgba(20, 20, 50, .22);
+}
+.c {
+  position: relative; border: 0; margin: 0; padding: 0; border-radius: 9px; background: var(--celda); cursor: pointer; overflow: hidden;
+  display: flex; align-items: center; justify-content: center; transition: background-color .15s;
+}
+.c:focus-visible { outline: 3px solid var(--acento); outline-offset: -3px; }
+.c.muro { background: var(--muro); cursor: default; background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 6px, transparent 6px 12px); }
+.c .punto { width: 18%; height: 18%; border-radius: 50%; background: var(--punto); }
+.c.cubierta { background: var(--cubierta); }
+.c.previa { box-shadow: inset 0 0 0 3px var(--acento); }
+.c.destino:hover { box-shadow: inset 0 0 0 3px var(--acento); }
+.pips { position: absolute; left: 0; right: 0; bottom: 6%; display: flex; justify-content: center; gap: 3px; pointer-events: none; }
+.pips i { width: calc(var(--cel) * .1); height: calc(var(--cel) * .1); border-radius: 50%; border: 1.5px solid rgba(255,255,255,.85); }
+.ocultar-ataques .pips { display: none; }
+.ocultar-ataques .c.cubierta { background: var(--celda); }
+
+/* ---------- fichas ---------- */
+.ficha {
+  width: 78%; height: 78%; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; position: relative; z-index: 1;
+  font-family: var(--pieza); font-size: calc(var(--cel) * .5); line-height: 1; box-shadow: 0 4px 0 rgba(0,0,0,.22), inset 0 -4px 0 rgba(0,0,0,.15);
+  text-shadow: 0 2px 0 rgba(0,0,0,.2); touch-action: none; cursor: grab;
+}
+.ficha.sel { outline: 4px solid var(--text); outline-offset: 2px; animation: flota 1s ease-in-out infinite alternate; }
+.ficha.choque { box-shadow: 0 0 0 4px var(--rojo), 0 0 18px var(--rojo); animation: tiembla .45s ease-in-out 2; }
+.ficha.choque::after { content: '!'; position: absolute; top: -8%; right: -8%; width: 38%; height: 38%; border-radius: 50%; background: var(--rojo); color: #fff; font-family: var(--body); font-weight: 900; font-size: calc(var(--cel) * .2); display: flex; align-items: center; justify-content: center; border: 2px solid #fff; text-shadow: none; }
+@keyframes flota { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+@keyframes tiembla { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
+.caja { display: flex; justify-content: center; gap: 8px; }
+.hueco {
+  --cel: 62px; flex: 1 1 0; min-width: 0; max-width: 78px; display: flex; flex-direction: column; align-items: center; gap: 4px; border: 2px dashed var(--line); border-radius: 16px;
+  background: var(--card); padding: 8px 4px 6px; cursor: pointer; font-weight: 800; font-size: .8rem; color: var(--muted);
+}
+.hueco .sitio { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; }
+.hueco .ficha { width: 48px; height: 48px; font-size: 30px; }
+.hueco.puesta .sitio::before { content: ''; width: 40px; height: 40px; border-radius: 50%; border: 3px dashed var(--line); }
+.hueco.puesta { opacity: .75; }
+.hueco.activo { border-style: solid; border-color: var(--text); }
+.ayuda-caja { text-align: center; color: var(--muted); font-size: .88rem; margin: -6px 0 0; min-height: 1.3em; }
+
+.arrastre { position: fixed; z-index: 50; pointer-events: none; transform: translate(-50%, -60%) scale(1.12); width: 60px; height: 60px; font-size: 36px; }
+
+/* ---------- botones ---------- */
+.botones { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.btn {
+  border: 2px solid var(--line); background: var(--card); border-radius: 99px; padding: 9px 16px; font-weight: 800; font-size: .95rem; cursor: pointer;
+  box-shadow: 0 3px 0 var(--line); display: inline-flex; align-items: center; gap: 6px;
+}
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
+.btn.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+.panel { border-radius: 18px; padding: 14px 16px; font-size: .98rem; border: 2px solid; }
+.panel.pista { background: color-mix(in srgb, var(--R) 10%, var(--card)); border-color: color-mix(in srgb, var(--R) 45%, transparent); }
+.panel.sol { background: color-mix(in srgb, var(--K) 12%, var(--card)); border-color: color-mix(in srgb, var(--K) 55%, transparent); }
+.panel p { margin: 0 0 8px; } .panel p:last-child { margin: 0; }
+.panel ul { margin: 6px 0 8px; padding-left: 20px; }
+.panel b { font-weight: 800; }
+.pz { font-family: var(--pieza); font-weight: 400; }
+
+/* ---------- avisos y ventana ---------- */
+.aviso {
+  position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 140%); background: var(--text); color: var(--bg); padding: 10px 18px; border-radius: 14px;
+  font-weight: 700; font-size: .95rem; max-width: min(92vw, 460px); text-align: center; z-index: 60; transition: transform .25s, visibility .25s; visibility: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+.aviso.ver { transform: translate(-50%, 0); visibility: visible; }
+.capa { position: fixed; inset: 0; background: rgba(10, 12, 30, .55); display: flex; align-items: center; justify-content: center; padding: 18px; z-index: 70; }
+.capa[hidden] { display: none; }
+.ventana { background: var(--card); border-radius: 24px; padding: 24px 22px; max-width: 400px; width: 100%; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.35); display: flex; flex-direction: column; gap: 12px; align-items: center; }
+.ventana h2 { font-family: var(--display); font-size: 2rem; margin: 0; line-height: 1; }
+.ventana p { margin: 0; }
+#confeti { position: fixed; inset: 0; pointer-events: none; z-index: 80; }
+
+details { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 10px 16px; }
+summary { font-weight: 800; cursor: pointer; }
+details p, details li { font-size: .95rem; }
+footer { text-align: center; color: var(--muted); font-size: .86rem; line-height: 1.6; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a class="volver" href="../">← Más juegos</a>
+    <span class="antetitulo">♟ Reto de piezas</span>
+    <h1>Cinco piezas</h1>
+    <span class="sello">¡Dificultad máxima!</span>
+  </header>
+
+  <section class="reglas" aria-label="Reglas">
+    <div class="regla"><span class="n">1</span><div>Coloca <b>1 reina, 1 torre, 1 alfil, 1 rey y 1 caballo</b> en casillas blancas <b>sin punto</b>.</div></div>
+    <div class="regla"><span class="n">2</span><div>Cada casilla blanca, <b>con punto <span class="punto-mini"></span> o sin él</b>, debe quedar <b>ocupada</b> por una pieza o <b>atacada</b> por al menos una.</div></div>
+    <div class="regla"><span class="n">3</span><div><b>Ninguna pieza puede atacar a otra.</b> Los muros <span class="muro-mini"></span> cortan la visión de reina, torre y alfil. El caballo salta por encima.</div></div>
+  </section>
+
+  <div class="datos">
+    <span class="dato" id="dPiezas">Piezas <b>0/5</b></span>
+    <span class="dato" id="dCub">Cubiertas <b>0/20</b></span>
+    <span class="dato" id="dChoq">Choques <b>0</b></span>
+    <span class="dato" id="dTiempo">⏱ <b>0:00</b></span>
+  </div>
+
+  <div class="zona">
+    <div class="tablero" id="tablero"></div>
+  </div>
+
+  <div class="caja" id="caja"></div>
+  <p class="ayuda-caja" id="ayudaCaja">Toca una pieza y luego una casilla, o arrástrala.</p>
+
+  <div class="botones">
+    <button class="btn on" id="bAtaques" aria-pressed="true">👁 Ver ataques</button>
+    <button class="btn" id="bReiniciar">🔄 Empezar de nuevo</button>
+    <button class="btn" id="bCompartir">🔗 Compartir</button>
+  </div>
+  <div class="botones">
+    <button class="btn" data-pista="0">💭 Pista 1</button>
+    <button class="btn" data-pista="1">💭 Pista 2</button>
+    <button class="btn" data-pista="2">💭 Pista 3</button>
+    <button class="btn" id="bSolucion">💡 Ver solución</button>
+  </div>
+  <div class="panel pista" id="panelPista" hidden></div>
+  <div class="panel sol" id="panelSol" hidden></div>
+
+  <details>
+    <summary>♞ Cómo ataca cada pieza</summary>
+    <ul>
+      <li><b><span class="pz">♛</span> Reina:</b> en línea recta y en diagonal, todas las casillas que quiera hasta chocar con un muro o una pieza.</li>
+      <li><b><span class="pz">♜</span> Torre:</b> en línea recta (filas y columnas), hasta un muro o una pieza.</li>
+      <li><b><span class="pz">♝</span> Alfil:</b> en diagonal, hasta un muro o una pieza.</li>
+      <li><b><span class="pz">♚</span> Rey:</b> las ocho casillas de alrededor.</li>
+      <li><b><span class="pz">♞</span> Caballo:</b> en «L» (dos y una), saltando lo que haya en medio, muros incluidos.</li>
+    </ul>
+    <p>Con <b>👁 Ver ataques</b> encendido, las casillas atacadas se colorean y llevan un puntito del color de cada pieza que las ataca. Una pieza atacada se marca en rojo.</p>
+  </details>
+
+  <footer>
+    Basado en un reto de <b>Kurchan Puzzles</b>. En el original los puntos no se explican: si se ignoran, hay 144 soluciones; con la regla de que en las casillas de punto no se puede poner pieza, la solución es <b>única</b> (comprobado por ordenador).<br>
+    <a href="../">Más juegos</a> · <a href="../../">El problema del día</a>
+  </footer>
+</main>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+<div class="capa" id="capa" hidden>
+  <div class="ventana" role="dialog" aria-modal="true" aria-labelledby="vTitulo" id="ventana"></div>
+</div>
+<canvas id="confeti"></canvas>
+
+<script>
+(function () {
+  'use strict';
+  // ---------- datos del puzzle ----------
+  var LETRAS = 'ABCDE';
+  var MUROS = ['D1', 'C2', 'B3', 'E4', 'A5'];
+  var PUNTOS = ['B1', 'A2', 'B2', 'D2', 'E2', 'C3', 'A4', 'B4', 'D4', 'B5', 'D5'];
+  var SOLUCION = { Q: 'C4', R: 'E5', B: 'C1', K: 'A1', N: 'E1' };
+  var PIEZAS = [
+    { id: 'Q', nombre: 'Reina', glifo: '♛' },
+    { id: 'R', nombre: 'Torre', glifo: '♜' },
+    { id: 'B', nombre: 'Alfil', glifo: '♝' },
+    { id: 'K', nombre: 'Rey', glifo: '♚' },
+    { id: 'N', nombre: 'Caballo', glifo: '♞' }
+  ];
+  var POR_ID = {}; PIEZAS.forEach(function (p) { POR_ID[p.id] = p; });
+  var COLOR = { Q: 'var(--Q)', R: 'var(--R)', B: 'var(--B)', K: 'var(--K)', N: 'var(--N)' };
+  var CLAVE = 'cinco-piezas-v1';
+
+  var esMuro = {}, esPunto = {};
+  MUROS.forEach(function (k) { esMuro[k] = true; });
+  PUNTOS.forEach(function (k) { esPunto[k] = true; });
+  var BLANCAS = [];
+  for (var r = 0; r < 5; r++) for (var c = 0; c < 5; c++) { var k0 = LETRAS[c] + (r + 1); if (!esMuro[k0]) BLANCAS.push(k0); }
+
+  function clave(c, r) { return LETRAS[c] + (r + 1); }
+  function xy(k) { return [LETRAS.indexOf(k[0]), +k[1] - 1]; }
+  function dentro(c, r) { return c >= 0 && c < 5 && r >= 0 && r < 5; }
+
+  var RECTAS = [[1, 0], [-1, 0], [0, 1], [0, -1]], DIAGS = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
+  var SALTOS = [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]];
+  var VECINOS = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
+
+  // casillas que ataca la pieza `id` desde `k`, con `ocupadas` = {casilla: id}
+  function ataques(id, k, ocupadas) {
+    var p = xy(k), out = [];
+    function rayos(dirs) {
+      dirs.forEach(function (d) {
+        var c = p[0], r = p[1];
+        for (;;) {
+          c += d[0]; r += d[1];
+          if (!dentro(c, r)) break;
+          var q = clave(c, r);
+          if (esMuro[q]) break;
+          out.push(q);
+          if (ocupadas[q]) break;
+        }
+      });
+    }
+    function pasos(lista) {
+      lista.forEach(function (d) {
+        var c = p[0] + d[0], r = p[1] + d[1];
+        if (dentro(c, r) && !esMuro[clave(c, r)]) out.push(clave(c, r));
+      });
+    }
+    if (id === 'Q') rayos(RECTAS.concat(DIAGS));
+    else if (id === 'R') rayos(RECTAS);
+    else if (id === 'B') rayos(DIAGS);
+    else if (id === 'K') pasos(VECINOS);
+    else if (id === 'N') pasos(SALTOS);
+    return out;
+  }
+
+  function analiza(pos) {
+    var ocupadas = {};
+    Object.keys(pos).forEach(function (id) { if (pos[id]) ocupadas[pos[id]] = id; });
+    var atq = {}, choques = {}, n = 0;
+    Object.keys(pos).forEach(function (id) {
+      if (!pos[id]) return;
+      n++;
+      ataques(id, pos[id], ocupadas).forEach(function (q) {
+        (atq[q] = atq[q] || []).push(id);
+        if (ocupadas[q]) { choques[ocupadas[q]] = true; choques[id] = true; }
+      });
+    });
+    var cubiertas = BLANCAS.filter(function (q) { return ocupadas[q] || atq[q]; }).length;
+    var nChoques = Object.keys(choques).length;
+    return { ocupadas: ocupadas, atq: atq, choques: choques, nChoques: nChoques, cubiertas: cubiertas, colocadas: n,
+             resuelto: n === 5 && nChoques === 0 && cubiertas === BLANCAS.length };
+  }
+
+  // ---------- estado ----------
+  var est = { pos: { Q: null, R: null, B: null, K: null, N: null }, sel: null, inicio: null, fin: null, resuelto: false, conSolucion: false, ataques: true };
+  var mejor = null;
+  try {
+    var g = JSON.parse(localStorage.getItem(CLAVE) || 'null');
+    if (g && g.pos) {
+      PIEZAS.forEach(function (p) { var v = g.pos[p.id]; if (v && BLANCAS.indexOf(v) >= 0 && !esPunto[v]) est.pos[p.id] = v; });
+      est.inicio = g.inicio || null; est.fin = g.fin || null; est.resuelto = !!g.resuelto; est.conSolucion = !!g.conSolucion;
+      if (g.ataques === false) est.ataques = false;
+      mejor = g.mejor || null;
+    }
+  } catch (e) {}
+  function guarda() {
+    try { localStorage.setItem(CLAVE, JSON.stringify({ pos: est.pos, inicio: est.inicio, fin: est.fin, resuelto: est.resuelto, conSolucion: est.conSolucion, ataques: est.ataques, mejor: mejor })); } catch (e) {}
+  }
+
+  // ---------- construir el tablero ----------
+  var $ = function (id) { return document.getElementById(id); };
+  var tablero = $('tablero'), celdas = {};
+  tablero.appendChild(document.createElement('div'));
+  for (var i = 0; i < 5; i++) { var d = document.createElement('div'); d.className = 'coord'; d.textContent = LETRAS[i]; tablero.appendChild(d); }
+  var rej = document.createElement('div'); rej.className = 'rejilla'; rej.id = 'rejilla';
+  for (var fr = 0; fr < 5; fr++) {
+    var co = document.createElement('div'); co.className = 'coord'; co.textContent = fr + 1;
+    co.style.gridRow = (fr + 2); co.style.gridColumn = 1; tablero.appendChild(co);
+    for (var fc = 0; fc < 5; fc++) {
+      var k = clave(fc, fr), b = document.createElement('button');
+      b.className = 'c'; b.dataset.k = k; b.type = 'button';
+      if (esMuro[k]) { b.classList.add('muro'); b.tabIndex = -1; b.setAttribute('aria-label', k + ', muro'); }
+      else b.setAttribute('aria-label', k + (esPunto[k] ? ', casilla con punto' : ''));
+      celdas[k] = b; rej.appendChild(b);
+    }
+  }
+  tablero.appendChild(rej);
+
+  function ficha(id) {
+    var f = document.createElement('span');
+    f.className = 'ficha'; f.dataset.id = id; f.textContent = POR_ID[id].glifo; f.style.background = COLOR[id];
+    f.setAttribute('aria-hidden', 'true');
+    return f;
+  }
+
+  var caja = $('caja'), huecos = {};
+  PIEZAS.forEach(function (p) {
+    var h = document.createElement('button');
+    h.type = 'button'; h.className = 'hueco'; h.dataset.id = p.id;
+    h.innerHTML = '<span class="sitio"></span><span>' + p.nombre + '</span>';
+    huecos[p.id] = h; caja.appendChild(h);
+  });
+
+  // ---------- pintar ----------
+  function pinta(previa) {
+    var info = analiza(est.pos);
+    rej.classList.toggle('ocultar-ataques', !est.ataques);
+    BLANCAS.forEach(function (k) {
+      var b = celdas[k];
+      b.innerHTML = '';
+      b.classList.toggle('cubierta', !!info.atq[k] && !info.ocupadas[k]);
+      b.classList.toggle('destino', !!est.sel && !esPunto[k]);
+      b.classList.toggle('previa', !!(previa && previa.indexOf(k) >= 0));
+      var id = info.ocupadas[k];
+      if (id) {
+        var f = ficha(id);
+        if (info.choques[id]) f.classList.add('choque');
+        if (est.sel === id) f.classList.add('sel');
+        b.appendChild(f);
+        b.setAttribute('aria-label', k + ', ' + POR_ID[id].nombre + (info.choques[id] ? ' (atacada)' : ''));
+      } else {
+        if (esPunto[k]) { var pt = document.createElement('span'); pt.className = 'punto'; b.appendChild(pt); }
+        b.setAttribute('aria-label', k + (esPunto[k] ? ', casilla con punto' : '') + (info.atq[k] ? ', atacada' : ''));
+      }
+      if (info.atq[k] && !id) {
+        var pips = document.createElement('span'); pips.className = 'pips';
+        info.atq[k].forEach(function (a) { var x = document.createElement('i'); x.style.background = COLOR[a]; pips.appendChild(x); });
+        b.appendChild(pips);
+      }
+    });
+    PIEZAS.forEach(function (p) {
+      var h = huecos[p.id], sitio = h.firstChild;
+      sitio.innerHTML = '';
+      var puesta = !!est.pos[p.id];
+      h.classList.toggle('puesta', puesta);
+      h.classList.toggle('activo', est.sel === p.id);
+      if (!puesta) { var f = ficha(p.id); if (est.sel === p.id) f.classList.add('sel'); sitio.appendChild(f); }
+      h.setAttribute('aria-label', p.nombre + (puesta ? ' (en ' + est.pos[p.id] + '; toca para devolverla)' : ''));
+    });
+    $('dPiezas').innerHTML = 'Piezas <b>' + info.colocadas + '/5</b>';
+    $('dCub').innerHTML = 'Cubiertas <b>' + info.cubiertas + '/' + BLANCAS.length + '</b>';
+    $('dCub').className = 'dato' + (info.cubiertas === BLANCAS.length ? ' bien' : '');
+    $('dChoq').innerHTML = 'Choques <b>' + info.nChoques + '</b>';
+    $('dChoq').className = 'dato' + (info.nChoques ? ' mal' : '');
+    var ay = $('ayudaCaja');
+    if (est.sel) ay.textContent = est.pos[est.sel]
+      ? 'Toca otra casilla para mover ' + art(est.sel) + ', o su hueco de abajo para devolverla.'
+      : 'Ahora toca una casilla blanca sin punto.';
+    else ay.textContent = info.colocadas ? 'Toca una pieza del tablero para moverla.' : 'Toca una pieza y luego una casilla, o arrástrala.';
+    pintaTiempo();
+    return info;
+  }
+  function art(id) { return ({ Q: 'la reina', R: 'la torre', B: 'el alfil', K: 'el rey', N: 'el caballo' })[id]; }
+
+  // ---------- reloj ----------
+  function mmss(ms) { var s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  function pintaTiempo() {
+    var t = est.inicio ? ((est.fin || Date.now()) - est.inicio) : 0;
+    $('dTiempo').innerHTML = '⏱ <b>' + mmss(t) + '</b>';
+  }
+  setInterval(function () { if (est.inicio && !est.fin) pintaTiempo(); }, 1000);
+
+  // ---------- avisos ----------
+  var tAviso;
+  function aviso(txt) {
+    var a = $('aviso'); a.textContent = txt; a.classList.add('ver');
+    clearTimeout(tAviso); tAviso = setTimeout(function () { a.classList.remove('ver'); }, 2600);
+  }
+
+  // ---------- jugadas ----------
+  function coloca(id, k) {
+    if (esMuro[k]) { aviso('Eso es un muro: ahí no va nada.'); return false; }
+    if (esPunto[k]) { aviso('En las casillas con punto no se puede poner pieza: solo hay que atacarlas.'); return false; }
+    var info = analiza(est.pos), otra = info.ocupadas[k];
+    if (otra && otra !== id) est.pos[otra] = null;
+    est.pos[id] = k;
+    if (!est.inicio) est.inicio = Date.now();
+    est.sel = null;
+    despues();
+    return true;
+  }
+  function devuelve(id) { est.pos[id] = null; est.sel = null; despues(); }
+
+  function despues() {
+    var info = pinta();
+    if (info.resuelto && !est.resuelto) {
+      est.resuelto = true; est.fin = Date.now();
+      var t = est.fin - est.inicio;
+      var record = false;
+      if (!est.conSolucion && (!mejor || t < mejor)) { mejor = t; record = true; }
+      guarda(); pinta();
+      setTimeout(function () { victoria(t, record); }, 350);
+    } else if (!info.resuelto && est.resuelto) {
+      est.resuelto = false; est.fin = null; guarda();
+    } else guarda();
+  }
+
+  function tocaCasilla(k) {
+    if (esMuro[k]) return;
+    var id = analiza(est.pos).ocupadas[k];
+    if (est.sel) {
+      if (id === est.sel) { est.sel = null; pinta(); return; }
+      if (id && !est.pos[est.sel]) { coloca(est.sel, k); return; }
+      if (id) { est.sel = id; pinta(); return; }
+      coloca(est.sel, k);
+      return;
+    }
+    if (id) { est.sel = id; pinta(); }
+    else if (esPunto[k]) aviso('En las casillas con punto no se puede poner pieza: solo hay que atacarlas.');
+    else aviso('Elige antes una pieza de abajo.');
+  }
+  function tocaHueco(id) {
+    if (est.pos[id]) { devuelve(id); return; }
+    est.sel = est.sel === id ? null : id;
+    pinta();
+  }
+
+  var ultimaPrevia = null;
+  // vista previa de ataques al pasar el ratón con una pieza elegida
+  rej.addEventListener('pointerover', function (e) {
+    if (!est.sel || e.pointerType !== 'mouse' || arr) return;
+    var b = e.target.closest('.c'); if (!b) return;
+    var k = b.dataset.k;
+    if (k === ultimaPrevia) return;
+    ultimaPrevia = k;
+    if (esMuro[k] || esPunto[k]) { pinta(); return; }
+    var pos = Object.assign({}, est.pos); pos[est.sel] = k;
+    var ocup = {}; Object.keys(pos).forEach(function (id) { if (pos[id] && id !== est.sel) ocup[pos[id]] = id; });
+    pinta(ataques(est.sel, k, ocup));
+  });
+  rej.addEventListener('pointerleave', function () { ultimaPrevia = null; if (est.sel) pinta(); });
+
+  // ---------- arrastrar (y tocar) ----------
+  var arr = null;
+  function inicioPuntero(e, id, origen) {
+    if (e.button !== undefined && e.button !== 0) return;
+    arr = { id: id, origen: origen, x: e.clientX, y: e.clientY, movido: false, el: null, pid: e.pointerId };
+  }
+  document.addEventListener('pointermove', function (e) {
+    if (!arr || e.pointerId !== arr.pid) return;
+    if (!arr.movido && Math.hypot(e.clientX - arr.x, e.clientY - arr.y) > 8) {
+      arr.movido = true;
+      arr.el = ficha(arr.id); arr.el.classList.add('arrastre'); document.body.appendChild(arr.el);
+      est.sel = arr.id; pinta();
+    }
+    if (arr.movido) {
+      e.preventDefault();
+      arr.el.style.left = e.clientX + 'px'; arr.el.style.top = e.clientY + 'px';
+      var bajo = document.elementFromPoint(e.clientX, e.clientY);
+      var b = bajo && bajo.closest && bajo.closest('.c');
+      var k = b && b.dataset.k;
+      if (k && !esMuro[k] && !esPunto[k]) {
+        var pos = Object.assign({}, est.pos); pos[arr.id] = k;
+        var ocup = {}; Object.keys(pos).forEach(function (id) { if (pos[id] && id !== arr.id) ocup[pos[id]] = id; });
+        if (arr.k !== k) { arr.k = k; pinta(ataques(arr.id, k, ocup)); }
+      } else if (arr.k) { arr.k = null; pinta(); }
+    }
+  }, { passive: false });
+  function finPuntero(e) {
+    if (!arr || e.pointerId !== arr.pid) return;
+    var a = arr; arr = null;
+    if (!a.movido) {
+      if (a.origen === 'caja') tocaHueco(a.id); else tocaCasilla(a.origen);
+      return;
+    }
+    a.el.remove();
+    var bajo = document.elementFromPoint(e.clientX, e.clientY);
+    var b = bajo && bajo.closest && bajo.closest('.c');
+    if (b && !b.classList.contains('muro')) {
+      if (!coloca(a.id, b.dataset.k)) { est.sel = null; pinta(); }
+    } else if (a.origen !== 'caja') devuelve(a.id);
+    else { est.sel = null; pinta(); }
+  }
+  document.addEventListener('pointerup', finPuntero);
+  document.addEventListener('pointercancel', function (e) { if (arr && arr.el) arr.el.remove(); arr = null; pinta(); });
+
+  rej.addEventListener('pointerdown', function (e) {
+    var b = e.target.closest('.c'); if (!b || b.classList.contains('muro')) return;
+    var f = e.target.closest('.ficha');
+    if (f) { e.preventDefault(); inicioPuntero(e, f.dataset.id, b.dataset.k); }
+  });
+  caja.addEventListener('pointerdown', function (e) {
+    var f = e.target.closest('.ficha');
+    if (f) { e.preventDefault(); inicioPuntero(e, f.dataset.id, 'caja'); }
+  });
+  // clics normales (teclado y casillas vacías): los de fichas los gestiona el puntero
+  rej.addEventListener('click', function (e) {
+    var b = e.target.closest('.c'); if (!b) return;
+    if (e.target.closest('.ficha') && e.detail) return;
+    tocaCasilla(b.dataset.k);
+  });
+  caja.addEventListener('click', function (e) {
+    var h = e.target.closest('.hueco'); if (!h) return;
+    if (e.target.closest('.ficha') && e.detail) return;
+    tocaHueco(h.dataset.id);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { if (!$('capa').hidden) cierra(); else if (est.sel) { est.sel = null; pinta(); } }
+    if ((e.key === 'Delete' || e.key === 'Backspace') && est.sel && est.pos[est.sel]) devuelve(est.sel);
+  });
+
+  // ---------- botones ----------
+  $('bAtaques').addEventListener('click', function () {
+    est.ataques = !est.ataques;
+    this.classList.toggle('on', est.ataques); this.setAttribute('aria-pressed', est.ataques);
+    guarda(); pinta();
+  });
+  $('bReiniciar').addEventListener('click', function () {
+    if (!PIEZAS.some(function (p) { return est.pos[p.id]; })) return;
+    if (!est.resuelto && !confirm('¿Quitar todas las piezas y empezar de nuevo?')) return;
+    PIEZAS.forEach(function (p) { est.pos[p.id] = null; });
+    est.sel = null; est.inicio = null; est.fin = null; est.resuelto = false; est.conSolucion = false;
+    guarda(); pinta();
+  });
+
+  var PISTAS = [
+    '<p>Solo <b>9 casillas</b> pueden llevar pieza: <b>A1, C1, E1, A3, D3, E3, C4, C5 y E5</b>. Toda la fila 2 tiene punto, así que hay que cubrirla entera «a distancia».</p><p>Ojo con el caballo: desde A1 no ataca <i>nada</i> (sus dos saltos caen en muros).</p>',
+    '<p>Mira la esquina de arriba a la izquierda: <b>B1</b> y <b>A2</b> solo pueden quedar atacadas desde A1, C1 o A3. Una pieza en <b>A1</b> que cubra a la vez B1, A2 y B2 sin meterse en líos… ¿cuál será?</p>',
+    '<p>El <b><span class="pz">♚</span> rey va en A1</b> y el <b><span class="pz">♝</span> alfil en C1</b>: el alfil cubre A3, D2 y E3 de un golpe. Te quedan la reina, la torre y el caballo para el resto. El caballo, en una esquina.</p>'
+  ];
+  var pistaAbierta = -1;
+  document.querySelectorAll('[data-pista]').forEach(function (bt) {
+    bt.addEventListener('click', function () {
+      var n = +bt.dataset.pista, panel = $('panelPista');
+      document.querySelectorAll('[data-pista]').forEach(function (o) { o.textContent = '💭 Pista ' + (+o.dataset.pista + 1); });
+      if (pistaAbierta === n) { panel.hidden = true; pistaAbierta = -1; return; }
+      pistaAbierta = n; panel.innerHTML = '<p><b>💭 Pista ' + (n + 1) + '</b></p>' + PISTAS[n]; panel.hidden = false;
+      bt.textContent = '🙈 Ocultar pista ' + (n + 1);
+    });
+  });
+
+  var SOL_HTML =
+    '<p><b>💡 Solución</b></p>' +
+    '<ul>' +
+    '<li><b><span class="pz">♚</span> Rey en A1</b>: cubre B1, A2 y B2.</li>' +
+    '<li><b><span class="pz">♝</span> Alfil en C1</b>: cubre B2 y A3 por un lado, D2 y E3 por el otro.</li>' +
+    '<li><b><span class="pz">♞</span> Caballo en E1</b>: solo llega a D3 (el otro salto cae en el muro C2).</li>' +
+    '<li><b><span class="pz">♛</span> Reina en C4</b>: toda la fila 4 (A4, B4, D4), C3 y C5, y las diagonales B5, D5, D3 y E2.</li>' +
+    '<li><b><span class="pz">♜</span> Torre en E5</b>: D5, C5 y B5 (el muro E4 le tapa la columna).</li>' +
+    '</ul>' +
+    '<p>Así quedan cubiertas las 20 casillas blancas y nadie ataca a nadie: el muro C2 corta a la reina hacia arriba y el E4 separa la torre del caballo.</p>' +
+    '<p>¿Por qué es la única? Lo hemos comprobado por ordenador probando todas las colocaciones posibles: con la regla de los puntos solo sale esta. Sin esa regla habría 144.</p>';
+  $('bSolucion').addEventListener('click', function () {
+    var panel = $('panelSol');
+    if (!panel.hidden) { panel.hidden = true; this.textContent = '💡 Ver solución'; return; }
+    if (!est.resuelto && !confirm('¿Seguro que quieres ver la solución? Se pondrán las piezas en su sitio.')) return;
+    panel.innerHTML = SOL_HTML; panel.hidden = false; this.textContent = '🙈 Ocultar solución';
+    if (!est.resuelto) {
+      est.conSolucion = true;
+      PIEZAS.forEach(function (p) { est.pos[p.id] = SOLUCION[p.id]; });
+      if (!est.inicio) est.inicio = Date.now();
+      est.sel = null; est.resuelto = true; est.fin = Date.now();
+      guarda(); pinta();
+    }
+  });
+
+  var URL_JUEGO = 'https://spyder-cripto.github.io/problema-del-dia/juego/cinco-piezas/';
+  function comparte(texto) {
+    var datos = { title: 'Cinco piezas', text: texto, url: URL_JUEGO };
+    if (navigator.share) { navigator.share(datos).catch(function () {}); return; }
+    var todo = texto + ' ' + URL_JUEGO;
+    if (navigator.clipboard) navigator.clipboard.writeText(todo).then(function () { aviso('Enlace copiado. ¡Pégalo donde quieras!'); }, function () { prompt('Copia el enlace:', todo); });
+    else prompt('Copia el enlace:', todo);
+  }
+  $('bCompartir').addEventListener('click', function () {
+    comparte('♟ Cinco piezas: reina, torre, alfil, rey y caballo en un 5×5 con muros. Todo cubierto y nadie se ataca. Solo hay una manera. ¿La encuentras?');
+  });
+
+  // ---------- victoria ----------
+  function victoria(t, record) {
+    var v = $('ventana');
+    v.innerHTML = '<div style="font-size:3rem;line-height:1">🏆</div><h2 id="vTitulo">¡Resuelto!</h2>' +
+      '<p>Las cinco piezas en su sitio, las 20 casillas cubiertas y ninguna se ataca.</p>' +
+      '<p><b>Tiempo: ' + mmss(t) + '</b>' + (record ? ' · ¡tu mejor marca!' : (mejor ? ' · mejor: ' + mmss(mejor) : '')) + '</p>' +
+      '<div class="botones"><button class="btn on" id="vComp">🔗 Retar a alguien</button><button class="btn" id="vCerrar">Cerrar</button></div>';
+    $('capa').hidden = false;
+    $('vCerrar').onclick = cierra;
+    $('vComp').onclick = function () { comparte('♟ He resuelto «Cinco piezas» en ' + mmss(t) + '. Reina, torre, alfil, rey y caballo en un 5×5 con muros, y solo hay una solución. ¿Puedes tú?'); };
+    $('vCerrar').focus();
+    confeti();
+  }
+  function cierra() { $('capa').hidden = true; }
+  $('capa').addEventListener('click', function (e) { if (e.target === this) cierra(); });
+
+  function confeti() {
+    var cv = $('confeti'), cx = cv.getContext('2d'), W = cv.width = innerWidth, H = cv.height = innerHeight;
+    var cols = ['#e0457b', '#2f6df0', '#1f9d55', '#e39a00', '#8b5cf6', '#ff7a2f'], ps = [];
+    for (var i = 0; i < 140; i++) ps.push({ x: W / 2 + (Math.random() - .5) * 80, y: H * .35, vx: (Math.random() - .5) * 14, vy: -Math.random() * 14 - 4, s: 5 + Math.random() * 6, r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: cols[i % cols.length] });
+    var t0 = performance.now();
+    (function paso(t) {
+      cx.clearRect(0, 0, W, H);
+      ps.forEach(function (p) { p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); cx.restore(); });
+      if (t - t0 < 3500) requestAnimationFrame(paso); else cx.clearRect(0, 0, W, H);
+    })(t0);
+  }
+
+  // ---------- arranque ----------
+  $('bAtaques').classList.toggle('on', est.ataques); $('bAtaques').setAttribute('aria-pressed', est.ataques);
+  pinta();
+  window.__cinco = { analiza: analiza, ataques: ataques, BLANCAS: BLANCAS, PUNTOS: PUNTOS, SOLUCION: SOLUCION };
+})();
+</script>
+</body>
+</html>
