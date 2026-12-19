@@ -9,7 +9,7 @@
 <meta property="og:title" content="Cinco piezas · dificultad máxima">
 <meta property="og:description" content="Reina, torre, alfil, rey y caballo en un 5×5 con muros. Que todo quede cubierto y nadie se ataque. Solo hay una manera. ¿La encuentras?">
 <meta property="og:url" content="https://spyder-cripto.github.io/problema-del-dia/juego/cinco-piezas/">
-<meta property="og:image" content="https://spyder-cripto.github.io/problema-del-dia/juego/cinco-piezas/preview.jpg?v=2">
+<meta property="og:image" content="https://spyder-cripto.github.io/problema-del-dia/juego/cinco-piezas/preview.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,7 +22,8 @@
   --bg: #f5efe3; --bg2: #ebe2d0; --card: #fffdf8; --line: #e4d8c2; --text: #1d2340; --muted: #6f6a5e;
   --muro: #1d2340; --celda: #ffffff; --marco: #ff7a2f;
   --acento: #ff7a2f; --rojo: #c8322b; --ok: #1f9d55;
-  --Q: #e0457b; --R: #2f6df0; --B: #1f9d55; --K: #e39a00; --N: #8b5cf6;
+  --ficha: #2f5bd8;
+  --Q: var(--ficha); --R: var(--ficha); --B: var(--ficha); --K: var(--ficha); --N: var(--ficha);
   --display: 'Bricolage Grotesque', 'Arial Black', system-ui, sans-serif;
   --body: 'Figtree', system-ui, 'Segoe UI', sans-serif;
   --pieza: 'Noto Sans Symbols 2', 'Segoe UI Symbol', 'DejaVu Sans', 'Arial Unicode MS', serif;
@@ -31,7 +32,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #121528; --bg2: #1a1e38; --card: #1d2241; --line: rgba(255,255,255,.14); --text: #f2efe6; --muted: #aaa8b8;
-    --muro: #05060f; --celda: #2a3058; --marco: #ff9a5c;
+    --ficha: #4f7bff; --muro: #05060f; --celda: #2a3058; --marco: #ff9a5c;
     color-scheme: dark;
   }
 }
@@ -207,7 +208,7 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
       <li><b><span class="pz">♚</span> Rey:</b> las ocho casillas de alrededor.</li>
       <li><b><span class="pz">♞</span> Caballo:</b> en «L» (dos y una), saltando lo que haya en medio, muros incluidos.</li>
     </ul>
-    <p>Con <b>👁 Ver ataques</b> encendido, cada casilla atacada lleva un punto del color de la primera pieza que la atacó (aunque luego la ataquen más, el punto no se repite). Una pieza atacada se marca en rojo.</p>
+    <p>Con <b>👁 Ver ataques</b> encendido, cada casilla atacada lleva un punto azul (aunque la ataquen varias piezas, el punto no se repite). Una pieza atacada se marca en rojo.</p>
   </details>
 
   <footer>
@@ -238,7 +239,8 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
     { id: 'N', nombre: 'Caballo', glifo: '♞' }
   ];
   var POR_ID = {}; PIEZAS.forEach(function (p) { POR_ID[p.id] = p; });
-  var COLOR = { Q: 'var(--Q)', R: 'var(--R)', B: 'var(--B)', K: 'var(--K)', N: 'var(--N)' };
+  // todas las piezas y sus puntos de ataque van del mismo color
+  var COLOR = { Q: 'var(--ficha)', R: 'var(--ficha)', B: 'var(--ficha)', K: 'var(--ficha)', N: 'var(--ficha)' };
   var CLAVE = 'cinco-piezas-v1';
 
   var esMuro = {}, esPunto = {};

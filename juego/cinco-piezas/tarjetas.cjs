@@ -10,7 +10,8 @@ const { chromium } = require('playwright');
 const DIR = __dirname, RAIZ = path.resolve(DIR, '..', '..');
 const MUROS = ['D1', 'C2', 'B3', 'E4', 'A5'];
 const PUNTOS = ['B1', 'A2', 'B2', 'D2', 'E2', 'C3', 'A4', 'B4', 'D4', 'B5', 'D5'];
-const PIEZAS = [['♛', 'Reina', '#e0457b'], ['♜', 'Torre', '#2f6df0'], ['♝', 'Alfil', '#1f9d55'], ['♚', 'Rey', '#e39a00'], ['♞', 'Caballo', '#8b5cf6']];
+const FICHA = '#2f5bd8';   // todas las piezas del mismo color, como en la página
+const PIEZAS = [['♛', 'Reina', FICHA], ['♜', 'Torre', FICHA], ['♝', 'Alfil', FICHA], ['♚', 'Rey', FICHA], ['♞', 'Caballo', FICHA]];
 
 const fuentes = `<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@600;800;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Symbols+2&text=%E2%99%9A%E2%99%9B%E2%99%9C%E2%99%9D%E2%99%9E&display=block" rel="stylesheet">`;
