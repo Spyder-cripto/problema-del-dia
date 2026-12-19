@@ -642,20 +642,85 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
     $('vComp').onclick = function () { comparte('♟ He resuelto «Cinco piezas» en ' + mmss(t) + '. Dama, torre, alfil, rey y caballo en un 5×5 con muros, y solo hay una solución. ¿Puedes tú?'); };
     $('vCerrar').focus();
     confeti();
+    fanfarria();
   }
   function cierra() { $('capa').hidden = true; }
   $('capa').addEventListener('click', function (e) { if (e.target === this) cierra(); });
 
+  // ---------- papelillos ----------
+  // tres tandas: dos cañones desde las esquinas de abajo y una lluvia desde arriba
   function confeti() {
-    var cv = $('confeti'), cx = cv.getContext('2d'), W = cv.width = innerWidth, H = cv.height = innerHeight;
-    var cols = ['#e0457b', '#2f6df0', '#1f9d55', '#e39a00', '#8b5cf6', '#ff7a2f'], ps = [];
-    for (var i = 0; i < 140; i++) ps.push({ x: W / 2 + (Math.random() - .5) * 80, y: H * .35, vx: (Math.random() - .5) * 14, vy: -Math.random() * 14 - 4, s: 5 + Math.random() * 6, r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: cols[i % cols.length] });
+    var cv = $('confeti'), cx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = innerWidth, H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var cols = ['#ff4d6d', '#2f6df0', '#22c065', '#ffc83d', '#a77bff', '#ff7a2f', '#ffffff'], ps = [];
+    function papel(x, y, vx, vy, retraso) {
+      ps.push({ x: x, y: y, vx: vx, vy: vy, s: 6 + Math.random() * 7, r: Math.random() * 6, vr: (Math.random() - .5) * .35,
+                fase: Math.random() * 6, forma: Math.random() < .25 ? 1 : 0, c: cols[Math.floor(Math.random() * cols.length)], t0: retraso });
+    }
+    var v = Math.max(14, Math.min(22, H / 40));
+    for (var i = 0; i < 110; i++) {
+      papel(0, H, v * (.45 + Math.random() * .55), -v * (.8 + Math.random() * .55), 0);
+      papel(W, H, -v * (.45 + Math.random() * .55), -v * (.8 + Math.random() * .55), 0);
+    }
+    for (var k = 0; k < 120; k++) papel(Math.random() * W, -20 - Math.random() * H * .5, (Math.random() - .5) * 2, 2 + Math.random() * 3, 650);
     var t0 = performance.now();
     (function paso(t) {
+      var dt = t - t0;
       cx.clearRect(0, 0, W, H);
-      ps.forEach(function (p) { p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); cx.restore(); });
-      if (t - t0 < 3500) requestAnimationFrame(paso); else cx.clearRect(0, 0, W, H);
+      ps.forEach(function (p) {
+        if (dt < p.t0) return;
+        p.vy = Math.min(p.vy + .32, 4.2); p.vx *= .985; p.fase += .12;
+        p.x += p.vx + Math.sin(p.fase) * .8; p.y += p.vy; p.r += p.vr;
+        cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c;
+        if (p.forma) { cx.beginPath(); cx.arc(0, 0, p.s / 3, 0, 6.3); cx.fill(); }
+        else { cx.scale(1, Math.abs(Math.cos(p.fase))); cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); }
+        cx.restore();
+      });
+      if (dt < 6000) requestAnimationFrame(paso); else cx.clearRect(0, 0, W, H);
     })(t0);
+  }
+
+  // ---------- fanfarria (sintetizada con Web Audio, sin archivos) ----------
+  var audio = null;
+  function despiertaAudio() {   // los navegadores solo dejan sonar tras un toque: se prepara en cada toque
+    try {
+      if (!audio) { var AC = window.AudioContext || window.webkitAudioContext; if (AC) audio = new AC(); }
+      if (audio && audio.state === 'suspended') audio.resume();
+    } catch (e) {}
+  }
+  document.addEventListener('pointerdown', despiertaAudio, true);
+  document.addEventListener('keydown', despiertaAudio, true);
+  function fanfarria() {
+    if (!audio) return;
+    var ac = audio, ahora = ac.currentTime + .05;
+    var maestro = ac.createGain(); maestro.gain.value = .22; maestro.connect(ac.destination);
+    function nota(f, ini, dur, vol) {
+      [1, 1.004].forEach(function (des, n) {           // dos osciladores un pelín desafinados: suena a metal
+        var o = ac.createOscillator(), g = ac.createGain(), fl = ac.createBiquadFilter();
+        o.type = n ? 'square' : 'sawtooth'; o.frequency.value = f * des;
+        fl.type = 'lowpass'; fl.Q.value = 2;
+        fl.frequency.setValueAtTime(f * 2, ahora + ini); fl.frequency.linearRampToValueAtTime(f * 6, ahora + ini + .06);
+        fl.frequency.linearRampToValueAtTime(f * 3, ahora + ini + dur);
+        g.gain.setValueAtTime(0, ahora + ini);
+        g.gain.linearRampToValueAtTime(vol * (n ? .35 : 1), ahora + ini + .03);
+        g.gain.setValueAtTime(vol * (n ? .35 : 1) * .8, ahora + ini + dur * .7);
+        g.gain.exponentialRampToValueAtTime(.0001, ahora + ini + dur);
+        if (dur > .5) {                                 // vibrato en la nota larga
+          var lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = 5.5; lg.gain.value = f * .008;
+          lfo.connect(lg); lg.connect(o.frequency); lfo.start(ahora + ini + .25); lfo.stop(ahora + ini + dur);
+        }
+        o.connect(fl); fl.connect(g); g.connect(maestro);
+        o.start(ahora + ini); o.stop(ahora + ini + dur + .05);
+      });
+    }
+    // ta-ta-ta-tááán: tresillo de sol, do-mi-sol y do agudo largo con acorde
+    var G4 = 392, C5 = 523.25, E5 = 659.25, G5 = 783.99, C6 = 1046.5;
+    nota(G4, 0, .14, .8); nota(G4, .16, .14, .8); nota(G4, .32, .14, .8);
+    nota(C5, .5, .3, .9); nota(E5, .82, .18, .8); nota(G5, 1.02, .18, .8);
+    nota(E5, 1.22, .14, .7); nota(G5, 1.38, .14, .7);
+    nota(C6, 1.56, 1.5, .9); nota(G5, 1.56, 1.5, .5); nota(E5, 1.56, 1.5, .45); nota(C5, 1.56, 1.5, .45);
   }
 
   // ---------- tema oscuro / claro ----------
