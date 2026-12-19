@@ -91,7 +91,6 @@ h1 { font-family: var(--display); font-weight: 800; margin: 0; font-size: clamp(
 .pips { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; max-width: 80%; pointer-events: none; }
 .pips i { flex: none; width: calc(var(--cel) * .2); height: calc(var(--cel) * .2); border-radius: 50%; box-shadow: 0 2px 0 rgba(0,0,0,.15); }
 .pips.nuevo i { animation: aparece .3s cubic-bezier(.3,1.6,.5,1); }
-.pips.varios i { width: calc(var(--cel) * .15); height: calc(var(--cel) * .15); }
 @keyframes aparece { from { transform: scale(0); } to { transform: scale(1); } }
 .ocultar-ataques .pips { display: none; }
 
@@ -208,7 +207,7 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
       <li><b><span class="pz">♚</span> Rey:</b> las ocho casillas de alrededor.</li>
       <li><b><span class="pz">♞</span> Caballo:</b> en «L» (dos y una), saltando lo que haya en medio, muros incluidos.</li>
     </ul>
-    <p>Con <b>👁 Ver ataques</b> encendido, cada casilla atacada lleva un punto del color de cada pieza que la ataca. Una pieza atacada se marca en rojo.</p>
+    <p>Con <b>👁 Ver ataques</b> encendido, cada casilla atacada lleva un punto del color de la primera pieza que la atacó (aunque luego la ataquen más, el punto no se repite). Una pieza atacada se marca en rojo.</p>
   </details>
 
   <footer>
@@ -305,7 +304,7 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
   }
 
   // ---------- estado ----------
-  var est = { pos: { Q: null, R: null, B: null, K: null, N: null }, sel: null, inicio: null, fin: null, resuelto: false, conSolucion: false, ataques: true };
+  var est = { pos: { Q: null, R: null, B: null, K: null, N: null }, sel: null, inicio: null, fin: null, resuelto: false, conSolucion: false, ataques: true, orden: [] };
   var mejor = null;
   try {
     var g = JSON.parse(localStorage.getItem(CLAVE) || 'null');
@@ -314,10 +313,12 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
       est.inicio = g.inicio || null; est.fin = g.fin || null; est.resuelto = !!g.resuelto; est.conSolucion = !!g.conSolucion;
       if (g.ataques === false) est.ataques = false;
       mejor = g.mejor || null;
+      if (Array.isArray(g.orden)) est.orden = g.orden.filter(function (id) { return est.pos[id]; });
+      PIEZAS.forEach(function (p) { if (est.pos[p.id] && est.orden.indexOf(p.id) < 0) est.orden.push(p.id); });
     }
   } catch (e) {}
   function guarda() {
-    try { localStorage.setItem(CLAVE, JSON.stringify({ pos: est.pos, inicio: est.inicio, fin: est.fin, resuelto: est.resuelto, conSolucion: est.conSolucion, ataques: est.ataques, mejor: mejor })); } catch (e) {}
+    try { localStorage.setItem(CLAVE, JSON.stringify({ pos: est.pos, inicio: est.inicio, fin: est.fin, resuelto: est.resuelto, conSolucion: est.conSolucion, ataques: est.ataques, orden: est.orden, mejor: mejor })); } catch (e) {}
   }
 
   // ---------- construir el tablero ----------
@@ -356,6 +357,9 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
 
   // ---------- pintar ----------
   var antes = {};
+  function primero(ids) {
+    return ids.slice().sort(function (a, b) { return est.orden.indexOf(a) - est.orden.indexOf(b); })[0];
+  }
   function pinta(previa) {
     var info = analiza(est.pos);
     rej.classList.toggle('ocultar-ataques', !est.ataques);
@@ -376,12 +380,14 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
         b.setAttribute('aria-label', k + (esPunto[k] ? '' : ', enmarcada') + (info.atq[k] ? ', atacada' : ''));
       }
       if (info.atq[k] && !id) {
-        var pips = document.createElement('span'); pips.className = 'pips' + (info.atq[k].length > 1 ? ' varios' : '') + (!previa && antes[k] !== info.atq[k].join('') ? ' nuevo' : '');
-        info.atq[k].forEach(function (a) { var x = document.createElement('i'); x.style.background = COLOR[a]; pips.appendChild(x); });
+        // un solo punto por casilla: el de la primera pieza (de las que hay ahora) que empezó a atacarla
+        var pri = primero(info.atq[k]);
+        var pips = document.createElement('span'); pips.className = 'pips' + (!previa && antes[k] !== pri ? ' nuevo' : '');
+        var x = document.createElement('i'); x.style.background = COLOR[pri]; pips.appendChild(x);
         b.appendChild(pips);
       }
     });
-    if (!previa) { antes = {}; Object.keys(info.atq).forEach(function (q) { antes[q] = info.atq[q].join(''); }); }
+    if (!previa) { antes = {}; Object.keys(info.atq).forEach(function (q) { antes[q] = primero(info.atq[q]); }); }
     PIEZAS.forEach(function (p) {
       var h = huecos[p.id], sitio = h.firstChild;
       sitio.innerHTML = '';
@@ -427,13 +433,15 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
     if (esPunto[k]) { aviso('Las piezas solo van en las casillas enmarcadas. Esta solo hay que atacarla.'); return false; }
     var info = analiza(est.pos), otra = info.ocupadas[k];
     if (otra && otra !== id) est.pos[otra] = null;
+    if (otra && otra !== id) est.orden = est.orden.filter(function (x) { return x !== otra; });
     est.pos[id] = k;
+    est.orden = est.orden.filter(function (x) { return x !== id; }).concat(id);
     if (!est.inicio) est.inicio = Date.now();
     est.sel = null;
     despues();
     return true;
   }
-  function devuelve(id) { est.pos[id] = null; est.sel = null; despues(); }
+  function devuelve(id) { est.pos[id] = null; est.orden = est.orden.filter(function (x) { return x !== id; }); est.sel = null; despues(); }
 
   function despues() {
     var info = pinta();
@@ -563,6 +571,7 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
     if (!PIEZAS.some(function (p) { return est.pos[p.id]; })) return;
     if (!est.resuelto && !confirm('¿Quitar todas las piezas y empezar de nuevo?')) return;
     PIEZAS.forEach(function (p) { est.pos[p.id] = null; });
+    est.orden = [];
     est.sel = null; est.inicio = null; est.fin = null; est.resuelto = false; est.conSolucion = false;
     guarda(); pinta();
   });
@@ -602,6 +611,7 @@ footer { text-align: center; color: var(--muted); font-size: .86rem; line-height
     if (!est.resuelto) {
       est.conSolucion = true;
       PIEZAS.forEach(function (p) { est.pos[p.id] = SOLUCION[p.id]; });
+      est.orden = ['K', 'B', 'N', 'Q', 'R'];
       if (!est.inicio) est.inicio = Date.now();
       est.sel = null; est.resuelto = true; est.fin = Date.now();
       guarda(); pinta();
