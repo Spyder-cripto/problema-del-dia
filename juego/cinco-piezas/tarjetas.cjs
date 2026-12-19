@@ -21,7 +21,7 @@ function tablero(cel) {
   s += `<div class="rej" style="grid-column:2/span 5;grid-row:2/span 5">`;
   for (let r = 1; r <= 5; r++) for (const l of 'ABCDE') {
     const k = l + r;
-    s += MUROS.includes(k) ? '<div class="c muro"></div>' : `<div class="c">${PUNTOS.includes(k) ? `<i style="width:${cel * .17}px;height:${cel * .17}px"></i>` : ''}</div>`;
+    s += MUROS.includes(k) ? '<div class="c muro"></div>' : `<div class="c${PUNTOS.includes(k) ? '' : ' libre'}"></div>`;
   }
   s += '</div>';
   for (let r = 1; r <= 5; r++) s += `<div class="co" style="grid-column:1;grid-row:${r + 1};font-size:${cel * .26}px">${r}</div>`;
@@ -40,7 +40,7 @@ body{font-family:'Figtree',system-ui,sans-serif;color:#1d2340;-webkit-font-smoot
 .co{display:flex;align-items:center;justify-content:center;font-weight:800;color:#6f6a5e}
 .rej{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);gap:5px;padding:5px;margin:-5px;background:#1d2340;border-radius:22px;box-shadow:0 18px 40px rgba(20,20,50,.25)}
 .c{background:#fff;border-radius:13px;display:flex;align-items:center;justify-content:center}
-.c i{border-radius:50%;background:#b9b2a2}
+.c{position:relative}.c.libre::before{content:'';position:absolute;inset:6%;border:5px solid #ff7a2f;border-radius:10px}
 .c.muro{background:#1d2340;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 9px,transparent 9px 18px)}
 .fichas{display:flex;gap:22px;justify-content:center}
 .fi{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;color:#6f6a5e}
@@ -65,7 +65,7 @@ const estado = `<!DOCTYPE html><html><head><meta charset="utf-8">${fuentes}<styl
   ${tablero(82)}
   ${fichas(84, false)}
   <div class="reglas">
-    <div class="regla"><span class="n">1</span><div>Una pieza de cada, <b>nunca en casillas con punto</b>.</div></div>
+    <div class="regla"><span class="n">1</span><div>Una pieza de cada, <b>solo en casillas enmarcadas</b>.</div></div>
     <div class="regla"><span class="n">2</span><div>Todas las casillas blancas, <b>ocupadas o atacadas</b>.</div></div>
     <div class="regla"><span class="n">3</span><div><b>Nadie ataca a nadie.</b> Los muros tapan; el caballo salta.</div></div>
   </div>
