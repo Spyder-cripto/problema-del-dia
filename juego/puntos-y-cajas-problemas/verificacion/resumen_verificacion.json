@@ -1,0 +1,21 @@
+{
+ "identidad_partidas": 93000,
+ "formula_casos": 2601,
+ "regla_finales": 18000,
+ "regla_acierto_pct": 93.4,
+ "regla_fallos": 317,
+ "regla_empates": 876,
+ "regla_sin_bucles": 12301,
+ "regla_fallos_sin_bucles": 96,
+ "regla_con_bucles": 5699,
+ "regla_mal_con_bucles": 1097,
+ "regla_mal_pct_por_tablero": {
+  "3x3": 5.9,
+  "3x4": 12.3,
+  "4x4": 9.6,
+  "4x5": 6.9,
+  "5x5": 2.3,
+  "5x6": 2.7
+ },
+ "nota": "mal = fallo o empate en las casillas que quedan; juego perfecto con cs.exe; regla_sin.json y regla_con.json"
+}

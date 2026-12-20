@@ -246,6 +246,16 @@ Puzzle de ajedrez en solitario (antetítulo «♟ Reto de ajedrez»; la pieza �
 - **Tema oscuro / claro:** botón redondo arriba a la derecha. Se empieza en **oscuro** (icono 🌙); al pulsarlo pasa a **claro** (icono ☀️) y viceversa. Ya no sigue el tema del sistema: el tema va en `html[data-tema]` (los colores oscuros están en `html[data-tema="oscuro"]`), lo pone un `<script>` del `<head>` antes de pintar y se guarda en `localStorage` (clave `cinco-piezas-tema`).
 - **Imágenes:** `node juego/cinco-piezas/tarjetas.cjs` genera `juego/cinco-piezas/preview.jpg` (1200×630) y `estado_cinco_piezas.png` (raíz, 1080×1920, contenido entre 300 y 1480 px; falla si se sale). El estado no enseña la solución; su etiqueta de arriba es «♟ Reto de ajedrez». Si se cambia `preview.jpg`, subir el `?v=` de `og:image`.
 
+## Puntos y Cajas: problemas (`juego/puntos-y-cajas-problemas/`)
+
+**10 problemas** de Puntos y Cajas (★ a ★★★★, sobre 4) basados en la teoría de *Winning Ways*, vol. 3, cap. 16 (texto propio, fuente citada). Enlazada desde la tarjeta 🔲 de `juego/index.html` (justo después de «Retos matemáticos»). Es distinta del juego `juego/dots-and-boxes/`, que sigue igual.
+
+- **No se edita a mano:** las páginas (`index.html`, una carpeta por problema, `teoria/`) se generan con `web.py` desde el taller `C:\Proyectos\dots-and-boxes` (`solver/problemas.py` verifica y escribe `problemas.json`; `web/web.py` escribe aquí). Copia de los scripts en `verificacion/generador/`. Lógica común de los problemas en `comun.js` (teclado, selección de líneas, pistas de una en una, comprobación).
+- **Teoría:** `teoria/` con 11 apartados; cada problema enlaza a `teoria/?r=<id>`, que solo enseña los apartados que necesita.
+- **Lámina PDF:** `lamina_puntos_y_cajas.pdf` (estilo de las láminas de la Serie 21, numerada 57). Solo teoría, sin ayudas para los problemas.
+- **Verificación:** `verificacion/` (solvers en C y Python, resultados y `README.md`). Ningún problema se publica sin pasar `problemas.py`.
+- **Imágenes:** `preview.jpg` (1200×630, `og:image` con `?v=1`) y `estado_puntos_y_cajas.png` en la raíz (1080×1920, problema «La entrega dura», contenido entre 300 y 1480 px, sin pastilla de enlace).
+
 ## Reabastecer problemas
 
 Antes de que el ciclo de ~62 días repita demasiado, minar más acertijos de la biblioteca (`D:\libros_maravillosos\Matemáticas`: Perelman, Gardner, Sam Loyd/Dudeney, Malba Tahan, Ignátiev, Yaglom, Steinhaus, Guik, Lucas, Paenza…). Adaptar (reescribir, no copiar; respeta copyright) y seguir el procedimiento de "Cómo añadir un problema".

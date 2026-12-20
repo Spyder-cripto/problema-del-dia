@@ -1,0 +1,11 @@
+Regla de la cadena larga, sin sacrificios antes del final, 1500 finales por tablero
+ tablero finales aciertos empates fallos | sin bucles fallan | sin largas
+3x3         1500     1424       0     76 |       1294      0 |         55 (0 mal)   [2 s]
+3x4         1500     1296     199      5 |       1194     17 |         36 (14 mal)   [5 s]
+         sin bucles y falla: cadenas [2, 3, 3, 4], dobles cruces previos 0, quien tiene el control saca +0
+         sin bucles y falla: cadenas [2, 3, 3, 4], dobles cruces previos 0, quien tiene el control saca +0
+         sin bucles y falla: cadenas [2, 3, 3, 4], dobles cruces previos 0, quien tiene el control saca +0
+4x4         1500     1328     169      3 |       1041      0 |         11 (2 mal)   [12 s]
+4x5         1500     1382     117      1 |        952      0 |          9 (1 mal)   [36 s]
+5x5         1500     1477       0     23 |        813      0 |          1 (0 mal)   [107 s]
+5x6         1500     1480      13      7 |        704      0 |          2 (0 mal)   [271 s]

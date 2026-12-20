@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primero lo corto</title>
+<meta name="description" content="Problema de Puntos y Cajas (media), con pistas y solución.">
+<meta property="og:title" content="Primero lo corto">
+<meta property="og:description" content="Problema de Puntos y Cajas (media), con pistas y solución.">
+<meta property="og:url" content="https://spyder-cripto.github.io/problema-del-dia/juego/puntos-y-cajas-problemas/primero-lo-corto/">
+<meta property="og:image" content="https://spyder-cripto.github.io/problema-del-dia/juego/puntos-y-cajas-problemas/preview.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(160deg,#ffd1e3,#ffe0b8 18%,#fff3a6 34%,#c9f5b0 50%,#b5ecff 68%,#d9c8ff 84%,#ffd1f0);color:#1f2a44;font:17px/1.5 system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:24px 14px 48px;text-align:center}
+h1{font:800 2.6rem/1.05 Georgia,serif;color:#6d28d9;margin:8px 0 16px}
+.card{background:#ffffffe6;border-radius:22px;padding:18px 14px;margin-bottom:16px;box-shadow:0 8px 0 #0000000f}
+.card p{margin:8px 4px}
+button{font:800 1rem system-ui;border:0;border-radius:12px;padding:12px 18px;margin:5px;cursor:pointer;background:#ffcf4d;color:#6b3500}
+#ok{background:#d81b60;color:#fff}
+#bd{background:#c9f5b0;color:#14532d}
+.caja{margin-top:12px;padding:10px 12px;border-radius:12px;background:#e8f1ff;text-align:left}
+.caja p{margin:6px 0}
+a{color:#4c1d95;font-weight:700}
+.teclas{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
+.teclas button{margin:0;padding:12px 0;font-size:1.25rem;background:#ece2ff;color:#4c1d95;touch-action:manipulation}
+.teclas #reiniciar{grid-column:span 2;font-size:1rem;background:#ffe9b0;color:#7a3d00}
+.teclas #deshacer{grid-column:span 3;font-size:1rem;background:#dce8ff}
+.campo{display:flex;align-items:center;gap:10px;margin:8px 0}
+.campo label{flex:0 0 auto;font-weight:700;color:#4c1d95;min-width:8.5em;text-align:right}
+.campo input{flex:1;min-width:0;font:800 1.4rem system-ui;text-align:center;padding:10px;border:2px solid #8e44ff;border-radius:10px;background:#fff;color:#1f2a44}
+.campo input.activo{background:#f8f2ff;box-shadow:0 0 0 3px #d9c8ff}
+.opciones{margin:6px 0 10px}
+.opciones p{margin:4px 0;font-weight:700;color:#4c1d95}
+.opciones button{background:#ece2ff;color:#4c1d95}
+.opciones button[aria-pressed="true"]{background:#6d28d9;color:#fff}
+.tablero{margin:6px auto 10px;max-width:420px}
+.tablero svg{width:100%;height:auto;display:block;touch-action:manipulation}
+.libre{stroke:#c9b8f2;stroke-width:3;stroke-dasharray:2 7;stroke-linecap:round}
+.toque{stroke:transparent;stroke-width:24;stroke-linecap:round;cursor:pointer;outline:none}
+.toque:hover+.libre,.toque:focus-visible+.libre{stroke:#a78bfa;stroke-dasharray:none}
+.libre.sel{stroke:#d81b60;stroke-width:8;stroke-dasharray:none}
+.libre.buena{stroke:#16a34a;stroke-width:8;stroke-dasharray:none}
+.elegida{min-height:1.5em;color:#9d174d;font-weight:700;font-size:.95rem}
+.estrellas{font-size:2rem;color:#e08a00;letter-spacing:4px;margin:-8px 0 12px}
+</style>
+</head>
+<body>
+<main>
+<p style="margin:0;font-weight:800;color:#e08a00;letter-spacing:2px;font-size:.85rem">PUNTOS Y CAJAS · PROBLEMA 3</p>
+<h1>Primero lo corto</h1>
+<div class="estrellas" role="img" aria-label="Nivel 2 de 4">★★☆☆</div>
+<div class="card">
+<p>Te toca. Nadie ha cerrado ninguna casilla todavía, pero ya no queda ninguna línea «segura»: cualquiera que traces regala algo.</p><p><b>¿Qué línea trazas?</b> Tócala en el tablero. <b>¿Cuántas de las 16 casillas te aseguras</b> si el rival juega perfecto?</p>
+<div class="tablero"><svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tablero de 5×5 puntos"><rect x="0" y="0" width="300" height="300" rx="18" fill="#fffdf6"/><line class="toque" data-l="0" tabindex="0" role="button" aria-label="Línea horizontal de la fila 1, columna 1" x1="22" y1="22" x2="86" y2="22"/><line class="libre" id="l0" x1="22" y1="22" x2="86" y2="22"/><line x1="86" y1="22" x2="150" y2="22" stroke="#1f2a44" stroke-width="6" stroke-linecap="round"/><line x1="150" y1="22" x2="214" y2="22" stroke="#1f2a44" stroke-width="6" stroke-linecap="round"/><line x1="214" y1="22" x2="278" y2="22" stroke="#1f2a44" stroke-width="6" stroke-linecap="round"/><line x1="22" y1="86" x2="86" y2="86" stroke="#1f2a44" stroke-width="6" stroke-linecap="round"/><line class="toque" data-l="5" tabindex="0" role="button" aria-label="Línea horizontal de la fila 2, columna 2" x1="86" y1="86" x2="150" y2="86"/><line class="libre" id="l5" x1="86" y1="86" x2="150" y2="86"/><line x1="150" y1="86" x2="214" y2="86" stroke="#1f2a44" stroke-width="6" stroke-linecap="round"/><line class="toque" data-l="7" tabindex="0" role="button" aria-label="Línea horizontal de la fila 2, columna 4" x1="214" y1="86" x2="278" y2="86"/><line class="libre" id="l7" x1="214" y1="86" x2="278" y2="86"/><line x1="22" y1="150" x2="86" y2="150" stroke="#1f2a44" stroke-width="6" stroke-linecap="round"/><line x1="86" y1="150" x2="150" y2="150" stroke="#1f2a44" stroke-width="6" stroke-linecap="round"/><line class="toque" data-l="10" tabindex="0" role="button" aria-label="Línea horizontal de la fila 3, columna 3" x1="150" y1="150" x2="214" y2="150"/><line class="libre" id="l10" x1="150" y1="150" x2="214" y2="150"/><line x1="214" y1="150" x2="278" y2="150" stroke="#1f2a44" stroke-width="6" stroke-linecap="round"/><line x1="22" y1="214" x2="86" y2="214" stroke="#1f2a44" stroke-width="6" stroke-linecap="round"/><line class="toque" data-l="13" tabindex="0" role="button" aria-label="Línea horizontal de la fila 4, columna 2" x1="86" y1="214" x2="150" y2="214"/><line class="libre" id="l13" x1="86" y1="214" x2="150" y2="214"/><line x1="150" y1="214" x2="214" y2="214" stroke="#1f2a44" stroke-width="6" stroke-linecap="round"/><line class="toque" data-l="15" tabindex="0" role="button" aria-label="Línea horizontal de la fila 4, columna 4" x1="214" y1="214" x2="278" y2="214"/><line class="libre" id="l15" x1="214" y1="214" x2="278" y2="214"/><line x1="22" y1="278" x2="86" y2="278" stroke="#1f2a44" stroke-width="6" stroke-linecap="round"/><line x1="86" y1="278" x2="150" y2="278" stroke="#1f2a44" stroke-width="6" stroke-linecap="round"/><line class="toque" data-l="18" tabindex="0" role="button" aria-label="Línea horizontal de la fila 5, columna 3" x1="150" y1="278" x2="214" y2="278"/><line class="libre" id="l18" x1="150" y1="278" x2="214" y2="278"/><line x1="214" y1="278" x2="278" y2="278" stroke="#1f2a44" stroke-width="6" stroke-linecap="round"/><line class="toque" data-l="20" tabindex="0" role="button" aria-label="Línea vertical de la fila 1, columna 1" x1="22" y1="22" x2="22" y2="86"/><line class="libre" id="l20" x1="22" y1="22" x2="22" y2="86"/><line x1="86" y1="22" x2="86" y2="86" stroke="#1f2a44" stroke-width="6" stroke-linecap="round"/><line class="toque" data-l="22" tabindex="0" role="button" aria-label="Línea vertical de la fila 1, columna 3" x1="150" y1="22" x2="150" y2="86"/><line class="libre" id="l22" x1="150" y1="22" x2="150" y2="86"/><line class="toque" data-l="23" tabindex="0" role="button" aria-label="Línea vertical de la fila 1, columna 4" x1="214" y1="22" x2="214" y2="86"/><line class="libre" id="l23" x1="214" y1="22" x2="214" y2="86"/><line x1="278" y1="22" x2="278" y2="86" stroke="#1f2a44" stroke-width="6" stroke-linecap="round"/><line class="toque" data-l="25" tabindex="0" role="button" aria-label="Línea vertical de la fila 2, columna 1" x1="22" y1="86" x2="22" y2="150"/><line class="libre" id="l25" x1="22" y1="86" x2="22" y2="150"/><line class="toque" data-l="26" tabindex="0" role="button" aria-label="Línea vertical de la fila 2, columna 2" x1="86" y1="86" x2="86" y2="150"/><line class="libre" id="l26" x1="86" y1="86" x2="86" y2="150"/><line x1="150" y1="86" x2="150" y2="150" stroke="#1f2a44" stroke-width="6" stroke-linecap="round"/><line class="toque" data-l="28" tabindex="0" role="button" aria-label="Línea vertical de la fila 2, columna 4" x1="214" y1="86" x2="214" y2="150"/><line class="libre" id="l28" x1="214" y1="86" x2="214" y2="150"/><line x1="278" y1="86" x2="278" y2="150" stroke="#1f2a44" stroke-width="6" stroke-linecap="round"/><line class="toque" data-l="30" tabindex="0" role="button" aria-label="Línea vertical de la fila 3, columna 1" x1="22" y1="150" x2="22" y2="214"/><line class="libre" id="l30" x1="22" y1="150" x2="22" y2="214"/><line class="toque" data-l="31" tabindex="0" role="button" aria-label="Línea vertical de la fila 3, columna 2" x1="86" y1="150" x2="86" y2="214"/><line class="libre" id="l31" x1="86" y1="150" x2="86" y2="214"/><line x1="150" y1="150" x2="150" y2="214" stroke="#1f2a44" stroke-width="6" stroke-linecap="round"/><line class="toque" data-l="33" tabindex="0" role="button" aria-label="Línea vertical de la fila 3, columna 4" x1="214" y1="150" x2="214" y2="214"/><line class="libre" id="l33" x1="214" y1="150" x2="214" y2="214"/><line x1="278" y1="150" x2="278" y2="214" stroke="#1f2a44" stroke-width="6" stroke-linecap="round"/><line class="toque" data-l="35" tabindex="0" role="button" aria-label="Línea vertical de la fila 4, columna 1" x1="22" y1="214" x2="22" y2="278"/><line class="libre" id="l35" x1="22" y1="214" x2="22" y2="278"/><line class="toque" data-l="36" tabindex="0" role="button" aria-label="Línea vertical de la fila 4, columna 2" x1="86" y1="214" x2="86" y2="278"/><line class="libre" id="l36" x1="86" y1="214" x2="86" y2="278"/><line x1="150" y1="214" x2="150" y2="278" stroke="#1f2a44" stroke-width="6" stroke-linecap="round"/><line class="toque" data-l="38" tabindex="0" role="button" aria-label="Línea vertical de la fila 4, columna 4" x1="214" y1="214" x2="214" y2="278"/><line class="libre" id="l38" x1="214" y1="214" x2="214" y2="278"/><line x1="278" y1="214" x2="278" y2="278" stroke="#1f2a44" stroke-width="6" stroke-linecap="round"/><circle cx="22" cy="22" r="6.5" fill="#1f2a44"/><circle cx="86" cy="22" r="6.5" fill="#1f2a44"/><circle cx="150" cy="22" r="6.5" fill="#1f2a44"/><circle cx="214" cy="22" r="6.5" fill="#1f2a44"/><circle cx="278" cy="22" r="6.5" fill="#1f2a44"/><circle cx="22" cy="86" r="6.5" fill="#1f2a44"/><circle cx="86" cy="86" r="6.5" fill="#1f2a44"/><circle cx="150" cy="86" r="6.5" fill="#1f2a44"/><circle cx="214" cy="86" r="6.5" fill="#1f2a44"/><circle cx="278" cy="86" r="6.5" fill="#1f2a44"/><circle cx="22" cy="150" r="6.5" fill="#1f2a44"/><circle cx="86" cy="150" r="6.5" fill="#1f2a44"/><circle cx="150" cy="150" r="6.5" fill="#1f2a44"/><circle cx="214" cy="150" r="6.5" fill="#1f2a44"/><circle cx="278" cy="150" r="6.5" fill="#1f2a44"/><circle cx="22" cy="214" r="6.5" fill="#1f2a44"/><circle cx="86" cy="214" r="6.5" fill="#1f2a44"/><circle cx="150" cy="214" r="6.5" fill="#1f2a44"/><circle cx="214" cy="214" r="6.5" fill="#1f2a44"/><circle cx="278" cy="214" r="6.5" fill="#1f2a44"/><circle cx="22" cy="278" r="6.5" fill="#1f2a44"/><circle cx="86" cy="278" r="6.5" fill="#1f2a44"/><circle cx="150" cy="278" r="6.5" fill="#1f2a44"/><circle cx="214" cy="278" r="6.5" fill="#1f2a44"/><circle cx="278" cy="278" r="6.5" fill="#1f2a44"/></svg></div><div class="elegida" id="elegida" aria-live="polite">Toca una línea del tablero.</div>
+
+<div class="campo"><label for="c0">Casillas para ti</label><input id="c0" inputmode="none" autocomplete="off"></div>
+<div class="teclas" id="teclas"></div>
+<button id="ok">Comprobar</button><button id="bp">💡 Pista 1 de 2</button><button id="bd">📐 Ver solución</button>
+<div class="caja" id="res" role="status" hidden></div>
+<div class="caja" id="p1" hidden><b>Pista 1.</b> Cuenta las cadenas que hay y su largo.</div><div class="caja" id="p2" hidden><b>Pista 2.</b> Quien abre la primera cadena larga suele perder el control.</div>
+<div class="caja" id="demo" hidden><p>Hay tres cadenas: de <b>1</b>, de <b>4</b> y de <b>11</b> casillas.</p><p>Abre la de 1 (cualquiera de sus dos líneas). El rival se la queda y le toca abrir una cadena larga. Si abre la de 4, te quedas 2 y le dejas las otras 2 con el doble trato; él las cobra y tiene que abrir la de 11, que te quedas entera. Si empieza por la de 11, te quedas 9, le dejas 2 y luego te llevas las 4.</p><p>En los dos casos: <b>13 para ti y 3 para él</b>. Si abrieras primero una cadena larga, el control sería suyo y solo te llevarías 1 casilla.</p></div>
+</div>
+<p><a href="../teoria/?r=primero-lo-corto" style="display:inline-block;background:#6d28d9;color:#fff;border-radius:12px;padding:12px 18px;text-decoration:none">📘 Teoría de este problema</a></p>
+<p style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><a href="../el-dos-por-dos/">← El tablero de 2×2</a> <a href="../la-partida-anotada/">La partida anotada →</a></p>
+<a href="../">↑ Todos los problemas</a>
+</main>
+<script>const CFG={"tipo": "linea_num", "num": 13, "opcion": null, "paridad": null, "lineas": [0, 20], "npistas": 2};</script>
+<script src="../comun.js"></script>
+</body>
+</html>

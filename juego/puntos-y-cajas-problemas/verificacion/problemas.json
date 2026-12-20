@@ -1,0 +1,366 @@
+[
+ {
+  "id": "cuenta-los-turnos",
+  "titulo": "Cuenta los turnos",
+  "estrellas": 1,
+  "emoji": "🔢",
+  "tipo": "d",
+  "enunciado": "<p>Ana y Blas juegan en un tablero de <b>6×6 puntos</b> (25 casillas). Empieza Ana.</p><p>Un <b>turno</b> es todo lo que juega una persona de seguido: quien cierra una casilla, vuelve a jugar.</p><p>Al acabar, cuentan que hubo exactamente <b>3 dobles cruces</b>: tres veces, una sola línea cerró dos casillas a la vez.</p><p><b>¿Cuántos turnos duró la partida? ¿Quién jugó el último?</b></p>",
+  "tablero": null,
+  "respuesta": {
+   "tipo": "num_opcion",
+   "num": 39,
+   "etiqueta": "Turnos",
+   "opciones": [
+    "Ana",
+    "Blas"
+   ],
+   "opcion": "Ana",
+   "pregunta_opcion": "¿Quién jugó el último turno?"
+  },
+  "pistas": [
+   "Cada turno termina con una línea que no cierra ninguna casilla, salvo el último, que acaba con la partida.",
+   "Usa la identidad <b>puntos + dobles cruces = turnos</b>. Ana juega los turnos impares."
+  ],
+  "solucion": "<p>El tablero tiene 36 puntos. Turnos = 36 + 3 = <b>39</b>.</p><p>Ana juega los turnos 1, 3, 5…, así que el 39 es suyo: el último turno lo jugó <b>Ana</b>, que cerró la última casilla.</p><p>Por qué funciona: hay 60 líneas, y 60 = 25 casillas + 36 puntos − 1. Cada línea cierra casillas o pasa el turno; los dobles cruces cierran dos de golpe y dejan sitio a un turno más.</p>",
+  "teoria": [
+   "turnos",
+   "doble-cruce",
+   "identidad"
+  ]
+ },
+ {
+  "id": "el-dos-por-dos",
+  "titulo": "El tablero de 2×2",
+  "estrellas": 2,
+  "emoji": "🟦",
+  "tipo": "a",
+  "enunciado": "<p>Un tablero de <b>3×3 puntos</b> tiene 4 casillas.</p><p>Si los dos juegan perfecto, <b>¿cuántas casillas se lleva el primer jugador?</b></p>",
+  "tablero": {
+   "R": 2,
+   "C": 2,
+   "bits": "000000000000"
+  },
+  "respuesta": {
+   "tipo": "num",
+   "num": 3,
+   "etiqueta": "Casillas del primero"
+  },
+  "pistas": [
+   "Hay 9 puntos. Según la regla de la cadena larga, el primero quiere que haya un número <b>impar</b> de cadenas largas.",
+   "Hay 8 líneas en el borde y 4 en el interior. Prueba a empezar por una del borde."
+  ],
+  "solucion": "<p><b>3 casillas</b>: gana el primero, 3 a 1.</p><p>Con cualquiera de las 8 líneas del borde como primera jugada, el primero se asegura 3 casillas. Si empieza por una de las 4 interiores, solo empata (2 a 2). Y nunca puede asegurarse las 4: el segundo siempre saca al menos una.</p><p>Lo comprueba el solver exacto, que recorre las 4096 posiciones posibles. <i>Winning Ways</i> llega a lo mismo: en el tablero de 4 casillas gana quien empieza.</p>",
+  "teoria": [
+   "reglas",
+   "cadenas",
+   "larga",
+   "control",
+   "regla"
+  ]
+ },
+ {
+  "id": "primero-lo-corto",
+  "titulo": "Primero lo corto",
+  "estrellas": 2,
+  "emoji": "✂️",
+  "tipo": "b",
+  "enunciado": "<p>Te toca. Nadie ha cerrado ninguna casilla todavía, pero ya no queda ninguna línea «segura»: cualquiera que traces regala algo.</p><p><b>¿Qué línea trazas?</b> Tócala en el tablero. <b>¿Cuántas de las 16 casillas te aseguras</b> si el rival juega perfecto?</p>",
+  "tablero": {
+   "R": 4,
+   "C": 4,
+   "bits": "0111101011011010110101001001010010100101"
+  },
+  "respuesta": {
+   "tipo": "linea_num",
+   "lineas": [
+    0,
+    20
+   ],
+   "num": 13,
+   "etiqueta": "Casillas para ti"
+  },
+  "pistas": [
+   "Cuenta las cadenas que hay y su largo.",
+   "Quien abre la primera cadena larga suele perder el control."
+  ],
+  "solucion": "<p>Hay tres cadenas: de <b>1</b>, de <b>4</b> y de <b>11</b> casillas.</p><p>Abre la de 1 (cualquiera de sus dos líneas). El rival se la queda y le toca abrir una cadena larga. Si abre la de 4, te quedas 2 y le dejas las otras 2 con el doble trato; él las cobra y tiene que abrir la de 11, que te quedas entera. Si empieza por la de 11, te quedas 9, le dejas 2 y luego te llevas las 4.</p><p>En los dos casos: <b>13 para ti y 3 para él</b>. Si abrieras primero una cadena larga, el control sería suyo y solo te llevarías 1 casilla.</p>",
+  "teoria": [
+   "cadenas",
+   "larga",
+   "doble-trato",
+   "control"
+  ]
+ },
+ {
+  "id": "la-partida-anotada",
+  "titulo": "La partida anotada",
+  "estrellas": 2,
+  "emoji": "📝",
+  "tipo": "d",
+  "enunciado": "<p>Ana (A) y Blas (B) jugaron esta partida en un tablero de 4×4 puntos. Empezó Ana.</p><p>Cada línea lleva el número de la jugada en que se trazó, y cada casilla, la inicial de quien la cerró.</p><p><b>¿Cuántos dobles cruces hubo? ¿Cuántos turnos duró la partida?</b></p>",
+  "tablero": {
+   "R": 3,
+   "C": 3,
+   "bits": "111111111111111111111111",
+   "numeros": {
+    "5": 1,
+    "8": 2,
+    "17": 3,
+    "10": 4,
+    "2": 5,
+    "23": 6,
+    "13": 7,
+    "6": 8,
+    "0": 9,
+    "7": 10,
+    "20": 11,
+    "1": 12,
+    "18": 13,
+    "19": 14,
+    "4": 15,
+    "15": 16,
+    "14": 17,
+    "22": 18,
+    "11": 19,
+    "9": 20,
+    "21": 21,
+    "16": 22,
+    "3": 23,
+    "12": 24
+   },
+   "dueños": [
+    "B",
+    "A",
+    "A",
+    "B",
+    "B",
+    "B",
+    "A",
+    "A",
+    "B"
+   ]
+  },
+  "respuesta": {
+   "tipo": "num2",
+   "num": [
+    2,
+    18
+   ],
+   "etiquetas": [
+    "Dobles cruces",
+    "Turnos"
+   ]
+  },
+  "pistas": [
+   "Un doble cruce es una línea que separa dos casillas y las cierra las dos a la vez: tiene que ser la última línea de las dos.",
+   "No hace falta repasar la partida turno a turno: puntos + dobles cruces = turnos."
+  ],
+  "solucion": "<p>Las jugadas <b>17</b> y <b>21</b> cerraron dos casillas cada una: hubo <b>2 dobles cruces</b>.</p><p>Con 16 puntos, la partida duró 16 + 2 = <b>18 turnos</b>. Si la repasas jugada a jugada (quien cierra casilla sigue jugando) salen los mismos 18. Ana se llevó 4 casillas y Blas 5.</p>",
+  "teoria": [
+   "turnos",
+   "doble-cruce",
+   "identidad"
+  ]
+ },
+ {
+  "id": "la-entrega-dura",
+  "titulo": "La entrega dura",
+  "estrellas": 3,
+  "emoji": "🧱",
+  "tipo": "b",
+  "enunciado": "<p>Te toca. Nadie ha cerrado ninguna casilla, y cualquier línea que traces regala algo.</p><p><b>¿Qué línea trazas?</b> Tócala en el tablero. <b>¿Cuántas de las 16 casillas te aseguras</b> si el rival juega perfecto?</p>",
+  "tablero": {
+   "R": 4,
+   "C": 4,
+   "bits": "0110100101100001001010101010101101011101"
+  },
+  "respuesta": {
+   "tipo": "linea_num",
+   "lineas": [
+    11
+   ],
+   "num": 10,
+   "etiqueta": "Casillas para ti"
+  },
+  "pistas": [
+   "Hay cuatro cadenas, de 2, 3, 5 y 6 casillas. Lo que menos duele regalar es la de 2.",
+   "Una cadena de 2 se puede abrir por un extremo o por el medio. ¿Qué puede contestar el rival en cada caso?",
+   "Si el rival recibe las dos casillas sin poder rechazarlas, tendrá que abrir él una cadena larga."
+  ],
+  "solucion": "<p>Traza la línea <b>del medio</b> de la cadena de 2, la que separa sus dos casillas: es la <b>entrega dura</b>. Cada casilla queda con tres lados y el rival no puede devolvértelas: se las queda y tiene que abrir una cadena larga.</p><p>Desde ahí el control es tuyo: en las dos primeras cadenas que abra te quedas todas menos 2, y la última te la llevas entera. Por ejemplo: 1 de la de 3, 3 de la de 5 y las 6 de la de 6. Total: <b>10 para ti</b> y 6 para él.</p><p>Si abres la cadena de 2 por un extremo (entrega blanda), el rival contesta con un doble trato: te deja las dos casillas y el que tiene que abrir una larga eres tú. Así solo te llevarías 6. Y abrir una cadena larga te dejaría como mucho 4.</p>",
+  "teoria": [
+   "cadenas",
+   "larga",
+   "entregas",
+   "doble-trato",
+   "control"
+  ]
+ },
+ {
+  "id": "dos-bucles",
+  "titulo": "Dos bucles",
+  "estrellas": 3,
+  "emoji": "➰",
+  "tipo": "b",
+  "enunciado": "<p>Te toca. Nadie ha cerrado ninguna casilla, y cualquier línea que traces regala algo.</p><p><b>¿Qué línea trazas?</b> Tócala en el tablero. <b>¿Cuántas de las 16 casillas te aseguras</b> si el rival juega perfecto?</p>",
+  "tablero": {
+   "R": 4,
+   "C": 4,
+   "bits": "1111000000111100011110101111011010110010"
+  },
+  "respuesta": {
+   "tipo": "linea_num",
+   "lineas": [
+    6,
+    7,
+    23,
+    28
+   ],
+   "num": 8,
+   "etiqueta": "Casillas para ti"
+  },
+  "pistas": [
+   "Hay una cadena de 6, un bucle de 6 y un bucle de 4.",
+   "Para conservar el control en un bucle hay que rechazar 4 casillas, no 2.",
+   "Al rival quizá no le compense conservar el control en algo pequeño."
+  ],
+  "solucion": "<p>Abre el <b>bucle de 4</b> (cualquiera de sus cuatro líneas).</p><p>Si el rival se queda las 4, le toca abrir a él. Lo mejor que tiene es el bucle de 6: tú te quedas 2 y le dejas 4 para seguir con el control, y luego te llevas la cadena de 6 entera. Tú: 2 + 6 = 8; él: 4 + 4 = 8.</p><p>Si en cambio rechaza el bucle de 4 (te lo deja entero), te toca abrir a ti y el reparto acaba igual. En todos los casos, <b>8 para ti</b>: empate.</p><p>Si abres la cadena de 6 o el bucle de 6, solo te aseguras 6 y pierdes 6 a 10.</p>",
+  "teoria": [
+   "cadenas",
+   "larga",
+   "doble-trato",
+   "control",
+   "valor"
+  ]
+ },
+ {
+  "id": "la-lucha-por-el-control",
+  "titulo": "La lucha por el control",
+  "estrellas": 3,
+  "emoji": "🎯",
+  "tipo": "c",
+  "enunciado": "<p>Se han trazado 9 líneas y nadie ha cerrado ninguna casilla. Eres el <b>segundo jugador</b> y te toca.</p><p>Todavía quedan algunas jugadas que no regalan nada.</p><p><b>¿Te conviene que al final haya un número par o impar de cadenas largas? ¿Qué línea trazas?</b> Tócala en el tablero.</p>",
+  "tablero": {
+   "R": 3,
+   "C": 3,
+   "bits": "010110111000100000001010"
+  },
+  "respuesta": {
+   "tipo": "paridad_linea",
+   "paridad": "impar",
+   "lineas": [
+    19
+   ]
+  },
+  "pistas": [
+   "Hay 16 puntos. Mira la regla de la cadena larga desde el lado del segundo jugador.",
+   "Imagina cómo quedarían las cadenas después de cada jugada que no regala nada.",
+   "Busca la jugada que deja una sola cadena larga."
+  ],
+  "solucion": "<p>Eres el segundo: quieres que puntos + cadenas largas sea <b>impar</b>. Con 16 puntos, necesitas un número impar de cadenas largas.</p><p>La jugada es la línea marcada. Después, con juego perfecto de los dos, el final tiene <b>exactamente una cadena larga</b> (16 + 1 = 17, impar), el rival tiene que abrirla y ganas <b>7 a 2</b>. Lo comprueba el solver recorriendo todas las continuaciones óptimas.</p><p>Las otras tres jugadas que no regalan nada pierden 4 a 5.</p>",
+  "teoria": [
+   "larga",
+   "control",
+   "regla"
+  ]
+ },
+ {
+  "id": "abrir-una-larga",
+  "titulo": "Perder por poco",
+  "estrellas": 4,
+  "emoji": "🪢",
+  "tipo": "b",
+  "enunciado": "<p>Te toca en un tablero de 6×6 puntos. Nadie ha cerrado ninguna casilla, y cualquier línea que traces regala algo.</p><p><b>¿Qué línea trazas?</b> Tócala en el tablero. <b>¿Cuántas de las 25 casillas te aseguras</b> si el rival juega perfecto?</p>",
+  "tablero": {
+   "R": 5,
+   "C": 5,
+   "bits": "111110000000000111111001001101010101111111010101001001101010"
+  },
+  "respuesta": {
+   "tipo": "linea_num",
+   "lineas": [
+    5,
+    10,
+    30,
+    42
+   ],
+   "num": 12,
+   "etiqueta": "Casillas para ti"
+  },
+  "pistas": [
+   "No hay cadenas cortas: hagas lo que hagas, abres una cadena larga o un bucle. Aquí se trata de perder por lo mínimo.",
+   "Conservar el control cuesta 2 casillas en cada cadena y 4 en cada bucle. ¿Le compensa siempre al rival?",
+   "Compara lo que pasa si abres la cadena más corta con lo que pasa si abres un bucle."
+  ],
+  "solucion": "<p>Abre la <b>cadena de 3</b> (cualquiera de sus cuatro líneas).</p><p>Al rival le da igual quedarse las 3 casillas (y tener que abrir él lo siguiente) que quedarse 1 y dejarte 2 para conservar el control: el valor del control aquí es pequeño, porque quedan dos bucles y cada bucle rechazado cuesta 4. En los dos casos acabas con <b>12 casillas</b> y pierdes por la mínima, 12 a 13.</p><p>Si abres la cadena de 4 o uno de los bucles, solo te aseguras 11. Si abres la de 6, 10.</p>",
+  "teoria": [
+   "cadenas",
+   "larga",
+   "doble-trato",
+   "control",
+   "valor"
+  ]
+ },
+ {
+  "id": "control-en-4x4",
+  "titulo": "Control en 4×4",
+  "estrellas": 4,
+  "emoji": "🧭",
+  "tipo": "c",
+  "enunciado": "<p>Tablero de 5×5 puntos. Se han trazado 18 líneas y nadie ha cerrado ninguna casilla. Eres el <b>primer jugador</b> y te toca.</p><p>Todavía quedan algunas jugadas que no regalan nada.</p><p><b>¿Te conviene que al final haya un número par o impar de cadenas largas? ¿Qué línea trazas?</b> Tócala en el tablero.</p>",
+  "tablero": {
+   "R": 4,
+   "C": 4,
+   "bits": "1001010010010110001110010010011010011001"
+  },
+  "respuesta": {
+   "tipo": "paridad_linea",
+   "paridad": "impar",
+   "lineas": [
+    6
+   ]
+  },
+  "pistas": [
+   "Hay 25 puntos y eres el primero. Aplica la regla de la cadena larga.",
+   "Mira qué zonas del tablero pueden acabar unidas en una sola cadena y cuáles partidas en dos.",
+   "Solo una de las jugadas que no regalan nada gana."
+  ],
+  "solucion": "<p>Eres el primero: quieres que puntos + cadenas largas sea <b>par</b>. Con 25 puntos, necesitas un número <b>impar</b> de cadenas largas.</p><p>La jugada es la línea marcada. Después, con juego perfecto de los dos, el final tiene <b>exactamente tres cadenas largas</b> (25 + 3 = 28, par), sin bucles ni dobles cruces: el rival tiene que abrir la primera y ganas <b>11 a 5</b>. Lo comprueba el solver recorriendo todas las continuaciones óptimas.</p><p>Las otras cuatro jugadas que no regalan nada pierden 4 a 12.</p>",
+  "teoria": [
+   "larga",
+   "control",
+   "regla"
+  ]
+ },
+ {
+  "id": "el-tres-por-tres",
+  "titulo": "El tablero de 3×3",
+  "estrellas": 4,
+  "emoji": "🔳",
+  "tipo": "a",
+  "enunciado": "<p>Un tablero de <b>4×4 puntos</b> tiene 9 casillas.</p><p>Si los dos juegan perfecto, <b>¿cuántas casillas se lleva el primer jugador?</b></p>",
+  "tablero": {
+   "R": 3,
+   "C": 3,
+   "bits": "000000000000000000000000"
+  },
+  "respuesta": {
+   "tipo": "num",
+   "num": 3,
+   "etiqueta": "Casillas del primero"
+  },
+  "pistas": [
+   "Hay 16 puntos. ¿Qué número de cadenas largas quiere cada jugador?",
+   "Al segundo le basta con una sola cadena larga; el primero necesita dos (o ninguna).",
+   "No hay primeras jugadas mejores que otras: todas llevan al mismo resultado."
+  ],
+  "solucion": "<p><b>3 casillas</b>: gana el segundo, 6 a 3.</p><p>El primero quiere un número par de cadenas largas (16 + par = par) y el segundo, impar. En un tablero de 9 casillas al segundo le basta con que todo acabe en una sola cadena larga. En 60 partidas perfectas jugadas por el programa, 47 acabaron en solo cadenas y ninguna de ellas tenía dos cadenas largas.</p><p>Es un resultado conocido (<i>Winning Ways</i> ya da ganador al segundo en el tablero de 9 casillas), y lo confirma el solver exacto, que calcula el valor de las 2<sup>24</sup> ≈ 16,8 millones de posiciones: con juego perfecto el primero se lleva 3. Las 24 primeras jugadas dan exactamente lo mismo.</p>",
+  "teoria": [
+   "cadenas",
+   "larga",
+   "control",
+   "regla"
+  ]
+ }
+]

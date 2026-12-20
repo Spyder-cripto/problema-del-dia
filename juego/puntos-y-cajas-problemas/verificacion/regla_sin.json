@@ -1,0 +1,125 @@
+{
+ "3x3": {
+  "finales": 1500,
+  "aciertos": 1424,
+  "sin_bucles": 1294,
+  "sin_largas": 55,
+  "fallos": 76,
+  "ejemplos_sin_bucles": [],
+  "segundos": 2
+ },
+ "3x4": {
+  "finales": 1500,
+  "aciertos": 1296,
+  "sin_bucles": 1194,
+  "empates": 199,
+  "sin_largas": 36,
+  "fallos": 5,
+  "sin_largas_mal": 14,
+  "sin_bucles_mal": 17,
+  "ejemplos_sin_bucles": [
+   {
+    "cadenas": [
+     2,
+     3,
+     3,
+     4
+    ],
+    "neto": 0,
+    "X": 0
+   },
+   {
+    "cadenas": [
+     2,
+     3,
+     3,
+     4
+    ],
+    "neto": 0,
+    "X": 0
+   },
+   {
+    "cadenas": [
+     2,
+     3,
+     3,
+     4
+    ],
+    "neto": 0,
+    "X": 0
+   },
+   {
+    "cadenas": [
+     2,
+     3,
+     3,
+     4
+    ],
+    "neto": 0,
+    "X": 0
+   },
+   {
+    "cadenas": [
+     2,
+     3,
+     3,
+     4
+    ],
+    "neto": 0,
+    "X": 0
+   },
+   {
+    "cadenas": [
+     2,
+     3,
+     3,
+     4
+    ],
+    "neto": 0,
+    "X": 0
+   }
+  ],
+  "segundos": 5
+ },
+ "4x4": {
+  "finales": 1500,
+  "aciertos": 1328,
+  "sin_bucles": 1041,
+  "sin_largas": 11,
+  "empates": 169,
+  "fallos": 3,
+  "sin_largas_mal": 2,
+  "ejemplos_sin_bucles": [],
+  "segundos": 12
+ },
+ "4x5": {
+  "finales": 1500,
+  "aciertos": 1382,
+  "sin_bucles": 952,
+  "empates": 117,
+  "sin_largas": 9,
+  "sin_largas_mal": 1,
+  "fallos": 1,
+  "ejemplos_sin_bucles": [],
+  "segundos": 36
+ },
+ "5x5": {
+  "finales": 1500,
+  "aciertos": 1477,
+  "sin_bucles": 813,
+  "fallos": 23,
+  "sin_largas": 1,
+  "ejemplos_sin_bucles": [],
+  "segundos": 107
+ },
+ "5x6": {
+  "finales": 1500,
+  "aciertos": 1480,
+  "sin_bucles": 704,
+  "fallos": 7,
+  "empates": 13,
+  "sin_largas": 2,
+  "ejemplos_sin_bucles": [],
+  "segundos": 271
+ }
+}

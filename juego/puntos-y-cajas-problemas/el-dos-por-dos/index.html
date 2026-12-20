@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El tablero de 2×2</title>
+<meta name="description" content="Problema de Puntos y Cajas (media), con pistas y solución.">
+<meta property="og:title" content="El tablero de 2×2">
+<meta property="og:description" content="Problema de Puntos y Cajas (media), con pistas y solución.">
+<meta property="og:url" content="https://spyder-cripto.github.io/problema-del-dia/juego/puntos-y-cajas-problemas/el-dos-por-dos/">
+<meta property="og:image" content="https://spyder-cripto.github.io/problema-del-dia/juego/puntos-y-cajas-problemas/preview.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(160deg,#ffd1e3,#ffe0b8 18%,#fff3a6 34%,#c9f5b0 50%,#b5ecff 68%,#d9c8ff 84%,#ffd1f0);color:#1f2a44;font:17px/1.5 system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:24px 14px 48px;text-align:center}
+h1{font:800 2.6rem/1.05 Georgia,serif;color:#6d28d9;margin:8px 0 16px}
+.card{background:#ffffffe6;border-radius:22px;padding:18px 14px;margin-bottom:16px;box-shadow:0 8px 0 #0000000f}
+.card p{margin:8px 4px}
+button{font:800 1rem system-ui;border:0;border-radius:12px;padding:12px 18px;margin:5px;cursor:pointer;background:#ffcf4d;color:#6b3500}
+#ok{background:#d81b60;color:#fff}
+#bd{background:#c9f5b0;color:#14532d}
+.caja{margin-top:12px;padding:10px 12px;border-radius:12px;background:#e8f1ff;text-align:left}
+.caja p{margin:6px 0}
+a{color:#4c1d95;font-weight:700}
+.teclas{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
+.teclas button{margin:0;padding:12px 0;font-size:1.25rem;background:#ece2ff;color:#4c1d95;touch-action:manipulation}
+.teclas #reiniciar{grid-column:span 2;font-size:1rem;background:#ffe9b0;color:#7a3d00}
+.teclas #deshacer{grid-column:span 3;font-size:1rem;background:#dce8ff}
+.campo{display:flex;align-items:center;gap:10px;margin:8px 0}
+.campo label{flex:0 0 auto;font-weight:700;color:#4c1d95;min-width:8.5em;text-align:right}
+.campo input{flex:1;min-width:0;font:800 1.4rem system-ui;text-align:center;padding:10px;border:2px solid #8e44ff;border-radius:10px;background:#fff;color:#1f2a44}
+.campo input.activo{background:#f8f2ff;box-shadow:0 0 0 3px #d9c8ff}
+.opciones{margin:6px 0 10px}
+.opciones p{margin:4px 0;font-weight:700;color:#4c1d95}
+.opciones button{background:#ece2ff;color:#4c1d95}
+.opciones button[aria-pressed="true"]{background:#6d28d9;color:#fff}
+.tablero{margin:6px auto 10px;max-width:420px}
+.tablero svg{width:100%;height:auto;display:block;touch-action:manipulation}
+.libre{stroke:#c9b8f2;stroke-width:3;stroke-dasharray:2 7;stroke-linecap:round}
+.toque{stroke:transparent;stroke-width:24;stroke-linecap:round;cursor:pointer;outline:none}
+.toque:hover+.libre,.toque:focus-visible+.libre{stroke:#a78bfa;stroke-dasharray:none}
+.libre.sel{stroke:#d81b60;stroke-width:8;stroke-dasharray:none}
+.libre.buena{stroke:#16a34a;stroke-width:8;stroke-dasharray:none}
+.elegida{min-height:1.5em;color:#9d174d;font-weight:700;font-size:.95rem}
+.estrellas{font-size:2rem;color:#e08a00;letter-spacing:4px;margin:-8px 0 12px}
+</style>
+</head>
+<body>
+<main>
+<p style="margin:0;font-weight:800;color:#e08a00;letter-spacing:2px;font-size:.85rem">PUNTOS Y CAJAS · PROBLEMA 2</p>
+<h1>El tablero de 2×2</h1>
+<div class="estrellas" role="img" aria-label="Nivel 2 de 4">★★☆☆</div>
+<div class="card">
+<p>Un tablero de <b>3×3 puntos</b> tiene 4 casillas.</p><p>Si los dos juegan perfecto, <b>¿cuántas casillas se lleva el primer jugador?</b></p>
+<div class="tablero"><svg viewBox="0 0 172 172" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tablero de 3×3 puntos"><rect x="0" y="0" width="172" height="172" rx="18" fill="#fffdf6"/><line class="libre" id="l0" x1="22" y1="22" x2="86" y2="22"/><line class="libre" id="l1" x1="86" y1="22" x2="150" y2="22"/><line class="libre" id="l2" x1="22" y1="86" x2="86" y2="86"/><line class="libre" id="l3" x1="86" y1="86" x2="150" y2="86"/><line class="libre" id="l4" x1="22" y1="150" x2="86" y2="150"/><line class="libre" id="l5" x1="86" y1="150" x2="150" y2="150"/><line class="libre" id="l6" x1="22" y1="22" x2="22" y2="86"/><line class="libre" id="l7" x1="86" y1="22" x2="86" y2="86"/><line class="libre" id="l8" x1="150" y1="22" x2="150" y2="86"/><line class="libre" id="l9" x1="22" y1="86" x2="22" y2="150"/><line class="libre" id="l10" x1="86" y1="86" x2="86" y2="150"/><line class="libre" id="l11" x1="150" y1="86" x2="150" y2="150"/><circle cx="22" cy="22" r="6.5" fill="#1f2a44"/><circle cx="86" cy="22" r="6.5" fill="#1f2a44"/><circle cx="150" cy="22" r="6.5" fill="#1f2a44"/><circle cx="22" cy="86" r="6.5" fill="#1f2a44"/><circle cx="86" cy="86" r="6.5" fill="#1f2a44"/><circle cx="150" cy="86" r="6.5" fill="#1f2a44"/><circle cx="22" cy="150" r="6.5" fill="#1f2a44"/><circle cx="86" cy="150" r="6.5" fill="#1f2a44"/><circle cx="150" cy="150" r="6.5" fill="#1f2a44"/></svg></div>
+
+<div class="campo"><label for="c0">Casillas del primero</label><input id="c0" inputmode="none" autocomplete="off"></div>
+<div class="teclas" id="teclas"></div>
+<button id="ok">Comprobar</button><button id="bp">💡 Pista 1 de 2</button><button id="bd">📐 Ver solución</button>
+<div class="caja" id="res" role="status" hidden></div>
+<div class="caja" id="p1" hidden><b>Pista 1.</b> Hay 9 puntos. Según la regla de la cadena larga, el primero quiere que haya un número <b>impar</b> de cadenas largas.</div><div class="caja" id="p2" hidden><b>Pista 2.</b> Hay 8 líneas en el borde y 4 en el interior. Prueba a empezar por una del borde.</div>
+<div class="caja" id="demo" hidden><p><b>3 casillas</b>: gana el primero, 3 a 1.</p><p>Con cualquiera de las 8 líneas del borde como primera jugada, el primero se asegura 3 casillas. Si empieza por una de las 4 interiores, solo empata (2 a 2). Y nunca puede asegurarse las 4: el segundo siempre saca al menos una.</p><p>Lo comprueba el solver exacto, que recorre las 4096 posiciones posibles. <i>Winning Ways</i> llega a lo mismo: en el tablero de 4 casillas gana quien empieza.</p></div>
+</div>
+<p><a href="../teoria/?r=el-dos-por-dos" style="display:inline-block;background:#6d28d9;color:#fff;border-radius:12px;padding:12px 18px;text-decoration:none">📘 Teoría de este problema</a></p>
+<p style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><a href="../cuenta-los-turnos/">← Cuenta los turnos</a> <a href="../primero-lo-corto/">Primero lo corto →</a></p>
+<a href="../">↑ Todos los problemas</a>
+</main>
+<script>const CFG={"tipo": "num", "num": 3, "opcion": null, "paridad": null, "lineas": null, "npistas": 2};</script>
+<script src="../comun.js"></script>
+</body>
+</html>

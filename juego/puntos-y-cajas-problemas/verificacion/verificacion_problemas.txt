@@ -1,0 +1,74 @@
+
+[1] Cuenta los turnos
+  ok: 5x5: 60 líneas = 25 casillas + 36 puntos - 1
+  ok: partida de prueba con 3 dobles cruces: 39 turnos
+  ok: partida de prueba con 3 dobles cruces: 39 turnos
+  ok: partida de prueba con 3 dobles cruces: 39 turnos
+  ok: se encontraron 51 partidas simuladas con 3 dobles cruces y todas duran 39 turnos
+
+[2] El tablero de 2x2
+  ok: tabla 2x2: el primero gana por 2 (3 a 1)
+  ok: las 8 primeras jugadas del borde ganan 3 a 1
+  ok: las 4 primeras jugadas interiores solo empatan
+
+[3] Primero lo corto
+  ok: cadenas de 1, 4 y 11, sin bucles, nada cobrado
+  ok: todas las líneas regalan algo
+  ok: valor +10: te aseguras 13 de 16
+  ok: las óptimas son las 2 líneas de la cadena de 1
+  ok: abrir cualquier cadena larga deja solo 1 casilla (valor -14)
+
+[4] La partida anotada
+  ok: partida anotada: 18 turnos = 16 puntos + 2 dobles cruces
+  ok: los dobles cruces son las jugadas [17, 21]
+
+[5] La entrega dura
+  ok: cadenas de 2, 3, 5 y 6
+  ok: todas las líneas regalan algo
+  ok: una sola línea óptima, valor +4: 10 de 16
+  ok: la óptima es la línea del medio de la cadena de 2
+  ok: abrir la cadena de 2 por un extremo (entrega blanda) deja solo 6 casillas
+  ok: tras la entrega blanda (línea 29) el doble trato del rival es óptimo
+  ok: tras la entrega blanda (línea 34) el doble trato del rival es óptimo
+  ok: abrir una cadena larga deja como mucho 4 casillas
+
+[6] Dos bucles
+  ok: una cadena de 6 y bucles de 4 y 6
+  ok: todas las líneas regalan algo
+  ok: valor 0: 8 de 16 (empate)
+  ok: las óptimas son las 4 líneas del bucle de 4
+  ok: abrir la cadena o el bucle de 6 deja 6 casillas (pierdes 6 a 10)
+  ok: tras abrir el bucle de 4, al rival le da igual quedárselo que rechazarlo
+  ok: quedándose las 4, lo mejor que tiene el rival es abrir el bucle de 6 (y queda 8 a 8)
+  ok: abierto el bucle de 6, te quedas 2, le dejas 4 y te llevas la cadena de 6: +4 en lo que queda
+
+[7] La lucha por el control (3x3)
+  ok: 9 líneas trazadas sin cerrar nada: mueve el segundo jugador
+  ok: ninguna casilla capturable
+  ok: una sola jugada gana: línea 19, valor +5 (7 a 2)
+  ok: las otras 3 jugadas seguras pierden 4 a 5
+  ok: tras la 19, TODAS las continuaciones óptimas llegan a un final con 1 cadena larga, sin bucles ni dobles cruces
+  ok: 16 + 1 = 17 es impar, lo que quiere el segundo
+
+[8] Abrir una larga (5x5)
+  ok: cadenas de 3, 4 y 6 y dos bucles de 6
+  ok: todas las líneas regalan algo
+  ok: valor -1: te aseguras 12 de 25 (pierdes 12 a 13)
+  ok: las óptimas son las 4 líneas de la cadena de 3
+  valores por componente: {('cadena', 3): {-1}, ('bucle', 6): {-3}, ('cadena', 4): {-3}, ('cadena', 6): {-5}}
+  ok: abrir la de 4 o un bucle deja 11
+  ok: abrir la de 6 deja 10
+  ok: tras abrir la de 3, al rival le da lo mismo quedársela entera que hacer el doble trato
+
+[9] Control en 4x4
+  ok: 18 líneas trazadas sin cerrar nada: mueve el primer jugador
+  ok: ninguna casilla capturable
+  ok: una sola jugada gana: línea 6, valor +6 (11 a 5)
+  ok: las otras 4 jugadas seguras pierden 4 a 12
+  ok: tras la 6, TODAS las continuaciones óptimas llegan a un final con 3 cadenas largas, sin bucles ni dobles cruces
+  ok: 25 + 3 = 28 es par, lo que quiere el primero
+
+[10] El tablero de 3x3
+  ok: tabla 3x3 (2^24 posiciones): el segundo gana por 3 (6 a 3)
+  ok: las 24 primeras jugadas dan el mismo resultado
+  ok: 60 partidas óptimas (estructura_3x3.py): 47 acaban en solo cadenas, ninguna con dos cadenas largas

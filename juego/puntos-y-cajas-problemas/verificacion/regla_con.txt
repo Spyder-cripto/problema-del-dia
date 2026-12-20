@@ -1,0 +1,26 @@
+Regla de la cadena larga, con sacrificios antes del final, 1500 finales por tablero
+ tablero finales aciertos empates fallos | sin bucles fallan | sin largas
+3x3         1500     1400      18     82 |       1281     27 |         88 (21 mal)   [2 s]
+         sin bucles y falla: cadenas [2], dobles cruces previos 0, quien tiene el control saca -2
+         sin bucles y falla: cadenas [2, 2], dobles cruces previos 0, quien tiene el control saca +0
+         sin bucles y falla: cadenas [1, 2, 2], dobles cruces previos 0, quien tiene el control saca -1
+3x4         1500     1334     132     34 |       1215     27 |         59 (25 mal)   [4 s]
+         sin bucles y falla: cadenas [2, 2, 2], dobles cruces previos 0, quien tiene el control saca -2
+         sin bucles y falla: cadenas [1, 2, 3, 3, 3], dobles cruces previos 0, quien tiene el control saca +0
+         sin bucles y falla: cadenas [2], dobles cruces previos 0, quien tiene el control saca -2
+4x4         1500     1384      95     21 |       1130     10 |         32 (12 mal)   [11 s]
+         sin bucles y falla: cadenas [1], dobles cruces previos 0, quien tiene el control saca -1
+         sin bucles y falla: cadenas [2, 2], dobles cruces previos 0, quien tiene el control saca +0
+         sin bucles y falla: cadenas [1, 2], dobles cruces previos 0, quien tiene el control saca -1
+4x5         1500     1410      71     19 |       1001      9 |         23 (11 mal)   [30 s]
+         sin bucles y falla: cadenas [1, 1, 2, 2], dobles cruces previos 0, quien tiene el control saca +0
+         sin bucles y falla: cadenas [1, 2], dobles cruces previos 0, quien tiene el control saca -1
+         sin bucles y falla: cadenas [1, 1, 2], dobles cruces previos 0, quien tiene el control saca -2
+5x5         1500     1453      25     22 |        878      3 |         18 (4 mal)   [77 s]
+         sin bucles y falla: cadenas [1, 2], dobles cruces previos 1, quien tiene el control saca -1
+         sin bucles y falla: cadenas [2, 2], dobles cruces previos 0, quien tiene el control saca +0
+         sin bucles y falla: cadenas [2], dobles cruces previos 0, quien tiene el control saca -2
+5x6         1500     1439      37     24 |        798      3 |         14 (4 mal)   [226 s]
+         sin bucles y falla: cadenas [1], dobles cruces previos 0, quien tiene el control saca -1
+         sin bucles y falla: cadenas [2, 2], dobles cruces previos 0, quien tiene el control saca +0
+         sin bucles y falla: cadenas [2, 3, 3, 4], dobles cruces previos 0, quien tiene el control saca +0

@@ -1,0 +1,63 @@
+==============================================================================
+1. IDENTIDAD  puntos + dobles cruces = turnos
+==============================================================================
+
+Partidas aleatorias:
+   tablero puntos partidas  cumplen  turnos medios d.c. medios d.c. máx
+  1x1           4     3000     3000          4.000       0.000        0
+  1x2           6     3000     3000          6.142       0.142        1
+  2x2           9     3000     3000          9.577       0.577        2
+  1x3           8     3000     3000          8.292       0.292        1
+  2x3          12     3000     3000         13.012       1.012        3
+  3x3          16     3000     3000         17.701       1.701        4
+  2x5          18     3000     3000         19.850       1.850        5
+  3x4          20     3000     3000         22.413       2.413        6
+  4x4          25     3000     3000         28.380       3.380        7
+  3x6          28     1000     1000         31.881       3.881        7
+  5x5          36     1000     1000         41.772       5.772       10
+  4x7          40     1000     1000         46.423       6.423       12
+  6x6          49     1000     1000         57.556       8.556       13
+  7x7          64     1000     1000         75.996      11.996       18
+  8x8          81     1000     1000         97.119      16.119       22
+
+Partidas heurísticas:
+   tablero puntos partidas  cumplen  turnos medios d.c. medios d.c. máx
+  1x1           4     3000     3000          4.000       0.000        0
+  1x2           6     3000     3000          6.202       0.202        1
+  2x2           9     3000     3000          9.629       0.629        2
+  1x3           8     3000     3000          8.364       0.364        1
+  2x3          12     3000     3000         12.925       0.925        3
+  3x3          16     3000     3000         17.304       1.304        4
+  2x5          18     3000     3000         19.483       1.483        4
+  3x4          20     3000     3000         21.713       1.713        5
+  4x4          25     3000     3000         27.140       2.140        6
+  3x6          28     1000     1000         30.449       2.449        6
+  5x5          36     1000     1000         39.190       3.190        8
+  4x7          40     1000     1000         43.555       3.555        7
+  6x6          49     1000     1000         53.397       4.397       10
+  7x7          64     1000     1000         69.832       5.832       12
+  8x8          81     1000     1000         88.371       7.371       13
+
+Total aleatorias + heurísticas: 66000 de 66000 partidas cumplen la identidad.
+
+Partidas óptimas (db.exe table, desempates al azar entre jugadas óptimas):
+  TABLERO 1x1 casillas (4 puntos, 4 lineas): valor para el 1.o = -1
+  OPTIMAS 3000 partidas: identidad cumplida 3000, fallos 0; turnos medios 4.000, dobles cruces medios 0.000 (max 0)
+  TABLERO 1x2 casillas (6 puntos, 7 lineas): valor para el 1.o = 0
+  OPTIMAS 3000 partidas: identidad cumplida 3000, fallos 0; turnos medios 6.000, dobles cruces medios 0.000 (max 0)
+  TABLERO 2x2 casillas (9 puntos, 12 lineas): valor para el 1.o = 2
+  OPTIMAS 3000 partidas: identidad cumplida 3000, fallos 0; turnos medios 9.000, dobles cruces medios 0.000 (max 0)
+  TABLERO 1x3 casillas (8 puntos, 10 lineas): valor para el 1.o = -1
+  OPTIMAS 3000 partidas: identidad cumplida 3000, fallos 0; turnos medios 8.000, dobles cruces medios 0.000 (max 0)
+  TABLERO 1x4 casillas (10 puntos, 13 lineas): valor para el 1.o = 0
+  OPTIMAS 3000 partidas: identidad cumplida 3000, fallos 0; turnos medios 10.098, dobles cruces medios 0.098 (max 1)
+  TABLERO 2x3 casillas (12 puntos, 17 lineas): valor para el 1.o = -2
+  OPTIMAS 3000 partidas: identidad cumplida 3000, fallos 0; turnos medios 12.067, dobles cruces medios 0.067 (max 1)
+  TABLERO 1x5 casillas (12 puntos, 16 lineas): valor para el 1.o = -1
+  OPTIMAS 3000 partidas: identidad cumplida 3000, fallos 0; turnos medios 12.090, dobles cruces medios 0.090 (max 1)
+  TABLERO 2x4 casillas (15 puntos, 22 lineas): valor para el 1.o = 2
+  OPTIMAS 3000 partidas: identidad cumplida 3000, fallos 0; turnos medios 15.098, dobles cruces medios 0.098 (max 2)
+  TABLERO 3x3 casillas (16 puntos, 24 lineas): valor para el 1.o = -3
+  OPTIMAS 3000 partidas: identidad cumplida 3000, fallos 0; turnos medios 16.093, dobles cruces medios 0.093 (max 2)
+
+(tiempo total 84 s)

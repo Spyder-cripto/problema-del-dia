@@ -1,0 +1,331 @@
+{
+ "3x3": {
+  "finales": 1500,
+  "aciertos": 1400,
+  "sin_bucles": 1281,
+  "sin_largas": 88,
+  "empates": 18,
+  "fallos": 82,
+  "sin_bucles_mal": 27,
+  "sin_largas_mal": 21,
+  "ejemplos_sin_bucles": [
+   {
+    "cadenas": [
+     2
+    ],
+    "neto": -2,
+    "X": 0
+   },
+   {
+    "cadenas": [
+     2,
+     2
+    ],
+    "neto": 0,
+    "X": 0
+   },
+   {
+    "cadenas": [
+     1,
+     2,
+     2
+    ],
+    "neto": -1,
+    "X": 0
+   },
+   {
+    "cadenas": [
+     2,
+     3,
+     3
+    ],
+    "neto": 0,
+    "X": 0
+   },
+   {
+    "cadenas": [
+     1
+    ],
+    "neto": -1,
+    "X": 0
+   },
+   {
+    "cadenas": [
+     2,
+     2,
+     2
+    ],
+    "neto": -2,
+    "X": 0
+   }
+  ],
+  "segundos": 2
+ },
+ "3x4": {
+  "finales": 1500,
+  "aciertos": 1334,
+  "sin_bucles": 1215,
+  "sin_largas": 59,
+  "fallos": 34,
+  "sin_bucles_mal": 27,
+  "sin_largas_mal": 25,
+  "empates": 132,
+  "ejemplos_sin_bucles": [
+   {
+    "cadenas": [
+     2,
+     2,
+     2
+    ],
+    "neto": -2,
+    "X": 0
+   },
+   {
+    "cadenas": [
+     1,
+     2,
+     3,
+     3,
+     3
+    ],
+    "neto": 0,
+    "X": 0
+   },
+   {
+    "cadenas": [
+     2
+    ],
+    "neto": -2,
+    "X": 0
+   },
+   {
+    "cadenas": [
+     2
+    ],
+    "neto": -2,
+    "X": 0
+   },
+   {
+    "cadenas": [
+     1,
+     2,
+     2
+    ],
+    "neto": -1,
+    "X": 0
+   },
+   {
+    "cadenas": [
+     1,
+     1,
+     2,
+     3,
+     3
+    ],
+    "neto": 0,
+    "X": 0
+   }
+  ],
+  "segundos": 4
+ },
+ "4x4": {
+  "finales": 1500,
+  "aciertos": 1384,
+  "sin_bucles": 1130,
+  "empates": 95,
+  "sin_largas": 32,
+  "fallos": 21,
+  "sin_bucles_mal": 10,
+  "sin_largas_mal": 12,
+  "ejemplos_sin_bucles": [
+   {
+    "cadenas": [
+     1
+    ],
+    "neto": -1,
+    "X": 0
+   },
+   {
+    "cadenas": [
+     2,
+     2
+    ],
+    "neto": 0,
+    "X": 0
+   },
+   {
+    "cadenas": [
+     1,
+     2
+    ],
+    "neto": -1,
+    "X": 0
+   },
+   {
+    "cadenas": [
+     2
+    ],
+    "neto": -2,
+    "X": 0
+   },
+   {
+    "cadenas": [
+     2,
+     2
+    ],
+    "neto": 0,
+    "X": 0
+   },
+   {
+    "cadenas": [
+     2,
+     3,
+     3
+    ],
+    "neto": 0,
+    "X": 0
+   }
+  ],
+  "segundos": 11
+ },
+ "4x5": {
+  "finales": 1500,
+  "aciertos": 1410,
+  "sin_bucles": 1001,
+  "empates": 71,
+  "sin_bucles_mal": 9,
+  "sin_largas": 23,
+  "sin_largas_mal": 11,
+  "fallos": 19,
+  "ejemplos_sin_bucles": [
+   {
+    "cadenas": [
+     1,
+     1,
+     2,
+     2
+    ],
+    "neto": 0,
+    "X": 0
+   },
+   {
+    "cadenas": [
+     1,
+     2
+    ],
+    "neto": -1,
+    "X": 0
+   },
+   {
+    "cadenas": [
+     1,
+     1,
+     2
+    ],
+    "neto": -2,
+    "X": 0
+   },
+   {
+    "cadenas": [
+     1,
+     1
+    ],
+    "neto": 0,
+    "X": 0
+   },
+   {
+    "cadenas": [
+     1,
+     2
+    ],
+    "neto": -1,
+    "X": 0
+   },
+   {
+    "cadenas": [
+     2,
+     3,
+     3,
+     4
+    ],
+    "neto": 0,
+    "X": 0
+   }
+  ],
+  "segundos": 30
+ },
+ "5x5": {
+  "finales": 1500,
+  "aciertos": 1453,
+  "sin_bucles": 878,
+  "empates": 25,
+  "fallos": 22,
+  "sin_bucles_mal": 3,
+  "sin_largas": 18,
+  "sin_largas_mal": 4,
+  "ejemplos_sin_bucles": [
+   {
+    "cadenas": [
+     1,
+     2
+    ],
+    "neto": -1,
+    "X": 1
+   },
+   {
+    "cadenas": [
+     2,
+     2
+    ],
+    "neto": 0,
+    "X": 0
+   },
+   {
+    "cadenas": [
+     2
+    ],
+    "neto": -2,
+    "X": 0
+   }
+  ],
+  "segundos": 77
+ },
+ "5x6": {
+  "finales": 1500,
+  "aciertos": 1439,
+  "sin_bucles": 798,
+  "fallos": 24,
+  "empates": 37,
+  "sin_largas": 14,
+  "sin_largas_mal": 4,
+  "sin_bucles_mal": 3,
+  "ejemplos_sin_bucles": [
+   {
+    "cadenas": [
+     1
+    ],
+    "neto": -1,
+    "X": 0
+   },
+   {
+    "cadenas": [
+     2,
+     2
+    ],
+    "neto": 0,
+    "X": 0
+   },
+   {
+    "cadenas": [
+     2,
+     3,
+     3,
+     4
+    ],
+    "neto": 0,
+    "X": 0
+   }
+  ],
+  "segundos": 226
+ }
+}
