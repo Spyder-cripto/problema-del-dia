@@ -64,4 +64,4 @@ for(const [q,a,b] of [
 ])mira(q,a,b);
 // Batería de preguntas de jugadores: pregunta|reto 1|reto 2 («?»: no se comprueba).
 readFileSync(new URL('./preguntas-prueba.txt',import.meta.url),'utf8').trim().split('\n').forEach(l=>{const [q,...e]=l.split('|');e.forEach((s,k)=>{const x=entiende(q,RETOS,k);if(s!=='?'&&(Array.isArray(x)?x[1]:x)!==s){fallos++;console.log('batería, reto',k+1,q,'→',x,'esperado',s)}})});
-assert(TEMAS.every(t=>t.length===4&&/^(si|no)$/.test(t[2])&&/^(si|no)$/.test(t[3])));console.log(fallos?fallos+' fallos':'OK');process.exit(fallos?1:0);
+assert(TEMAS.every(t=>t.length===2+RETOS.length&&t.slice(2).every(x=>/^(si|no)$/.test(x))));console.log(fallos?fallos+' fallos':'OK');process.exit(fallos?1:0);

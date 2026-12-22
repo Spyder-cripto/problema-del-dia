@@ -1,9 +1,12 @@
-// Genera en la raíz, a 1080×1920: estado_de_que_hablamos.png (reto 1), _2 (reto 2) y _mejorada (aviso de versión mejorada); y preview.jpg.
+// Genera en la raíz, a 1080×1920: estado_de_que_hablamos.png (reto 1), _2 a _5 (retos 2 a 5) y _mejorada (aviso de versión mejorada); y preview.jpg.
 // Uso: node juego/de-que-hablamos/tarjetas.cjs
 const { chromium } = require('playwright'), path = require('path'), fs = require('fs');
 const RETOS = [
   { archivo: 'estado_de_que_hablamos.png', fondo: '#0f7f86,#0b2545 75%', banderas: [['lu', 5], ['ch', 3], ['es', 2], ['de', 2], ['mc', 1]] },
   { archivo: 'estado_de_que_hablamos_2.png', fondo: '#8a2f8f,#24104f 75%', banderas: [['gr', 2], ['au', 2], ['es', 1], ['fi', 1], ['be', 1]] },
+  { archivo: 'estado_de_que_hablamos_3.png', fondo: '#a8432a,#3a0d1f 75%', banderas: [['dk', 4], ['nl', 3], ['ar', 2], ['ir', 2], ['kr', 1]] },
+  { archivo: 'estado_de_que_hablamos_4.png', fondo: '#2f6b3a,#0b2a2a 75%', banderas: [['mx', 7], ['ar', 4], ['uy', 3], ['cu', 3], ['pe', 1]] },
+  { archivo: 'estado_de_que_hablamos_5.png', fondo: '#2b5fb0,#1a1450 75%', banderas: [['ar', 5], ['pe', 5], ['cl', 3], ['ec', 2], ['uy', 2]] },
   { archivo: 'estado_de_que_hablamos_mejorada.png', fondo: '#c2185b,#3b0f6b 75%', mejorada: true, banderas: [['lu', 5], ['ch', 3], ['es', 2], ['de', 2], ['mc', 1]] },
 ];
 const svg = c => 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(__dirname, 'banderas', c + '.svg')).toString('base64');
@@ -18,9 +21,9 @@ li{display:flex;align-items:center;justify-content:space-between;padding:9px 90p
 img{width:148px;height:111px;border-radius:10px;box-shadow:0 0 0 2px #0003}
 li b{font:800 92px/1 Georgia,serif;color:#6d28d9}
 .b{display:inline-block;margin-top:26px;background:#d81b60;border-radius:28px;padding:18px 44px;font-size:46px;font-weight:800}
-</style><div id="c"><div class="e">${R.mejorada ? '✦ VERSIÓN MEJORADA ✦' : 'RETO ' + (i + 1) + ' ★★★★★'}</div><h1>¿De qué hablamos?</h1>
+</style><div id="c"><div class="e">${R.mejorada ? '✦ AHORA CON 5 RETOS ✦' : 'RETO ' + (i + 1) + ' ★★★★★'}</div><h1>¿De qué hablamos?</h1>
 <ul>${R.banderas.map(([c, n]) => `<li><img src="${svg(c)}"><b>${n}</b></li>`).join('')}</ul>
-<p>${R.mejorada ? 'Ahora entiende muchas más preguntas.' : 'Pregunta lo que quieras.'}<br>Solo te diremos <span style="color:#ffd54f">sí</span> o <span style="color:#ffd54f">no</span>.</p>
+<p>${R.mejorada ? 'Tres retos nuevos, de temas distintos.' : 'Pregunta lo que quieras.'}<br>Solo te diremos <span style="color:#ffd54f">sí</span> o <span style="color:#ffd54f">no</span>.</p>
 <div class="b">👇 Enlace para jugar 👇</div></div>`;
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1920 } });

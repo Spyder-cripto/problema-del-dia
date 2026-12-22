@@ -58,14 +58,79 @@ China: 2008
 Brasil: 2016`,
   nota: 'Los de Tokio 2020 se celebraron en 2021. En 1956 la hípica se disputó en Estocolmo, pero la sede fue Melbourne. Lista al día hasta París 2024.',
   visibles: 'Grecia, Australia, España, Finlandia, Bélgica',
+}, {
+  sol: 'Son las veces que cada país ha ganado el Oscar a la mejor película internacional.',
+  lista: `Italia: 1957, 1958, 1964, 1965, 1971, 1972, 1975, 1990, 1992, 1999, 2014
+Francia: 1959, 1960, 1963, 1967, 1973, 1974, 1978, 1979, 1993
+España: 1983, 1994, 2000, 2005
+Dinamarca: 1988, 1989, 2011, 2021
+Alemania: 1980, 2003, 2007, 2023
+Suecia: 1961, 1962, 1984
+Unión Soviética: 1969, 1976, 1981
+Países Bajos: 1987, 1996, 1998
+Checoslovaquia: 1966, 1968
+Suiza: 1985, 1991
+Hungría: 1982, 2016
+Argentina: 1986, 2010
+Austria: 2008, 2013
+Japón: 2009, 2022
+Irán: 2012, 2017
+Argelia: 1970
+Costa de Marfil: 1977
+Rusia: 1995
+Chequia: 1997
+Taiwán: 2001
+Bosnia: 2002
+Canadá: 2004
+Sudáfrica: 2006
+Polonia: 2015
+Chile: 2018
+México: 2019
+Corea del Sur: 2020
+Reino Unido: 2024
+Brasil: 2025
+Noruega: 2026`,
+  nota: 'Antes se llamaba «mejor película de habla no inglesa». Se cuenta desde que es un premio con nominados, y el año es el de la gala. Alemania incluye el de la Alemania Occidental. Lista al día hasta 2026.',
+  visibles: 'Dinamarca, Países Bajos, Argentina, Irán, Corea del Sur',
+}, {
+  sol: 'Son las veces que un escritor o escritora de cada país ha ganado el Premio Cervantes.',
+  lista: `España: 1976, 1978, 1979, 1982, 1983, 1985, 1986, 1988, 1991, 1993, 1995, 1996, 1998, 2000, 2002, 2004, 2006, 2008, 2010, 2012, 2014, 2016, 2019, 2020, 2023, 2024, 2026
+México: 1981, 1987, 2005, 2009, 2013, 2015, 2025
+Argentina: 1979, 1984, 1990, 2007
+Uruguay: 1980, 2018, 2021
+Cuba: 1977, 1992, 1997
+Chile: 1999, 2003, 2011
+Paraguay: 1989
+Perú: 1994
+Colombia: 2001
+Nicaragua: 2017
+Venezuela: 2022`,
+  nota: 'En 1979 lo compartieron el argentino Jorge Luis Borges y el español Gerardo Diego. El año es el de la concesión. Lista al día hasta 2026.',
+  visibles: 'México, Argentina, Uruguay, Cuba, Perú',
+}, {
+  sol: 'Son los países con los que tiene frontera terrestre cada país de Sudamérica.',
+  lista: `Brasil: Argentina, Bolivia, Colombia, Guayana Francesa, Guyana, Paraguay, Perú, Surinam, Uruguay, Venezuela
+Argentina: Bolivia, Brasil, Chile, Paraguay, Uruguay
+Bolivia: Argentina, Brasil, Chile, Paraguay, Perú
+Colombia: Brasil, Ecuador, Panamá, Perú, Venezuela
+Perú: Bolivia, Brasil, Chile, Colombia, Ecuador
+Chile: Argentina, Bolivia, Perú
+Guyana: Brasil, Surinam, Venezuela
+Paraguay: Argentina, Bolivia, Brasil
+Surinam: Brasil, Guayana Francesa, Guyana
+Venezuela: Brasil, Colombia, Guyana
+Ecuador: Colombia, Perú
+Uruguay: Argentina, Brasil`,
+  nota: 'La Guayana Francesa es parte de Francia, pero se cuenta como vecina de Brasil y de Surinam. Solo cuentan las fronteras por tierra o río, no las del mar.',
+  visibles: 'Argentina, Perú, Chile, Ecuador, Uruguay',
 }];
 
 const VALIDAS = ['si', 'no', 'no_valida'];
 
 const instrucciones = s => `Eres el árbitro de un juego de adivinar. El jugador ve cinco banderas con un número y tiene que descubrir de qué trata la lista. Hace preguntas y tú contestas solo sí o no.
 
-SECRETO: ${s.sol} El número de cada país es la cantidad de años de su fila.
-LISTA COMPLETA (país: años):
+SECRETO: ${s.sol} El número de cada país es la cantidad de años (o de países) de su fila.
+LISTA COMPLETA (país: lo que se cuenta):
 ${s.lista}
 NOTA: ${s.nota}
 BANDERAS VISIBLES: ${s.visibles}

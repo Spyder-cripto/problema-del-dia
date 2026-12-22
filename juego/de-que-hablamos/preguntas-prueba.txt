@@ -2,19 +2,19 @@
 tiene algo que ver con los Reyes Magos|no|no
 ¿Es un premio de gastronomía?|no|no
 ¿Son estrellas Michelin?|no|no
-¿Hay más de 20 países en la lista?|si|no
+¿Hay más de 20 países en la lista?|si|no|si|no|no
 ¿Hay menos de 20 países?|no|si
 ¿Algún país tiene más de 5?|si|no
 ¿Irlanda tiene más que Suecia?|no|no
 ¿Suecia tiene más de 3?|si|no
-¿España es la que más tiene?|no|no
+¿España es la que más tiene?|no|no|no|si|no
 ¿Pasó en 1992?|si|si
 ¿Ocurrió en los años 80?|si|si
 ¿Fue en 2020?|no|si
 ¿Participa Australia?|no|si
 ¿Son todos países europeos?|no|no
 ¿La mayoría son de Europa?|si|si
-¿Hay algún país nórdico?|si|si
+¿Hay algún país nórdico?|si|si|si|no|no
 ¿Hay algún país árabe?|no|no
 ¿Son todos monarquías?|no|no
 ¿Son países de la OTAN?|no|no
@@ -32,8 +32,8 @@ tiene algo que ver con los Reyes Magos|no|no
 ¿Son guerras perdidas?|no|no
 ¿El número son medallas de oro?|no|no
 ¿Tiene que ver con la Segunda Guerra Mundial?|no|no
-¿Son presidentes?|no|no
-¿Son papas?|no|no
+¿Son presidentes?|no|no|no|no|no
+¿Son papas?|no|no|no|no|no
 ¿Tiene que ver con los sellos?|no|no
 ¿Es algo de actualidad?|si|si
 ¿Sigue pasando?|si|si
@@ -44,7 +44,7 @@ tiene algo que ver con los Reyes Magos|no|no
 ¿Es un récord Guinness?|no|no
 ¿Tiene que ver con purpurina?|si|no
 ¿Compiten entre ellos?|si|si
-¿Es una competición?|si|si
+¿Es una competición?|si|si|si|?|no
 ¿Se vota?|si|si
 ¿Vota el público?|si|si
 ¿Es cada cuatro años?|no|si
@@ -67,7 +67,7 @@ tiene algo que ver con los Reyes Magos|no|no
 ¿Tiene que ver con el espacio?|no|no
 ¿Son satélites?|no|no
 ¿Son bases militares?|no|no
-¿Son aeropuertos?|no|no
+¿Son aeropuertos?|no|no|no|no|no
 ¿Son islas?|no|no
 ¿El número son islas?|no|no
 ¿Son universidades?|no|no
@@ -75,9 +75,9 @@ tiene algo que ver con los Reyes Magos|no|no
 ¿Tiene que ver con enfermedades?|no|no
 ¿Tiene que ver con drogas?|no|no
 ¿Tiene que ver con el alcohol?|no|no
-¿Es algo malo?|si|si
+¿Es algo malo?|no|no|no|no|?
 ¿Es motivo de orgullo?|si|si
-¿Es algo artístico?|si|no
+¿Es algo artístico?|si|no|si|si|no
 ¿Tiene que ver con el cine de terror?|no|no
 ¿Tiene que ver con los castillos?|no|no
 ¿Tiene que ver con la purga de radiadores?|no|no
@@ -86,7 +86,7 @@ tiene algo que ver con los Reyes Magos|no|no
 ¿Tiene relación con la informática?|no|no
 ¿Hay que saber geografía?|no|no
 ¿Se celebra en un país distinto cada vez?|no|si
-¿Lo ganan países?|si|no
+¿Lo ganan países?|si|no|si|?|no
 ¿Es algo que gana un país?|si|no
 ¿Cuenta las veces que han ganado?|si|no
 ¿Cuenta las veces que lo han organizado?|no|si
@@ -98,7 +98,7 @@ tiene algo que ver con los Reyes Magos|no|no
 ¿Empezó en 1956?|si|no
 ¿Ganó Francia en 1977?|si|no
 ¿Fue en Grecia el primero?|no|si
-¿Es famoso?|si|si
+¿Es famoso?|si|si|si|si|?
 ¿Lo conoce todo el mundo?|si|si
 ¿Lo aprendería en el colegio?|no|no
 ¿Tiene que ver con mujeres?|no|no
@@ -113,7 +113,7 @@ tiene algo que ver con los Reyes Magos|no|no
 ¿Tiene que ver con la UE?|no|no
 ¿Es de la ONU?|no|no
 ¿Hace falta ser europeo?|no|no
-¿Depende de la suerte?|no|no
+¿Depende de la suerte?|no|no|no|no|no
 ¿Hay que correr?|no|si
 ¿Participan atletas?|no|si
 ¿Hay cantantes?|si|no
@@ -137,20 +137,20 @@ tiene algo que ver con los Reyes Magos|no|no
 ¿El número representa personas?|no|no
 ¿El número representa victorias?|si|no
 ¿Representa campeonatos?|si|no
-¿Son mundiales de fútbol?|no|no
+¿Son mundiales de fútbol?|no|no|no|no|no
 ¿Son Eurocopas?|no|no
 ¿Son Copas Davis?|no|no
 ¿Son tours de Francia?|no|no
 ¿Son ganadores del Nobel de la Paz?|no|no
 ¿Son premios Oscar?|no|no
-¿Son películas?|no|no
+¿Son películas?|no|no|si|no|no
 ¿Son Miss Universo?|no|no
 ¿Son reyes?|no|no
 ¿Son lenguas?|no|no
-¿Son husos horarios?|no|no
+¿Son husos horarios?|no|no|no|no|no
 ¿Son vecinos?|no|no
-¿Es el número de fronteras?|no|no
-¿Es el número de provincias?|no|no
+¿Es el número de fronteras?|no|no|no|no|si
+¿Es el número de provincias?|no|no|no|no|no
 ¿Es el número de estrellas en la bandera?|no|no
 ¿Tiene que ver con la forma del país?|no|no
 ¿Tiene que ver con la bandera?|no|no
@@ -168,7 +168,7 @@ tiene algo que ver con los Reyes Magos|no|no
 ¿Es algo positivo?|si|si
 ¿Es algo divertido?|si|si
 ¿Es algo antiguo?|no|si
-¿Tiene más de 100 años?|no|si
+¿Tiene más de 100 años?|no|si|no|no|no
 ¿Tiene más de 50 años?|si|si
 ¿Empezó en el siglo pasado?|si|no
 ¿Empezó después de la Segunda Guerra Mundial?|si|no
@@ -191,17 +191,17 @@ tiene algo que ver con los Reyes Magos|no|no
 ¿Sale Japón?|no|si
 ¿Rusia ha participado?|si|no
 ¿Hay países asiáticos?|si|si
-¿Hay países latinoamericanos?|no|si
+¿Hay países latinoamericanos?|no|si|si|si|si
 ¿Hay países africanos?|no|no
 ¿Hay países de habla inglesa?|si|si
-¿Hay algún país comunista?|si|si
+¿Hay algún país comunista?|si|si|si|si|no
 ¿Todos son democracias?|no|no
 ¿Todos tienen mar?|no|si
 ¿Todos son ricos?|no|no
 ¿Es un ranking?|no|no
 ¿Es una estadística?|no|no
 ¿Tiene que ver con la natalidad?|no|no
-¿Tiene que ver con el turismo?|no|no
+¿Tiene que ver con el turismo?|no|no|no|no|no
 ¿Tiene que ver con patrimonio de la humanidad?|no|no
 ¿Tiene que ver con trenes de alta velocidad?|no|no
 ¿Tiene que ver con el gazpacho?|no|no
@@ -236,8 +236,8 @@ tiene algo que ver con los Reyes Magos|no|no
 ¿Son submarinos?|no|no
 ¿Son centrales nucleares?|no|no
 ¿Son playas con bandera azul?|no|no
-¿Son santos?|no|no
-¿Tiene que ver con el Papa?|no|no
+¿Son santos?|no|no|no|no|no
+¿Tiene que ver con el Papa?|no|no|no|no|no
 ¿Es una lista de premios?|si|no
 ¿Es algo que se gana?|si|no
 ¿Son derrotas?|no|no
@@ -246,7 +246,7 @@ tiene algo que ver con los Reyes Magos|no|no
 ¿Tiene que ver con el oro?|no|no
 ¿Tiene que ver con el petróleo?|no|no
 ¿Son conflictos armados?|no|no
-¿Son dictadores?|no|no
+¿Son dictadores?|no|no|no|no|no
 ¿Tiene que ver con el nombre de los países?|no|no
 ¿Tiene que ver con la primera letra?|no|no
 ¿Tiene que ver con la velocidad?|no|no
@@ -388,11 +388,11 @@ tiene algo que ver con los Reyes Magos|no|no
 ¿Tiene que ver con el ADN?|no|no
 ¿Tiene que ver con las pirámides?|no|no
 ¿Tiene que ver con sinagogas?|no|no
-¿Son lagos?|no|no
+¿Son lagos?|no|no|no|no|no
 ¿Son picos de más de 3000 metros?|no|no
 ¿Son satélites artificiales?|no|no
 ¿Son líneas de metro?|no|no
-¿Son equipos de fútbol?|no|no
+¿Son equipos de fútbol?|no|no|no|no|no
 ¿Son Balones de Oro?|no|no
 ¿Son copas de Europa?|no|no
 ¿Son jugadores?|no|no
@@ -423,9 +423,9 @@ tiene algo que ver con los Reyes Magos|no|no
 ¿Son días?|no|no
 ¿Son meses?|no|no
 ¿Son siglos?|no|no
-¿Son victorias?|si|no
+¿Son victorias?|si|no|si|si|no
 ¿Son triunfos?|si|no
-¿Son galardones?|si|no
+¿Son galardones?|si|no|si|si|no
 ¿Son participaciones?|no|no
 ¿Son organizaciones?|no|no
 ¿Son eventos?|si|si
@@ -470,7 +470,7 @@ tiene algo que ver con los Reyes Magos|no|no
 ¿Es de hombres?|no|no
 ¿Participan mujeres?|si|si
 ¿Las mujeres pueden participar?|si|si
-¿Ganan mujeres?|si|si
+¿Ganan mujeres?|si|si|?|si|no
 ¿Se cena?|no|no
 ¿Se come allí?|no|no
 ¿Se usa un balón?|no|si
@@ -532,7 +532,7 @@ tiene algo que ver con los Reyes Magos|no|no
 ¿Quién ganó en 1969?|abierta|abierta
 ¿Es el número de premios Nobel de Literatura?|no|no
 ¿Es el número de playas?|no|no
-¿Es el número de ríos?|no|no
+¿Es el número de ríos?|no|no|no|no|no
 ¿Es el número de lenguas cooficiales?|no|no
 ¿Es el número de vocales?|no|no
 ¿Es el número de aeropuertos internacionales?|no|no
@@ -551,7 +551,7 @@ tiene algo que ver con los Reyes Magos|no|no
 ¿Es algo que hace ilusión?|si|si
 ¿Es algo que da vergüenza?|no|no
 ¿Es algo triste?|no|no
-¿Es algo político?|no|no
+¿Es algo político?|no|no|no|no|no
 ¿Es algo religioso?|no|no
 ¿Es algo militar?|no|no
 ¿Es algo científico?|no|no
@@ -559,8 +559,8 @@ tiene algo que ver con los Reyes Magos|no|no
 ¿Es algo musical?|si|no
 ¿Es algo deportivo?|no|si
 ¿Es algo cultural?|si|no
-¿Es algo natural?|no|no
-¿Es algo económico?|no|no
+¿Es algo natural?|no|no|no|no|?
+¿Es algo económico?|no|no|no|no|no
 ¿Es algo tecnológico?|no|no
 ¿Es algo geográfico?|no|no
 ¿Es algo literario?|no|no
@@ -576,7 +576,7 @@ tiene algo que ver con los Reyes Magos|no|no
 ¿Es algo que se canta?|si|no
 ¿Es algo que se lee?|no|no
 ¿Es algo que se estudia?|no|no
-¿Es algo que se celebra?|si|si
+¿Es algo que se celebra?|si|si|si|si|no
 ¿Es algo que se repite?|si|si
 ¿Es algo que se vota?|si|si
 ¿Es algo que ocurre una vez al año?|si|no
@@ -598,7 +598,7 @@ tiene algo que ver con los Reyes Magos|no|no
 ¿Hay que nadar?|no|?
 ¿Hay que saltar?|no|?
 ¿Hay que bailar?|no|no
-¿Hay que votar?|si|si
+¿Hay que votar?|si|si|si|?|no
 ¿Hay que cocinar?|no|no
 ¿Hay que saber de música?|?|no
 ¿Hay que saber de deporte?|no|?
@@ -706,7 +706,7 @@ es de politica no?|no|no
 ¿Australia dos veces?|no|si
 ¿Alemania tiene el mismo número que España?|si|no
 ¿Hay alguno con cuatro?|si|si
-¿Hay alguno con diez?|no|no
+¿Hay alguno con diez?|no|no|no|no|si
 ¿Alguno supera los cinco?|si|no
 ¿El que más tiene llega a 10?|no|no
 ¿La suma de todos pasa de 50?|si|no
@@ -722,7 +722,7 @@ es de politica no?|no|no
 ¿Están ordenados de mayor a menor?|si|si
 ¿Están ordenados alfabéticamente?|no|no
 ¿Se han elegido estos cinco por algo?|no|no
-¿Los cinco son de Europa?|si|no
+¿Los cinco son de Europa?|si|no|no|no|no
 ¿Los que se ven son todos europeos?|si|no
 ¿Todas las banderas que veo son europeas?|si|no
 ¿Los cinco que salen son monarquías?|no|no
@@ -737,10 +737,10 @@ es de politica no?|no|no
 ¿Es más antiguo que la televisión?|no|si
 ¿Es más antiguo que los móviles?|si|si
 ¿Ha dejado de hacerse?|no|no
-¿Se sigue haciendo?|si|si
+¿Se sigue haciendo?|si|si|si|si|?
 ¿Se hará el año que viene?|si|no
 ¿Habrá otro en 2028?|si|si
-¿Habrá otro en 2027?|si|no
+¿Habrá otro en 2027?|si|no|si|si|no
 ¿El próximo es en 2028?|no|si
 ¿Tocó en 2012?|si|si
 ¿Tocó en 2016?|si|si
@@ -777,8 +777,8 @@ es de politica no?|no|no
 ¿España querría tener más?|si|si
 ¿Los países quieren tener un número alto?|si|si
 ¿Es un mérito del país?|si|si
-¿Depende del gobierno?|no|no
-¿Depende del dinero?|no|no
+¿Depende del gobierno?|no|no|no|no|no
+¿Depende del dinero?|no|no|no|no|no
 ¿Depende de los votos?|si|si
 ¿Depende del clima?|no|no
 ¿Depende de la geografía?|no|no
@@ -980,7 +980,7 @@ es de politica no?|no|no
 ¿Hay paralímpicos?|no|si
 ¿Es lo mismo que el mundial de atletismo?|no|no
 ¿Se parece a Operación Triunfo?|?|no
-¿Es ocio?|si|si
+¿Es ocio?|si|si|si|?|no
 ¿Es arte o deporte?|doble|doble
 ¿Es un tema alegre?|si|si
 ¿Es un tema de actualidad?|si|si
@@ -998,14 +998,14 @@ es de politica no?|no|no
 ¿Los números son personas?|no|no
 ¿Tiene que ver con el Eurobasket?|no|no
 ¿Tiene que ver con la vela?|no|?
-¿Tiene que ver con concursos de belleza?|no|no
+¿Tiene que ver con concursos de belleza?|no|no|no|no|no
 ¿Tiene que ver con concursos de cocina?|no|no
 ¿Es un concurso de talentos?|?|no
 ¿Es Miss Universo?|no|no
 ¿Es Got Talent?|no|no
 ¿Tiene que ver con la bolsa?|no|no
 ¿Tiene que ver con la energía solar?|no|no
-¿Tiene que ver con volcanes?|no|no
+¿Tiene que ver con volcanes?|no|no|no|no|no
 ¿Tiene que ver con islas?|no|no
 ¿Tiene que ver con trenes?|no|no
 ¿Tiene que ver con el metro?|no|no
@@ -1017,9 +1017,9 @@ es de politica no?|no|no
 ¿Tiene que ver con estrellas Michelin?|no|no
 ¿Tiene que ver con cumpleaños?|no|no
 ¿Tiene que ver con colores?|no|no
-¿Tiene que ver con las estrellas de la bandera?|no|no
+¿Tiene que ver con las estrellas de la bandera?|no|no|no|no|no
 ¿Tiene que ver con las franjas?|no|no
-¿Tiene que ver con las letras del nombre?|no|no
+¿Tiene que ver con las letras del nombre?|no|no|no|no|no
 ¿Tiene que ver con los husos horarios?|no|no
 ¿Tiene que ver con el prefijo telefónico?|no|no
 ¿Tiene que ver con parques nacionales?|no|no
@@ -1035,11 +1035,11 @@ es de politica no?|no|no
 ¿Tiene que ver con Grecia?|no|si
 ¿Tiene que ver con los cinco aros?|no|si
 ¿Tiene que ver con jurados?|si|?
-¿Está Portugal?|si|no
-¿Está Japón?|no|si
+¿Está Portugal?|si|no|no|no|no
+¿Está Japón?|no|si|si|no|no
 ¿Está Marruecos?|no|no
-¿Está Argentina?|no|no
-¿Está México?|no|si
+¿Está Argentina?|no|no|si|si|si
+¿Está México?|no|si|si|si|no
 ¿Está Rusia?|si|?
 ¿Está Israel?|si|no
 ¿Portugal ha ganado una vez?|si|no
@@ -1051,10 +1051,10 @@ es de politica no?|no|no
 ¿Italia ganó en 2021?|si|no
 ¿Ha sido sede España?|?|si
 ¿Alguno ganó dos años seguidos?|si|no
-¿Hay algún país africano?|no|no
-¿Hay países de Oceanía?|no|si
+¿Hay algún país africano?|no|no|si|no|no
+¿Hay países de Oceanía?|no|si|no|no|no
 ¿Hay países sudamericanos?|no|si
-¿Hay países árabes?|no|no
+¿Hay países árabes?|no|no|si|no|no
 ¿Son todos de la Unión Europea?|no|no
 ¿Se hace en verano?|no|si
 ¿Se hace en primavera?|si|no
@@ -1072,7 +1072,7 @@ es de politica no?|no|no
 ¿Los participantes corren?|no|si
 ¿Influye el idioma?|?|no
 ¿Es algo de lo que estar orgulloso?|si|si
-¿Es peligroso?|no|no
+¿Es peligroso?|no|no|no|no|no
 ¿Es ilegal?|no|no
 ¿Es de hace más de un siglo?|no|si
 ¿Es del siglo XXI?|no|no
@@ -1165,10 +1165,10 @@ es de politica no?|no|no
 ¿Ha participado Rosalía?|no|no
 ¿Ha participado Julio Iglesias?|si|no
 ¿El segundo tiene seis?|?|no
-¿Hay empate en el primer puesto?|si|no
+¿Hay empate en el primer puesto?|si|no|no|no|no
 ¿Hay dos países empatados arriba?|si|no
 ¿Se ven los que más tienen?|no|no
-¿Hay países con el mismo número?|si|si
+¿Hay países con el mismo número?|si|si|si|si|si
 ¿Hay algún país con exactamente dos?|si|si
 ¿Hay más de un país con uno?|si|si
 ¿Solo hay un país con siete?|no|no
@@ -1226,7 +1226,7 @@ si|?|?
 ¿Han organizado una guerra?|no|no
 ¿Han sido sede de un mundial de fútbol?|no|no
 ¿Han sido sede de unos juegos?|no|si
-¿Han perdido algo?|no|no
+¿Han perdido algo?|no|no|no|no|no
 ¿Han participado en una guerra?|no|no
 ¿Tiene que ver con ganar partidos?|no|no
 ¿Tiene que ver con ganar premios?|si|no
@@ -1242,7 +1242,7 @@ si|?|?
 ¿Tiene que ver con música en directo?|si|no
 ¿Tiene que ver con música y televisión?|si|no
 ¿Tiene que ver con los políticos?|no|no
-¿Tiene que ver con la población?|no|no
+¿Tiene que ver con la población?|no|no|no|no|no
 ¿Tiene que ver con capitales europeas de la cultura?|no|no
 ¿Son capitales europeas de la cultura?|no|no
 ¿Es el año en que entraron en la UE?|no|no
@@ -1250,7 +1250,7 @@ si|?|?
 ¿Es un ranking FIFA?|no|no
 ¿El número mayor es siete?|si|no
 ¿El número más alto es cuatro?|no|si
-¿El número más bajo es uno?|si|si
+¿El número más bajo es uno?|si|si|si|si|no
 ¿El mínimo es uno?|si|si
 ¿Mónaco ha ganado?|si|no
 ¿Bélgica lo ha organizado?|?|si
@@ -1263,3 +1263,345 @@ si|?|?
 ¿Es algo que pasó en 1936 en Berlín?|no|si
 ¿Es algo que España ganó dos veces?|si|no
 ¿Es algo que España hizo una vez?|no|si
+¿Es un deporte?|?|?|no|no|no
+¿Tiene que ver con la música?|?|?|no|no|no
+¿Tiene que ver con el cine?|?|?|si|no|no
+¿Tiene que ver con películas?|?|?|si|no|no
+¿Tiene que ver con la literatura?|?|?|no|si|no
+¿Tiene que ver con libros?|?|?|no|si|no
+¿Tiene que ver con escritores?|?|?|no|si|no
+¿Tiene que ver con poetas?|?|?|no|si|no
+¿Tiene que ver con la geografía?|?|?|no|no|si
+¿Se puede averiguar mirando un mapa?|?|?|no|no|si
+¿Si miro un mapa lo puedo encontrar?|?|?|no|no|si
+¿Son premios?|?|?|si|si|no
+¿Es un premio?|?|?|si|si|no
+¿Son premios Nobel?|?|?|no|no|no
+¿Es el Nobel de Literatura?|?|?|no|no|no
+¿Es el premio Planeta?|?|?|no|no|no
+¿Son premios de música?|?|?|no|no|no
+¿El número cuenta veces?|?|?|si|si|no
+¿Es algo que han ganado?|?|?|si|si|no
+¿Tiene que ver con el arte?|?|?|si|si|no
+¿Tiene que ver con la cultura?|?|?|si|si|no
+¿Es cultural?|?|?|si|si|no
+¿Tiene que ver con el fútbol?|?|?|no|no|no
+¿Son Copas América?|?|?|no|no|no
+¿Tiene que ver con guerras?|?|?|no|no|no
+¿Tiene que ver con la política?|?|?|no|no|no
+¿Tiene que ver con la comida?|?|?|no|no|no
+¿Tiene que ver con la religión?|?|?|no|no|no
+¿Tiene que ver con la ciencia?|?|?|no|no|no
+¿Tiene que ver con el dinero?|?|?|no|no|no
+¿Tiene que ver con animales?|?|?|no|no|no
+¿Tiene que ver con Eurovisión?|?|?|no|no|no
+¿Tiene que ver con los Juegos Olímpicos?|?|?|no|no|no
+¿Tiene que ver con el idioma?|?|?|si|si|no
+¿Todos hablan español?|?|?|no|si|no
+¿Son todos países de habla hispana?|?|?|no|si|no
+¿Todos los países son de América?|?|?|no|no|si
+¿Todos son sudamericanos?|?|?|no|no|si
+¿Hay algún país europeo?|?|?|si|si|no
+¿Hay algún país asiático?|?|?|si|no|no
+¿Hay países sin mar?|?|?|si|si|si
+¿Son todos del hemisferio sur?|?|?|no|no|no
+¿Está España?|?|?|si|si|no
+¿Está Brasil?|?|?|si|no|si
+¿Está Estados Unidos?|?|?|no|no|no
+¿Está Francia?|?|?|si|no|no
+¿Está Italia?|?|?|si|no|no
+¿Está Chile?|?|?|si|si|si
+¿Está Colombia?|?|?|no|si|si
+¿Está Cuba?|?|?|no|si|no
+¿Está Bolivia?|?|?|no|no|si
+¿Está Uruguay?|?|?|no|si|si
+¿Italia es la que más tiene?|?|?|si|no|no
+¿Brasil es el que más tiene?|?|?|no|no|si
+¿España tiene más de tres?|?|?|si|si|no
+¿Argentina tiene más de tres?|?|?|no|si|si
+¿Brasil tiene diez?|?|?|no|no|si
+¿Hay algún país con más de 10?|?|?|si|si|no
+¿Hay algún país con más de 20?|?|?|no|si|no
+¿Hay más de 10 países en la lista?|?|?|si|si|si
+¿El número más alto es 10?|?|?|no|no|si
+¿Ocurre todos los años?|?|?|si|si|no
+¿Ocurre cada cuatro años?|?|?|no|no|no
+¿Es algo que pasa cada año?|?|?|si|si|no
+¿Empezó antes de 1900?|?|?|no|no|no
+¿Empezó después de 1950?|?|?|si|si|no
+¿Empezó en los años 70?|?|?|no|si|no
+¿Existe desde hace más de 50 años?|?|?|si|?|no
+¿Empezó en este siglo?|?|?|no|no|no
+¿España lo ha conseguido este siglo?|?|?|si|si|no
+¿Argentina lo ganó en 2010?|?|?|si|no|no
+¿España lo consiguió en 2000?|?|?|si|si|no
+¿Hubo alguno en 1979?|?|?|si|si|no
+¿El número puede cambiar?|?|?|si|si|no
+¿El número puede subir?|?|?|si|si|no
+¿Es un número fijo?|?|?|no|no|si
+¿Es siempre el mismo número?|?|?|no|no|si
+¿Se ve por televisión?|?|?|si|?|no
+¿Es un espectáculo?|?|?|si|?|no
+¿Hay jurado?|?|?|?|si|no
+¿Hay una ceremonia?|?|?|si|si|no
+¿Hay una gala?|?|?|si|si|no
+¿Hay alfombra roja?|?|?|si|no|no
+¿Lo gana una persona?|?|?|?|si|no
+¿El número cuenta personas?|?|?|no|si|no
+¿Se puede buscar en Google?|?|?|si|si|si
+¿Se estudia en el colegio?|?|?|no|?|si
+¿Lo organiza España?|?|?|no|si|no
+¿Se entrega en España?|?|?|no|si|no
+¿Lo entrega el rey?|?|?|no|si|no
+¿Es en Hollywood?|?|?|si|no|no
+¿Se celebra en Estados Unidos?|?|?|si|no|no
+¿Tiene que ver con Almodóvar?|?|?|si|no|no
+¿Tiene que ver con Fellini?|?|?|si|no|no
+¿Tiene que ver con Parásitos?|?|?|si|no|no
+¿Tiene que ver con Borges?|?|?|no|si|no
+¿Tiene que ver con Vargas Llosa?|?|?|no|si|no
+¿Tiene que ver con García Márquez?|?|?|no|no|no
+¿Tiene que ver con el Quijote?|?|?|no|si|no
+¿Tiene que ver con actores?|?|?|no|no|no
+¿Son actores?|?|?|no|no|no
+¿Son los Goya?|?|?|no|no|no
+¿Es el festival de Cannes?|?|?|no|no|no
+¿Son películas en inglés?|?|?|no|no|no
+¿Son películas extranjeras?|?|?|si|no|no
+¿Son películas que no están en inglés?|?|?|si|no|no
+¿Es el número de películas rodadas?|?|?|no|no|no
+¿Es el número de cines?|?|?|no|no|no
+¿Es el número de libros vendidos?|?|?|no|no|no
+¿Es el número de bibliotecas?|?|?|no|no|no
+¿Es el número de escritores premiados?|?|?|no|si|no
+¿Es un premio literario?|?|?|no|si|no
+¿Es un premio a toda una vida?|?|?|no|si|no
+¿Es un premio de cine?|?|?|si|no|no
+¿Es un premio en español?|?|?|?|si|no
+¿Tiene que ver con la pintura?|?|?|no|no|no
+¿Tiene que ver con ríos?|?|?|no|no|no
+¿Es el número de montañas?|?|?|no|no|no
+¿Es el número de habitantes?|?|?|no|no|no
+¿Tiene que ver con el tamaño?|?|?|no|no|no
+¿Tiene que ver con las islas?|?|?|no|no|no
+¿Tiene que ver con la situación en el mapa?|?|?|no|no|si
+¿Tiene que ver con dónde está el país?|?|?|?|no|si
+¿Tiene que ver con otros países?|?|?|?|?|si
+¿Depende de los países de alrededor?|?|?|no|no|si
+¿El número cuenta países?|?|?|no|no|si
+¿Es el número de países que han conquistado?|?|?|no|no|no
+¿Tiene que ver con las capitales?|?|?|no|no|no
+¿Tiene que ver con el nombre del país?|?|?|no|no|no
+¿Tiene que ver con los colores de la bandera?|?|?|no|no|no
+¿Son lenguas oficiales?|?|?|no|no|no
+¿Es una medida?|?|?|no|no|no
+¿Es algo histórico?|?|?|no|no|no
+¿Chile limita con Argentina?|?|?|?|no|si
+¿Chile limita con Brasil?|?|?|?|?|no
+¿Todos limitan con Brasil?|?|?|?|?|no
+¿Existen todos hoy en día?|?|?|no|si|si
+¿Hay algún país que ya no existe?|?|?|si|no|no
+¿Los cinco son de América?|?|?|no|si|si
+¿Los cinco hablan español?|?|?|no|si|si
+¿Uruguay tiene más que Chile?|?|?|no|no|no
+¿Argentina tiene más que Uruguay?|?|?|si|si|si
+¿Es un evento?|?|?|si|?|no
+¿Tiene que ver con Miss Universo?|?|?|no|no|no
+¿Tiene que ver con telenovelas?|?|?|no|no|no
+¿Tiene que ver con aeropuertos?|?|?|no|no|no
+¿Tiene que ver con la independencia?|?|?|no|no|no
+¿Tiene que ver con dictaduras?|?|?|no|no|no
+¿Tiene que ver con presidentes?|?|?|no|no|no
+¿No es un premio?|?|?|negada|negada|negada
+¿Es cine o literatura?|?|?|doble|doble|?
+¿Tiene relación con la gran pantalla?|?|?|si|no|no
+¿Es un festival?|?|?|no|no|no
+¿Es un concurso?|?|?|?|?|no
+¿Lo ganó Pedro Almodóvar?|?|?|si|no|no
+¿Lo ganó Garci?|?|?|si|no|no
+¿Lo ganó Roma de Cuarón?|?|?|si|no|no
+¿Lo ganó El secreto de sus ojos?|?|?|si|no|no
+¿Lo ganó Mario Vargas Llosa?|?|?|no|si|no
+¿Lo ganó Pablo Neruda?|?|?|no|no|no
+¿Lo ganó Eduardo Mendoza?|?|?|no|si|no
+¿Lo ganó Messi?|?|?|no|no|no
+¿Son actores que han ganado un premio?|?|?|no|no|no
+¿Son directores de cine?|?|?|si|no|no
+¿Cuenta películas?|?|?|si|no|no
+¿Cuenta novelas?|?|?|no|?|no
+¿Cuenta escritores?|?|?|no|si|no
+¿Cuenta ciudades?|?|?|no|no|no
+¿Cuenta fronteras?|?|?|no|no|si
+¿Es el número de vecinos?|?|?|no|no|?
+¿Con cuántos países limita?|?|?|?|?|?
+¿Tiene que ver con los límites del país?|?|?|no|no|si
+¿Tiene que ver con lo que hay alrededor?|?|?|no|no|si
+¿Tiene que ver con los países que tocan?|?|?|?|?|si
+¿Es una cuestión geográfica?|?|?|no|no|si
+¿Es un dato geográfico?|?|?|no|no|si
+¿Es un dato demográfico?|?|?|no|no|no
+¿Es un dato económico?|?|?|no|no|no
+¿Es un dato histórico?|?|?|no|no|no
+¿Hay que saber de geografía?|?|?|no|no|?
+¿Hay que saber de cine?|?|?|?|no|no
+¿Hay que saber de libros?|?|?|no|?|no
+¿Lo sé si leo mucho?|?|?|?|?|no
+¿Lo sé si veo muchas películas?|?|?|?|no|no
+¿Son capitales?|?|?|no|no|no
+¿Son regiones?|?|?|no|no|no
+¿Son parques naturales?|?|?|no|no|no
+¿Son playas?|?|?|no|no|no
+¿Son patrimonios de la humanidad?|?|?|no|no|no
+¿Son guerras?|?|?|no|no|no
+¿Son golpes de estado?|?|?|no|no|no
+¿Son idiomas?|?|?|no|no|no
+¿Son países?|?|?|no|no|si
+¿Son libros?|?|?|no|?|no
+¿Son personas famosas?|?|?|no|si|no
+¿Son escritores?|?|?|no|si|no
+¿Son escritoras?|?|?|no|?|no
+¿Son poetas?|?|?|no|?|no
+¿Son premios de cine?|?|?|si|no|no
+¿Son premios literarios?|?|?|no|si|no
+¿Son premios deportivos?|?|?|no|no|no
+¿Son premios internacionales?|?|?|si|?|no
+¿Lo dan en Estados Unidos?|?|?|si|no|no
+¿Lo dan en Suecia?|?|?|no|no|no
+¿Es un premio español?|?|?|no|si|no
+¿Es un premio americano?|?|?|si|no|no
+¿Es un premio europeo?|?|?|no|?|no
+¿Es un premio en metálico?|?|?|no|si|no
+¿Dan una estatuilla?|?|?|si|no|no
+¿Dan dinero?|?|?|no|?|no
+¿Dan una medalla?|?|?|no|?|no
+¿Es en primavera?|?|?|?|?|no
+¿Es en verano?|?|?|no|no|no
+¿Es en marzo?|?|?|?|no|no
+¿Es en abril?|?|?|no|?|no
+¿Se da cada año?|?|?|si|si|no
+¿Se entrega todos los años?|?|?|si|si|no
+¿Se suspendió alguna vez?|?|?|no|no|no
+¿Se compartió alguna vez?|?|?|no|si|no
+¿Participa España?|?|?|si|si|no
+¿México tiene siete?|?|?|no|si|no
+¿México es el segundo?|?|?|no|si|no
+¿España tiene cuatro?|?|?|si|no|no
+¿España es la primera?|?|?|no|si|no
+¿Dinamarca lo ganó en los 80?|?|?|si|no|no
+¿Argentina lo consiguió dos veces?|?|?|si|no|no
+¿Perú lo consiguió en 1994?|?|?|no|si|no
+¿Venezuela tiene tres?|?|?|no|no|si
+¿Paraguay tiene tres?|?|?|no|no|si
+¿Bolivia tiene cinco?|?|?|no|no|si
+¿Hay alguno con uno?|?|?|si|si|no
+¿Todos tienen al menos dos?|?|?|no|no|si
+¿Todos son republicas?|?|?|no|no|si
+¿Hay monarquías?|?|?|si|si|no
+¿Están todos en el mismo continente?|?|?|no|no|si
+¿Están todos en América del Sur?|?|?|no|no|si
+¿Brasil está en la lista?|?|?|si|no|si
+¿Fue antes de 1980?|?|?|si|si|no
+¿Pasó en 2020?|?|?|si|si|no
+¿Pasó el año pasado?|?|?|si|si|no
+¿Ocurrió algo en el siglo XX?|?|?|si|si|no
+¿Tiene fechas?|?|?|si|si|no
+¿Ha cambiado este año?|?|?|si|si|no
+¿Va a cambiar el año que viene?|?|?|?|?|no
+¿Cada unidad es un año?|?|?|si|si|no
+¿Cada unidad es un país?|?|?|no|no|si
+¿Es algo de lo que se siente orgulloso el país?|?|?|si|si|no
+¿Depende del idioma?|?|?|?|si|no
+¿Es cosa de hombres?|?|?|no|no|no
+¿Es entretenimiento?|?|?|si|?|no
+¿Tiene público?|?|?|si|?|no
+¿Tiene que ver con la educación?|?|?|no|no|no
+¿Tiene que ver con palabras?|?|?|no|si|no
+¿Tiene que ver con leer?|?|?|no|si|no
+¿Tiene que ver con la televisión?|?|?|?|no|no
+¿Tiene que ver con Netflix?|?|?|no|no|no
+¿Tiene que ver con series?|?|?|no|no|no
+¿Tiene que ver con el teatro?|?|?|no|?|no
+¿Tiene que ver con Cervantes?|?|?|no|?|no
+¿Tiene que ver con Hollywood?|?|?|si|no|no
+¿Tiene que ver con los Oscar?|?|?|si|no|no
+¿Tiene que ver con las fronteras?|?|?|no|no|si
+¿Tiene que ver con carreteras?|?|?|no|no|no
+¿Tiene que ver con el Amazonas?|?|?|no|no|no
+¿Tiene que ver con los Andes?|?|?|no|no|no
+va de cine|?|?|si|no|no
+va de libros|?|?|no|si|no
+va de mapas|?|?|no|no|si
+cine?|?|?|si|no|no
+libros|?|?|no|si|no
+geografia|?|?|no|no|si
+futbol|?|?|no|no|no
+musica|?|?|no|no|no
+premios|?|?|si|si|no
+¿Tiene que ver con el séptimo arte?|?|?|si|no|no
+¿Tiene que ver con las letras hispánicas?|?|?|no|si|no
+¿Tiene que ver con directores?|?|?|si|no|no
+¿Tiene que ver con novelistas?|?|?|no|si|no
+¿Tiene que ver con la escritura?|?|?|no|si|no
+¿Tiene que ver con el lenguaje?|?|?|?|?|no
+¿Tiene que ver con la frontera?|?|?|no|no|si
+¿Tiene que ver con los limítrofes?|?|?|no|no|si
+¿Tiene que ver con distancias?|?|?|no|no|no
+¿Tiene que ver con carreras?|?|?|no|no|no
+¿Tiene que ver con el clima?|?|?|no|no|no
+¿Tiene que ver con terremotos?|?|?|no|no|no
+¿Tiene que ver con la altura?|?|?|no|no|no
+¿Tiene que ver con el Mercosur?|?|?|no|no|no
+¿Tiene que ver con el café?|?|?|no|no|no
+¿Tiene que ver con el tenis?|?|?|no|no|no
+¿Tiene que ver con Maradona?|?|?|no|no|no
+¿Tiene que ver con Shakira?|?|?|no|no|no
+¿Tiene que ver con Bad Bunny?|?|?|no|no|no
+¿Son presidentes que han tenido?|?|?|no|no|no
+¿Son medallas?|?|?|no|no|no
+¿Son goles?|?|?|no|no|no
+¿Son victorias en la guerra?|?|?|no|no|no
+¿Son éxitos?|?|?|si|si|?
+¿Son logros?|?|?|si|si|no
+¿Son hitos?|?|?|si|si|?
+¿Son nominaciones?|?|?|no|no|no
+¿Es arte?|?|?|si|si|no
+¿Es algo intelectual?|?|?|?|si|no
+¿Es una ceremonia?|?|?|si|?|no
+¿Lo gana un artista?|?|?|?|?|no
+¿Lo gana un hombre siempre?|?|?|no|no|no
+¿Cuenta las veces que han sido sede?|?|?|no|no|no
+¿Han organizado algo?|?|?|no|no|no
+¿Han conseguido algo?|?|?|si|si|no
+¿Han ganado algo?|?|?|si|si|no
+¿Han inventado algo?|?|?|no|no|no
+¿Es algo que se ve en el mapa?|?|?|no|no|si
+¿Es algo del territorio?|?|?|no|no|si
+¿Es lo que rodea al país?|?|?|no|no|si
+¿Es algo mundial?|?|?|si|?|no
+¿Hay algún país del Caribe?|?|?|no|si|no
+¿Hay algún país de Centroamérica?|?|?|no|si|no
+¿Hay países de la Unión Europea?|?|?|si|si|no
+¿Todos usan el euro?|?|?|no|no|no
+¿Todos son repúblicas?|?|?|no|no|si
+¿Todos son latinoamericanos?|?|?|no|no|no
+¿Todos hablan el mismo idioma?|?|?|no|si|no
+¿Está Ecuador?|?|?|no|no|si
+¿Está Panamá?|?|?|no|no|no
+¿Está Venezuela?|?|?|no|si|si
+¿Está Nicaragua?|?|?|no|si|no
+¿Está Portugal en la lista?|?|?|no|no|no
+¿Sale Paraguay?|?|?|no|si|si
+¿Brasil supera a Argentina?|?|?|no|no|si
+¿Argentina y Uruguay tienen lo mismo?|?|?|no|no|no
+¿Cuál es la respuesta?|?|?|abierta|abierta|abierta
+¿Cuántos hay?|?|?|abierta|abierta|abierta
+¿Ha ganado España en este siglo?|?|?|si|si|no
+¿Ha ganado Argentina antes de 2000?|?|?|si|si|no
+¿Empezó en 1976?|?|?|no|si|no
+¿Empezó en 1957?|?|?|si|no|no
+¿Empezó en el siglo XX?|?|?|si|si|no
+¿Sigue existiendo?|?|?|si|si|?
+¿Saldrá en las noticias?|?|?|si|si|?
+¿Es cultura general?|?|?|si|si|si
+¿Hay truco?|?|?|no|no|no
+¿Hay que sumar?|?|?|no|no|no
