@@ -2,6 +2,45 @@
 // pregunta clara, que se enseña junto a la respuesta para que se vea qué se ha entendido.
 // [patrón (minúsculas, sin tildes), pregunta, respuesta reto 1, respuesta reto 2]. Gana la primera que encaja.
 const TEMAS=[
+[/aplau|\bvitore|\bovacion/,'¿Tiene público?','si','si'],
+[/(son|numero de|cuenta) (los )?(jugador|futbolist|entrenador|deportistas)/,'¿El número cuenta jugadores?','no','no'],
+[/celine dion|massiel|\bsalome\b|julio iglesias|\bchanel\b|\braphael\b|rosa lopez|chikilicuatre|loreen|conchita wurst|maneskin|\blena\b|\bnicole\b|johnny logan|sandie shaw|\blulu\b|france gall|toto cutugno|\bnemo\b|\blordi\b|mocedades|\bkarina\b|betty missiego|sobral|\bnetta\b|ruslana|rybak|\bmelody\b|blanca paloma|uribarri|\babba\b|serge gainsbourg|domenico modugno|cliff richard|manuel carrasco|pastora soler|\bruth lorenzo|\bedurne\b|amaia y alfred|miki nunez|tony audio/,'¿Tiene que ver con esa persona o ese grupo?','si','no'],
+[/usain|\bbolt\b|phelps|comaneci|\bowens\b|carl lewis|samaranch|coubertin|mireia belmonte|\bbiles\b|\bnadal\b|\bgasol\b|indurain|alcaraz|carolina marin|ledecky|fermin cacho|djokovic|federer|saul craviotto|ona carbonell|gervasio deferr|david cal|\bcobi\b|maradona atleta/,'¿Tiene que ver con esa persona o ese personaje?','no','si'],
+[/\bmessi\b|cristiano ronaldo|maradona|\bpele\b|fernando alonso|hamilton|\bmarc marquez|\biniesta|\bcasillas|einstein|\bmarie curie|picasso|\bdali\b|\bgoya\b|napoleon|\bcolon\b|cervantes|shakespeare|\bputin\b|\btrump\b|\bmerkel|\bmacron|\bsanchez\b|\bstalin|\blenin|churchill|\bgandhi|\bmandela|madonna|michael jackson|\bbeatles|taylor swift|shakira|\brosalia\b|bad bunny|papa noel|simpson|harry potter|star wars|\bpokemon/,'¿Tiene que ver con esa persona o ese personaje?','no','no'],
+[/\bzeus\b|\bolimpo?\b|\bolimpia\b|\bgriegos antiguos|antigua grecia/,'¿Tiene su origen en la antigua Grecia?','no','si'],
+[/\bfifa\b|\buefa\b|\bnba\b|\bfiba\b|\bconmebol/,'¿Lo organiza una federación de un solo deporte?','no','no'],
+[/\bcoi\b|comite internacional/,'¿Lo organiza un comité internacional?','no','si'],
+[/\buer\b|\bebu\b|union europea de radio|\bcadenas? (publicas?|de television)|\btelevisiones\b/,'¿Lo organizan las televisiones públicas?','si','no'],
+[/recinto cerrado|\bbajo techo|\binterior\b|pabellon|\barena\b|en un plato/,'¿Se celebra entero bajo techo?','si','no'],
+[/aire libre|al sol\b|en la calle|exterior/,'¿Se celebra en gran parte al aire libre?','no','si'],
+[/\blogo\b|logotipo|\blema\b|eslogan|\bcartel/,'¿Tiene logotipo o lema?','si','si'],
+[/televoto|doce puntos|\b12 puntos|twelve|douze|\bsms\b|por telefono|por mensaje/,'¿Se vota por teléfono y se dan doce puntos?','si','no'],
+[/microfono/,'¿Se usa un micrófono?','si','no'],
+[/(acontecimiento|evento|competicion|concurso|fenomeno)s? mundial/,'¿Participan países de todos los continentes?','no','si'],
+[/\bhay podio|subir? al podio|suben al podio|\bun podio|(una|la|una gran|ganar?) medalla/,'¿Se dan medallas en un podio?','no','si'],
+[/(romp|bat)\w* .*record/,'¿Se suelen batir récords?','no','si'],
+[/copa america|copa del rey|\bryder|\bbalon(es)? de oro|copas? de europa|copa del mundo|mundialito|recopa|europa league|copa (de )?africa|\bseis naciones|\bdakar\b|\bmotogp|le mans|\bjabulani|equipos? de futbol/,'¿Tiene que ver con el fútbol u otro deporte suelto?','no','no'],
+[/benidorm|san ?remo|\bviva? rock|primavera sound|\btomorrowland|\bfib\b|\bgrammy|\bmtv\b|los 40/,'¿Es otro festival o premio de música?','no','no'],
+[/\bexpos?\b|exposicion/,'¿Es una exposición universal?','no','no'],
+[/(particip|gana|compit)\w* .*(mujer|chicas)|(mujer|chicas)\w* .*(particip|gana|compit)/,'¿Participan hombres y mujeres?','si','si'],
+[/(se usan?|participan?|hay|con|montan) (los )?caballos/,'¿Participan caballos?','no','si'],
+[/(se usan?|hay|con|juega\w* con) (un |una |el |la )?(balon|pelota|raqueta|red\b|cancha)/,'¿Se usa un balón o una raqueta?','no','si'],
+[/compit\w* (pais|los|entre|por)|(pais|paises) (que )?compit|luchan? por/,'¿Compiten países?','si','si'],
+[/compit\w* (las )?ciudades|ciudades (que )?(compit|candidat)/,'¿Compiten ciudades por conseguirlo?','no','si'],
+[/(cuenta|numero|anos|veces|cantidad).*(gana|gano|vencido)/,'¿Cuenta victorias o títulos?','si','no'],
+[/repetir? (ganador|sede|pais)|puede repetir|volver a (ganar|conseguir|tocar)/,'¿Puede volver a tocarle al mismo país?','si','si'],
+[/(mejor|bueno|bien) .*(alto|numero|mas|mucho)|mas alto mejor|cuanto (mas|mayor).*mejor/,'¿Es mejor tener un número alto?','si','si'],
+[/\bcero\b/,'¿Puede haber un cero en la lista?','no','no'],
+[/(son|numero|cuenta).*\b(millones|miles)\b/,'¿El número son miles o millones?','no','no'],
+[/^(son|numero de|cuenta|es el numero de) (los )?(meses|siglos|dias|semanas|decadas)\b/,'¿El número mide tiempo?','no','no'],
+[/silaba|\bvocal(es)?\b|consonante|abecedario|alfabeto/,'¿Tiene que ver con el nombre del país?','no','no'],
+[/\bmayores de\b|solo (para )?adultos|para mayores/,'¿Es solo para adultos?','no','no'],
+[/\baliad|\bcoalicion|\bbloques?\b/,'¿Tiene que ver con alianzas?','no','no'],
+[/\bodi(an|o|ar)\b|enemig|enfrentad|\brivales/,'¿Son países enfrentados?','no','no'],
+[/refugiad|\bfronteriz|\bvisados?\b|pasaporte|nacionalidad/,'¿Tiene que ver con fronteras o migraciones?','no','no'],
+[/canguro|\bkoala|\brenos?\b|\bballena|\bdelfin|\bcaza\b|\bcaracol|\bovejas?\b|\bcerdos?\b|\bgallinas?\b|\babejas?\b|\baraña/,'¿Tiene que ver con animales?','no','no'],
+[/piramide|\btorre eiffel|\bestatua|\bcatedrales|sinagoga|\bmaravillas del mundo|\bpalacio|\bmurallas?\b|rascacielos|\btunel|\bfaros?\b/,'¿Tiene que ver con monumentos o edificios?','no','no'],
+[/\baurora boreal|\beclipse|\bcometa\b|\bmeteorit|\badn\b|\bgenetic|\bfosil|\batomo|\bbacteria|\btelescopio/,'¿Tiene que ver con la ciencia?','no','no'],
 [/\bgoya\b|\bemmy|globos de oro|\bcannes/,'¿Tiene que ver con el cine?','no','no'],
 [/(titulo|premio|trofeo)s? deportivo/,'¿Cuenta títulos deportivos?','no','no'],
 [/millones de (persona|espectador)|\bmucha gente|\b(algo|muy) (famos|conocid)/,'¿Es algo conocido por mucha gente?','si','si'],
@@ -51,7 +90,7 @@ const TEMAS=[
 [/patrocin|publicidad|\banuncio/,'¿Tiene patrocinadores?','si','si'],
 [/\bentradas\b|taquilla|\bvenden/,'¿Se venden entradas para verlo?','si','si'],
 [/\bestadio/,'¿Hace falta un estadio?','no','si'],
-[/coreograf|vestuario|disfra[zc]|purpurina|escenograf|puesta en escena|extravagan|\bhortera|\bfriki|\bkitsch/,'¿Importa la puesta en escena?','si','no'],
+[/coreograf|\bescenario|vestuario|disfra[zc]|purpurina|escenograf|puesta en escena|extravagan|\bhortera|\bfriki|\bkitsch/,'¿Importa la puesta en escena?','si','no'],
 [/escuch|\boir\b|\boye\b|\bsonido|\bsuena|\boido/,'¿Lo importante es escucharlo?','si','no'],
 [/\bgratis|gratuit/,'¿Se puede ver gratis?','si','si'],
 [/\bcuesta|necesit\w* .*dinero|\bcar[oa]s?\b|\bgast[aeo]|\bgastos|presupuesto|inversion|\bcostos/,'¿Cuesta mucho dinero hacerlo?','si','si'],
@@ -78,7 +117,7 @@ const TEMAS=[
 [/\bsexo|sexual|erotic|porno|prostitu/,'¿Tiene que ver con el sexo?','no','no'],
 [/\bgays?\b|lgtb|lgbt|homosexual|dia del orgullo/,'¿Cuenta algo sobre derechos LGTB?','no','no'],
 [/feminis|\bigualdad|discrimina|racis|derechos humanos/,'¿Tiene que ver con los derechos o la igualdad?','no','no'],
-[/\bamor\b|matrimoni|\bbodas?\b|divorci|\bparejas?\b|natalidad|nacimiento|\bhij[oa]s?\b|\bfamilia/,'¿Tiene que ver con parejas, bodas o nacimientos?','no','no'],
+[/\bamor\b|matrimoni|\bbodas?\b|divorci|\bparejas?\b|natalidad|nacimiento|\bhij[oa]s?\b|\bfamilia|\bherman[oa]s?\b/,'¿Tiene que ver con parejas, bodas o nacimientos?','no','no'],
 [/asesin|terroris|atentado|\bdrogas?\b|\bmafia|\brob[oa]|\bpresos?\b|\bprision|ilegal|prohibid|corrupcion|\bpolicia|tribunal|\bjuicio/,'¿Tiene que ver con las leyes o el crimen?','no','no'],
 [/\barmas?\b|\bbombas?\b|\bmisil|soldado|\bpaz\b|\bmili\b/,'¿Tiene que ver con guerras?','no','no'],
 [/esperanza de vida|felicidad|mortalidad|estadistic|porcentaje|por ciento|\bindices?\b|\btasa\b|promedio|\bmedia\b/,'¿Es una estadística, un porcentaje o un índice?','no','no'],
@@ -114,7 +153,7 @@ const TEMAS=[
 [/abstract|\bconcepto|sentimiento|\bemocion/,'¿Es algo abstracto?','no','no'],
 [/vida diaria|dia a dia|cotidian|todos los dias|cada dia|a diario|\bdiari[oa]/,'¿Es algo de todos los días?','no','no'],
 [/cada mes|mensual|cada semana|semanal|todos los meses/,'¿Ocurre cada semana o cada mes?','no','no'],
-[/tradicion|costumbre/,'¿Es una tradición?','si','si'],
+[/tradicion|costumbre|\bclasico\b/,'¿Es una tradición?','si','si'],
 [/\bedicion(es)?\b/,'¿Tiene ediciones?','si','si'],
 [/(numero|cuenta|son|cantidad|suma).*\banos\b/,'¿Cada unidad del número corresponde a un año concreto?','si','si'],
 [/atenas|\bparis\b|san luis|londres|estocolmo|amberes|amsterdam|los angeles|\bberlin\b|helsinki|melbourne|\broma\b|\btokio|munich|montreal|\bmoscu|\bseul\b|barcelona|atlanta|s[iy]dn[e]?y|\bpekin|rio de janeiro/,'¿Es algo por lo que se recuerda a esa ciudad?','no','si'],
@@ -133,7 +172,7 @@ const TEMAS=[
 [/belleza|\bmiss\b|guap/,'¿Es un concurso de belleza?','no','no'],
 [/\bcine|pelicula|\boscar|actor|actriz/,'¿Tiene que ver con el cine?','no','no'],
 [/\btele(vision|visiv\w*)?\b|retransmi/,'¿Se ve por televisión?','si','si'],
-[/music|cancion|\bcant|himno|melodia|\bpop\b|\brock\b|\bdiscos?\b|\bvoz\b|\bvoces\b|microfono|compositor|\bletra de|instrumento|guitarra|orquesta|\bcoros?\b|\babba\b|\bbandas?\b|\bmasiel|salome/,'¿Tiene que ver con la música?','si','no'],
+[/music|cancion|\bcant|himno|melodia|\bpop\b|\brock\b|\bdiscos?\b|\bvoz\b|\bvoces\b|compositor|\bletra de|instrumento|guitarra|orquesta|\bcoros?\b|\bbandas?\b/,'¿Tiene que ver con la música?','si','no'],
 [/festival/,'¿Es un festival?','si','no'],
 [/\bbail|danza/,'¿Tiene que ver con el baile?','no','no'],
 [/tenis|baloncesto|ciclis|formula 1|\bmoto|rugby|boxeo|golf|natacion/,'¿Es un solo deporte concreto?','no','no'],
@@ -143,12 +182,12 @@ const TEMAS=[
 [/politic|gobierno|president|elecciones|\brey|\breina|\brealeza|monarqu|republica/,'¿Tiene que ver con la política?','no','no'],
 [/nobel/,'¿Son premios Nobel?','no','no'],
 [/cienci|cientific|invent|espacial|astronaut|tecnolog/,'¿Tiene que ver con la ciencia?','no','no'],
-[/comida|\bcomen?\b|\bcomer\b|\bcomid|cocina|gastronom|\bvino|cerveza|restaurante|michelin|queso/,'¿Tiene que ver con la comida?','no','no'],
+[/comida|\bcenan?\b|\bcenar|\brestaurant|\bcomen?\b|\bcomer\b|\bcomid|cocina|gastronom|\bvino|cerveza|restaurante|michelin|queso/,'¿Tiene que ver con la comida?','no','no'],
 [/religi|iglesia|\bpapas?\b|catolic|\bsantos?\b/,'¿Tiene que ver con la religión?','no','no'],
 [/animal|\bperros?\b|\btoros?\b|caballo/,'¿Tiene que ver con animales?','no','no'],
 [/\bcoches?\b|automovil|\btren|\bavion/,'¿Tiene que ver con los transportes?','no','no'],
 [/\bmujer|\bhombres?\b/,'¿Es solo de hombres o solo de mujeres?','no','no'],
-[/dinero|econom|riqueza|\bric[oa]s?\b|\bpib\b|\beuros?\b|moneda|banco/,'¿Tiene que ver con el dinero?','no','no'],
+[/dinero|desarrollad|\bfiscal|econom|riqueza|\bric[oa]s?\b|\bpib\b|\beuros?\b|moneda|banco/,'¿Tiene que ver con el dinero?','no','no'],
 [/poblacion|habitante/,'¿Depende de la población?','no','no'],
 [/tamano|superficie|extension|\bgrandes?\b|\bpequen/,'¿Importa el tamaño del país?','no','no'],
 [/idioma|lengua|\bhabla/,'¿Tiene que ver con el idioma?','no','no'],
@@ -164,7 +203,7 @@ const TEMAS=[
 [/organiz|\bsedes?\b|hospeda|\banfitri|anfitri|\bacog|celebra|alberg/,'¿Cuenta cuántas veces han sido sede?','no','si'],
 [/particip/,'¿Basta con participar para estar en la lista?','no','no'],
 [/puesto|ranking|posicion|clasificacion/,'¿El número es un puesto en una clasificación?','no','no'],
-[/\bgana|\bgano\b|venc|victori|triunf|campeon|titulo|premio|trofeo|\bcopa/,'¿Cuenta victorias o títulos?','si','no'],
+[/\bgana|\bgano\b|venc|victori|triunf|campeon|titulo|premio|galardon|trofeo|\bcopa/,'¿Cuenta victorias o títulos?','si','no'],
 [/concurs|compet|compit|torneo/,'¿Hay una competición?','si','si'],
 [/cada (cuatro|4)/,'¿Suele ocurrir cada cuatro años?','no','si'],
 [/cada (dos|2|tres|3|cinco|5|diez|10)\b/,'¿Ocurre cada dos, tres, cinco o diez años?','no','no'],
@@ -186,7 +225,8 @@ const TEMAS=[
 [/antigu/,'¿Empezó antes de 1900?','no','si'],
 [/siglo (xix|19)\b/,'¿Empezó en el siglo XIX?','no','si'],
 [/siglo (xx|20)\b/,'¿Empezó en el siglo XX?','si','no'],
-[/este siglo|siglo (xxi|21)\b|recient|ultimos anos/,'¿Ha ocurrido también en este siglo?','si','si'],
+[/(es|empezo|nacio) (de|en) este (siglo|milenio)/,'¿Empezó en este siglo?','no','no'],
+[/este siglo|este milenio|siglo (xxi|21)\b|recient|ultimos anos/,'¿Ha ocurrido también en este siglo?','si','si'],
 [/noticia|periodico|\bprensa/,'¿Sale en las noticias?','si','si'],
 [/\borden\b|ordenad/,'¿Importa el orden de las banderas?','no','no'],
 [/\bobjeto|\btocar\b|\bcosa fisica/,'¿Es un objeto?','no','no'],
@@ -235,14 +275,18 @@ const GRUPOS=[
 [/comunis/,'que han sido comunistas','Ucrania,Estonia,Letonia,Serbia,Rusia,Azerbaiyán,Bulgaria,Yugoslavia,Unión Soviética,China'],
 [/\barabes?\b/,'árabes',''],
 [/musulman|islam/,'de mayoría musulmana','Turquía,Azerbaiyán'],
-[/hispanohablante|(habl|idioma|lengua).*(espanol|castellano)/,'donde se habla español','España,México'],
+[/hispanohablante|habla hispana|castellanohablante|(habl|idioma|lengua).*(espanol|castellano)/,'donde se habla español','España,México'],
 [/angloparlante|anglosajon|anglofon|(habl|idioma|lengua).*ingles/,'de habla inglesa','Irlanda,Reino Unido,Estados Unidos,Australia,Canadá'],
 [/francofon|(habl|idioma|lengua).*frances/,'donde el francés es lengua oficial','Francia,Bélgica,Luxemburgo,Suiza,Mónaco,Canadá'],
 [/(habl|idioma|lengua).*aleman/,'donde el alemán es lengua oficial','Alemania,Austria,Suiza,Luxemburgo,Bélgica'],
-[/monarqui|\b(tienen|con) (rey|reyes)\b/,'con monarquía','Suecia,Países Bajos,Luxemburgo,Reino Unido,Dinamarca,Noruega,España,Mónaco,Bélgica,Japón,Australia,Canadá'],
+[/monarqui|\b(tienen|con|hay) (algun )?(un )?(rey|reyes)\b/,'con monarquía','Suecia,Países Bajos,Luxemburgo,Reino Unido,Dinamarca,Noruega,España,Mónaco,Bélgica,Japón,Australia,Canadá'],
 [/microestado|paises? (muy |mas )?(pequen|diminut)/,'muy pequeños','Mónaco,Luxemburgo'],
 [/(usa|tiene|zona|moneda)\w* .*\beuro\b|eurozona/,'que usan el euro','Irlanda,Países Bajos,Francia,Luxemburgo,Italia,Austria,España,Alemania,Mónaco,Bélgica,Estonia,Letonia,Grecia,Finlandia,Portugal,Bulgaria'],
 [/(son|hay|algun\w*|paises?) (una |unas )?islas?\b|insular/,'que son islas','Irlanda,Reino Unido,Japón,Australia'],
+[/hemisferio sur/,'del hemisferio sur','Australia,Brasil'],
+[/hemisferio norte/,'del hemisferio norte','!Australia,Brasil'],
+[/(con|tiene\w*) (salida al |acceso al )?(mar|costa|playa)/,'con salida al mar','!Luxemburgo,Suiza,Austria,Serbia,Azerbaiyán'],
+[/(hay|son|paises|todos|todas) (\w+ )?republicas?/,'que son repúblicas','!Suecia,Países Bajos,Luxemburgo,Reino Unido,Dinamarca,Noruega,España,Mónaco,Bélgica,Japón,Australia,Canadá'],
 [/sin (salida al )?(mar|costa)/,'sin salida al mar','Luxemburgo,Suiza,Austria,Serbia,Azerbaiyán'],
 [/(son|estan en|miembros?|paises|pertenec)\b.*\botan\b/,'de la OTAN','Países Bajos,Francia,Luxemburgo,Reino Unido,Dinamarca,Italia,Noruega,España,Alemania,Bélgica,Estonia,Letonia,Turquía,Grecia,Finlandia,Suecia,Portugal,Bulgaria,Estados Unidos,Canadá'],
 [/union europea|\bue\b|comunitari/,'de la Unión Europea','Irlanda,Suecia,Países Bajos,Francia,Luxemburgo,Dinamarca,Italia,Austria,España,Alemania,Bélgica,Estonia,Letonia,Grecia,Finlandia,Portugal,Bulgaria',1],
@@ -258,9 +302,9 @@ function parecidas(a,b){
   if(Math.abs(a.length-b.length)>1)return false;
   let i=0;while(i<a.length&&a[i]===b[i])i++;
   const x=a.slice(i),y=b.slice(i);
-  return x.slice(1)===y.slice(1)||x.slice(1)===y||x===y.slice(1)||x.length>1&&x[0]===y[1]&&x[1]===y[0]&&x.slice(2)===y.slice(2);
+  return a.length>6&&x.slice(1)===y.slice(1)&&a[0]===b[0]||x.slice(1)===y||x===y.slice(1)||x.length>1&&x[0]===y[1]&&x[1]===y[0]&&x.slice(2)===y.slice(2);
 }
-const COMUNES=/^(entre|sobre|otr[oa]s|tienen?|estan?|haber|haya[ns]?|puede[ns]?|donde|hacer|hacen|mucho|muchos|varios|siempre|nunca|tanto|menos|mayor|menor|parte|cosas?|forma|solos?|algun[oa]?s?|ellos|ellas|estos|estas|desde|hasta|ahora|antes|luego|primer[oa]?|segund[oa]|persona|numero|lista|tengo|pasar?|pasan?|gusta|visto|abuel[oa]|sabria|cosas|manera|normal|mejor|peor|sueno|ventana)$/;
+const COMUNES=/^(entre|sobre|otr[oa]s|tienen?|estan?|haber|haya[ns]?|puede[ns]?|donde|hacer|hacen|mucho|muchos|varios|siempre|nunca|tanto|menos|mayor|menor|parte|cosas?|forma|solos?|algun[oa]?s?|ellos|ellas|estos|estas|desde|hasta|ahora|antes|luego|primer[oa]?|segund[oa]|persona|numero|lista|tengo|pasar?|pasan?|gusta|visto|abuel[oa]|sabria|cosas|manera|normal|mejor|peor|sueno|ventana|jugador|jugadores|camino|cambia|quien|quiere|seria|igual|junto|juntos|llama|pagar|paga)$/;
 let RAICES;
 // Corrige erratas: cambia cada palabra larga desconocida por la raíz de TEMAS o GRUPOS o el país que más se le parece.
 function corrige(t,paises){
@@ -284,8 +328,10 @@ function entiende(texto,retos,k){
   return [`¿Tiene que ver con ${m[1].trim()}?`,'no'];
 }
 function interpreta(t,retos,k){
+  if(/\bpistas?\b.*\b(dar|das|dame|quiero|necesito)|\b(dar|das|dame|quiero|necesito)\b.*\bpistas?\b|estoy cerca|voy (bien|mal|por)|buen camino|me ayudas|ayudame|me rindo/.test(t))return 'abierta';
+  let aparte='';t=t.replace(/ (?:ademas de|aparte de|sin contar(?: a| con)?|quitando(?: a)?) (.+)$/,(_,a)=>{aparte=retos[k].lista.map(x=>x[1]).find(n=>a.includes(plano(n)))||'';return ''});
   const lista=retos[k].lista,sn=b=>b?'si':'no',filas=lista.map(x=>[x[1],x[2].split(',').map(Number)]);
-  if(/^((en|de|a|con|por|desde|hasta|para) )?(que|cual|cuales|cuant[oa]s?|quien|quienes|donde|cuando|como|por que)\b/.test(t)&&!/^que (tiene|tienen) que ver/.test(t)||/^(dime|dame|explica|cuentame)\b/.test(t))return 'abierta';
+  if(!/^cuanto (mas|mayor)\b/.test(t)&&/^((en|de|a|con|por|desde|hasta|para) )?(que|cual|cuales|cuant[oa]s?|quien|quienes|donde|cuando|como|por que)\b/.test(t)&&!/^que (tiene|tienen) que ver/.test(t)||/^(dime|dame|explica|cuentame)\b/.test(t))return 'abierta';
   const nombres={...ALIAS};for(const n of [...retos.flatMap(r=>r.lista.map(x=>x[1])),...OTROS])nombres[plano(n)]=n;
   // Países citados, por orden de aparición; se quitan del texto para que no se confundan con temas.
   let sin=t;const citados=[];
@@ -293,7 +339,7 @@ function interpreta(t,retos,k){
   const cit=[...new Set(citados.sort((a,b)=>a[0]-b[0]).map(x=>x[1]))],pais=cit[0];
   sin=sin.replace(/#+/g,' ').replace(/\s+/g,' ').trim();
   const de=p=>filas.find(x=>x[0]===p)?.[1]||[],anos=de(pais),todos=filas.flatMap(x=>x[1]),primero=Math.min(...todos),ultimo=Math.max(...todos),tope=Math.max(...filas.map(x=>x[1].length));
-  const temas=TEMAS.filter(x=>x[0].test(sin)),tema=temas[0],grupo=GRUPOS.find(x=>x[0].test(t));
+  const temas=TEMAS.filter(x=>x[0].test(sin)),tema=temas[0],grupo=!/\b(copa|liga|torneo) (de )?(america|africa|asia|europa)/.test(t)&&GRUPOS.find(x=>x[0].test(t));
   if(cit.length>1){
     if(cit.length>2)return 'doble';
     const [a,b]=cit,na=de(a).length,nb=de(b).length;
@@ -304,6 +350,11 @@ function interpreta(t,retos,k){
     return 'doble';
   }
   if(/ o /.test(t)&&!/victorias o titulos|hombres o|mas o menos|uno o|una o/.test(t)&&new Set(temas.map(x=>x[1])).size+(grupo?1:0)>1)return 'doble';
+  // Años seguidos.
+  if(/\bseguid[oa]s?\b|consecutiv/.test(t)){
+    const c=/\b(dos|tres|cuatro|cinco|\d)\b/.exec(t),n=c?CIFRAS[c[1]]??+c[1]:2,racha=a=>a.some(x=>[...Array(n).keys()].every(i=>a.includes(x+i)));
+    return [`¿${pais||'Algún país'} lo consiguió ${n===2?'dos':n} años seguidos?`,sn(pais?racha(anos):filas.some(f=>racha(f[1])))];
+  }
   // Cifras y años que aparecen en la pregunta.
   const Y='(1[5-9]\\d\\d|20\\d\\d)',entre=new RegExp('\\bentre (?:el )?'+Y+' y (?:el )?'+Y+'\\b').exec(t),
     q=new RegExp('\\b(antes|despues|a partir|desde) (?:de |del )?(?:ano )?'+Y+'\\b').exec(t),y=new RegExp('\\b'+Y+'\\b').exec(t),
@@ -317,7 +368,7 @@ function interpreta(t,retos,k){
   if(pais){
     const fila=anos.length>0;
     if(tema&&tema[2+k]==='no'&&/^(es|son) /.test(t)&&!/\blista\b|que mas/.test(t)&&!/ tiene/.test(t)&&!/\d/.test(t))return [tema[1],'no'];
-    if(/este siglo|siglo xxi\b|siglo 21/.test(t))return ['¿'+pais+' tiene alguna fecha de este siglo?',sn(anos.some(a=>a>2000))];
+    if(/este (siglo|milenio)|siglo xxi\b|siglo 21/.test(t))return ['¿'+pais+' tiene alguna fecha de este siglo?',sn(anos.some(a=>a>2000))];
     if(/siglo pasado|siglo xx\b|siglo 20/.test(t))return ['¿'+pais+' tiene alguna fecha del siglo XX?',sn(anos.some(a=>a>1900&&a<2001))];
     if(q){const antes=q[1]==='antes',inc=/partir|desde/.test(q[1]);return [`¿${pais} tiene alguna fecha ${antes?'antes de':inc?'a partir de':'después de'} ${q[2]}?`,sn(anos.some(a=>antes?a<+q[2]:inc?a>=+q[2]:a>+q[2]))]}
     const e=y?+y[1]:hoy;
@@ -334,8 +385,8 @@ function interpreta(t,retos,k){
     if(!tema||/\blista\b|\bparticip|\baparece|\bsale\b|\bfalta\b|\bestaria\b|\bestan?\b/.test(t)||tema[2+k]==='si'&&/\bgan|\bvenc|consig|consegu|logr|organi|\bsede|\bacog|celebr|\bveces\b/.test(sin))return ['¿Está '+pais+' en la lista completa?',sn(fila)];
     return [tema[1],tema[2+k]];
   }
-  const edad=/\btienen? (mas|menos) de (\d+|cien) (?:anos)\b/.exec(t);
-  if(edad){const n=edad[2]==='cien'?100:+edad[2],viejo=new Date().getFullYear()-primero;return [`¿Existe desde hace ${edad[1]==='mas'?'más':'menos'} de ${n} años?`,sn(edad[1]==='mas'?viejo>n:viejo<n)]}
+  const edad=/\btienen? (mas|menos) de (\d+|un|dos|veinte|treinta|cuarenta|cincuenta|cien) (anos|siglos?)\b/.exec(t);
+  if(edad){const n=(edad[2]==='un'?1:CIFRAS[edad[2]]??+edad[2])*(edad[3]==='anos'?1:100),viejo=new Date().getFullYear()-primero;return [`¿Existe desde hace ${edad[1]==='mas'?'más':'menos'} de ${n} años?`,sn(edad[1]==='mas'?viejo>n:viejo<n)]}
   if(/empez|comenz|nacio|inici/.test(t)&&/siglo pasado/.test(t))return ['¿Empezó en el siglo XX?',sn(primero>1900&&primero<2001)];
   if(q){const antes=q[1]==='antes';return antes||!/desde|partir/.test(q[1])?[`¿Empezó ${antes?'antes':'después'} de ${q[2]}?`,sn(antes?primero<+q[2]:primero>+q[2])]:[`¿Empezó en ${q[2]} o después?`,sn(primero>=+q[2])]}
   const e=y?+y[1]:hoy;
@@ -366,13 +417,14 @@ function interpreta(t,retos,k){
       if(/\bvez\b|\bveces\b|algun|numero|\bcon\b/.test(t)&&!/^(una|uno)$/.test(c[1])||/(solo|unica) (una )?vez/.test(t))return [`¿Algún país tiene un ${num}?`,sn(filas.some(f=>f[1].length===num))];
     }
   }
+  if(/todos .*mismo numero|todos .*igual/.test(t))return ['¿Todos los países tienen el mismo número?',sn(filas.every(f=>f[1].length===tope))];
   if(/\brepet|\brepit|varias veces/.test(t))return ['¿Algún país tiene un número mayor que 1?',sn(tope>1)];
   if(grupo&&!(tema&&/que ver|relacion/.test(t))&&!(tema&&TEMAS.indexOf(tema)<TEMAS.findIndex(x=>x[1]==='¿Nació en Europa?')+1&&/Europa/.test(tema[1]))){
-    const s=grupo[2].split(','),n=filas.filter(f=>s.includes(f[0])).length;
+    const no=grupo[2][0]==='!',s=grupo[2].replace('!','').split(','),n=filas.filter(f=>f[0]!==aparte&&s.includes(f[0])!==no).length;
     if(/mayoria|mas de la mitad|casi todos/.test(t))return [`¿La mayoría de los países de la lista son ${grupo[1].replace(/^(donde|que|con|sin)/,'países $1')}?`,sn(n*2>filas.length)];
     const alguno=/\b(hay|algun\w*|aparecen?|salen?|incluye|estan?)\b/.test(t)&&!/\b(todos|solo|solamente)\b/.test(t);
     if(!alguno&&(grupo[3]||/\b(todos|solo|solamente|unicamente|son|exclusiv\w*)\b/.test(t)))return [`¿Son todos países ${grupo[1]}?`,sn(n===filas.length)];
-    return [`¿Hay algún país ${/^\d/.test(grupo[1])?'':grupo[1].replace('nórdicos','nórdico').replace('escandinavos','escandinavo').replace('bálticos','báltico').replace('árabes','árabe').replace('que han sido comunistas','que haya sido comunista').replace('muy pequeños','muy pequeño').replace('que son islas','que sea una isla').replace('que usan','que use')} en la lista?`,sn(n>0)];
+    return [`¿Hay algún país ${/^\d/.test(grupo[1])?'':grupo[1].replace('nórdicos','nórdico').replace('escandinavos','escandinavo').replace('bálticos','báltico').replace('árabes','árabe').replace('que han sido comunistas','que haya sido comunista').replace('muy pequeños','muy pequeño').replace('que son islas','que sea una isla').replace('que usan','que use').replace('que son repúblicas','que sea una república')} en la lista?`,sn(n>0)];
   }
   return tema?[tema[1],tema[2+k]]:null;
 }
