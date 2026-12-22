@@ -651,3 +651,122 @@ tiene algo que ver con los Reyes Magos|no|no
 ¿Tiene que ver con carreras de caballos?|no|no
 ¿Tiene que ver con el alpinismo?|no|no
 ¿Tiene que ver con la natación sincronizada?|no|no
+tiene q ver con la musica|si|no
+es un deporte|no|si
+son premios|si|no
+deporte?|no|si
+música|si|no
+cine|no|no
+eurovision no es verdad|?|?
+guerras|no|no
+comida?|no|no
+¿Futbol?|no|no
+es de politica no?|no|no
+¿acaso es un deporte?|no|si
+¿sería un concurso?|si|si
+¿podría ser algo de música?|si|no
+¿puede ser que cuente victorias?|si|no
+¿estamos hablando de deportes?|no|si
+¿hablamos de música?|si|no
+¿hablamos de política?|no|no
+¿hablamos de premios?|si|no
+¿hablamos de comida?|no|no
+¿guarda relación con la guerra?|no|no
+¿está vinculado al arte?|si|no
+¿pertenece al mundo del espectáculo?|si|si
+¿pertenece al mundo del deporte?|no|si
+¿es del ámbito cultural?|si|no
+¿está ligado a la televisión?|si|si
+¿tiene que ver con algo que se ve en la tele?|si|si
+¿lo echan por la tele?|si|si
+¿lo ponen por la noche?|si|no
+¿se emite una vez al año?|si|no
+¿han sido campeones?|si|no
+¿quedaron primeros?|si|no
+¿han quedado los primeros?|si|no
+¿son medallistas?|no|no
+¿son las veces que ganaron?|si|no
+¿es el número de veces que ha ganado cada país?|si|no
+¿es el número de veces que se ha celebrado allí?|no|si
+¿se ha celebrado en esos países?|no|si
+¿tuvo lugar en esos países?|no|si
+¿ocurrió dentro de esos países?|no|si
+¿han acogido algo?|no|si
+¿han albergado algo?|no|si
+¿fueron la sede de algo?|no|si
+¿es algo que pasó allí?|no|si
+¿cada número es una victoria?|si|no
+¿cada número es una edición?|si|si
+¿el número son ediciones ganadas?|si|no
+¿el uno de Mónaco es una victoria?|si|?
+¿Mónaco solo una vez?|si|no
+¿España solo dos?|si|no
+¿Luxemburgo cinco?|si|no
+¿Grecia dos?|no|si
+¿Finlandia tiene uno?|si|si
+¿Australia dos veces?|no|si
+¿Alemania tiene el mismo número que España?|si|no
+¿Hay alguno con cuatro?|si|si
+¿Hay alguno con diez?|no|no
+¿Alguno supera los cinco?|si|no
+¿El que más tiene llega a 10?|no|no
+¿La suma de todos pasa de 50?|si|no
+¿La suma de todos pasa de 20?|si|si
+¿En total son más de 100?|no|no
+¿Se ha hecho más de 50 veces?|si|no
+¿Se ha celebrado más de 100 veces?|no|no
+¿Hay más de 15 países que lo han hecho?|si|si
+¿Lo han conseguido más de 30 países?|no|no
+¿Hay muchos países en la lista?|si|si
+¿La lista completa tiene más de 25 países?|si|no
+¿La lista tiene menos de 10?|no|no
+¿Están ordenados de mayor a menor?|si|si
+¿Están ordenados alfabéticamente?|no|no
+¿Se han elegido estos cinco por algo?|no|no
+¿Los cinco son de Europa?|si|no
+¿Los que se ven son todos europeos?|si|no
+¿Todas las banderas que veo son europeas?|si|no
+¿Los cinco que salen son monarquías?|no|no
+¿Los cinco usan el euro?|no|no
+¿Empezó en los 50?|si|no
+¿Empezó en los años cincuenta?|si|no
+¿Nació en 1956?|si|no
+¿Nació en el siglo XIX?|no|si
+¿Es anterior a 1900?|no|si
+¿Es posterior a 1945?|si|no
+¿Es de antes de la guerra?|no|si
+¿Es más antiguo que la televisión?|no|si
+¿Es más antiguo que los móviles?|si|si
+¿Ha dejado de hacerse?|no|no
+¿Se sigue haciendo?|si|si
+¿Se hará el año que viene?|si|no
+¿Habrá otro en 2028?|si|si
+¿Habrá otro en 2027?|si|no
+¿El próximo es en 2028?|no|si
+¿Tocó en 2012?|si|si
+¿Tocó en 2016?|si|si
+¿Tocó en 2022?|si|no
+¿Tocó en los dos mil?|si|si
+¿Tocó en la década de los 2010?|si|si
+¿Ocurrió algo en 1936?|no|si
+¿Ocurrió en los años 30?|no|si
+¿En los 70?|si|si
+¿En el siglo pasado?|si|si
+¿Tiene relación con Los Ángeles?|no|si
+¿Tiene relación con Tokio?|no|si
+¿Tiene relación con Estocolmo?|no|si
+¿Tiene relación con Roma?|no|si
+¿Tiene relación con Benidorm?|no|no
+¿Tiene relación con Barcelona 92?|no|si
+¿Tiene relación con Cobi?|no|si
+¿Tiene relación con ABBA?|si|no
+¿Tiene relación con La La La?|si|no
+¿Tiene relación con Waterloo?|si|no
+¿Tiene relación con el Aserejé?|no|no
+¿Tiene relación con el Chiki Chiki?|si|no
+¿Tiene relación con la Macarena?|no|no
+¿Tiene relación con SloMo?|si|no
+¿Tiene relación con Naranjito?|no|no
+¿Tiene relación con la Super Bowl?|no|no
+¿Tiene relación con la Eurocopa de 2024?|no|no
+¿Tiene relación con la Expo de Sevilla?|no|no

@@ -2,6 +2,18 @@
 // pregunta clara, que se enseña junto a la respuesta para que se vea qué se ha entendido.
 // [patrón (minúsculas, sin tildes), pregunta, respuesta reto 1, respuesta reto 2]. Gana la primera que encaja.
 const TEMAS=[
+[/mayor a menor|de mas a menos/,'¿Están ordenados de mayor a menor?','si','si'],
+[/alfabetic|orden cronologic/,'¿Están ordenados alfabéticamente o por fecha?','no','no'],
+[/elegido est|escogido est|elegid[oa]s (por|al)|\\btruco\\b|\\btrampa\\b/,'¿La elección de estas cinco banderas tiene truco?','no','no'],
+[/(antiguo|viejo|anterior).*(television|\btele\b|\bradio)/,'¿Es más antiguo que la televisión?','no','si'],
+[/(antiguo|viejo|anterior).*(movil|internet|ordenador|\bmi\b|\byo\b)/,'¿Es más antiguo que internet?','si','si'],
+[/dejado de|\bse acabo\b|\bterminado para siempre/,'¿Es solo algo del pasado?','no','no'],
+[/qued\w* .*primer|\bprimeros puestos?\b|quedar primer/,'¿Cuenta victorias o títulos?','si','no'],
+[/(pas[oa]|ocurr|celebr|hizo|hecho|fue|fueron|organiz|sucedi)\w*.*\balli\b|tuvo lugar|dentro de (esos|cada|sus|su)|en (esos|cada|su|sus) (propios? )?(pais|paises|territorio)|en suelo/,'¿Es algo que ha pasado en esos países?','no','si'],
+[/la la la|waterloo|chiki chiki|slo ?mo\b|\beuphoria|vivo cantando|\beres tu\b|bailar pegados|\besa diva|\bzorra\b|puppet on|\bvolare\b|hard rock hallelujah|\bquedate conmigo|\bbandido/,'¿Participó esa canción?','si','no'],
+[/asereje|macarena|despacito|naranjito|\bwaka waka|\bla bamba/,'¿Tiene que ver con esa canción o ese personaje?','no','no'],
+[/\bmuchos paises|\bbastantes paises|\bvarios paises/,'¿Hay muchos países en la lista?','si','si'],
+[/^(\w+ )?(\w+ )?(en el|del) siglo pasado$|^(en el|del) siglo xx$/,'¿Hay fechas del siglo XX?','si','si'],
 [/nobiliari|\bcondes?\b|\bduques?\b|\bmarques(es)?\b|\bnobleza|\baristocra/,'¿Tiene que ver con la realeza o la nobleza?','no','no'],
 [/cascos azules|\bvetos?\b|naciones unidas/,'¿Tiene que ver con la ONU, la OTAN o algo parecido?','no','no'],
 [/qued\w* .*ultim|ultim[oa]s? (puesto|posicion|lugar)/,'¿Cuenta derrotas o últimos puestos?','no','no'],
@@ -348,7 +360,7 @@ function corrige(t,paises){
 }
 // Devuelve [pregunta entendida, 'si'|'no'], 'abierta' si no es de sí o no, 'doble' si mezcla dos cosas, o null si no la entiende.
 function entiende(texto,retos,k){
-  const t=plano(texto).replace(/(antes de|despues de|desde) la (primera|segunda) guerra mundial/,(_,a,b)=>a+' '+(b==='primera'?a==='antes de'?1914:1918:a==='antes de'?1939:1945));
+  const t=plano(texto).replace(/\bq\b/g,'que').replace(/^(y|pero|entonces|oye|a ver|acaso) (?=.)/,'').replace(/\b(?:estamos |estais )?habl(?:amos|ando|ais|an) de\b/g,'tiene que ver con').replace(/\b(?:es )?anterior(?:es)? al?\b/,'antes de').replace(/\b(?:es )?posterior(?:es)? al?\b/,'despues de').replace(/\btras (?=la |\d)/,'despues de ').replace(/(antes de|despues de) la guerra$/,(_,a)=>a+(a==='antes de'?' 1936':' 1945')).replace(/\blos dos mil\b/,'los 2000').replace(/(antes de|despues de|desde) la (primera|segunda) guerra mundial/,(_,a,b)=>a+' '+(b==='primera'?a==='antes de'?1914:1918:a==='antes de'?1939:1945));
   let x=interpreta(t,retos,k);
   if(x)return x;
   const paises=[...retos.flatMap(r=>r.lista.map(y=>y[1])),...OTROS].map(plano),c=corrige(t,paises);
@@ -383,6 +395,11 @@ function interpreta(t,retos,k){
     return 'doble';
   }
   if(/ o /.test(t)&&!/victorias o titulos|hombres o|mas o menos|uno o|una o/.test(t)&&new Set(temas.map(x=>x[1])).size+(grupo?1:0)>1)return 'doble';
+  // Solo las cinco banderas que se ven.
+  if(/\b(l[oa]s|est[oa]s) (cinco|5)\b|\bque (se ven|veo|vemos|salen|aparecen|se muestran|ensen\w*)\b|\best[oa]s (paises|banderas)\b/.test(t)&&grupo){
+    const no=grupo[2][0]==='!',s=grupo[2].replace('!','').split(','),v=retos[k].visibles.map(c=>lista.find(x=>x[0]===c)[1]),n=v.filter(f=>s.includes(f)!==no).length;
+    return /\b(hay|algun\w*)\b/.test(t)?[`Entre los cinco que se ven, ¿hay países ${grupo[1]}?`,sn(n>0)]:[`¿Los cinco que se ven son países ${grupo[1]}?`,sn(n===5)];
+  }
   // Años seguidos.
   if(/\bseguid[oa]s?\b|consecutiv/.test(t)){
     const c=/\b(dos|tres|cuatro|cinco|\d)\b/.exec(t),n=c?CIFRAS[c[1]]??+c[1]:2,racha=a=>a.some(x=>[...Array(n).keys()].every(i=>a.includes(x+i)));
@@ -392,11 +409,14 @@ function interpreta(t,retos,k){
   const Y='(1[5-9]\\d\\d|20\\d\\d)',entre=new RegExp('\\bentre (?:el )?'+Y+' y (?:el )?'+Y+'\\b').exec(t),
     q=new RegExp('\\b(antes|despues|a partir|desde) (?:de |del )?(?:ano )?'+Y+'\\b').exec(t),y=new RegExp('\\b'+Y+'\\b').exec(t),
     dec=!/\bhace\b/.test(t)&&/\b(?:anos|decada de(?: los)?|en los) (\d0|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa)\b(?! (?:pais|bander|ultim))/.exec(t),
-    hoy=/\beste ano\b/.test(t)?new Date().getFullYear():/\bano pasado\b/.test(t)?new Date().getFullYear()-1:0,
+    hoy=/\bano que viene|proximo ano|ano proximo|siguiente ano\b/.test(t)?new Date().getFullYear()+1:/\beste ano\b/.test(t)?new Date().getFullYear():/\bano pasado\b/.test(t)?new Date().getFullYear()-1:0,
     c=/\b(una|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|veinticinco|treinta|cuarenta|cincuenta|cien|\d{1,3})\b/.exec(t),num=c&&(CIFRAS[c[1]]??+c[1]),
     mas=c&&new RegExp('\\b(?:mas|mayor|supera\\w*|pasan?)(?: (?:de|que|del|a|los|las))* '+c[1]+'\\b').test(t),menos=c&&new RegExp('\\b(?:menos|menor)(?: (?:de|que|del|a))* '+c[1]+'\\b').test(t),alMenos=c&&new RegExp('(?:al menos|minimo) (?:de )?'+c[1]+'\\b').test(t);
   const quien=pais?`A ${pais} le tocó alguna vez`:'Ocurrió alguna vez',fechas=pais?anos:todos;
   if(entre)return [`¿${quien} entre ${entre[1]} y ${entre[2]}?`,sn(fechas.some(a=>a>=+entre[1]&&a<=+entre[2]))];
+  const siglo21=/\b(?:los|anos|decada de(?: los)?) (20[012]0)\b/.exec(t);
+  if(siglo21){const d=+siglo21[1];return [`¿${quien} entre ${d} y ${d+9}?`,sn(fechas.some(a=>a>=d&&a<d+10))]}
+  if(dec&&!pais&&/empez|empiez|nacio|comenz|primer/.test(t)){const d=1900+(DECADAS[dec[1]]??+dec[1]);return [`¿Empezó en los años ${d-1900}?`,sn(primero>=d&&primero<d+10)]}
   if(dec){const d=1900+(DECADAS[dec[1]]??+dec[1]);if(d>=1920)return [`¿${quien} en los años ${d-1900}?`,sn(fechas.some(a=>a>=d&&a<d+10))]}
   if(pais){
     const fila=anos.length>0;
@@ -409,7 +429,7 @@ function interpreta(t,retos,k){
     if(/primer/.test(t))return ['¿'+pais+' fue el primero?',sn(anos.includes(primero))];
     if(/\bultim[oa]\b/.test(t)&&!/ultimo puesto|quedar? ultim/.test(t))return [`¿${pais} es el último de la lista al que le ha tocado?`,sn(anos.includes(ultimo))];
     if(/\b(el|la|los|las) (que|de) mas\b|\bmas que (nadie|ningun|todos|el resto|los demas)|\brecord|\blider|encabeza|numero mas alto|\bmas veces\b/.test(t))return [`¿${pais} tiene el número más alto?`,sn(anos.length===tope)];
-    if(num!=null&&/\b(vez|veces|numero|tiene|menos|mas|gan\w*|consig\w*|titulos|victorias|un|el)\b/.test(t)){
+    if(num!=null&&(/^(y )?( ?(solo|tiene|son|solamente|unicamente))* ?(una|uno|dos|tres|cuatro|cinco|seis|siete|\d)( veces| vez)?$/.test(sin)||/\b(vez|veces|numero|tiene|menos|mas|gan\w*|consig\w*|titulos|victorias|un|el)\b/.test(t))){
       if(alMenos)return [`¿El número de ${pais} es ${num} o más?`,sn(anos.length>=num)];
       if(mas)return [`¿El número de ${pais} es mayor que ${num}?`,sn(anos.length>num)];
       if(menos)return [`¿El número de ${pais} es menor que ${num}?`,sn(anos.length<num)];
@@ -425,7 +445,12 @@ function interpreta(t,retos,k){
   const e=y?+y[1]:hoy;
   if(e){
     if(/primer|empez|comenz|empiez|nacio|inici/.test(t))return [`¿Empezó en ${e}?`,sn(primero===e)];
-    if(e>2026)return null;
+    if(/eurocopa|mundial|\bexpo|futbol|champions|\bliga\b/.test(sin)&&tema)return [tema[1],tema[2+k]];
+    if(e>2026){
+      if(e>2040)return null;
+      if(/proxim|siguiente/.test(t)&&y)return [`¿La próxima vez será en ${e}?`,sn(e===(k?2028:2027))];
+      return [`¿Está previsto que haya otro en ${e}?`,sn(!k||e%4===0)];
+    }
     if(/ultim/.test(t))return [`¿La última vez de la lista es ${e}?`,sn(ultimo===e)];
     return [`¿Hay algún país con el año ${e}?`,sn(todos.includes(e))];
   }
@@ -437,7 +462,11 @@ function interpreta(t,retos,k){
   if(/\bpares\b/.test(t))return ['¿Todos los números son pares?',sn(filas.every(f=>f[1].length%2===0))];
   if(/\bimpares\b/.test(t))return ['¿Todos los números son impares?',sn(filas.every(f=>f[1].length%2))];
   if(num!=null&&!/\bcada\b|\bhace\b|g ?\d|una sola|siglo|formula/.test(t)){
-    const n=lista.length;
+    const n=lista.length,compara=(v,que)=>[`¿${que} ${mas?'más de ':menos?'menos de ':alMenos?'al menos ':'exactamente '}${num}?`,sn(mas?v>num:menos?v<num:alMenos?v>=num:v===num)];
+    if(/\bsuma\w*\b|\ben total\b|todos juntos|\btotal\b/.test(t))return compara(todos.length,'Los números de toda la lista suman');
+    if(/\bse (ha|han) \w+|edicion/.test(t)&&/\bveces\b|edicion/.test(t)&&!/\b(algun\w*|pais)\b/.test(t))return compara(k?30:70,'El número de ediciones celebradas es');
+    if(/\blista\b/.test(t)&&!/^(una|uno)$/.test(c[1])&&!/\b(algun\w*|alguien|numeros?|veces|vez|con)\b/.test(t))return compara(n,'El número de países de la lista es');
+    if(tema&&/esa ciudad|un solo deporte|esa persona/.test(tema[1]))return [tema[1],tema[2+k]];
     if(/\b(pais|paises|banderas|naciones)\b/.test(t)&&!/\b(algun|tiene|tienen|numero|veces|vez|con)\b/.test(t)&&num>1){
       if(alMenos)return [`¿Hay ${num} países o más en la lista?`,sn(n>=num)];
       return mas?[`¿Hay más de ${num} países en la lista?`,sn(n>num)]:menos?[`¿Hay menos de ${num} países en la lista?`,sn(n<num)]:[`¿Hay exactamente ${num} países en la lista?`,sn(n===num)];
