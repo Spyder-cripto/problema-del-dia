@@ -2,6 +2,10 @@
 // pregunta clara, que se enseña junto a la respuesta para que se vea qué se ha entendido.
 // [patrón (minúsculas, sin tildes), pregunta, respuesta reto 1, respuesta reto 2]. Gana la primera que encaja.
 const TEMAS=[
+[/\bmapas?\b|\batlas\b|globo terraqueo/,'¿Se puede averiguar mirando un mapa?','no','no'],
+[/internet|google|wikipedia|enciclopedia|\bbuscar|\bbusco|consult/,'¿Se puede encontrar buscando en internet?','si','si'],
+[/calcul|matematic|\bsumar?\b|\bsuman\b|\brestar?\b|multiplic|formula matematica|operacion/,'¿Hay que hacer cálculos?','no','no'],
+[/cultura general|\bconocid|\bsabe mucha gente/,'¿Es de cultura general?','si','si'],
 [/futbol/,'¿Tiene que ver con el fútbol?','no','no'],
 [/medalla/,'¿Son medallas ganadas?','no','no'],
 [/eurocopa|champions|\bliga\b/,'¿Tiene que ver con el fútbol?','no','no'],
@@ -67,6 +71,24 @@ const TEMAS=[
 [/consegu|logr|merito/,'¿Es algo que han conseguido?','si','si'],
 [/\bsigue|actualidad|actualmente|todavia|\bhoy\b/,'¿Sigue ocurriendo hoy?','si','si'],
 [/histori|antigu/,'¿Empezó antes de 1900?','no','si'],
+[/siglo (xix|19)\b/,'¿Empezó en el siglo XIX?','no','si'],
+[/siglo (xx|20)\b/,'¿Empezó en el siglo XX?','si','no'],
+[/este siglo|siglo (xxi|21)\b|recient|ultimos anos/,'¿Ha ocurrido también en este siglo?','si','si'],
+[/noticia|periodico|\bprensa/,'¿Sale en las noticias?','si','si'],
+[/\borden\b|ordenad/,'¿Importa el orden de las banderas?','no','no'],
+[/\bobjeto|\btocar\b|\bcosa fisica/,'¿Es un objeto?','no','no'],
+[/edificio|construc|construi|\btorres?\b|castillo|puente/,'¿Cuenta edificios o construcciones?','no','no'],
+[/lugar|\bsitios?\b/,'¿El número cuenta lugares?','no','no'],
+[/salud|enferm|medic|hospital|pandemia/,'¿Tiene que ver con la salud?','no','no'],
+[/\bley(es)?\b|justicia|delito|crimen|carcel|\bpena de/,'¿Tiene que ver con las leyes o el crimen?','no','no'],
+[/escuela|colegio|universidad|educaci|estudi/,'¿Tiene que ver con la educación?','no','no'],
+[/empresa|\bmarcas?\b|fabric|producto|export|comercio|industria|\btrabajo/,'¿Tiene que ver con empresas o productos?','no','no'],
+[/energia|petroleo|nuclear|electricidad|\bminas?\b/,'¿Tiene que ver con la energía?','no','no'],
+[/viaj|aeropuerto|emigr|inmigr/,'¿Tiene que ver con los viajes?','no','no'],
+[/naturaleza|\bplantas?\b|bosque|volcan|parques?/,'¿Tiene que ver con la naturaleza?','no','no'],
+[/internacional/,'¿Es algo internacional?','si','si'],
+[/publico|espectador|audiencia/,'¿Tiene público?','si','si'],
+[/divert|diversion|\bocio\b/,'¿Es algo para divertirse?','si','si'],
 [/\bpersonas?\b|\bfamos/,'¿El número cuenta personas?','no','no'],
 [/\b(buen|mal|positiv|negativ)[oa]s?\b/,'¿Es algo bueno para el país?','si','si']];
 const OTROS='Polonia,Marruecos,Argentina,Rumanía,Croacia,Hungría,Chequia,Islandia,Malta,Chipre,Andorra,Egipto,Sudáfrica,India,Colombia,Chile,Cuba,Albania,Eslovenia,Eslovaquia,San Marino,Liechtenstein,Nueva Zelanda,Perú,Venezuela,Uruguay,Georgia,Armenia,Moldavia,Bielorrusia,Lituania,Bosnia,Macedonia,Montenegro'.split(',');
