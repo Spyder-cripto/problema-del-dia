@@ -1090,3 +1090,176 @@ es de politica no?|no|no
 ¿Hablamos de Eurovisión?|si|no
 ¿Es Eurovisión?|si|no
 ¿Son las veces que han ganado Eurovisión?|si|no
+¿No es deporte?|negada|negada
+¿No tiene que ver con la música?|negada|negada
+¿No tiene nada que ver con el deporte?|negada|negada
+¿No está Italia?|negada|negada
+¿España no ha ganado nunca?|negada|negada
+¿No hay países africanos?|negada|negada
+¿No son victorias?|negada|negada
+¿Es algo que no se ve por la tele?|negada|negada
+¿No se celebra todos los años?|negada|negada
+¿Nunca lo ha ganado Portugal?|negada|negada
+¿Portugal no está en la lista?|negada|negada
+¿Es algo sin relación con la guerra?|negada|negada
+¿No es algo malo?|negada|negada
+¿No todos son europeos?|negada|negada
+¿Ninguno es africano?|negada|negada
+¿Ningún país es de América?|negada|negada
+¿Ninguno pasa de 7?|negada|negada
+¿No hay ninguno con más de cinco?|negada|negada
+¿Tiene que ver con el deporte, verdad?|no|si
+¿No tiene que ver con el dinero?|negada|negada
+¿No importa el tamaño del país?|negada|negada
+¿No es una lista de premios?|negada|negada
+¿Nada que ver con la política?|negada|negada
+¿Es un deporte o un concurso musical?|doble|doble
+¿Son partidos ganados?|no|no
+¿Son elecciones ganadas?|no|no
+¿Son premios Nobel ganados?|no|no
+¿Son Oscar ganados?|no|no
+¿Son Mundiales ganados?|no|no
+¿Son medallas de oro ganadas?|no|no
+¿Son concursos ganados?|si|no
+¿Son festivales organizados?|no|no
+¿Son mundiales organizados?|no|no
+¿Son olimpiadas ganadas?|no|no
+¿Son Eurocopas organizadas?|no|no
+¿Cuenta los partidos de fútbol ganados?|no|no
+¿Es el número de Champions que han ganado?|no|no
+¿Es el número de Tours de Francia ganados?|no|no
+¿Es el número de Copas Davis?|no|no
+¿Es el número de veces que han sido campeones de Europa de fútbol?|no|no
+¿Es el número de veces que han ganado el mundial de baloncesto?|no|no
+¿Es el número de veces que han organizado la Expo?|no|no
+¿Es el número de medallas que ganaron en Tokio?|no|no
+¿Es el número de premios Nobel?|no|no
+¿Es el número de participaciones en Eurovisión?|?|no
+¿Es el número de reyes que se llaman Felipe?|no|no
+¿Es el número de papas nacidos allí?|no|no
+¿Es el número de actores famosos?|no|no
+¿Es el número de cantantes famosos?|no|no
+¿Es el número de canciones número uno?|no|no
+¿Es el número de estadios?|no|no
+¿Es el número de estadios olímpicos?|no|no
+¿Es el número de equipos de baloncesto?|no|no
+¿Es el número de televisiones?|no|no
+¿Es el número de cadenas de televisión?|no|no
+¿Es el número de festivales de música?|no|no
+¿Es el número de ciudades olímpicas?|no|?
+¿Es el número de deportes que practican?|no|no
+¿Es el número de deportistas?|no|no
+¿Es el número de votos?|no|no
+¿Es el número de puntos?|no|no
+¿Es el número de ganadores?|si|no
+¿Es el número de veces que ha perdido?|no|no
+¿Es el número de años que lleva en la Unión Europea?|no|no
+¿Es el número de años que lleva sin ganar?|no|no
+¿Es el número de años en guerra?|no|no
+¿Gana el que canta mejor?|?|no
+¿Gana el más rápido?|no|?
+¿Gana un país o una persona?|doble|doble
+¿Tiene que ver con cantar bajo la ducha?|?|no
+¿Lo ha ganado Rosalía?|no|no
+¿Lo ha ganado Rafa Nadal?|no|?
+¿Ha participado Rosalía?|no|no
+¿Ha participado Julio Iglesias?|si|no
+¿El segundo tiene seis?|?|no
+¿Hay empate en el primer puesto?|si|no
+¿Hay dos países empatados arriba?|si|no
+¿Se ven los que más tienen?|no|no
+¿Hay países con el mismo número?|si|si
+¿Hay algún país con exactamente dos?|si|si
+¿Hay más de un país con uno?|si|si
+¿Solo hay un país con siete?|no|no
+¿Tiene Irlanda más de cinco?|si|no
+¿Irlanda ganó en los noventa?|si|no
+¿Suecia ganó con Loreen?|si|no
+¿España ganó con Massiel?|si|no
+¿Alemania ha ganado dos veces?|si|?
+¿Alemania lo organizó en 1972?|?|si
+¿Alemania ganó un mundial?|no|no
+¿España ganó el mundial de 2010?|no|no
+¿Tiene que ver con el Mundial de 2010?|no|no
+¿Va de música?|si|no
+¿Va de deportes?|no|si
+¿Va sobre política?|no|no
+¿Trata sobre historia?|no|no
+hola|?|?
+adios|?|?
+asdf|?|?
+si|?|?
+¿Es el número de batallas ganadas?|no|no
+¿Es el número de victorias en un concurso?|si|no
+¿Es el número de victorias militares?|no|no
+¿Es el número de veces que ganaron la liga?|no|no
+¿Es la cantidad de premios que han recibido?|si|no
+¿Es la cantidad de hoteles?|no|no
+¿Es la cantidad de turistas?|no|no
+¿Son trofeos?|si|no
+¿Son trofeos deportivos?|no|no
+¿Son victorias deportivas?|no|no
+¿Son victorias musicales?|si|no
+¿Son triunfos en un festival?|si|no
+¿Son triunfos en el deporte?|no|no
+¿Son concursos de música?|si|no
+¿Es un premio de literatura?|no|no
+¿Es un premio musical?|si|no
+¿Es un evento musical?|si|no
+¿Es un evento político?|no|no
+¿Es un evento religioso?|no|no
+¿Es un festival de música?|si|no
+¿Es un festival de rock?|no|no
+¿Es un concurso de televisión?|si|no
+¿Es un concurso de canciones?|si|no
+¿Es un concurso de belleza?|no|no
+¿Es un concurso deportivo?|no|?
+¿Han ganado un premio de cine?|no|no
+¿Han ganado una guerra?|no|no
+¿Han ganado un mundial?|no|no
+¿Han ganado un festival?|si|no
+¿Han ganado una competición deportiva?|no|no
+¿Han organizado un mundial?|no|no
+¿Han organizado un festival?|?|no
+¿Han organizado una competición deportiva?|no|si
+¿Han organizado una exposición?|no|no
+¿Han organizado una guerra?|no|no
+¿Han sido sede de un mundial de fútbol?|no|no
+¿Han sido sede de unos juegos?|no|si
+¿Han perdido algo?|no|no
+¿Han participado en una guerra?|no|no
+¿Tiene que ver con ganar partidos?|no|no
+¿Tiene que ver con ganar premios?|si|no
+¿Tiene que ver con ganar dinero?|no|no
+¿Tiene que ver con ganar elecciones?|no|no
+¿Tiene que ver con organizar un evento?|no|si
+¿Tiene que ver con músicos?|si|no
+¿Tiene que ver con ciclistas?|no|?
+¿Tiene que ver con el deporte femenino?|no|?
+¿Tiene que ver con deportes de invierno?|no|no
+¿Tiene que ver con un solo deporte?|no|no
+¿Tiene que ver con varios deportes?|no|si
+¿Tiene que ver con música en directo?|si|no
+¿Tiene que ver con música y televisión?|si|no
+¿Tiene que ver con los políticos?|no|no
+¿Tiene que ver con la población?|no|no
+¿Tiene que ver con capitales europeas de la cultura?|no|no
+¿Son capitales europeas de la cultura?|no|no
+¿Es el año en que entraron en la UE?|no|no
+¿Es el orden en que entraron en la UE?|no|no
+¿Es un ranking FIFA?|no|no
+¿El número mayor es siete?|si|no
+¿El número más alto es cuatro?|no|si
+¿El número más bajo es uno?|si|si
+¿El mínimo es uno?|si|si
+¿Mónaco ha ganado?|si|no
+¿Bélgica lo ha organizado?|?|si
+¿Austria está empatada con Suiza?|si|no
+¿Suiza tiene tres?|si|no
+¿Suiza tiene más de tres?|no|no
+¿Hay algún país de cada continente?|no|no
+¿Hay países de los cinco continentes?|no|no
+¿Hay países de más de un continente?|?|si
+¿Es algo que pasó en 1936 en Berlín?|no|si
+¿Es algo que España ganó dos veces?|si|no
+¿Es algo que España hizo una vez?|no|si

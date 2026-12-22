@@ -2,6 +2,11 @@
 // pregunta clara, que se enseña junto a la respuesta para que se vea qué se ha entendido.
 // [patrón (minúsculas, sin tildes), pregunta, respuesta reto 1, respuesta reto 2]. Gana la primera que encaja.
 const TEMAS=[
+[/(victorias?|triunfos?|gana\w*|titulos?) .*deport|deport\w* gana/,'¿Cuenta victorias deportivas?','no','no'],
+[/(un )?(solo|unico) deporte|deporte (concreto|unico)/,'¿Es un solo deporte concreto?','no','no'],
+[/festival(es)? de (rock|jazz|cine|teatro|verano)/,'¿Es un festival de otro tipo?','no','no'],
+[/concursos? (de|en) (la )?(tele|television)|musica y (la )?television|musica en directo/,'¿Es un concurso de música en televisión?','si','no'],
+[/capital\w* .*cultura/,'¿Tiene que ver con las capitales de la cultura?','no','no'],
 [/eurovis/,'¿Tiene que ver con Eurovisión?','si','no'],
 [/got talent|concurso de talentos|operacion triunfo|la voz\b.*(programa|concurso)|masterchef/,'¿Es un programa de talentos?','no','no'],
 [/aros\b|\banillos? (olimpic|de colores)/,'¿Tiene que ver con unos aros?','no','si'],
@@ -408,9 +413,12 @@ function corrige(t,paises){
     return RAICES.find(r=>r.length>5&&w.length<=r.length+3?[0,1,-1].some(d=>w.length>=r.length+d&&parecidas(w.slice(0,r.length+d),r)):w.length<=r.length+2&&(parecidas(w,r)||parecidas(w.slice(0,r.length),r)))||w;
   }).join(' ');
 }
-// Devuelve [pregunta entendida, 'si'|'no'], 'abierta' si no es de sí o no, 'doble' si mezcla dos cosas, o null si no la entiende.
+// Devuelve [pregunta entendida, 'si'|'no'], 'abierta' si no es de sí o no, 'doble' si mezcla dos cosas, o 'negada' si pregunta en negativo, o null si no la entiende.
 function entiende(texto,retos,k){
   const t=plano(texto).replace(/\bq\b/g,'que').replace(/^(y|pero|entonces|oye|a ver|acaso) (?=.)/,'').replace(/\b(?:estamos |estais )?habl(?:amos|ando|ais|an) de\b/g,'tiene que ver con').replace(/\b(?:es )?anterior(?:es)? al?\b/,'antes de').replace(/\b(?:es )?posterior(?:es)? al?\b/,'despues de').replace(/\btras (?=la |\d)/,'despues de ').replace(/(antes de|despues de) la guerra$/,(_,a)=>a+(a==='antes de'?' 1936':' 1945')).replace(/\blos dos mil\b/,'los 2000').replace(/(antes de|despues de|desde) la (primera|segunda) guerra mundial/,(_,a,b)=>a+' '+(b==='primera'?a==='antes de'?1914:1918:a==='antes de'?1939:1945));
+  if(/^(hola|adios|gracias|si|no|vale|ok|buen[oa]s (dias|tardes|noches))$|^(eres|me quieres|te gusta|sabes|estas)\b|te llamas/.test(t))return null;
+  // Negaciones: un «no» se entendería de dos maneras; se pide la pregunta en afirmativo.
+  if(/^(no|nunca|jamas|ningun[oa]?|nada|tampoco)\b(?! se)|^no se\b|\b(que|pais|paises) (no|nunca) (es|son|se|esta|estan|tiene|tienen|ha|han|hay)\b(?! ?existe)|\bsin (ninguna )?(relacion|nada)/.test(t)||new RegExp('^('+[...retos[0].lista,...retos[1].lista].map(x=>plano(x[1])).concat(OTROS.map(plano),Object.keys(ALIAS)).join('|')+') (no|nunca|jamas|tampoco)\\b').test(t))return 'negada';
   let x=interpreta(t,retos,k);
   if(x)return x;
   const paises=[...retos.flatMap(r=>r.lista.map(y=>y[1])),...OTROS].map(plano),c=corrige(t,paises);
@@ -427,6 +435,13 @@ function interpreta(t,retos,k){
   let aparte='';t=t.replace(/ (?:ademas de|aparte de|sin contar(?: a| con)?|quitando(?: a)?) (.+)$/,(_,a)=>{aparte=retos[k].lista.map(x=>x[1]).find(n=>a.includes(plano(n)))||'';return ''});
   const lista=retos[k].lista,sn=b=>b?'si':'no',filas=lista.map(x=>[x[1],x[2].split(',').map(Number)]);
   if(!/^cuanto (mas|mayor)\b/.test(t)&&/^((en|de|a|con|por|desde|hasta|para) )?(que|cual|cuales|cuant[oa]s?|quien|quienes|donde|cuando|como|por que)\b/.test(t)&&!/^que (tiene|tienen) que ver|^(quien|el que) (mas tiene|tiene mas) (es|esta)\b/.test(t)||/^(dime|dame|explica|cuentame)\b/.test(t))return 'abierta';
+  // Qué cuenta el número: si es otra cosa que veces, victorias, premios o sedes, no.
+  const eurov=/eurovis/.test(t),cosa=/\b(?:numero|cantidad) (?:total )?de ([a-z]+)/.exec(t);
+  if(!eurov&&/\b(gan\w*|vencid\w*|campeon\w*)\b/.test(t)&&/^(son|es el numero|es la cantidad|cuentan?|el numero|los numeros|numero|indica|tiene\w* que ver con (el numero|la cantidad|las veces)|cada numero)\b/.test(t)&&/\b(partidos?|futbol|champions|mundial(es)?|tours?|copas?|davis|baloncesto|guerras?|batallas?|elecciones|nobel|oscars?|medallas?|eurocopas?|ligas?|tenis|rugby|ciclis\w*|formula|motos|vueltas?|giros?|olimpi\w*|juegos|ajedrez|balonmano|carreras?|premios? de cine)\b/.test(t))return ['¿El número cuenta victorias en otra cosa?','no'];
+  if(cosa&&!eurov&&!/ganador/.test(t)&&!/^(veces|ocasiones|victorias?|triunfos?|titulos?|premios?|galardones|trofeos?|concursos?|certamenes|competiciones|campeonatos|ediciones|sedes|organizaciones|celebraciones|anos|exitos|logros|juegos|olimpiadas|eventos|acontecimientos|algo|paises|banderas|cosas|unidades|cada|la|el|los|las|esta|este|una|un|espana|francia|alemania|suiza|monaco|luxemburgo|grecia|australia|belgica|finlandia)$/.test(cosa[1]))return ['¿El número cuenta '+cosa[1]+'?','no'];
+  if(cosa&&cosa[1]==='anos'&&/\b(lleva\w*|guerra|paz|sin|vida|antiguedad|independ\w*|gobierno|que tienen?)\b/.test(t))return ['¿El número mide tiempo?','no'];
+  if(/^son festivales (organizad|celebrad)/.test(t))return ['¿Cuenta festivales organizados?','no'];
+  if(/gana\w* .*mas (rapido|fuerte|alto|lejos)/.test(t))return ['¿Gana quien es más rápido o más fuerte?',k?'si':'no'];
   const nombres={...ALIAS};for(const n of [...retos.flatMap(r=>r.lista.map(x=>x[1])),...OTROS])nombres[plano(n)]=n;
   // Países citados, por orden de aparición; se quitan del texto para que no se confundan con temas.
   let sin=t;const citados=[];
@@ -449,7 +464,7 @@ function interpreta(t,retos,k){
     if(/\bmenos\b.*\bque\b/.test(t))return [`¿${a} tiene un número más bajo que ${b}?`,sn(na<nb)];
     if(/por delante|por encima/.test(t))return [`¿${a} tiene un número más alto que ${b}?`,sn(na>nb)];
     if(/por detras|por debajo/.test(t))return [`¿${a} tiene un número más bajo que ${b}?`,sn(na<nb)];
-    if(/mism[oa]|igual|empat/.test(t))return [`¿${a} y ${b} tienen el mismo número?`,sn(na===nb)];
+    if(/mism[oa]|igual|empat/.test(t))return [`¿${a} y ${b} tienen el mismo número?`,sn(na&&na===nb)];
     if(/ y /.test(t)&&(!tema||/\blista\b|\baparece|\bsalen?\b/.test(t)))return [`¿Están ${a} y ${b} en la lista completa?`,sn(na&&nb)];
     return 'doble';
   }
@@ -535,6 +550,22 @@ function interpreta(t,retos,k){
   if(/anos? impares?/.test(t))return ['¿Ocurre solo en años impares?',sn(todos.every(a=>a%2))];
   if(/\bpares\b/.test(t))return ['¿Todos los números son pares?',sn(filas.every(f=>f[1].length%2===0))];
   if(/\bimpares\b/.test(t))return ['¿Todos los números son impares?',sn(filas.every(f=>f[1].length%2))];
+  if(!cit.length){
+    const con=n=>filas.filter(f=>f[1].length===n).length,top=con(tope),orden=filas.map(f=>f[1].length).sort((a,b)=>b-a);
+    if(/empat/.test(t)&&/\b(arriba|primer\w*|cabeza|mas alto|lider\w*|maximo)\b/.test(t))return ['¿Hay empate en el número más alto?',sn(top>1)];
+    if(/\b(hay|algun\w*|tienen)\b.*\bempat|(?<!todos .*)mismo numero/.test(t))return ['¿Hay países con el mismo número?',sn(new Set(orden).size<orden.length)];
+    if(/(se ven|estan|salen|aparecen) (los|el) que mas/.test(t))return ['¿Se ve el país con el número más alto?',sn(retos[k].visibles.some(c=>lista.find(x=>x[0]===c)[2].split(',').length===tope))];
+  }
+  if(/\b(minimo|mas bajo|menor numero|numero menor|mas pequeno)\b/.test(t)&&num!=null&&!alMenos)return [`¿El número más bajo es ${num}?`,sn(Math.min(...filas.map(f=>f[1].length))===num)];
+  if(/(de|en) (cada continente|(todos )?los (cinco )?continentes)/.test(t))return ['¿Hay países de los cinco continentes?','no'];
+  if(/(mas de un|varios|distintos|diferentes) continente/.test(t))return ['¿Hay países de más de un continente?','si'];
+  const conN=/\b(solo|mas de un|un unico|varios|algun|dos|tres) ?(?:hay )?(?:un )?(?:pais|paises) (?:con|que tienen?) (?:un |una |exactamente )?(\w+)$/.exec(t);
+  if(conN&&(CIFRAS[conN[2]]||/^\d+$/.test(conN[2]))){
+    const v=CIFRAS[conN[2]]??+conN[2],h=filas.filter(f=>f[1].length===v).length,m=conN[1];
+    return [`¿Hay ${m} país con ${v}?`,sn(/solo|unico/.test(m)?h===1:/mas|varios/.test(m)?h>1:m==='dos'?h===2:m==='tres'?h===3:h>0)];
+  }
+  const seg=/\bel segundo (?:pais )?(?:tiene|es) (?:un )?(\w+)$/.exec(t),vs=seg&&(CIFRAS[seg[1]]??+seg[1]);
+  if(vs)return [`¿El segundo número más alto es ${vs}?`,sn(filas.map(f=>f[1].length).sort((a,b)=>b-a)[1]===vs)];
   if(num!=null&&!/\baros\b|\bcada\b|\bhace\b|g ?\d|una sola|siglo|formula/.test(t)){
     const n=lista.length,compara=(v,que)=>[`¿${que} ${mas?'más de ':menos?'menos de ':alMenos?'al menos ':'exactamente '}${num}?`,sn(mas?v>num:menos?v<num:alMenos?v>=num:v===num)];
     if(/\btodos\b/.test(t)&&!/\bsuma|total/.test(t)&&(mas||menos||alMenos))return [`¿Todos los números son ${alMenos?'como mínimo':mas?'mayores que':'menores que'} ${num}?`,sn(filas.every(f=>alMenos?f[1].length>=num:mas?f[1].length>num:f[1].length<num))];

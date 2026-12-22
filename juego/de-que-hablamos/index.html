@@ -28,6 +28,7 @@ p{margin:0 0 12px}
 .retos button{background:#ece2ff;color:#4c1d95}.retos button[aria-pressed="true"]{background:#6d28d9;color:#fff}
 button{font:800 1rem system-ui;border:0;border-radius:12px;padding:12px 18px;margin:5px;cursor:pointer;background:#ffcf4d;color:#6b3500;touch-action:manipulation}
 button:focus-visible,input:focus-visible{outline:3px solid #1565c0;outline-offset:2px}
+#compartir{background:#15803d;color:#fff}#otro{background:#ece2ff;color:#4c1d95}
 #bpreg{background:#6d28d9;color:#fff}
 #ok{background:#d81b60;color:#fff}
 #rendirse{background:#c9f5b0;color:#14532d}
@@ -60,6 +61,7 @@ a{color:#4c1d95;font-weight:700}
 <button id="ok">Comprobar</button><button type="button" id="rendirse">📐 Ver solución</button>
 </form>
 <div class="caja" id="res" role="status" hidden></div>
+<div id="fin" hidden><button type="button" id="compartir" hidden>📣 Compartir mi resultado</button><button type="button" id="otro"></button><p id="copiado" role="status" style="margin:4px 0 0"></p></div>
 <div class="caja" id="sol" hidden></div>
 </div>
 <div class="card" id="zona">
@@ -79,7 +81,7 @@ a{color:#4c1d95;font-weight:700}
 <button id="reiniciar">⟲ Reiniciar</button>
 <p style="margin-top:12px"><a href="../retos/">← Todos los retos</a></p>
 </main>
-<script src="preguntas.js?v=10"></script>
+<script src="preguntas.js?v=11"></script>
 <script>
 // lista: [código, país, años], completa (sale en la solución); el número es la cantidad de años.
 // visibles: las banderas que se enseñan; cada una necesita su SVG en banderas/.
@@ -114,9 +116,12 @@ const TEXTO={si:'Sí',no:'No'};
 const valora=t=>{t=t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');return R.valora(t,/\b(no|nunca|jamas|sin)\b/.test(t))};
 const $=i=>document.getElementById(i);
 const veces=a=>a.split(',').length;
-let turno=0,k=+new URLSearchParams(location.search).get('reto')===2?1:0,R=RETOS[k],hechas=[],fin=false;
+let turno=0,k=+new URLSearchParams(location.search).get('reto')===2?1:0,R=RETOS[k],hechas=[],fin=false,gana=false;
+// La partida se guarda en este navegador, una por reto, para no perderla al recargar.
+const guarda=()=>{try{localStorage.setItem('dqh'+k,JSON.stringify({hechas,fin,gana}))}catch{}};
+const lee=()=>{try{const p=JSON.parse(localStorage.getItem('dqh'+k));if(Array.isArray(p?.hechas)&&p.hechas.every(q=>TEXTO[q?.[1]]))return p}catch{}return {hechas:[],fin:false,gana:false}};
 const el=(t,txt,c)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(c)e.className=c;return e};
-RETOS.forEach((_,i)=>{const b=el('button','Reto '+(i+1));b.type='button';b.onclick=()=>{k=i;R=RETOS[i];history.replaceState(null,'',i?'?reto='+(i+1):location.pathname);reinicia()};$('retos').append(b)});
+RETOS.forEach((_,i)=>{const b=el('button','Reto '+(i+1));b.type='button';b.onclick=()=>{k=i;R=RETOS[i];history.replaceState(null,'',i?'?reto='+(i+1):location.pathname);carga()};$('retos').append(b)});
 function tablero(){
   [...$('retos').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
   $('banderas').replaceChildren(...R.visibles.map(v=>{const [c,n,a]=R.lista.find(x=>x[0]===v);const f=el('figure'),i=el('img'),t=el('figcaption',n);i.src='banderas/'+c+'.svg';i.alt=n;t.setAttribute('aria-hidden','true');f.append(i,el('b',veces(a)),t);return f}));
@@ -128,6 +133,8 @@ function pinta(){
   $('historial').hidden=!hechas.length;$('n').textContent=hechas.length;
   $('hechas').replaceChildren(...hechas.map(q=>{const l=el('li');l.append(el('span',q[0]),el('span',TEXTO[q[1]],'r '+q[1]));return l}));
   $('sol').hidden=!fin;$('ok').hidden=$('rendirse').hidden=fin;$('resp').disabled=fin;
+  $('fin').hidden=!fin;$('compartir').hidden=!gana;$('otro').textContent='➡️ Jugar el reto '+(2-k);$('copiado').textContent='';
+  guarda();
 }
 function termina(){
   fin=true;const s=$('sol');s.replaceChildren();
@@ -137,12 +144,13 @@ function termina(){
   const q=el('p',R.nota);q.style.marginTop='12px';
   s.append(p,t,q);pinta();
 }
+const felicita=()=>di('🎉 ¡Correcto! Lo has sacado '+cuenta(hechas.length)+'.');
 const di=t=>{$('res').textContent=t;$('res').hidden=false};
 $('f').onsubmit=e=>{e.preventDefault();if(fin)return;const t=$('resp').value.trim();
   if(!t)return di('Escribe tu respuesta.');
   if(/^[\d\s.,]+$/.test(t))return di('No es un número: escribe con palabras de qué trata la lista.');
   const v=valora(t);
-  if(v==='bien'){di('🎉 ¡Correcto! Lo has sacado '+cuenta(hechas.length)+'.');termina()}
+  if(v==='bien'){gana=true;felicita();termina()}
   else di(v==='casi'?R.casi:v==='cerca'?'Vas muy bien encaminado. Concreta más.':'No es eso. Inténtalo de nuevo o haz una pregunta.')};
 $('resp').oninput=()=>{$('res').hidden=true};
 const dice=(...x)=>{$('resp2').replaceChildren(...x);$('resp2').hidden=false};
@@ -155,12 +163,12 @@ async function responde(t){
     if(v==='no_valida')return 'Eso no lo puedo contestar con sí o no. Pregúntalo de otra manera.';
   }catch{}
   const x=entiende(t,RETOS,k);
-  return Array.isArray(x)?[t,x[1]]:x==='abierta'?'Solo puedo responder sí o no. Pregúntalo de otra manera.':x==='doble'?'Son dos preguntas en una. Pregunta una sola cosa.':'No he entendido la pregunta, así que no cuenta. Prueba con otras palabras.';
+  return Array.isArray(x)?[t,x[1]]:x==='abierta'?'Solo puedo responder sí o no. Pregúntalo de otra manera.':x==='negada'?'Pregúntalo sin el «no», para que la respuesta no se preste a confusión. No cuenta.':x==='doble'?'Son dos preguntas en una. Pregunta una sola cosa.':'No he entendido la pregunta, así que no cuenta. Prueba con otras palabras.';
 }
 $('fp').onsubmit=async e=>{e.preventDefault();if(fin||$('bpreg').disabled)return;const t=$('preg').value.trim();
   if(!t)return dice('Escribe una pregunta.');
   const v=valora(t);
-  if(v==='bien'){di('🎉 ¡Correcto! Lo has sacado '+cuenta(hechas.length)+'.');termina();$('res').scrollIntoView({block:'center'});return}
+  if(v==='bien'){gana=true;felicita();termina();$('res').scrollIntoView({block:'center'});return}
   if(v==='casi')return dice(R.casi);
   let x=hechas.find(q=>q[0].toLowerCase()===t.toLowerCase());
   const antes=!!x;
@@ -176,10 +184,17 @@ $('fp').onsubmit=async e=>{e.preventDefault();if(fin||$('bpreg').disabled)return
   dice(antes?'Eso ya lo has preguntado: ':'',x[0]+' ',el('b',TEXTO[x[1]],'r '+x[1]))};
 $('rendirse').onclick=()=>{$('res').hidden=true;termina()};
 $('nombres').onclick=()=>{const v=$('banderas').classList.toggle('nombres');$('nombres').setAttribute('aria-pressed',v);$('nombres').textContent=v?'🙈 Ocultar los nombres':'🏷️ Ver los nombres'};
-function reinicia(){turno++;hechas=[];fin=false;$('resp').value=$('preg').value='';$('res').hidden=true;tablero();pinta()}
+function empieza(p){turno++;({hechas,fin,gana}=p);$('resp').value=$('preg').value='';$('res').hidden=true;tablero();if(fin)termina();else pinta();if(gana)felicita()}
+const reinicia=()=>empieza({hechas:[],fin:false,gana:false}),carga=()=>empieza(lee());
+$('otro').onclick=()=>{$('retos').children[1-k].click();scrollTo(0,0)};
+$('compartir').onclick=async()=>{
+  const url='https://spyder-cripto.github.io/problema-del-dia/juego/de-que-hablamos/',text='🔎 ¿De qué hablamos? He sacado el reto '+(k+1)+' '+cuenta(hechas.length)+'. ¿Lo sacas con menos?';
+  if(navigator.share)return navigator.share({title:'¿De qué hablamos?',text,url}).catch(()=>{});
+  try{await navigator.clipboard.writeText(text+' '+url);$('copiado').textContent='Copiado. ¡Pégalo donde quieras!'}catch{prompt('Copia el texto:',text+' '+url)}
+};
 $('ia').hidden=!SERVIDOR;
 $('reiniciar').onclick=reinicia;
-reinicia();
+carga();
 </script>
 </body>
 </html>
