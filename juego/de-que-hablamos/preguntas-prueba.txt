@@ -1,0 +1,332 @@
+¿Es algo que se celebra en mayo?|si|no
+tiene algo que ver con los Reyes Magos|no|no
+¿Es un premio de gastronomía?|no|no
+¿Son estrellas Michelin?|no|no
+¿Hay más de 20 países en la lista?|si|no
+¿Hay menos de 20 países?|no|si
+¿Algún país tiene más de 5?|si|no
+¿Irlanda tiene más que Suecia?|no|no
+¿Suecia tiene más de 3?|si|no
+¿España es la que más tiene?|no|no
+¿Pasó en 1992?|si|si
+¿Ocurrió en los años 80?|si|si
+¿Fue en 2020?|no|si
+¿Participa Australia?|no|si
+¿Son todos países europeos?|no|no
+¿La mayoría son de Europa?|si|si
+¿Hay algún país nórdico?|si|si
+¿Hay algún país árabe?|no|no
+¿Son todos monarquías?|no|no
+¿Son países de la OTAN?|no|no
+¿Hay países que ya no existen?|si|si
+¿Tiene que ver con el fubtol?|no|no
+¿Tiene que ver con la muscia?|si|no
+¿Es algo de cantar?|si|no
+¿Se necesita un estadio?|no|si
+¿Es un evento deportivo?|no|si
+¿Es un programa de televisión?|si|si
+¿Lo ponen en la tele?|si|si
+¿Tiene que ver con los volcanes?|no|no
+¿Tiene que ver con los terremotos?|no|no
+¿Son guerras ganadas?|no|no
+¿Son guerras perdidas?|no|no
+¿El número son medallas de oro?|no|no
+¿Tiene que ver con la Segunda Guerra Mundial?|no|no
+¿Son presidentes?|no|no
+¿Son papas?|no|no
+¿Tiene que ver con los sellos?|no|no
+¿Es algo de actualidad?|si|si
+¿Sigue pasando?|si|si
+¿Ha pasado este siglo?|si|si
+¿Depende del número de habitantes?|no|no
+¿Es algo relacionado con la bandera?|no|no
+¿Tiene que ver con los colores?|no|no
+¿Es un récord Guinness?|no|no
+¿Tiene que ver con purpurina?|si|no
+¿Compiten entre ellos?|si|si
+¿Es una competición?|si|si
+¿Se vota?|si|si
+¿Vota el público?|si|si
+¿Es cada cuatro años?|no|si
+¿Es cada año?|si|no
+¿Se hace todos los años?|si|no
+¿Se celebra en verano?|no|si
+¿Es de invierno?|no|no
+¿Hay antorcha?|no|si
+¿España lo ha hecho dos veces?|si|no
+¿España ha ganado alguna vez?|si|no
+¿Lo han ganado los italianos?|si|no
+¿Portugal lo ha conseguido?|si|no
+¿Le ha tocado a Madrid?|no|no
+¿Tiene que ver con Barcelona?|no|si
+¿Aparece Alemania y Francia?|si|si
+¿Mónaco tiene el mismo que Bélgica?|si|no
+¿El número más alto es 7?|si|no
+¿Es algo que se pueda comprar?|no|no
+¿Tiene que ver con inventos?|no|no
+¿Tiene que ver con el espacio?|no|no
+¿Son satélites?|no|no
+¿Son bases militares?|no|no
+¿Son aeropuertos?|no|no
+¿Son islas?|no|no
+¿El número son islas?|no|no
+¿Son universidades?|no|no
+¿Son idiomas oficiales?|no|no
+¿Tiene que ver con enfermedades?|no|no
+¿Tiene que ver con drogas?|no|no
+¿Tiene que ver con el alcohol?|no|no
+¿Es algo malo?|si|si
+¿Es motivo de orgullo?|si|si
+¿Es algo artístico?|si|no
+¿Tiene que ver con el cine de terror?|no|no
+¿Tiene que ver con los castillos?|no|no
+¿Tiene que ver con la purga de radiadores?|no|no
+¿Va de coches?|no|no
+¿Trata sobre dinosaurios?|no|no
+¿Tiene relación con la informática?|no|no
+¿Hay que saber geografía?|no|no
+¿Se celebra en un país distinto cada vez?|no|si
+¿Lo ganan países?|si|no
+¿Es algo que gana un país?|si|no
+¿Cuenta las veces que han ganado?|si|no
+¿Cuenta las veces que lo han organizado?|no|si
+¿Son sedes?|no|si
+¿Tiene premio?|si|no
+¿Dan un trofeo?|si|no
+¿Existía antes de la Primera Guerra Mundial?|no|si
+¿Existía en 1900?|no|si
+¿Empezó en 1956?|si|no
+¿Ganó Francia en 1977?|si|no
+¿Fue en Grecia el primero?|no|si
+¿Es famoso?|si|si
+¿Lo conoce todo el mundo?|si|si
+¿Lo aprendería en el colegio?|no|no
+¿Tiene que ver con mujeres?|no|no
+¿Tiene que ver con los Simpson?|no|no
+¿Hay algún país con un 3?|si|si
+¿Algún país lo ha hecho más de una vez?|si|si
+¿Los números van a cambiar?|si|si
+¿Puede bajar el número?|no|no
+¿Está el Vaticano?|no|no
+¿Estan los rusos?|si|no
+¿Israel es uno de ellos?|si|no
+¿Tiene que ver con la UE?|no|no
+¿Es de la ONU?|no|no
+¿Hace falta ser europeo?|no|no
+¿Depende de la suerte?|no|no
+¿Hay que correr?|no|no
+¿Participan atletas?|no|si
+¿Hay cantantes?|si|no
+¿Se canta en inglés?|si|no
+¿ABBA tuvo algo que ver?|si|no
+¿Tiene relación con la monarquía?|no|no
+¿Es algo que se come?|no|no
+¿Tiene que ver con la Navidad?|no|no
+¿Se trata de un concurso?|si|si
+¿Es un concurso musical?|si|no
+¿Los participantes cantan?|si|no
+¿Ha ocurrido alguna vez en España?|si|si
+¿Ocurrió en España en 1992?|no|si
+¿Ha ganado España más de dos veces?|no|no
+¿España ha ganado menos que Francia?|si|si
+¿Alemania tiene un dos?|si|si
+¿Es Irlanda la que tiene más?|si|no
+¿Estados Unidos es el que más tiene?|no|si
+¿Hay países con 0?|no|no
+¿El número representa años?|si|si
+¿El número representa personas?|no|no
+¿El número representa victorias?|si|no
+¿Representa campeonatos?|si|no
+¿Son mundiales de fútbol?|no|no
+¿Son Eurocopas?|no|no
+¿Son Copas Davis?|no|no
+¿Son tours de Francia?|no|no
+¿Son ganadores del Nobel de la Paz?|no|no
+¿Son premios Oscar?|no|no
+¿Son películas?|no|no
+¿Son Miss Universo?|no|no
+¿Son reyes?|no|no
+¿Son lenguas?|no|no
+¿Son husos horarios?|no|no
+¿Son vecinos?|no|no
+¿Es el número de fronteras?|no|no
+¿Es el número de provincias?|no|no
+¿Es el número de estrellas en la bandera?|no|no
+¿Tiene que ver con la forma del país?|no|no
+¿Tiene que ver con la bandera?|no|no
+¿Es de deportes?|no|si
+¿Es de ciencia?|no|no
+¿Es de geografía?|no|no
+¿Es de música?|si|no
+¿Es de arte?|si|no
+¿Tiene que ver con catástrofes naturales?|no|no
+¿Tiene que ver con accidentes de avión?|no|no
+¿Tiene que ver con crisis económicas?|no|no
+¿Tiene que ver con elecciones?|no|no
+¿Tiene que ver con golpes de Estado?|no|no
+¿Tiene que ver con la Unión Europea?|no|no
+¿Es algo positivo?|si|si
+¿Es algo divertido?|si|si
+¿Es algo antiguo?|no|si
+¿Tiene más de 100 años?|no|si
+¿Tiene más de 50 años?|si|si
+¿Empezó en el siglo pasado?|si|no
+¿Empezó después de la Segunda Guerra Mundial?|si|no
+¿Pasó durante la guerra?|no|no
+¿Pasó en 2024?|si|si
+¿Pasó en 2023?|si|no
+¿Pasó en los noventa?|si|si
+¿Pasa en primavera?|si|no
+¿Se celebra en una sola ciudad?|?|si
+¿Hay que viajar?|no|no
+¿Se retransmite en directo?|si|si
+¿Hay ganador?|si|?
+¿Se dan medallas?|no|?
+¿Hay público?|si|si
+¿Hay juez?|si|si
+¿Participan equipos?|no|si
+¿Está Polonia?|no|no
+¿Polonia está en la lista?|no|no
+¿Falta Italia?|si|si
+¿Sale Japón?|no|si
+¿Rusia ha participado?|si|no
+¿Hay países asiáticos?|si|si
+¿Hay países latinoamericanos?|no|si
+¿Hay países africanos?|no|no
+¿Hay países de habla inglesa?|si|si
+¿Hay algún país comunista?|si|si
+¿Todos son democracias?|no|no
+¿Todos tienen mar?|no|no
+¿Todos son ricos?|no|no
+¿Es un ranking?|no|no
+¿Es una estadística?|no|no
+¿Tiene que ver con la natalidad?|no|no
+¿Tiene que ver con el turismo?|no|no
+¿Tiene que ver con patrimonio de la humanidad?|no|no
+¿Tiene que ver con trenes de alta velocidad?|no|no
+¿Tiene que ver con el gazpacho?|no|no
+¿Tiene que ver con el ajedrez?|no|no
+¿Tiene que ver con la filatelia?|no|no
+¿Tiene que ver con astronautas?|no|no
+¿Tiene que ver con las matemáticas?|no|no
+¿Tiene que ver con cantantes?|si|no
+¿Tiene que ver con el boxeo?|no|no
+¿Tiene que ver con concursos de la tele?|si|?
+¿Es un reality?|no|no
+¿Es Operación Triunfo?|no|no
+¿Es un festival de cine?|no|no
+¿Tiene que ver con el deprote?|no|si
+¿Tiene que ver con canciónes?|si|no
+¿Puedo encontrarlo en un libro?|si|si
+¿Se estudia en la escuela?|no|no
+¿Es una fecha señalada?|no|no
+¿Tiene que ver con hombres?|no|no
+¿Tiene que ver con la edad de los reyes?|no|no
+¿Suiza ha ganado tres?|si|no
+¿Bélgica lo hizo en 1986?|si|no
+¿El último fue Francia?|no|si
+¿El primero fue Suiza?|si|no
+¿Lo ganó Massiel?|si|no
+¿Fue en Barcelona?|no|si
+¿Los números son victorias en algo?|si|no
+¿Es un acontecimiento que cambia de sede?|?|si
+¿Tiene que ver con bailar?|no|no
+¿Lo ven millones de personas?|si|si
+¿Es una carrera de coches?|no|no
+¿Son submarinos?|no|no
+¿Son centrales nucleares?|no|no
+¿Son playas con bandera azul?|no|no
+¿Son santos?|no|no
+¿Tiene que ver con el Papa?|no|no
+¿Es una lista de premios?|si|no
+¿Es algo que se gana?|si|no
+¿Son derrotas?|no|no
+¿Son empates?|?|no
+¿Tiene que ver con la realeza?|no|no
+¿Tiene que ver con el oro?|no|no
+¿Tiene que ver con el petróleo?|no|no
+¿Son conflictos armados?|no|no
+¿Son dictadores?|no|no
+¿Tiene que ver con el nombre de los países?|no|no
+¿Tiene que ver con la primera letra?|no|no
+¿Tiene que ver con la velocidad?|no|no
+¿Tiene que ver con trofeos?|si|no
+¿Tiene que ver con hoteles?|no|no
+¿Tiene que ver con los bomberos?|no|no
+¿Tiene que ver con el sueño?|no|no
+¿Es bonito?|si|si
+¿Es caro?|si|si
+¿Es una fiesta?|si|si
+¿Es una costumbre?|si|si
+¿Es un deporte de equipo?|no|?
+¿Es natación?|no|no
+¿Hay piscinas?|no|si
+¿Hay micrófonos?|si|?
+¿Hay escenario?|si|?
+¿Llevan disfraces?|si|no
+¿Dura un mes?|no|no
+¿Dura dos semanas?|no|si
+¿Se hace de noche?|si|no
+¿Hay más de diez países?|si|si
+¿Son 28 países?|si|no
+¿China tiene uno?|no|si
+¿Australia tiene más que Grecia?|no|no
+¿Cuba?|no|no
+¿Y Japón?|no|si
+¿Los griegos lo hicieron en 2004?|no|si
+¿Noruega ganó en los 80?|si|no
+¿Suecia en 1912?|no|si
+¿Ha pasado en Asia?|si|si
+¿Los países son ricos?|no|no
+¿Tiene que ver con la música clásica?|si|no
+¿Tiene que ver con óperas?|no|no
+¿Es un videojuego?|no|no
+¿Es la Copa del Mundo?|?|no
+¿Es la Champions?|no|no
+¿Es algo de verano?|no|si
+¿Es de cultura?|si|no
+¿Es político?|no|no
+¿Tiene que ver con las vacaciones?|no|no
+¿Votan los países?|si|si
+¿Tiene presentadores?|si|?
+¿Tiene que ver con récords?|no|no
+¿Tiene que ver con maratones?|no|no
+¿Tiene que ver con los juguetes?|no|no
+¿Hay alguno que empiece por A?|si|si
+¿Es una suma?|no|no
+¿Es algo famoso?|si|si
+¿Es difícil de conseguir?|si|si
+¿Es una organización?|no|no
+¿Tiene que ver con los premios Goya?|no|no
+¿Son lanzamientos espaciales?|no|no
+¿Tiene que ver con el Everest?|no|no
+¿Tiene que ver con viajes a la Luna?|no|no
+¿Tiene que ver con la caza de ballenas?|no|no
+¿Tiene que ver con la lotería de Navidad?|no|no
+¿Se necesita voz?|si|no
+¿Son 5 países solo?|no|no
+¿Italia tiene tres?|si|no
+¿Reino Unido tiene más de cuatro?|si|no
+¿Hay un país con siete?|si|no
+¿Hay alguien con más de siete?|no|no
+¿Han ganado algo los países?|si|no
+¿Es algo que hayan organizado?|no|si
+¿Es algo que hayan inventado?|no|no
+¿Son récords mundiales?|no|no
+¿Son guerras civiles?|no|no
+¿Es algo de las banderas?|no|no
+¿Hubo en 1940?|no|no
+¿Se suspendió por el covid?|si|si
+¿Hay que ser atleta?|no|si
+¿Tiene aros?|no|si
+¿Se celebra en Suiza en 2025?|?|no
+¿Lo gana un cantante?|si|no
+¿Es un tipo de baile?|no|no
+¿Alguna vez en América?|no|si
+¿Alguna vez en África?|no|no
+¿Tiene que ver con premios?|si|no
+¿Son títulos deportivos?|no|no
+¿Tiene que ver con televisión?|si|si
+¿Es de motos?|no|no
+¿Es un número de medallas?|no|no
+¿Tiene que ver con capitales?|no|si

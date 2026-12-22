@@ -262,7 +262,7 @@ Cinco banderas con un número: hay que adivinar qué cuenta, con preguntas de s�
 
 - **Datos:** array `RETOS` en `index.html`: `lista` (completa, sale en la solución), `visibles` (las 5 que se enseñan, cada una con su SVG en `banderas/`), `valora` (corrige la respuesta escrita) y `nota`.
 - **Servidor con IA (opcional):** `servidor/` (ver su `LEEME.md`). Si `SERVIDOR` en `index.html` está vacío, no se usa. Al cambiar `RETOS`, actualizar también `SECRETOS` en `servidor/worker.js` y volver a pegarlo en Cloudflare.
-- **Preguntas libres sin servidor:** `preguntas.js`: `TEMAS` asocia palabras a una pregunta clara y su respuesta en cada reto; si se añade un reto, hay que añadir una columna. Países, años y números se calculan de `lista`. Al tocarlo: `node juego/de-que-hablamos/test.mjs` y subir el `?v=` del script.
+- **Preguntas libres sin servidor:** `preguntas.js`: `TEMAS` asocia palabras a una pregunta clara y su respuesta en cada reto; si se añade un reto, hay que añadir una columna. Países, años y números se calculan de `lista`. `GRUPOS` calcula continentes, UE, idiomas, etc. Corrige erratas y, si preguntan «¿tiene que ver con X?» por un tema que no conoce, contesta que no: por eso lo relacionado con un reto tiene que estar en `TEMAS`. Las preguntas de prueba están en `preguntas-prueba.txt` (pregunta|reto 1|reto 2). Al tocarlo: `node juego/de-que-hablamos/test.mjs` y subir el `?v=` del script.
 - **Actualizar** cada mayo (Eurovisión) y en 2028 (Los Ángeles): `lista`, `nota` y, en `preguntas.js`, lo que lleve fecha; si cambia un país visible, también las imágenes.
 - **Imágenes:** `preview.jpg` (1200×630) y `node juego/de-que-hablamos/tarjetas.cjs` para `estado_de_que_hablamos.png` (raíz, 1080×1920, contenido entre 300 y 1480 px).
 
