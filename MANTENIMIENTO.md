@@ -285,3 +285,7 @@ Antes de que el ciclo de ~62 días repita demasiado, minar más acertijos de la 
 ## El faro de Siracusa (22-dic-2026)
 
 Acertijo en `juego/faro-de-siracusa/` (un solo `index.html` y `preview.png`), enlazado desde la tarjeta 🗼. **No editar a mano:** se genera en el taller local `acertijo-dificil-2/web` (`plantilla.html` + `montar.js`; prueba con `probar.js`, que admite la dirección publicada). Las pistas y la solución van codificadas para no destriparlas al ver el código. Imagen de estado: `estado_faro_de_siracusa.png`.
+
+## La torre de Leonardo (22-dic-2026)
+
+Acertijo en `juego/torre-de-leonardo/` (un solo `index.html` y `preview.png`), enlazado desde la tarjeta 🧱. **No editar a mano:** se genera en el taller local `torre-de-leonardo/web` (`montar.js`, que parte de la plantilla del faro; prueba con `probar.js`, que admite la dirección publicada). Las pistas y la solución van codificadas para no destriparlas al ver el código. Imagen de estado: `estado_torre_de_leonardo.png`.
