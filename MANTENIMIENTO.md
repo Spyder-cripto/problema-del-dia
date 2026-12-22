@@ -281,3 +281,7 @@ Cinco banderas con un número: hay que adivinar qué cuenta, con preguntas de s�
 ## Reabastecer problemas
 
 Antes de que el ciclo de ~62 días repita demasiado, minar más acertijos de la biblioteca (`D:\libros_maravillosos\Matemáticas`: Perelman, Gardner, Sam Loyd/Dudeney, Malba Tahan, Ignátiev, Yaglom, Steinhaus, Guik, Lucas, Paenza…). Adaptar (reescribir, no copiar; respeta copyright) y seguir el procedimiento de "Cómo añadir un problema".
+
+## El faro de Siracusa (22-dic-2026)
+
+Acertijo en `juego/faro-de-siracusa/` (un solo `index.html` y `preview.png`), enlazado desde la tarjeta 🗼. **No editar a mano:** se genera en el taller local `acertijo-dificil-2/web` (`plantilla.html` + `montar.js`; prueba con `probar.js`, que admite la dirección publicada). Las pistas y la solución van codificadas para no destriparlas al ver el código. Imagen de estado: `estado_faro_de_siracusa.png`.
