@@ -21,9 +21,10 @@ li{display:flex;align-items:center;justify-content:space-between;padding:9px 90p
 img{width:148px;height:111px;border-radius:10px;box-shadow:0 0 0 2px #0003}
 li b{font:800 92px/1 Georgia,serif;color:#6d28d9}
 .b{display:inline-block;margin-top:26px;background:#d81b60;border-radius:28px;padding:18px 44px;font-size:46px;font-weight:800}
+${R.mejorada ? 'li{padding:4px 90px}ul{padding:18px 0;margin-bottom:22px}.b{margin-top:22px}' : ''}
 </style><div id="c"><div class="e">${R.mejorada ? '✦ AHORA CON 5 RETOS ✦' : 'RETO ' + (i + 1) + ' ★★★★★'}</div><h1>¿De qué hablamos?</h1>
 <ul>${R.banderas.map(([c, n]) => `<li><img src="${svg(c)}"><b>${n}</b></li>`).join('')}</ul>
-<p>${R.mejorada ? 'Tres retos nuevos, de temas distintos.' : 'Pregunta lo que quieras.'}<br>Solo te diremos <span style="color:#ffd54f">sí</span> o <span style="color:#ffd54f">no</span>.</p>
+<p>${R.mejorada ? 'Tres retos nuevos, de temas distintos.<br><span style="color:#ffd54f">Ahora entiende muchas más preguntas.</span>' : 'Pregunta lo que quieras.'}<br>Solo te diremos <span style="color:#ffd54f">sí</span> o <span style="color:#ffd54f">no</span>.</p>
 <div class="b">👇 Enlace para jugar 👇</div></div>`;
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
