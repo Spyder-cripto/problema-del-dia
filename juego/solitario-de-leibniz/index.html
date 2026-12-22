@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El solitario de Leibniz</title>
+<meta name="description" content="Veinticinco cartas sobre la mesa, un tintero volcado y cuatro notas. ¿Sabrás reconstruir la partida entera?">
+<meta property="og:title" content="El solitario de Leibniz">
+<meta property="og:description" content="Veinticinco cartas, un tintero volcado y cuatro notas. Un acertijo con pistas y una sola solución.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://spyder-cripto.github.io/problema-del-dia/juego/solitario-de-leibniz/">
+<meta property="og:image" content="https://spyder-cripto.github.io/problema-del-dia/juego/solitario-de-leibniz/preview.png?v=1">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light;--ink:#33304d;--tit:#7a2fa0;--rojo:#d42a45;--negro:#26233c;--mano:#1769c2;--c:62px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:linear-gradient(#ffeef6,#fffaf0 460px,#eaf6ff);color:var(--ink);font:18px/1.45 Georgia,'Times New Roman',serif}
+main{max-width:760px;margin:0 auto;padding:22px 14px 60px}
+h1{margin:0 0 8px;text-align:center;color:var(--tit);font-size:clamp(2rem,8.5vw,3.3rem);line-height:1.08;text-wrap:balance}
+.intro{margin:0 auto 16px;max-width:640px;text-align:center;text-wrap:pretty}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #1f6fa8;outline-offset:2px}
+.btn{border:2px solid #d9c7a8;background:#fff;border-radius:99px;padding:9px 18px;font-weight:700;min-height:46px}
+.btn:hover{background:#fff8e6}
+.btn.pis{background:#ffd95a;border-color:#e0ac1c}.btn.com{background:#2f9e6e;border-color:#23805a;color:#fff}.btn.com:hover{background:#278a5f}
+.fila-b{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+#mesa{width:fit-content;margin:0 auto;padding:12px;border-radius:20px;border:8px solid #c98f55;background:#bfe8cf radial-gradient(#ffffff66 1.5px,transparent 2px) 0 0/16px 16px;display:grid;grid-template-columns:repeat(5,var(--c));gap:8px}
+.carta{position:relative;width:var(--c);height:calc(var(--c)*1.42);padding:0;border:2px solid #cbb994;border-radius:calc(var(--c)*.12);background:#fffdf7;color:var(--negro);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;box-shadow:0 2px 0 #7fb795;line-height:1}
+button.carta{border-color:#e0408a}
+.carta.r{color:var(--rojo)}
+.carta.n{color:#5b6b8c}
+.carta .v{font:700 calc(var(--c)*.42)/1.2 Verdana,"DejaVu Sans",Arial,sans-serif}
+.carta .p{font-size:calc(var(--c)*.5);line-height:1.05;font-family:'Segoe UI Symbol','Noto Sans Symbols 2','DejaVu Sans',Georgia,sans-serif}
+.carta .mio{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:#e0408a;text-underline-offset:3px}
+.mancha{display:flex;align-items:center;justify-content:center;width:calc(var(--c)*.56);height:calc(var(--c)*.5);background:#5b7fd1;color:#fff;border-radius:58% 42% 55% 45%/48% 60% 40% 52%;font:700 calc(var(--c)*.34)/1 Georgia,serif;box-shadow:calc(var(--c)*.14) calc(var(--c)*.12) 0 calc(var(--c)*-.17) #5b7fd1}
+.carta.dorso{background:repeating-linear-gradient(45deg,#c79bea 0 6px,#e7cffa 6px 12px);border-color:#8d4fc0}
+.carta.dorso .mancha{background:#fff;color:#8d4fc0;box-shadow:none;border-radius:50%;width:calc(var(--c)*.56);height:calc(var(--c)*.56)}
+.carta.sel{outline:4px solid #ff9d1c;outline-offset:1px;z-index:1}
+#tec{max-width:600px;margin:16px auto 0}
+#tec .f{display:grid;gap:5px;margin-bottom:6px}
+#tv{grid-template-columns:repeat(13,1fr)}#tp{grid-template-columns:repeat(4,1fr) 1.4fr}
+#tec button{height:46px;border:2px solid #d9c7a8;background:#fff;border-radius:10px;font:700 1.05rem Verdana,"DejaVu Sans",Arial,sans-serif;padding:0}
+#tp button{font-size:1.5rem;font-family:'Segoe UI Symbol','Noto Sans Symbols 2','DejaVu Sans',Georgia,sans-serif}#tp .bor{font:700 1rem Georgia,serif}
+#tp .r{color:var(--rojo)}#tp .k{color:var(--negro)}
+#tec button:hover:not(:disabled){background:#fff3b0}#tec button:disabled{opacity:.32;cursor:default}
+#tec button.on{background:#ffe3f0;border-color:#e0408a}
+@media(max-width:560px){#mesa{gap:5px;padding:7px;border-width:6px}#tv{grid-template-columns:repeat(7,1fr)}}
+#msg{min-height:1.5em;text-align:center;font-weight:700;color:#b0276b;margin:8px 0}
+.notas{display:grid;gap:10px;margin:18px 0;padding:0;list-style:none}
+.notas li{display:flex;gap:13px;background:#ffffffd8;border-radius:14px;padding:11px 15px}
+.num{flex:none;width:34px;height:34px;border-radius:50%;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.preg{text-align:center;color:#b0276b;font-weight:700;font-size:1.2rem;text-wrap:balance}
+.panel{background:#fff;border:2px solid #ffd95a;border-radius:18px;padding:16px;margin:14px 0}
+.panel h2{margin:0 0 4px;font-size:1.3rem}.panel p{margin:.5em 0}
+.gr{border-top:1px solid #eadfca;padding:12px 0}.gr h3{margin:0 0 6px;font-size:1.05rem}
+.gr ol{margin:0 0 8px;padding-left:1.4em}.gr li{margin:4px 0}.gr .btn{min-height:42px;padding:6px 14px;font-size:.95rem}
+#sol{border-color:#2f9e6e}#sol table{border-collapse:separate;border-spacing:4px;margin:10px auto}
+#sol td{text-align:center;font-weight:700;padding:6px 4px;min-width:46px;border:1px solid #d9c7a8;border-radius:6px;background:#fffdf7;white-space:nowrap}#sol td.r{color:var(--rojo)}#sol td.l{border:0;background:none;color:var(--tit);font-size:1.15rem;min-width:22px}
+.pie{text-align:center;font-size:.95rem;margin-top:26px}.pie a{color:#1f6fa8}
+.conf{position:fixed;top:-20px;width:11px;height:16px;z-index:9;pointer-events:none;animation:cae linear forwards}
+@keyframes cae{to{transform:translateY(110vh) rotate(720deg)}}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.conf{display:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>El solitario de Leibniz</h1>
+<p class="intro">Leibniz extendió veinticinco cartas sobre la mesa y, al levantarse, volcó el tintero. De unas solo se ve el palo; de otras, solo el valor; y seis quedaron boca abajo. Por suerte, dejó cuatro notas.</p>
+<div id="mesa"></div>
+<div id="tec"><div class="f" id="tv" role="group" aria-label="Valor"></div><div class="f" id="tp" role="group" aria-label="Palo"></div></div>
+<p id="msg" role="status" aria-live="polite"></p>
+<div class="fila-b">
+<button class="btn pis" id="bpis" aria-expanded="false" aria-controls="pistas">💡 Pistas</button>
+<button class="btn com" id="bcom">Comprobar</button>
+<button class="btn" id="blim">Borrar todo</button>
+</div>
+<section class="panel" id="pistas" hidden><h2>Pistas</h2><p>Ve en orden: cada nota se apoya en las anteriores. Cada pista dice un poco más que la de antes, y la última casi te lo cuenta.</p><div id="gr"></div></section>
+<ol class="notas">
+<li><span class="num" style="background:#ef6c57">1</span><span>El rojo cuenta; el negro, no. Y cada carta pesa el doble que su vecina de la derecha.</span></li>
+<li><span class="num" style="background:#2fa58a">2</span><span>Ahora, de pie: cuenta lo que pincha por arriba, y no lo redondo. Cada carta pesa el doble que la que tiene debajo.</span></li>
+<li><span class="num" style="background:#6a6fe0">3</span><span>De ahí salen dos palabras. La primera manda en todas las líneas: de lado, de pie y de esquina a esquina. La segunda, en la carta del centro y en las parejas que se miran a través de ella.</span></li>
+<li><span class="num" style="background:#d9822b">4</span><span>La baraja era honrada: ni una carta repetida. El as vale uno; la jota, once; la dama, doce, y el rey, trece.</span></li>
+</ol>
+<p class="preg">¿Qué veinticinco cartas había sobre la mesa?</p>
+<div class="fila-b"><button class="btn" id="bsol">👁️ Ver la solución</button></div>
+<section class="panel" id="sol" hidden></section>
+<p class="pie">Hay una sola solución, y hacen falta las cuatro notas.<br>De la misma serie: <a href="../torre-de-leonardo/">La torre de Leonardo</a> y <a href="../faro-de-siracusa/">El faro de Siracusa</a><br><a href="../">Más juegos y acertijos</a></p>
+</main>
+<script>
+const Z=t=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t),c=>c.charCodeAt(0))));
+const X=Z('eyJzIjoiNVQgS0MgN0MgOFQgMkMgMTBQIDRUIDJUIEpQIDhDIDJQIDlQIDdEIDVDIFFDIDZUIDNDIFFUIDEwVCA0QyBRUCA2UCA3VCBBUCA5RCIsInAiOltbIkVtcGllemEgcG9yIGxvcyBwYWxvcyB5IGxvcyBjb2xvcmVzLiBMYXMgbm90YXMgMSB5IDIgc2UgcmVzdWVsdmVuIHNpbiBtaXJhciB1biBzb2xvIHZhbG9yLiIsIkxlaWJuaXogZXN0w6EgZW4gZWwgdMOtdHVsbyBwb3IgYWxnbzogc2UgaGl6byBmYW1vc28sIGVudHJlIG90cmFzIGNvc2FzLCBwb3IgdW5hIG1hbmVyYSBkZSBlc2NyaWJpciB0b2RvcyBsb3MgbsO6bWVyb3MgY29uIHNvbG8gZG9zIGNpZnJhcy4iLCJFcyBlbCBzaXN0ZW1hIGJpbmFyaW86IGxvIHF1ZSBjdWVudGEgZXMgdW4gMSB5IGxvIHF1ZSBubyBjdWVudGEgZXMgdW4gMC4gQ2FkYSBmaWxhIGVzIHVuIG7Dum1lcm87IHksIGVuIGxhIG5vdGEgMiwgY2FkYSBjb2x1bW5hIHRhbWJpw6luLiJdLFsiTGEgw7psdGltYSBjYXJ0YSBkZSBjYWRhIGZpbGEgcGVzYSAxOyBsYXMgYW50ZXJpb3JlcywgMiwgNCwgOCB5IDE2LiBTdW1hIGxvcyBwZXNvcyBkZSBsYXMgY2FydGFzIHJvamFzLiBEb25kZSBlbCBwYWxvIGVzdMOhIHRhcGFkbyBoYXkgdmFyaWFzIHBvc2liaWxpZGFkZXM6IGFww7pudGFsYXMgdG9kYXMuIiwiRGUgbGFzIGNpbmNvIGZpbGFzIHNhbGVuIGNpbmNvIG7Dum1lcm9zLCB5IG5pbmd1bm8gcGFzYSBkZSAyNi4gwr9RdcOpIGNvc2EsIHF1ZSBzZSB1c2EgcGFyYSBlc2NyaWJpciwgdmEgbnVtZXJhZGEgZGVsIDEgYWwgMjY/IiwiQ2FkYSBuw7ptZXJvIGVzIHVuYSBsZXRyYTogQSA9IDEsIEIgPSAyLCBDID0gM+KApiBQcnVlYmEgbGFzIHBvc2liaWxpZGFkZXMgaGFzdGEgcXVlIHNlIGxlYSB1bmEgcGFsYWJyYS4iLCJMYSBwYWxhYnJhIGVzIE1BR0lBLiBZYSBzYWJlcyBkZSBxdcOpIGNvbG9yIGVzIGNhZGEgY2FydGEuIl0sWyJQb3IgYXJyaWJhIHBpbmNoYW4g4pmgIHkg4pmmOyDimaUgeSDimaMgc29uIHJlZG9uZG9zLiBFbiBjYWRhIGNvbHVtbmEsIGxhcyBjYXJ0YXMgcGVzYW4gMTYsIDgsIDQsIDIgeSAxLCBkZSBhcnJpYmEgYWJham8uIiwiU29uIGxldHJhcyBvdHJhIHZleiwgeSBsYSBwYWxhYnJhIGFjYWJhIGlndWFsIHF1ZSBsYSBwcmltZXJhLiIsIkxhIHBhbGFicmEgZXMgTUVESUEuIENvbiBlbCBjb2xvciB5IGxhIHB1bnRhIHNhYmVzIHlhIGVsIHBhbG8gZGUgbGFzIHZlaW50aWNpbmNvIGNhcnRhcy4iXSxbIkxhcyBkb3MgcGFsYWJyYXMgaGFibGFuIGFob3JhIGRlIGxvcyB2YWxvcmVzLiBMYSBwcmltZXJhOiDCv2PDs21vIHNlIGxsYW1hIHVuIGN1YWRyYWRvIGRlIG7Dum1lcm9zIGVuIGVsIHF1ZSB0b2RhcyBsYXMgbMOtbmVhcyBzdW1hbiBsbyBtaXNtbz8iLCJMYSBzZWd1bmRhOiBsYSBjYXJ0YSBkZWwgY2VudHJvIGVzIGxhIG1lZGlhIGRlIGNhZGEgcGFyZWphIG9wdWVzdGEuIEVzIGRlY2lyLCBkb3MgY2FydGFzIG9wdWVzdGFzIHN1bWFuIGVsIGRvYmxlIHF1ZSBsYSBkZWwgY2VudHJvLiIsIkxsYW1hIEMgYSBsYSBjYXJ0YSBkZWwgY2VudHJvLiBDYWRhIGzDrW5lYSBzdW1hIDUgw5cgQywgeSBjYWRhIGNhcnRhIHRhcGFkYSBlcyAyIMOXIEMgbWVub3Mgc3Ugb3B1ZXN0YS4gRXNjcmliZSBhc8OtIGxhcyBkb3MgcHJpbWVyYXMgZmlsYXMgeSBsYXMgZG9zIHByaW1lcmFzIGNvbHVtbmFzLiIsIkRlIGVzYXMgY3VhdHJvIHN1bWFzIHNhbGUgQyA9IDc6IGxhcyBsw61uZWFzIHN1bWFuIDM1IHkgbGFzIGNhcnRhcyBvcHVlc3RhcywgMTQuIl0sWyJDdWFuZG8gc2FiZXMgbGEgY2FydGEgZGVsIGNlbnRybywgcXVlZGFuIHNvbG8gc2VpcyBtZXNhcyBwb3NpYmxlcy4gVG9kbyBkZXBlbmRlIGRlIGxhIHByaW1lcmEgY2FydGEgZGUgbGEgcHJpbWVyYSBmaWxhLiIsIkxhIHByaW1lcmEgY2FydGEgdmEgZGVsIDUgYWwgMTAuIENvbXBsZXRhIGNhZGEgbWVzYSBjb24gc3VzIHBhbG9zOiBlbiBjaW5jbyBkZSBlbGxhcyBoYXkgY2FydGFzIHJlcGV0aWRhcy4iLCJMYSBwcmltZXJhIGNhcnRhIGVzIGVsIDXimaMuIl1dLCJoIjoiPGgyPkxhIHNvbHVjacOzbjwvaDI+PHRhYmxlPjx0cj48dGQgY2xhc3M9XCJcIj414pmj77iOPC90ZD48dGQgY2xhc3M9XCJyXCI+S+KZpe+4jjwvdGQ+PHRkIGNsYXNzPVwiclwiPjfimaXvuI48L3RkPjx0ZCBjbGFzcz1cIlwiPjjimaPvuI48L3RkPjx0ZCBjbGFzcz1cInJcIj4y4pml77iOPC90ZD48dGQgY2xhc3M9XCJsXCI+TTwvdGQ+PC90cj48dHI+PHRkIGNsYXNzPVwiXCI+MTDimaDvuI48L3RkPjx0ZCBjbGFzcz1cIlwiPjTimaPvuI48L3RkPjx0ZCBjbGFzcz1cIlwiPjLimaPvuI48L3RkPjx0ZCBjbGFzcz1cIlwiPkrimaDvuI48L3RkPjx0ZCBjbGFzcz1cInJcIj444pml77iOPC90ZD48dGQgY2xhc3M9XCJsXCI+QTwvdGQ+PC90cj48dHI+PHRkIGNsYXNzPVwiXCI+MuKZoO+4jjwvdGQ+PHRkIGNsYXNzPVwiXCI+OeKZoO+4jjwvdGQ+PHRkIGNsYXNzPVwiclwiPjfimabvuI48L3RkPjx0ZCBjbGFzcz1cInJcIj414pml77iOPC90ZD48dGQgY2xhc3M9XCJyXCI+UeKZpe+4jjwvdGQ+PHRkIGNsYXNzPVwibFwiPkc8L3RkPjwvdHI+PHRyPjx0ZCBjbGFzcz1cIlwiPjbimaPvuI48L3RkPjx0ZCBjbGFzcz1cInJcIj4z4pml77iOPC90ZD48dGQgY2xhc3M9XCJcIj5R4pmj77iOPC90ZD48dGQgY2xhc3M9XCJcIj4xMOKZo++4jjwvdGQ+PHRkIGNsYXNzPVwiclwiPjTimaXvuI48L3RkPjx0ZCBjbGFzcz1cImxcIj5JPC90ZD48L3RyPjx0cj48dGQgY2xhc3M9XCJcIj5R4pmg77iOPC90ZD48dGQgY2xhc3M9XCJcIj424pmg77iOPC90ZD48dGQgY2xhc3M9XCJcIj434pmj77iOPC90ZD48dGQgY2xhc3M9XCJcIj5B4pmg77iOPC90ZD48dGQgY2xhc3M9XCJyXCI+OeKZpu+4jjwvdGQ+PHRkIGNsYXNzPVwibFwiPkE8L3RkPjwvdHI+PHRyPjx0ZCBjbGFzcz1cImxcIj5NPC90ZD48dGQgY2xhc3M9XCJsXCI+RTwvdGQ+PHRkIGNsYXNzPVwibFwiPkQ8L3RkPjx0ZCBjbGFzcz1cImxcIj5JPC90ZD48dGQgY2xhc3M9XCJsXCI+QTwvdGQ+PHRkIGNsYXNzPVwibFwiPjwvdGQ+PC90cj48L3RhYmxlPjxwPjxiPk5vdGEgMS48L2I+IEVuIGJpbmFyaW8sIGVsIHJvam8gZXMgMSB5IGVsIG5lZ3JvIGVzIDAuIExhcyBmaWxhcyBkYW4gMTMsIDEsIDcsIDkgeSAxLiBDb24gQSA9IDEsIEIgPSAy4oCmLCBzZSBsZWUgPGI+TUFHSUE8L2I+LjwvcD48cD48Yj5Ob3RhIDIuPC9iPiBBaG9yYSDimaAgeSDimaYgc29uIDEsIHkg4pmlIHkg4pmjIHNvbiAwLiBMYXMgY29sdW1uYXMsIGRlIGFycmliYSBhYmFqbywgZGFuIDEzLCA1LCA0LCA5IHkgMTogPGI+TUVESUE8L2I+LiBFbCBjb2xvciB5IGxhIHB1bnRhIGRpY2VuIGp1bnRvcyBlbCBwYWxvIGRlIGNhZGEgY2FydGEuPC9wPjxwPjxiPk5vdGEgMy48L2I+IE1BR0lBOiBlcyB1biA8Yj5jdWFkcmFkbyBtw6FnaWNvPC9iPiwgeSB0b2RhcyBsYXMgZmlsYXMsIGxhcyBjb2x1bW5hcyB5IGxhcyBkb3MgZGlhZ29uYWxlcyBzdW1hbiBsbyBtaXNtby4gTUVESUE6IGxhIGNhcnRhIGRlbCBjZW50cm8gZXMgbGEgPGI+bWVkaWE8L2I+IGRlIGNhZGEgcGFyZWphIG9wdWVzdGEuIERlIGxhcyBkb3MgcHJpbWVyYXMgZmlsYXMgeSBsYXMgZG9zIHByaW1lcmFzIGNvbHVtbmFzIHNhbGUgcXVlIGVsIGNlbnRybyBlcyB1biA3LCBhc8OtIHF1ZSBjYWRhIGzDrW5lYSBzdW1hIDM1IHkgY2FkYSBwYXJlamEgb3B1ZXN0YSwgMTQuPC9wPjxwPjxiPk5vdGEgNC48L2I+IFF1ZWRhbiBzZWlzIG1lc2FzLCBzZWfDum4gbGEgcHJpbWVyYSBjYXJ0YSBzZWEgNSwgNiwgNywgOCwgOSBvIDEwLiBNZW5vcyBjb24gZWwgNSwgZW4gdG9kYXMgaGF5IGNhcnRhcyByZXBldGlkYXM6IGNvbiBlbCA2IHNhbGRyw61hbiBkb3MgZGFtYXMgZGUgY29yYXpvbmVzOyBjb24gZWwgNywgZG9zIHNpZXRlcyBkZSB0csOpYm9sZXM7IGNvbiBlbCA4LCBkb3Mgb2Nob3MgZGUgdHLDqWJvbGVzOyBjb24gZWwgOSwgZG9zIGRhbWFzIGRlIGNvcmF6b25lcywgeSBjb24gZWwgMTAsIGRvcyBkaWVjZXMgZGUgdHLDqWJvbGVzLjwvcD48cD5MZWlibml6IGRpbyBmb3JtYSBhbCA8Yj5zaXN0ZW1hIGJpbmFyaW88L2I+OiB0b2RvcyBsb3MgbsO6bWVyb3MgY29uIHNvbG8gY2Vyb3MgeSB1bm9zLiBBcXXDrSwgY29uIHJvam9zIHkgbmVncm9zLjwvcD4ifQ==');
+// lo que se ve: valor (0 = tapado) y palo (? = tapado). T trébol, C corazón, P pica, D diamante
+const V=[0,0,0,8,0, 0,4,2,0,0, 2,0,0,5,0, 0,0,0,0,4, 12,0,7,0,0],S='??CTC?T?PCP?D?CTCT??PP?P?';
+const SI={T:'♣\uFE0E',C:'♥\uFE0E',P:'♠\uFE0E',D:'♦\uFE0E'},NO={T:'trébol',C:'corazones',P:'picas',D:'diamantes'},NV=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+const $=i=>document.getElementById(i),LS='solitario-leibniz-v1',inc=[];for(let i=0;i<25;i++)if(!V[i]||S[i]==='?')inc.push(i);
+let mv=Array(25).fill(0),mp=Array(25).fill(''),sel=0,vis=[0,0,0,0,0];
+try{const g=JSON.parse(localStorage.getItem(LS));if(g&&g.mv.length===25&&g.mp.length===25&&g.vis.length===5){mv=g.mv;mp=g.mp;vis=g.vis}}catch(e){}
+const guarda=()=>{try{localStorage.setItem(LS,JSON.stringify({mv,mp,vis}))}catch(e){}};
+const val=i=>V[i]||mv[i],pal=i=>S[i]!=='?'?S[i]:mp[i];
+$('tv').innerHTML=NV.slice(1).map((n,i)=>`<button data-v="${i+1}">${n}</button>`).join('');
+$('tp').innerHTML=['P','C','D','T'].map(p=>`<button data-p="${p}" class="${'CD'.includes(p)?'r':'k'}" aria-label="${NO[p]}">${SI[p]}</button>`).join('')+'<button class="bor">⌫ Borrar</button>';
+function pinta(){$('mesa').innerHTML=V.map((_,i)=>{const v=val(i),p=pal(i),f=inc.includes(i),t=f?'button':'div';
+ const n=`Fila ${i/5+1|0}, columna ${i%5+1}: ${v?NV[v]:'valor tapado'}, ${p?NO[p]:'palo tapado'}`;
+ const cl='carta'+(p?('CD'.includes(p)?' r':''):' n')+(!v&&!p?' dorso':'')+(i===sel?' sel':'');
+ const den=!v&&!p?'<span class="mancha">?</span>':(v?`<span class="v${V[i]?'':' mio'}">${NV[v]}</span>`:'<span class="mancha">?</span>')+(p?`<span class="p${S[i]!=='?'?'':' mio'}">${SI[p]}</span>`:'<span class="mancha">?</span>');
+ return `<${t} class="${cl}" ${f?`data-i="${i}"`:'role="img"'} aria-label="${n}">${den}</${t}>`}).join('');
+ $('tv').querySelectorAll('button').forEach(b=>{b.disabled=!!V[sel];b.classList.toggle('on',+b.dataset.v===val(sel))});
+ $('tp').querySelectorAll('[data-p]').forEach(b=>{b.disabled=S[sel]!=='?';b.classList.toggle('on',b.dataset.p===pal(sel))})}
+function mide(){const e=innerWidth<=560?[5,7,6]:[8,12,8],w=document.querySelector('main').clientWidth-28-4*e[0]-2*e[1]-2*e[2];document.documentElement.style.setProperty('--c',Math.min(84,Math.floor(w/5))+'px')}
+const foco=()=>{const b=$('mesa').querySelector('.sel');if(b)b.focus({preventScroll:true})};
+function cambia(){$('msg').textContent='';guarda();pinta()}
+$('mesa').onclick=e=>{const b=e.target.closest('button');if(b){sel=+b.dataset.i;pinta();foco()}};
+$('tv').onclick=e=>{const b=e.target.closest('button');if(b){const z=+b.dataset.v;mv[sel]=mv[sel]===z?0:z;cambia()}};
+$('tp').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p)mp[sel]=mp[sel]===b.dataset.p?'':b.dataset.p;else{mv[sel]=0;mp[sel]=''}cambia()};
+addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey)return;const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){sel=inc[(inc.indexOf(sel)+d+inc.length)%inc.length];pinta();foco();e.preventDefault()}else if(e.key==='Backspace'||e.key==='Delete'){mv[sel]=0;mp[sel]='';cambia();foco()}});
+$('blim').onclick=()=>{mv.fill(0);mp.fill('');sel=inc[0];cambia()};
+let ac;function tono(f,t,d){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.18,ac.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+t+d);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+d+.05)}
+function suena(ok){try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume();(ok?[[523,0,.15],[523,.16,.15],[523,.32,.15],[659,.48,.3],[784,.8,.3],[1047,1.12,.8]]:[[233,0,.25],[220,.27,.25],[196,.54,.6]]).forEach(a=>tono(...a))}catch(e){}}
+function papel(){const K=['#ff8a80','#ffb26b','#ffd95a','#b9e36b','#6fd6a0','#62d2dc','#7db8ff','#a99bff','#f29be0'];for(let i=0;i<90;i++){const c=document.createElement('i');c.className='conf';c.style.cssText=`left:${Math.random()*100}vw;background:${K[i%9]};animation-duration:${2+Math.random()*2.5}s;animation-delay:${Math.random()*.8}s`;document.body.append(c);setTimeout(()=>c.remove(),5600)}}
+$('bcom').onclick=()=>{const f=inc.filter(i=>!val(i)||!pal(i)).length;if(f){$('msg').textContent=f===1?'Te falta completar una carta.':`Te faltan ${f} cartas por completar.`;return}
+ if(V.map((_,i)=>NV[val(i)]+pal(i)).join(' ')===X.s){$('msg').textContent='¡Exacto! Esas eran las veinticinco cartas.';suena(1);papel();muestra()}else{$('msg').textContent='Todavía no: alguna de las cuatro notas no se cumple.';suena(0)}};
+const T=['Para empezar','Nota 1','Nota 2','Nota 3','Nota 4'];
+function pistas(){$('gr').innerHTML=T.map((t,k)=>{const a=X.p[k],m=vis[k];return `<div class="gr"><h3>${t}</h3>${m?'<ol>'+a.slice(0,m).map(x=>`<li>${x}</li>`).join('')+'</ol>':''}${m<a.length?`<button class="btn" data-k="${k}">💭 ${m?'Otra pista':'Dame una pista'} (${m+1} de ${a.length})</button>`:''}</div>`}).join('')}
+$('gr').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;vis[k]++;guarda();pistas();const o=$('gr').querySelector(`[data-k="${k}"]`);if(o)o.focus({preventScroll:true})};
+$('bpis').onclick=()=>{const p=$('pistas');p.hidden=!p.hidden;$('bpis').setAttribute('aria-expanded',!p.hidden);$('bpis').textContent=p.hidden?'💡 Pistas':'🙈 Ocultar pistas';if(!p.hidden)p.scrollIntoView({block:'nearest',behavior:'smooth'})};
+let seguro=false;
+function muestra(){$('sol').innerHTML=X.h;$('sol').hidden=false;$('bsol').textContent='🙈 Ocultar la solución'}
+$('bsol').onclick=()=>{if(!$('sol').hidden){$('sol').hidden=true;$('bsol').textContent='👁️ Ver la solución';seguro=false;return}if(!seguro){seguro=true;$('bsol').textContent='¿Seguro? Pulsa otra vez para verla';return}muestra();$('sol').scrollIntoView({behavior:'smooth',block:'start'})};
+addEventListener('resize',mide);sel=inc[0];mide();pistas();pinta();
+</script>
+</body>
+</html>

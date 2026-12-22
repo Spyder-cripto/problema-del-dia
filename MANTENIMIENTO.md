@@ -289,3 +289,7 @@ Acertijo en `juego/faro-de-siracusa/` (un solo `index.html` y `preview.png`), en
 ## La torre de Leonardo (22-dic-2026)
 
 Acertijo en `juego/torre-de-leonardo/` (un solo `index.html` y `preview.png`), enlazado desde la tarjeta 🧱. **No editar a mano:** se genera en el taller local `torre-de-leonardo/web` (`montar.js`, que parte de la plantilla del faro; prueba con `probar.js`, que admite la dirección publicada). Las pistas y la solución van codificadas para no destriparlas al ver el código. Imagen de estado: `estado_torre_de_leonardo.png`.
+
+## El solitario de Leibniz (22-dic-2026)
+
+Acertijo en `juego/solitario-de-leibniz/` (un solo `index.html` y `preview.png`), enlazado desde la tarjeta 🃏. **No editar a mano:** se genera en el taller local `solitario-de-leibniz/web` (`plantilla.html` + `montar.js`; prueba con `probar.js`, que admite la dirección publicada). Las pistas y la solución van codificadas para no destriparlas al ver el código. Imagen de estado: `estado_solitario_de_leibniz.png`.
