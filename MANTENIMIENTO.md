@@ -260,8 +260,9 @@ Puzzle de ajedrez en solitario (antetítulo «♟ Reto de ajedrez»; la pieza �
 
 Cinco banderas con un número: hay que adivinar qué cuenta, con preguntas de sí o no. Reto 1: victorias en Eurovisión. Reto 2 (`?reto=2`): sedes de los Juegos Olímpicos de verano.
 
-- **Datos:** array `RETOS` en `index.html`: `lista` (completa, sale en la solución), `visibles` (las 5 que se enseñan, cada una con su SVG en `banderas/`), `tandas` de preguntas, `valora` (corrige la respuesta escrita) y `nota`.
-- **Actualizar** cada mayo (Eurovisión) y en 2028 (Los Ángeles): `lista`, `nota` y las preguntas con fecha; si cambia un país visible, también las imágenes.
+- **Datos:** array `RETOS` en `index.html`: `lista` (completa, sale en la solución), `visibles` (las 5 que se enseñan, cada una con su SVG en `banderas/`), `valora` (corrige la respuesta escrita) y `nota`.
+- **Preguntas libres:** `preguntas.js` (sin IA ni servidor): `TEMAS` asocia palabras a una pregunta clara y su respuesta en cada reto; si se añade un reto, hay que añadir una columna. Países, años y números se calculan de `lista`. Al tocarlo: `node juego/de-que-hablamos/test.mjs` y subir el `?v=` del script.
+- **Actualizar** cada mayo (Eurovisión) y en 2028 (Los Ángeles): `lista`, `nota` y, en `preguntas.js`, lo que lleve fecha; si cambia un país visible, también las imágenes.
 - **Imágenes:** `preview.jpg` (1200×630) y `node juego/de-que-hablamos/tarjetas.cjs` para `estado_de_que_hablamos.png` (raíz, 1080×1920, contenido entre 300 y 1480 px).
 
 ## Reabastecer problemas
