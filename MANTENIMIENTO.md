@@ -256,6 +256,14 @@ Puzzle de ajedrez en solitario (antetítulo «♟ Reto de ajedrez»; la pieza �
 - **Verificación:** `verificacion/` (solvers en C y Python, resultados y `README.md`). Ningún problema se publica sin pasar `problemas.py`.
 - **Imágenes:** `preview.jpg` (1200×630, `og:image` con `?v=1`) y `estado_puntos_y_cajas.png` en la raíz (1080×1920, problema «La entrega dura», contenido entre 300 y 1480 px, sin pastilla de enlace).
 
+## ¿De qué hablamos? (`juego/de-que-hablamos/`)
+
+Cinco banderas con un número: hay que adivinar qué cuenta, con preguntas de sí o no. Reto 1: victorias en Eurovisión. Reto 2 (`?reto=2`): sedes de los Juegos Olímpicos de verano.
+
+- **Datos:** array `RETOS` en `index.html`: `lista` (completa, sale en la solución), `visibles` (las 5 que se enseñan, cada una con su SVG en `banderas/`), `tandas` de preguntas, `valora` (corrige la respuesta escrita) y `nota`.
+- **Actualizar** cada mayo (Eurovisión) y en 2028 (Los Ángeles): `lista`, `nota` y las preguntas con fecha; si cambia un país visible, también las imágenes.
+- **Imágenes:** `preview.jpg` (1200×630) y `node juego/de-que-hablamos/tarjetas.cjs` para `estado_de_que_hablamos.png` (raíz, 1080×1920, contenido entre 300 y 1480 px).
+
 ## Reabastecer problemas
 
 Antes de que el ciclo de ~62 días repita demasiado, minar más acertijos de la biblioteca (`D:\libros_maravillosos\Matemáticas`: Perelman, Gardner, Sam Loyd/Dudeney, Malba Tahan, Ignátiev, Yaglom, Steinhaus, Guik, Lucas, Paenza…). Adaptar (reescribir, no copiar; respeta copyright) y seguir el procedimiento de "Cómo añadir un problema".
