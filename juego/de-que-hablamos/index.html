@@ -69,6 +69,7 @@ a{color:#4c1d95;font-weight:700}
 <button id="bpreg">Preguntar</button>
 </form>
 <div class="caja" id="resp2" role="status" hidden></div>
+<p id="ia" style="font-size:.85rem;margin:10px 0 0" hidden>Contesta Claude, una inteligencia artificial: puede equivocarse. No escribas datos personales.</p>
 </div>
 <div class="card" id="historial" hidden>
 <h2>Tus preguntas: <span id="n">0</span></h2>
@@ -106,11 +107,13 @@ casi:'¡Casi! Son los Juegos Olímpicos, pero ¿cuáles y qué cuenta exactament
 sol:['Son las veces que cada país ','ha organizado los Juegos Olímpicos de verano','.'],
 nota:'Los de Tokio 2020 se celebraron en 2021. En 1956 la hípica se disputó en Estocolmo, pero la sede fue Melbourne. Lista al día hasta París 2024.'
 }];
+// Dirección del servidor que contesta con IA (servidor/LEEME.md). Vacía: contesta solo entiende(), por palabras clave.
+const SERVIDOR='';
 const TEXTO={si:'Sí',no:'No'};
 const valora=t=>{t=t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');return R.valora(t,/\b(no|nunca|jamas|sin)\b/.test(t))};
 const $=i=>document.getElementById(i);
 const veces=a=>a.split(',').length;
-let k=+new URLSearchParams(location.search).get('reto')===2?1:0,R=RETOS[k],hechas=[],fin=false;
+let turno=0,k=+new URLSearchParams(location.search).get('reto')===2?1:0,R=RETOS[k],hechas=[],fin=false;
 const el=(t,txt,c)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(c)e.className=c;return e};
 RETOS.forEach((_,i)=>{const b=el('button','Reto '+(i+1));b.type='button';b.onclick=()=>{k=i;R=RETOS[i];history.replaceState(null,'',i?'?reto='+(i+1):location.pathname);reinicia()};$('retos').append(b)});
 function tablero(){
@@ -142,22 +145,38 @@ $('f').onsubmit=e=>{e.preventDefault();if(fin)return;const t=$('resp').value.tri
   else di(v==='casi'?R.casi:v==='cerca'?'Vas muy bien encaminado. Concreta más.':'No es eso. Inténtalo de nuevo o haz una pregunta.')};
 $('resp').oninput=()=>{$('res').hidden=true};
 const dice=(...x)=>{$('resp2').replaceChildren(...x);$('resp2').hidden=false};
-$('fp').onsubmit=e=>{e.preventDefault();if(fin)return;const t=$('preg').value.trim();
+// Devuelve [pregunta,'si'|'no'] o un aviso. Si el servidor falla o se agota el cupo, contesta entiende().
+async function responde(t){
+  if(SERVIDOR)try{
+    const r=await fetch(SERVIDOR,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({reto:k,pregunta:t}),signal:AbortSignal.timeout(20000)});
+    const v=r.ok&&(await r.json()).respuesta;
+    if(v==='si'||v==='no')return [t,v];
+    if(v==='no_valida')return 'Eso no lo puedo contestar con sí o no. Pregúntalo de otra manera.';
+  }catch{}
+  const x=entiende(t,RETOS,k);
+  return Array.isArray(x)?x:x==='abierta'?'Solo puedo responder sí o no. Pregúntalo de otra manera.':x==='doble'?'Son dos preguntas en una. Pregunta una sola cosa.':'No he entendido la pregunta, así que no cuenta. Prueba con otras palabras.';
+}
+$('fp').onsubmit=async e=>{e.preventDefault();if(fin||$('bpreg').disabled)return;const t=$('preg').value.trim();
   if(!t)return dice('Escribe una pregunta.');
   const v=valora(t);
   if(v==='bien'){di('🎉 ¡Correcto! Lo has sacado '+cuenta(hechas.length)+'.');termina();$('res').scrollIntoView({block:'center'});return}
   if(v==='casi')return dice(R.casi);
-  const x=entiende(t,RETOS,k);
-  if(x==='abierta')return dice('Solo puedo responder sí o no. Pregúntalo de otra manera.');
-  if(x==='doble')return dice('Son dos preguntas en una. Pregunta una sola cosa.');
-  if(!x)return dice('No he entendido la pregunta, así que no cuenta. Prueba con otras palabras.');
+  let x=hechas.find(q=>q[0].toLowerCase()===t.toLowerCase());
+  if(!x){
+    const mio=turno;$('bpreg').disabled=true;if(SERVIDOR)dice('Pensando…');
+    x=await responde(t);
+    $('bpreg').disabled=false;
+    if(mio!==turno||fin)return;
+  }
+  if(typeof x==='string')return dice(x);
   const antes=hechas.find(q=>q[0]===x[0]);
   if(!antes){hechas.push(x);pinta()}
   $('preg').value='';
   dice(antes?'Eso ya lo has preguntado: ':'',x[0]+' ',el('b',TEXTO[x[1]],'r '+x[1]))};
 $('rendirse').onclick=()=>{$('res').hidden=true;termina()};
 $('nombres').onclick=()=>{const v=$('banderas').classList.toggle('nombres');$('nombres').setAttribute('aria-pressed',v);$('nombres').textContent=v?'🙈 Ocultar los nombres':'🏷️ Ver los nombres'};
-function reinicia(){hechas=[];fin=false;$('resp').value=$('preg').value='';$('res').hidden=true;tablero();pinta()}
+function reinicia(){turno++;hechas=[];fin=false;$('resp').value=$('preg').value='';$('res').hidden=true;tablero();pinta()}
+$('ia').hidden=!SERVIDOR;
 $('reiniciar').onclick=reinicia;
 reinicia();
 </script>
