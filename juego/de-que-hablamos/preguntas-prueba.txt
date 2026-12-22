@@ -892,3 +892,104 @@ es de politica no?|no|no
 ¿Es un torneo de ajedrez?|no|no
 ¿Es un torneo de tenis?|no|no
 ¿Es una olimpiada de matemáticas?|no|?
+¿Podría verlo en un periódico deportivo?|no|si
+¿Los números tienen que ver con la cantidad de medallas de cada país?|no|no
+¿Tiene algo que ver con la cantidad de veces que un país ha sido campeón del mundo?|no|no
+¿Tiene que ver con que han sido campeones de Europa?|?|no
+¿El número indica cuántas veces han ganado un concurso?|si|no
+¿El número indica cuántos premios tienen?|si|no
+¿El número indica cuántas veces han sido sede de algo?|no|si
+¿El número indica cuántos idiomas hablan?|no|no
+¿El número indica cuántos vecinos tienen?|no|no
+¿Lo ha hecho algún país que ya desapareció?|si|si
+¿Ha ganado alguna vez un país asiático?|si|?
+¿Ha ganado alguna vez Reino Unido?|si|no
+¿Ha ganado alguna vez Alemania en este siglo?|si|no
+¿España lo consiguió con Franco?|si|no
+¿España lo consiguió en democracia?|no|si
+¿Italia lo ha conseguido este siglo?|si|no
+¿Ucrania lo ha logrado?|si|no
+¿Suecia tiene el máximo?|si|no
+¿Quien tiene más es europeo?|si|no
+¿El país con más es Irlanda?|si|no
+¿El país con más es Estados Unidos?|no|si
+¿El que más tiene está entre los cinco?|no|no
+¿Es Luxemburgo el que más tiene?|no|no
+¿Hay algún país con más que Luxemburgo?|si|?
+¿Hay algún país con más que Grecia?|si|si
+¿Hay algún país con menos que Mónaco?|no|?
+¿Grecia es el país con más?|no|no
+¿Alemania tiene menos de tres?|si|si
+¿España tiene al menos una?|si|si
+¿España tiene al menos dos?|si|no
+¿Francia tiene entre 3 y 6?|si|si
+¿Hay algún número entre 3 y 6?|si|si
+¿Todos tienen al menos uno?|si|si
+¿Todos los números son menores de 10?|si|si
+¿Todos los números son mayores que 0?|si|si
+¿La mayoría tiene un uno?|?|si
+¿Ha pasado en los últimos diez años?|si|si
+¿Ha pasado en los últimos cinco años?|si|si
+¿Pasó hace más de 50 años?|si|si
+¿Pasó en 1900?|no|si
+¿Pasó en 1916?|no|no
+¿Pasó en 1944?|no|no
+¿Pasó en 2008?|si|si
+¿Pasó en el 92?|si|si
+¿Pasó en el 68?|si|si
+¿Pasó entre 1950 y 1960?|si|si
+¿Pasó entre las dos guerras?|no|si
+¿Pasó en la posguerra?|?|si
+¿Pasó en el siglo XIX?|no|si
+¿Pasó en el siglo XVIII?|no|no
+¿Pasa en años bisiestos?|no|?
+¿Pasa en años pares?|no|si
+¿Pasa en Semana Santa?|no|no
+¿Pasa en mayo?|si|no
+¿Pasa en julio?|no|si
+¿Pasa en junio?|no|?
+¿Pasa en una playa?|no|?
+¿Pasa en un barco?|no|no
+¿Pasa en el mar?|no|?
+¿Pasa en la montaña?|no|no
+¿Pasa en la nieve?|no|no
+¿Pasa en una iglesia?|no|no
+¿Pasa en un parlamento?|no|no
+¿Pasa en un colegio?|no|no
+¿Pasa en un estadio?|no|si
+¿Pasa en un auditorio?|si|no
+¿Pasa solo en capitales?|no|no
+¿Pasa en varias ciudades a la vez?|no|?
+¿Pasa en el país que gana?|si|no
+¿El ganador organiza el siguiente?|si|no
+¿El que gana lo celebra al año siguiente?|si|no
+¿Lo presentó Uribarri?|si|no
+¿Lo comenta Julia Varela?|si|no
+¿Suena un himno al ganar?|?|si
+¿Suena el Te Deum?|si|no
+¿Se dice good evening Europe?|si|no
+¿Citius altius fortius?|no|si
+¿Se enciende un pebetero?|no|si
+¿Se pasa una llama?|no|si
+¿Nació en Atenas?|no|si
+¿Lo inventó un francés?|?|si
+¿Lo inventó Pierre de Coubertin?|no|si
+¿Lo inventó Marcel Bezençon?|si|no
+¿Existe una versión junior?|si|si
+¿Existe una versión de invierno?|no|si
+¿Existe una versión para personas con discapacidad?|no|si
+¿Hay paralímpicos?|no|si
+¿Es lo mismo que el mundial de atletismo?|no|no
+¿Se parece a Operación Triunfo?|?|no
+¿Es ocio?|si|si
+¿Es arte o deporte?|doble|doble
+¿Es un tema alegre?|si|si
+¿Es un tema de actualidad?|si|si
+¿Sale en el Trivial?|si|si
+¿Sale en Pasapalabra?|si|si
+¿Lo sabría un experto?|si|si
+¿Con Google lo encuentro?|si|si
+¿Puedo buscarlo en Wikipedia?|si|si
+¿Necesito un diccionario?|no|no
+¿Necesito una calculadora?|no|no
+¿Necesito saber idiomas?|no|no
