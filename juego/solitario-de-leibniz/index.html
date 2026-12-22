@@ -45,6 +45,7 @@ button.carta{border-color:#e0408a}
 #tp .r{color:var(--rojo)}#tp .k{color:var(--negro)}
 #tec button:hover:not(:disabled){background:#fff3b0}#tec button:disabled{opacity:.32;cursor:default}
 #tec button.on{background:#ffe3f0;border-color:#e0408a}
+@media(max-width:360px){#ejemplo table{border-spacing:2px;font-size:.88rem}#ejemplo td{min-width:30px;padding:5px 1px}}
 @media(max-width:560px){#mesa{gap:5px;padding:7px;border-width:6px}#tv{grid-template-columns:repeat(7,1fr)}}
 #msg{min-height:1.5em;text-align:center;font-weight:700;color:#b0276b;margin:8px 0}
 .notas{display:grid;gap:10px;margin:18px 0;padding:0;list-style:none}
@@ -53,6 +54,8 @@ button.carta{border-color:#e0408a}
 .preg{text-align:center;color:#b0276b;font-weight:700;font-size:1.2rem;text-wrap:balance}
 .panel{background:#fff;border:2px solid #ffd95a;border-radius:18px;padding:16px;margin:14px 0}
 .panel h2{margin:0 0 4px;font-size:1.3rem}.panel p{margin:.5em 0}
+.btn.eje{background:#e3f0ff;border-color:#7db8ff}.btn.eje:hover{background:#d3e7ff}
+#ejemplo{border-color:#7db8ff}#ejemplo table{border-collapse:separate;border-spacing:4px;margin:10px auto}#ejemplo th{text-align:right;padding-right:5px;font-size:.92rem}#ejemplo td{min-width:clamp(30px,10vw,54px);padding:6px 2px;text-align:center;border:1px solid #cfdcf0;border-radius:6px;background:#f8fbff;white-space:nowrap}#ejemplo td.r{color:var(--rojo)}#ejemplo .par td{min-width:40px;font-weight:700}#ejemplo td.ce{background:#ffd95a}
 .gr{border-top:1px solid #eadfca;padding:12px 0}.gr h3{margin:0 0 6px;font-size:1.05rem}
 .gr ol{margin:0 0 8px;padding-left:1.4em}.gr li{margin:4px 0}.gr .btn{min-height:42px;padding:6px 14px;font-size:.95rem}
 #sol{border-color:#2f9e6e}#sol table{border-collapse:separate;border-spacing:4px;margin:10px auto}
@@ -72,10 +75,24 @@ button.carta{border-color:#e0408a}
 <div id="tec"><div class="f" id="tv" role="group" aria-label="Valor"></div><div class="f" id="tp" role="group" aria-label="Palo"></div></div>
 <p id="msg" role="status" aria-live="polite"></p>
 <div class="fila-b">
+<button class="btn eje" id="beje" aria-expanded="false" aria-controls="ejemplo">📖 Ver un ejemplo</button>
 <button class="btn pis" id="bpis" aria-expanded="false" aria-controls="pistas">💡 Pistas</button>
 <button class="btn com" id="bcom">Comprobar</button>
 <button class="btn" id="blim">Borrar todo</button>
 </div>
+<section class="panel" id="ejemplo" hidden><h2>Un ejemplo</h2>
+<p>Con cartas inventadas, que no son las de la mesa. Imagina que esta es la quinta fila:</p>
+<table><tr><th>Carta</th><td class="r">9♦︎</td><td>3♣︎</td><td>K♠︎</td><td class="r">4♥︎</td><td class="r">6♥︎</td></tr><tr><th>Vale</th><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr><tr><th>Cuenta</th><td><b>16</b></td><td>0</td><td>0</td><td><b>2</b></td><td><b>1</b></td></tr></table>
+<p><b>1. De la fila sale un número.</b> Solo cuentan las rojas: 16 + 2 + 1 = <b>19</b>. El 9, el 3, el rey, el 4 y el 6 no se usan.</p>
+<p><b>2. Si hay un palo tapado, hay varios casos.</b> Si no se viera el palo del 4, la fila daría 19 si es rojo o 17 si es negro. Apunta los dos.</p>
+<p><b>3. Cada número es una letra.</b> A = 1, B = 2, C = 3… hasta la Z = 26, sin la Ñ. El 19 es la <b>S</b>. Con las cinco filas, de arriba abajo, se lee una palabra:</p>
+<table><tr><th>Fila</th><td>1.ª</td><td>2.ª</td><td>3.ª</td><td>4.ª</td><td>5.ª</td></tr><tr><th>Número</th><td>16</td><td>1</td><td>18</td><td>5</td><td>19</td></tr><tr><th>Letra</th><td><b>P</b></td><td><b>A</b></td><td><b>R</b></td><td><b>E</b></td><td><b>S</b></td></tr></table>
+<p>Con las columnas de la nota 2, de izquierda a derecha, sale la segunda palabra del mismo modo.</p>
+<p><b>4. La palabra es una orden para los números.</b> Ahora sí cuenta el número de cada carta. Según la nota 3, la primera palabra manda en todas las líneas: las cinco filas, las cinco columnas y las dos diagonales. Si fuera PARES, las doce tendrían que sumar un número par.</p>
+<p><b>5. La segunda palabra manda en el centro y en las parejas.</b> Aquí, las dos cartas con la misma letra son pareja, y la ★ es el centro:</p>
+<table class="par"><tr><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td></tr><tr><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td></tr><tr><td>K</td><td>L</td><td class="ce">★</td><td>L</td><td>K</td></tr><tr><td>J</td><td>I</td><td>H</td><td>G</td><td>F</td></tr><tr><td>E</td><td>D</td><td>C</td><td>B</td><td>A</td></tr></table>
+<p>Si la palabra fuera MENOR, la carta del centro tendría que ser menor que las dos de cada pareja.</p>
+<p>Las palabras de verdad son otras, y sus órdenes, mucho más precisas.</p></section>
 <section class="panel" id="pistas" hidden><h2>Pistas</h2><p>Ve en orden: cada nota se apoya en las anteriores. Cada pista dice un poco más que la de antes, y la última casi te lo cuenta.</p><div id="gr"></div></section>
 <ol class="notas">
 <li><span class="num" style="background:#ef6c57">1</span><span>El rojo cuenta; el negro, no. Olvida por ahora el número de las cartas: en cada fila, la primera por la derecha vale 1, y cada una de las demás, el doble que la que tiene a su derecha.</span></li>
@@ -125,6 +142,7 @@ const T=['Para empezar','Nota 1','Nota 2','Nota 3','Nota 4'];
 function pistas(){$('gr').innerHTML=T.map((t,k)=>{const a=X.p[k],m=vis[k];return `<div class="gr"><h3>${t}</h3>${m?'<ol>'+a.slice(0,m).map(x=>`<li>${x}</li>`).join('')+'</ol>':''}${m<a.length?`<button class="btn" data-k="${k}">💭 ${m?'Otra pista':'Dame una pista'} (${m+1} de ${a.length})</button>`:''}</div>`}).join('')}
 $('gr').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;vis[k]++;guarda();pistas();const o=$('gr').querySelector(`[data-k="${k}"]`);if(o)o.focus({preventScroll:true})};
 $('bpis').onclick=()=>{const p=$('pistas');p.hidden=!p.hidden;$('bpis').setAttribute('aria-expanded',!p.hidden);$('bpis').textContent=p.hidden?'💡 Pistas':'🙈 Ocultar pistas';if(!p.hidden)p.scrollIntoView({block:'nearest',behavior:'smooth'})};
+$('beje').onclick=()=>{const p=$('ejemplo');p.hidden=!p.hidden;$('beje').setAttribute('aria-expanded',!p.hidden);$('beje').textContent=p.hidden?'📖 Ver un ejemplo':'🙈 Ocultar el ejemplo';if(!p.hidden)p.scrollIntoView({block:'start',behavior:'smooth'})};
 let seguro=false;
 function muestra(){$('sol').innerHTML=X.h;$('sol').hidden=false;$('bsol').textContent='🙈 Ocultar la solución'}
 $('bsol').onclick=()=>{if(!$('sol').hidden){$('sol').hidden=true;$('bsol').textContent='👁️ Ver la solución';seguro=false;return}if(!seguro){seguro=true;$('bsol').textContent='¿Seguro? Pulsa otra vez para verla';return}muestra();$('sol').scrollIntoView({behavior:'smooth',block:'start'})};
