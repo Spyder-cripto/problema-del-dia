@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿De qué hablamos?</title>
+<meta property="og:title" content="¿De qué hablamos?">
+<meta property="og:description" content="Unas banderas, unos números y un secreto. Pregunta: solo te diremos sí o no.">
+<meta property="og:url" content="https://spyder-cripto.github.io/problema-del-dia/juego/de-que-hablamos/">
+<meta property="og:image" content="https://spyder-cripto.github.io/problema-del-dia/juego/de-que-hablamos/preview.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:linear-gradient(160deg,#ffd1e3,#ffe0b8 18%,#fff3a6 34%,#c9f5b0 50%,#b5ecff 68%,#d9c8ff 84%,#ffd1f0);color:#1f2a44;font:17px/1.5 system-ui,sans-serif}
+main{max-width:620px;margin:0 auto;padding:24px 14px 48px;text-align:center}
+h1{font:800 2.6rem/1.05 Georgia,serif;color:#6d28d9;margin:8px 0 16px}
+h2{font-size:1.15rem;margin:0 0 8px;color:#4c1d95}
+p{margin:0 0 12px}
+.card{background:#ffffffe6;border-radius:22px;padding:18px 14px;margin-bottom:16px;box-shadow:0 8px 0 #0000000f}
+.banderas{display:grid;grid-template-columns:repeat(5,1fr);gap:12px 10px;margin:14px 0}
+.banderas figure{margin:0;min-width:0}
+.banderas img{display:block;width:100%;aspect-ratio:4/3;border-radius:5px;box-shadow:0 0 0 1px #0003}
+.banderas figcaption{font-size:.72rem;line-height:1.2;margin-top:4px;overflow-wrap:anywhere}
+.banderas b{display:block;font:800 1.35rem/1.2 Georgia,serif;color:#6d28d9;margin-top:4px}
+.banderas:not(.nombres) figcaption{display:none}
+.retos button{background:#ece2ff;color:#4c1d95}.retos button[aria-pressed="true"]{background:#6d28d9;color:#fff}
+@media(max-width:480px){.banderas.nombres{grid-template-columns:repeat(4,1fr)}}
+button{font:800 1rem system-ui;border:0;border-radius:12px;padding:12px 18px;margin:5px;cursor:pointer;background:#ffcf4d;color:#6b3500;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid #1565c0;outline-offset:2px}
+#ok{background:#d81b60;color:#fff}
+#rendirse{background:#c9f5b0;color:#14532d}
+#preguntas button{display:block;width:100%;margin:0 0 8px;text-align:left;font-weight:600;background:#ece2ff;color:#4c1d95}
+#hechas{list-style:none;margin:0;padding:0;text-align:left}
+#hechas li{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #0001}
+.r{flex:none;font-weight:800;border-radius:9px;padding:3px 12px;color:#fff}
+.si{background:#15803d}.no{background:#b91c1c}.nr{background:#5b6472}
+#resp{width:100%;font:700 1.1rem system-ui;text-align:center;padding:12px;margin-bottom:8px;border:2px solid #8e44ff;border-radius:10px}
+.caja{margin-top:12px;padding:10px 12px;border-radius:12px;background:#e8f1ff}
+#sol table{width:100%;border-collapse:collapse;text-align:left;font-size:.92rem;background:#fff}
+#sol td,#sol th{border:1px solid #8e44ff55;padding:5px 8px}
+a{color:#4c1d95;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<h1>¿De qué hablamos?</h1>
+<div class="retos" id="retos" role="group" aria-label="Elige reto"></div>
+<div class="card">
+<p>Cada bandera lleva un número. La lista está completa. <b>¿A qué se refiere?</b></p>
+<div class="banderas" id="banderas"></div>
+<button id="nombres" aria-pressed="false">🏷️ Ver los nombres</button>
+</div>
+<div class="card">
+<h2>¿Ya lo sabes?</h2>
+<form id="f">
+<input id="resp" aria-label="Tu respuesta" autocomplete="off" maxlength="120" placeholder="El número es…">
+<button id="ok">Comprobar</button><button type="button" id="rendirse">📐 Ver solución</button>
+</form>
+<div class="caja" id="res" role="status" hidden></div>
+<div class="caja" id="sol" hidden></div>
+</div>
+<div class="card" id="zona">
+<h2>¿Necesitas ayuda? Pregunta</h2>
+<p>Solo te diremos «sí», «no» o «no importa». Cuantas menos preguntas gastes, mejor.</p>
+<div id="preguntas"></div>
+<p id="aviso" style="margin:8px 0 0"></p>
+</div>
+<div class="card" id="historial" hidden>
+<h2>Tus preguntas: <span id="n">0</span></h2>
+<ol id="hechas" aria-live="polite"></ol>
+</div>
+<button id="reiniciar">⟲ Reiniciar</button>
+<p style="margin-top:12px"><a href="../retos/">← Todos los retos</a></p>
+</main>
+<script>
+// Cada tanda de preguntas se abre tras gastar POR_TANDA de las anteriores,
+// para que las propias preguntas no destripen el tema.
+const POR_TANDA=4,S='si',N='no',X='nr';
+// lista: [bandera, país, años]; el número es la cantidad de años.
+// valora(t, niega): recibe el texto en minúsculas y sin tildes; devuelve 'bien', 'casi', 'cerca' o 'mal'.
+const RETOS=[{
+lista:[['ie','Irlanda','1970, 1980, 1987, 1992, 1993, 1994, 1996'],['se','Suecia','1974, 1984, 1991, 1999, 2012, 2015, 2023'],
+['nl','Países Bajos','1957, 1959, 1969, 1975, 2019'],['fr','Francia','1958, 1960, 1962, 1969, 1977'],['lu','Luxemburgo','1961, 1965, 1972, 1973, 1983'],
+['gb','Reino Unido','1967, 1969, 1976, 1981, 1997'],['il','Israel','1978, 1979, 1998, 2018'],['ch','Suiza','1956, 1988, 2024'],
+['dk','Dinamarca','1963, 2000, 2013'],['it','Italia','1964, 1990, 2021'],['at','Austria','1966, 2014, 2025'],['no','Noruega','1985, 1995, 2009'],
+['ua','Ucrania','2004, 2016, 2022'],['es','España','1968, 1969'],['de','Alemania','1982, 2010'],['mc','Mónaco','1971'],['be','Bélgica','1986'],
+['yu','Yugoslavia','1989'],['ee','Estonia','2001'],['lv','Letonia','2002'],['tr','Turquía','2003'],['gr','Grecia','2005'],['fi','Finlandia','2006'],
+['rs','Serbia','2007'],['ru','Rusia','2008'],['az','Azerbaiyán','2011'],['pt','Portugal','2017'],['bg','Bulgaria','2026']],
+tandas:[[['¿Están todos en Europa?',N],['¿Son todos de la Unión Europea?',N],['¿Existen todos hoy en día?',N],['¿Importan los colores de las banderas?',X],
+['¿Importa el tamaño del país?',X],['¿Tiene que ver con el idioma?',X],['¿El número cuenta veces?',S],['¿Es algo que han conseguido?',S]],
+[['¿El número puede subir con los años?',S],['¿Tiene que ver con guerras?',N],['¿Es un deporte?',N],['¿Tiene que ver con la ciencia?',N],
+['¿Tiene que ver con la comida?',N],['¿Podría entrar otro país en la lista?',S],['¿España lo ha conseguido en este siglo?',N],['¿Empezó antes de 1950?',N]],
+[['¿Es un espectáculo?',S],['¿Se ve por televisión?',S],['¿Tiene que ver con el cine?',N],['¿Es un concurso de belleza?',N],
+['¿Hay votaciones?',S],['¿Basta con participar para estar en la lista?',N],['¿Entró un país nuevo en 2026?',S],['¿Tiene que ver con la música?',S]]],
+valora:(t,niega)=>/euro\s*-?\s*vi[sc]i?on/.test(t)?(/\b(gan|venc|campeon|triunf|victori)/.test(t)&&!niega?'bien':'casi'):/\b(music|cancion|cantan|festival)/.test(t)?'cerca':'mal',
+casi:'¡Casi! Es Eurovisión, pero ¿qué cuenta exactamente el número?',
+sol:['Son las veces que cada país ','ha ganado Eurovisión','.'],
+nota:'En 1969 ganaron cuatro países empatados: España, Francia, Países Bajos y Reino Unido. En 2020 no hubo festival. Lista al día hasta 2026.'
+},{
+lista:[['us','Estados Unidos','1904, 1932, 1984, 1996'],['gb','Reino Unido','1908, 1948, 2012'],['fr','Francia','1900, 1924, 2024'],
+['de','Alemania','1936, 1972'],['gr','Grecia','1896, 2004'],['au','Australia','1956, 2000'],['jp','Japón','1964, 2020'],['se','Suecia','1912'],
+['be','Bélgica','1920'],['nl','Países Bajos','1928'],['fi','Finlandia','1952'],['it','Italia','1960'],['mx','México','1968'],['ca','Canadá','1976'],
+['su','Unión Soviética','1980'],['kr','Corea del Sur','1988'],['es','España','1992'],['cn','China','2008'],['br','Brasil','2016']],
+tandas:[[['¿Están todos en Europa?',N],['¿Existen todos hoy en día?',N],['¿Importan los colores de las banderas?',X],['¿Tiene que ver con el idioma?',X],
+['¿Importa el tamaño del país?',X],['¿El número cuenta veces?',S],['¿Cuenta victorias o títulos?',N],['¿Es algo que ha pasado en esos países?',S]],
+[['¿Tiene que ver con guerras?',N],['¿Tiene que ver con la música?',N],['¿Tiene que ver con la ciencia?',N],['¿Ocurre todos los años?',N],
+['¿Podría entrar otro país en la lista?',S],['¿Empezó antes de 1900?',S],['¿Grecia fue el primero?',S],['¿A España le tocó en este siglo?',N]],
+[['¿Tiene que ver con el deporte?',S],['¿Tiene que ver con el fútbol?',N],['¿Son medallas ganadas?',N],['¿Se elige una ciudad cada vez?',S],
+['¿Suele ocurrir cada cuatro años?',S],['¿Hay que organizar algo?',S],['¿Le toca otra vez a Estados Unidos en 2028?',S],['¿Tiene que ver con el invierno?',N]]],
+valora:(t,niega)=>/olimp|\bjj\s*\.?\s*oo/.test(t)?(/\b(organi|sede|acog|celebr|anfitrion|alberg)/.test(t)&&!niega&&!/invierno/.test(t)?'bien':'casi'):/\b(deport|juegos|mundial)/.test(t)?'cerca':'mal',
+casi:'¡Casi! Son los Juegos Olímpicos, pero ¿cuáles y qué cuenta exactamente el número?',
+sol:['Son las veces que cada país ','ha organizado los Juegos Olímpicos de verano','.'],
+nota:'Los de Tokio 2020 se celebraron en 2021. En 1956 la hípica se disputó en Estocolmo, pero la sede fue Melbourne. Lista al día hasta París 2024.'
+}];
+const TEXTO={si:'Sí',no:'No',nr:'No importa'};
+const valora=t=>{t=t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');return R.valora(t,/\b(no|nunca|jamas|sin)\b/.test(t))};
+const $=i=>document.getElementById(i);
+const veces=a=>a.split(',').length;
+let k=+new URLSearchParams(location.search).get('reto')===2?1:0,R=RETOS[k],hechas=[],fin=false;
+const el=(t,txt,c)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(c)e.className=c;return e};
+RETOS.forEach((_,i)=>{const b=el('button','Reto '+(i+1));b.type='button';b.onclick=()=>{k=i;R=RETOS[i];history.replaceState(null,'',i?'?reto='+(i+1):location.pathname);reinicia()};$('retos').append(b)});
+function tablero(){
+  [...$('retos').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
+  $('banderas').replaceChildren(...R.lista.map(([c,n,a])=>{const f=el('figure'),i=el('img'),t=el('figcaption',n);i.src='banderas/'+c+'.svg';i.alt=n;t.setAttribute('aria-hidden','true');f.append(i,el('b',veces(a)),t);return f}));
+}
+const cuenta=n=>n===0?'sin ninguna pregunta':n===1?'con 1 pregunta':'con '+n+' preguntas';
+function pinta(){
+  const abiertas=Math.min(R.tandas.length,1+Math.floor(hechas.length/POR_TANDA));
+  $('preguntas').replaceChildren();
+  R.tandas.slice(0,abiertas).reverse().flat().filter(q=>!hechas.includes(q)).forEach(q=>{
+    const b=el('button',q[0]);b.type='button';b.onclick=()=>{hechas.push(q);pinta()};$('preguntas').append(b)});
+  const faltan=abiertas*POR_TANDA-hechas.length;
+  $('aviso').textContent=abiertas<R.tandas.length?'🔒 '+(faltan===1?'Falta 1 pregunta':'Faltan '+faltan+' preguntas')+' para abrir otras más concretas.':'';
+  $('zona').hidden=fin||hechas.length===R.tandas.flat().length;
+  $('historial').hidden=!hechas.length;$('n').textContent=hechas.length;
+  $('hechas').replaceChildren(...hechas.map(q=>{const l=el('li');l.append(el('span',q[0]),el('span',TEXTO[q[1]],'r '+q[1]));return l}));
+  $('sol').hidden=!fin;$('ok').hidden=$('rendirse').hidden=fin;$('resp').disabled=fin;
+}
+function termina(){
+  fin=true;const s=$('sol');s.replaceChildren();
+  const p=el('p');p.append(R.sol[0],el('b',R.sol[1]),R.sol[2]);
+  const t=el('table'),h=el('tr');h.append(el('th','País'),el('th','Años'));t.append(h);
+  for(const [,n,a] of R.lista){const r=el('tr');r.append(el('td',n),el('td',a));t.append(r)}
+  const q=el('p',R.nota);q.style.marginTop='12px';
+  s.append(p,t,q);pinta();
+}
+const di=t=>{$('res').textContent=t;$('res').hidden=false};
+$('f').onsubmit=e=>{e.preventDefault();if(fin)return;const t=$('resp').value.trim();
+  if(!t)return di('Escribe tu respuesta.');
+  const v=valora(t);
+  if(v==='bien'){di('🎉 ¡Correcto! Lo has sacado '+cuenta(hechas.length)+'.');termina()}
+  else di(v==='casi'?R.casi:v==='cerca'?'Vas muy bien encaminado. Concreta más.':'No es eso. Inténtalo de nuevo o haz una pregunta.')};
+$('resp').oninput=()=>{$('res').hidden=true};
+$('rendirse').onclick=()=>{$('res').hidden=true;termina()};
+$('nombres').onclick=()=>{const v=$('banderas').classList.toggle('nombres');$('nombres').setAttribute('aria-pressed',v);$('nombres').textContent=v?'🙈 Ocultar los nombres':'🏷️ Ver los nombres'};
+function reinicia(){hechas=[];fin=false;$('resp').value='';$('res').hidden=true;tablero();pinta()}
+$('reiniciar').onclick=reinicia;
+reinicia();
+</script>
+</body>
+</html>
