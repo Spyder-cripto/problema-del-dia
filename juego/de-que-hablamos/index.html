@@ -146,7 +146,7 @@ $('f').onsubmit=e=>{e.preventDefault();if(fin)return;const t=$('resp').value.tri
   else di(v==='casi'?R.casi:v==='cerca'?'Vas muy bien encaminado. Concreta más.':'No es eso. Inténtalo de nuevo o haz una pregunta.')};
 $('resp').oninput=()=>{$('res').hidden=true};
 const dice=(...x)=>{$('resp2').replaceChildren(...x);$('resp2').hidden=false};
-// Devuelve [pregunta,'si'|'no'] o un aviso. Si el servidor falla o se agota el cupo, contesta entiende().
+// Devuelve [pregunta tal como se ha escrito,'si'|'no'] o un aviso: lo que ha interpretado entiende() no se enseña, porque daría pistas. Si el servidor falla o se agota el cupo, contesta entiende().
 async function responde(t){
   if(SERVIDOR)try{
     const r=await fetch(SERVIDOR,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({reto:k,pregunta:t}),signal:AbortSignal.timeout(20000)});
@@ -155,7 +155,7 @@ async function responde(t){
     if(v==='no_valida')return 'Eso no lo puedo contestar con sí o no. Pregúntalo de otra manera.';
   }catch{}
   const x=entiende(t,RETOS,k);
-  return Array.isArray(x)?x:x==='abierta'?'Solo puedo responder sí o no. Pregúntalo de otra manera.':x==='doble'?'Son dos preguntas en una. Pregunta una sola cosa.':'No he entendido la pregunta, así que no cuenta. Prueba con otras palabras.';
+  return Array.isArray(x)?[t,x[1]]:x==='abierta'?'Solo puedo responder sí o no. Pregúntalo de otra manera.':x==='doble'?'Son dos preguntas en una. Pregunta una sola cosa.':'No he entendido la pregunta, así que no cuenta. Prueba con otras palabras.';
 }
 $('fp').onsubmit=async e=>{e.preventDefault();if(fin||$('bpreg').disabled)return;const t=$('preg').value.trim();
   if(!t)return dice('Escribe una pregunta.');
@@ -163,6 +163,7 @@ $('fp').onsubmit=async e=>{e.preventDefault();if(fin||$('bpreg').disabled)return
   if(v==='bien'){di('🎉 ¡Correcto! Lo has sacado '+cuenta(hechas.length)+'.');termina();$('res').scrollIntoView({block:'center'});return}
   if(v==='casi')return dice(R.casi);
   let x=hechas.find(q=>q[0].toLowerCase()===t.toLowerCase());
+  const antes=!!x;
   if(!x){
     const mio=turno;$('bpreg').disabled=true;if(SERVIDOR)dice('Pensando…');
     x=await responde(t);
@@ -170,7 +171,6 @@ $('fp').onsubmit=async e=>{e.preventDefault();if(fin||$('bpreg').disabled)return
     if(mio!==turno||fin)return;
   }
   if(typeof x==='string')return dice(x);
-  const antes=hechas.find(q=>q[0]===x[0]);
   if(!antes){hechas.push(x);pinta()}
   $('preg').value='';
   dice(antes?'Eso ya lo has preguntado: ':'',x[0]+' ',el('b',TEXTO[x[1]],'r '+x[1]))};
