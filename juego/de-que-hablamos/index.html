@@ -53,8 +53,9 @@ a{color:#4c1d95;font-weight:700}
 </div>
 <div class="card">
 <h2>¿Ya lo sabes?</h2>
+<p>Escribe con palabras de qué trata la lista.</p>
 <form id="f">
-<input id="resp" aria-label="Tu respuesta" autocomplete="off" maxlength="120" placeholder="El número es…">
+<input id="resp" aria-label="Tu respuesta" autocomplete="off" maxlength="120" placeholder="Ej.: países con más volcanes">
 <button id="ok">Comprobar</button><button type="button" id="rendirse">📐 Ver solución</button>
 </form>
 <div class="caja" id="res" role="status" hidden></div>
@@ -135,6 +136,7 @@ function termina(){
 const di=t=>{$('res').textContent=t;$('res').hidden=false};
 $('f').onsubmit=e=>{e.preventDefault();if(fin)return;const t=$('resp').value.trim();
   if(!t)return di('Escribe tu respuesta.');
+  if(/^[\d\s.,]+$/.test(t))return di('No es un número: escribe con palabras de qué trata la lista.');
   const v=valora(t);
   if(v==='bien'){di('🎉 ¡Correcto! Lo has sacado '+cuenta(hechas.length)+'.');termina()}
   else di(v==='casi'?R.casi:v==='cerca'?'Vas muy bien encaminado. Concreta más.':'No es eso. Inténtalo de nuevo o haz una pregunta.')};
