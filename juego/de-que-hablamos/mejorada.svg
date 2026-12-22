@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 130" font-family="system-ui,sans-serif" text-anchor="middle">
+<defs><linearGradient id="g"><stop stop-color="#6d28d9"/><stop offset="1" stop-color="#d81b60"/></linearGradient></defs>
+<rect width="600" height="130" rx="26" fill="url(#g)"/>
+<path id="e" fill="#ffd54f" d="M42 14l7 20 20 7-20 7-7 20-7-20-20-7 20-7z"/><use href="#e" x="516"/>
+<text x="300" y="58" font-size="38" font-weight="800" fill="#ffd54f">VERSIÓN MEJORADA</text>
+<text x="300" y="98" font-size="27" font-weight="600" fill="#fff">Ahora entiende muchas más preguntas</text>
+</svg>
