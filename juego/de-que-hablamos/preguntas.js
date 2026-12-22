@@ -2,6 +2,31 @@
 // pregunta clara, que se enseña junto a la respuesta para que se vea qué se ha entendido.
 // [patrón (minúsculas, sin tildes), pregunta, respuesta reto 1, respuesta reto 2]. Gana la primera que encaja.
 const TEMAS=[
+[/\bexitos?\b|\bhonor|privilegio|\bhito|oportunidad|\bproeza|\bhazana/,'¿Es algo bueno para el país?','si','si'],
+[/(tienen?|pasa en|ocurre en) todos los paises|todos los paises (del mundo )?(tienen|estan|salen)/,'¿Están en la lista todos los países del mundo?','no','no'],
+[/(quieren|querri|gustaria tener|desean|aspiran|intentan)/,'¿Los países quieren tener un número alto?','si','si'],
+[/(decid|elig|eleg)\w* .*(comite|federacion|organismo)|\bcomite/,'¿Lo decide un comité?','no','si'],
+[/(decid|elig|eleg)\w* .*(publico|gente|espectador|audiencia)/,'¿El público decide parte del resultado?','si','no'],
+[/ciudad.* (elig|eleg|decid)\w* .*antes/,'¿La ciudad se elige años antes?','no','si'],
+[/obligatori|\bobligad/,'¿Es obligatorio?','no','no'],
+[/voluntari|\bpresentarse|\binscrib|apuntarse/,'¿Participa solo quien quiere?','si','si'],
+[/\bclasificarse|se clasifican|fase previa|\bpreliminar|\bcribas?\b/,'¿Hay que clasificarse antes?','si','si'],
+[/big five|\bbig 5|cinco grandes/,'¿Algunos países pasan directos a la final?','si','no'],
+[/\brelevos?\b|\bcombates?\b|\bporter[oa]s?\b|hay (carreras|partidos|goles|bicicletas|ciclistas|barcos|nadadores|gimnastas|saltos)|\bcronometr|\bpiragu|\btrampolin|\btatami|\bdisciplinas|\bmodalidades/,'¿Hay muchas pruebas deportivas distintas?','no','si'],
+[/medallero/,'¿Hay un medallero?','no','si'],
+[/\bvilla\b|alojamiento para/,'¿Hay una villa para los participantes?','no','si'],
+[/fuegos artificiales|\bconfeti|\bpirotecn/,'¿Hay fuegos artificiales?','si','si'],
+[/\bhumo\b|\bfocos\b|\bluces\b|\bestribillo|\bcoristas?\b|\bplayback|\bafinar?|\bdesafin|\bbailarin/,'¿Importa la puesta en escena?','si','no'],
+[/\bheridos?\b|\bvictimas?\b|\bcatastrof|\bcrisis\b|\bincendio|\bhundi/,'¿Tiene que ver con una desgracia?','no','no'],
+[/(vienen|hay|atrae|llegan|trae)\w* .*turis|viaj\w* (para|a) (ver|animar)|\baficionados viajan/,'¿Hay gente que viaja para verlo?','si','si'],
+[/constru\w* .*(para|estadio|edificio)|\bobras\b|cambia\w* la ciudad|transform\w* la ciudad/,'¿Se hacen obras en la ciudad para ello?','no','si'],
+[/(hacen|hay|cruzan) .*apuesta|se apuesta|casas de apuestas|quiniela/,'¿Hay quien apuesta sobre el resultado?','si','si'],
+[/(apto|para) (los |las |todos los )?(nin|publico|familia)|todos los publicos|\bfamiliar\b/,'¿Lo puede ver toda la familia?','si','si'],
+[/\bhoras\b.*\bdura|\bdura\w* .*\bhoras/,'¿Dura varias horas?','si','si'],
+[/permanente|\bpara siempre|\bcontinu[oa]\b|\bconstante/,'¿Es algo permanente?','no','no'],
+[/\bsuceso|\bprograma\b|\bactividad|\bcelebraci|\bcertamen|\bgran cita/,'¿Es un acontecimiento?','si','si'],
+[/\bnormas?\b|\breglamento|\bderechos?\b|\bdecreto/,'¿Es una norma, una ley o un derecho?','no','no'],
+[/\bferias?\b|\bcongreso|\bconferencia|\bmanifestacion|\bprotesta|\bepidemia|\basignatura|\bconvencion/,'¿Es una feria, un congreso o una protesta?','no','no'],
 [/mayor a menor|de mas a menos/,'¿Están ordenados de mayor a menor?','si','si'],
 [/alfabetic|orden cronologic/,'¿Están ordenados alfabéticamente o por fecha?','no','no'],
 [/elegido est|escogido est|elegid[oa]s (por|al)|\\btruco\\b|\\btrampa\\b/,'¿La elección de estas cinco banderas tiene truco?','no','no'],
@@ -184,7 +209,7 @@ const TEMAS=[
 [/\bropa\b|\bmoda\b|\bmodelos?\b|\bzapat|\btrajes?\b|\bperfume|\bjoyas?\b|diamante|\btatuaj|\bpeinado/,'¿Tiene que ver con la moda?','no','no'],
 [/\bgatos?\b|\bleon(es)?\b|\baguila|elefante|\bpajaro|\baves?\b|\bpez\b|\bpeces\b|insecto|\blobos?\b|\bosos?\b|\bvacas?\b|\bzoo|dinosaur|\bfauna|\bserpiente|\btiburon/,'¿Tiene que ver con animales?','no','no'],
 [/\bbarcos?\b|\bnaval|bicicleta|carretera|autopista|\bpuertos?\b|\bmetro\b|\bcamion|transporte|\btrafico|\bvuel[ao]s?\b|\bvehiculo|\bestacion(es)?\b/,'¿Tiene que ver con los transportes?','no','no'],
-[/\bdios(es)?\b|\bbiblia|\bbudis|cristian|\bmisas?\b|\bcatedral|mezquita|\btemplo|\bfe\b|\bperegrin/,'¿Tiene que ver con la religión?','no','no'],
+[/\bdios(es)?\b|\bbiblia|\bbudis|cristian|\bmisas?\b|\bcatedral|mezquita|\btemplos?\b|\bfe\b|\bperegrin/,'¿Tiene que ver con la religión?','no','no'],
 [/agricul|ganader|\bpesca\b|\bcultiv|\btrigo|\bcampo\b|\bcosecha/,'¿Tiene que ver con la agricultura o la pesca?','no','no'],
 [/contamina|recicla|ecologi|medio ?ambient|\bco2\b|calentamiento|\bbasura/,'¿Tiene que ver con el medio ambiente?','no','no'],
 [/\blagos?\b|\bdesiert|\bplayas?\b|oceano|cordillera|\bpicos?\b|\bagua\b|\blatitud|\bmeridiano|\bcoordenad/,'¿Tiene que ver con la geografía?','no','no'],
@@ -273,7 +298,7 @@ const TEMAS=[
 [/noticia|telediario|periodico|\bprensa/,'¿Sale en las noticias?','si','si'],
 [/\borden\b|ordenad/,'¿Importa el orden de las banderas?','no','no'],
 [/\bobjeto|\btocar\b|\bcosa fisica/,'¿Es un objeto?','no','no'],
-[/edificio|construc|construi|\btorres?\b|castillo|puente/,'¿Cuenta edificios o construcciones?','no','no'],
+[/edificio|constru|\btorres?\b|castillo|puente/,'¿Cuenta edificios o construcciones?','no','no'],
 [/lugar|\bsitios?\b/,'¿El número cuenta lugares?','no','no'],
 [/salud|enferm|medic|hospital|pandemia/,'¿Tiene que ver con la salud?','no','no'],
 [/\bley(es)?\b|justicia|delito|crimen|carcel|\bpena de/,'¿Tiene que ver con las leyes o el crimen?','no','no'],
@@ -366,6 +391,8 @@ function entiende(texto,retos,k){
   const paises=[...retos.flatMap(r=>r.lista.map(y=>y[1])),...OTROS].map(plano),c=corrige(t,paises);
   if(c!==t&&(x=interpreta(c,retos,k)))return x;
   // «¿Tiene que ver con X?» con un tema que no está en ninguna lista: lo relacionado con los retos ya está en TEMAS, así que no.
+  const es=/^\W*(?:son|es)\s+(?:un|una|unos|unas)\s+([^?¿!.,;]{3,50}?)\W*$/i.exec(texto),vagas=/^(algo|cosas?|pais|paises|persona|lista|numero|numeros|dato|tema|tipo|forma|especie|clase|manera|verdad|mentira|respuesta|secreto|hecho|poco|gran|mucho|buen|buena|mal|mala|reto|que|no|si)$/;
+  if(es&&!/ o | y /.test(es[1])&&!plano(es[1]).split(' ').some(w=>vagas.test(w)))return [texto.replace(/^[\s¿¡]*/,'¿').replace(/[\s?!.]*$/,'?').replace(/^¿(.)/,(_,a)=>'¿'+a.toUpperCase()),'no'];
   const m=/(?:que ver con|relacionad[oa]s? con|relaci[oó]n con|(?:n[uú]mero|cantidad) de|cuentan?|trata(?:n)? (?:de|del|sobre)|\bva(?:n)? (?:de|del|sobre))\s+([^?¿!.,;]{3,60})/i.exec(texto);
   if(!m||/ o | y /.test(m[1])||plano(m[1]).split(' ').some(w=>/^(algo|alguien|alguna?|algun|cosas?|esto|eso|ellos?|ellas?|paises?|numeros?|lista|respuesta|mundo|gente|vida|historia|pasado|futuro|mismo|todos?|todas?|nada|otr[oa]s?|que|lo)$/.test(w)))return null;
   return [`¿Tiene que ver con ${m[1].trim()}?`,'no'];

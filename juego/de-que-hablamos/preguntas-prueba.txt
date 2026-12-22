@@ -770,3 +770,125 @@ es de politica no?|no|no
 ¿Tiene relación con la Super Bowl?|no|no
 ¿Tiene relación con la Eurocopa de 2024?|no|no
 ¿Tiene relación con la Expo de Sevilla?|no|no
+¿Es algo que aparece en los pasaportes?|no|no
+¿Es algo que tienen todos los países?|no|no
+¿Todos los países del mundo tienen un número?|no|no
+¿Un país puede dejar de estar en la lista?|no|no
+¿Se puede entrar en la lista?|si|si
+¿España querría tener más?|si|si
+¿Los países quieren tener un número alto?|si|si
+¿Es un mérito del país?|si|si
+¿Depende del gobierno?|no|no
+¿Depende del dinero?|no|no
+¿Depende de los votos?|si|si
+¿Depende del clima?|no|no
+¿Depende de la geografía?|no|no
+¿Influye la población?|no|no
+¿Influye la economía?|no|?
+¿Lo decide un jurado?|si|?
+¿Lo decide el público?|si|no
+¿Lo decide un comité?|no|si
+¿Lo decide la suerte?|no|no
+¿Es obligatorio?|no|no
+¿Es voluntario?|si|si
+¿Hay que presentarse?|si|si
+¿Hay que clasificarse?|si|si
+¿Se clasifican los países?|si|?
+¿Existe el Big Five?|si|no
+¿Hay semifinales?|si|si
+¿Hay relevos?|no|si
+¿Hay coros?|si|no
+¿Hay bailarines?|si|no
+¿Hay fuegos artificiales?|si|si
+¿Hay actuaciones?|si|si
+¿Hay disfraces?|si|no
+¿Hay humo y luces?|si|?
+¿Hay un estribillo?|si|no
+¿Hay letras y melodías?|si|no
+¿Hay una pista de atletismo?|no|si
+¿Hay una villa para los participantes?|no|si
+¿Hay delegaciones?|si|si
+¿Hay equipos nacionales?|?|si
+¿Hay medallero?|no|si
+¿Hay canciones?|si|no
+¿Hay carreras?|no|si
+¿Hay combates?|no|si
+¿Hay partidos?|no|si
+¿Hay goles?|no|si
+¿Hay porteros?|no|si
+¿Hay bicicletas?|no|si
+¿Hay barcos?|no|si
+¿Hay cocineros?|no|no
+¿Hay animales?|no|?
+¿Hay aviones?|no|no
+¿Hay armas?|no|?
+¿Hay muertos?|no|no
+¿Hay heridos?|no|no
+¿Hay turistas?|si|si
+¿Vienen turistas por ello?|si|si
+¿Se viaja para verlo?|si|si
+¿Se construyen edificios para ello?|no|si
+¿Se construyen estadios?|no|si
+¿Cambia la ciudad?|no|si
+¿La ciudad se elige años antes?|no|si
+¿Se compran entradas?|si|si
+¿Se hacen apuestas sobre ello?|si|si
+¿Es para todos los públicos?|si|si
+¿Es apto para niños?|si|si
+¿Dura horas?|si|si
+¿Dura más de tres horas?|si|si
+¿Dura más de un mes?|no|no
+¿Dura una noche?|si|no
+¿Es periódico?|si|si
+¿Es permanente?|no|no
+¿Es un lugar?|no|no
+¿Es una persona?|no|no
+¿Es un animal?|no|no
+¿Es una planta?|no|no
+¿Es un objeto?|no|no
+¿Es un alimento?|no|no
+¿Es un hecho?|si|si
+¿Es un suceso?|si|si
+¿Es un fenómeno natural?|no|no
+¿Es un título?|si|no
+¿Es un trofeo?|si|no
+¿Es un galardón internacional?|si|no
+¿Es un derecho?|no|no
+¿Es una ley?|no|no
+¿Es una norma?|no|no
+¿Es una empresa?|no|no
+¿Es una marca?|no|no
+¿Es una profesión?|no|no
+¿Es una enfermedad?|no|no
+¿Es una tecnología?|no|no
+¿Es una asignatura?|no|no
+¿Es un idioma?|no|no
+¿Es una religión?|no|no
+¿Es una moneda?|no|no
+¿Es una bebida?|no|no
+¿Es un baile?|no|no
+¿Es una canción?|?|no
+¿Es un libro?|no|no
+¿Es un programa?|si|si
+¿Es un espectáculo televisivo?|si|si
+¿Es una feria?|no|no
+¿Es un congreso?|no|no
+¿Es una cumbre de países?|no|no
+¿Es un tratado?|no|no
+¿Es una alianza?|no|no
+¿Es una guerra?|no|no
+¿Es una catástrofe?|no|no
+¿Es un accidente nuclear?|no|no
+¿Es una revolución?|no|no
+¿Es una huelga?|no|no
+¿Es una manifestación?|no|no
+¿Es una crisis?|no|no
+¿Es una epidemia?|no|no
+¿Es un descubrimiento?|no|no
+¿Es un viaje espacial?|no|no
+¿Es un campeonato?|si|?
+¿Es una carrera?|no|no
+¿Es una maratón?|no|no
+¿Es un torneo de ajedrez?|no|no
+¿Es un torneo de tenis?|no|no
+¿Es una olimpiada de matemáticas?|no|?
