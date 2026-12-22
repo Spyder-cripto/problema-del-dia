@@ -15,7 +15,13 @@ export function mount(root, game){
   const params   = new URLSearchParams(location.search);
   const ctrl     = createController(game, params.get('pos'));
 
-  let mode = '2p', diff = 'media', hint = null, thinking = false;
+  // Opcional por juego: meta.niveles { clave: { label, …opts } } + meta.nivel (inicial);
+  // meta.vistas [{ key, label }] (botones de sí/no que llegan a render como ctx.vistas);
+  // marcador(s, players) y textoVista(s) → HTML. winner() null con la partida acabada = empate.
+  const niveles  = game.meta.niveles || DIFFS;
+
+  let mode = '2p', diff = game.meta.nivel || 'media', hint = null, thinking = false, espera = 0;
+  const vistas = {};
 
   const h = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   const button = (txt) => { const b = document.createElement('button'); b.textContent = txt; return b; };
@@ -44,7 +50,7 @@ export function mount(root, game){
   const g2 = h('div', 'grp');
   g2.appendChild(h('label', 'lab', 'Modo'));
   const selMode = sel([['2p', '2 jugadores'], ['ai', 'Contra la máquina']], '2p');
-  const selDiff = sel(Object.keys(DIFFS).map(k => [k, DIFFS[k].label]), 'media');
+  const selDiff = sel(Object.keys(niveles).map(k => [k, niveles[k].label]), diff);
   selDiff.style.display = 'none';
   g2.appendChild(selMode); g2.appendChild(selDiff);
   c1.appendChild(g1); c1.appendChild(g2); card.appendChild(c1);
@@ -53,6 +59,11 @@ export function mount(root, game){
   const g3 = h('div', 'grp');
   const bHint = button('💡 Pista'), bWho = button('⚖️ ¿Quién gana?');
   g3.appendChild(bHint); g3.appendChild(bWho);
+  for (const v of game.meta.vistas || []){
+    const b = button(v.label); b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => { vistas[v.key] = !vistas[v.key]; b.setAttribute('aria-pressed', String(vistas[v.key])); render(); });
+    g3.appendChild(b);
+  }
   const g4 = h('div', 'grp');
   const bUndo = button('↶ Deshacer'), bReset = button('⟳ Reiniciar'), bShare = button('🔗');
   bShare.title = 'Copia un enlace a este tablero';
@@ -61,6 +72,7 @@ export function mount(root, game){
 
   const status = h('div', 'status'); status.id = 'status'; card.appendChild(status);
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.id = 'board'; card.appendChild(svg);
+  const nota = h('div', 'legend'); nota.style.display = 'none'; card.appendChild(nota);
   const legend = h('div', 'legend'); legend.innerHTML = game.meta.legend || ''; card.appendChild(legend);
   wrap.appendChild(card);
 
@@ -71,7 +83,7 @@ export function mount(root, game){
   // ---------- lógica ----------
   function statusText(){
     if (thinking) return 'La máquina piensa…';
-    if (ctrl.terminal()){ const w = ctrl.winner(); return 'Gana <b style="color:' + players[w].color + '">' + players[w].nombre + '</b> 🏆'; }
+    if (ctrl.terminal()){ const w = ctrl.winner(); if (w == null) return '<b>Empate</b> 🤝'; return 'Gana <b style="color:' + players[w].color + '">' + players[w].nombre + '</b> 🏆'; }
     const cur = ctrl.current();
     let tag = '';
     if (mode === 'ai') tag = (cur === aiPlayer) ? ' <span class="lab">(máquina)</span>' : ' <span class="lab">(tú)</span>';
@@ -84,8 +96,10 @@ export function mount(root, game){
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     const terminal = ctrl.terminal(), cur = ctrl.current();
     const humanTurn = !terminal && !thinking && (mode === '2p' || cur !== aiPlayer);
-    game.render(svg, s, { svg, state: s, interactive: humanTurn, hint, onMove: (m) => { if (humanTurn) doMove(m); } });
-    status.innerHTML = statusText();
+    game.render(svg, s, { svg, state: s, interactive: humanTurn, hint, vistas, onMove: (m) => { if (humanTurn) doMove(m); } });
+    status.innerHTML = statusText() + (game.marcador ? '<br>' + game.marcador(s, players) : '');
+    const verNota = game.textoVista && Object.values(vistas).some(Boolean);
+    nota.style.display = verNota ? '' : 'none'; if (verNota) nota.innerHTML = game.textoVista(s);
     bUndo.disabled = !ctrl.canUndo();
     bHint.disabled = terminal || !humanTurn;
   }
@@ -94,11 +108,13 @@ export function mount(root, game){
   function maybeAI(){
     if (mode !== 'ai' || ctrl.terminal() || ctrl.current() !== aiPlayer) return;
     thinking = true; render();
+    const turno = ++espera;
     setTimeout(() => {
-      const m = aiMove(game, ctrl.state, DIFFS[diff]);   // despacho por driver (negamax / custom)
+      if (turno !== espera || !thinking) return;         // se reinició mientras pensaba
+      const m = aiMove(game, ctrl.state, { nivel: diff, ...niveles[diff] });   // despacho por driver (negamax / custom)
       thinking = false;
-      if (m) ctrl.move(m);
-      render(); maybeAI();
+      if (m == null) { render(); return; }               // ojo: la jugada 0 es válida
+      ctrl.move(m); render(); maybeAI();
     }, 240);
   }
 

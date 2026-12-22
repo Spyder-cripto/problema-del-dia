@@ -16,6 +16,7 @@ redactada con palabras propias.
 | `regla.py` | Regla de la cadena larga contra el juego perfecto: `python regla.py sin|con N semilla`. |
 | `problemas.py` | Define y **verifica** los 10 problemas; si falla una comprobación, no escribe nada. |
 | `finales_optimos.py`, `estructura_3x3.py`, `control.py`, `explorar.py`, `valida_ab.py`, `ver.py` | Ayudas: continuaciones óptimas, búsqueda de posiciones, validación del alfa-beta, dibujo en texto. |
+| `fase2.mjs` | Comprueba la máquina del juego (`juego/dots-and-boxes/cerebro.js`) contra `db.c`, `cs.c` y la tabla completa del 3×3. |
 | `generador/` | Copia de los scripts que generan las páginas (`web.py`), la teoría, la lámina PDF y las imágenes. |
 
 ## Resultados
@@ -33,3 +34,5 @@ redactada con palabras propias.
   comprobado en 2.601 finales.
 - **Problemas** (`verificacion_problemas.txt`): cada respuesta, cada jugada ganadora y cada
   afirmación de pistas y soluciones, comprobada por el solver.
+- **Máquina del juego** (`fase2.mjs`): 0 discrepancias en 3.000 finales (`cs.c`), 2.300 posiciones
+  de 2×2 a 5×5 (`db.c`) y 2,6 millones de jugadas del Experto en 3×3 (tabla completa).

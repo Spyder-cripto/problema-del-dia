@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puntos y Cajas · El problema del día</title>
-<meta name="description" content="Juega a Puntos y Cajas (Dots and Boxes): traza aristas, cierra cajas y vuelve a jugar. Con IA que resuelve los finales de forma exacta (el doble trato) y «¿quién gana?» perfecto en el 3×3.">
+<meta name="description" content="Juega a Puntos y Cajas (Dots and Boxes): traza aristas, cierra cajas y vuelve a jugar. Tableros de 3×3, 4×4 y 5×5 y tres niveles de máquina, de Principiante a Experto.">
 <link rel="stylesheet" href="../_engine/style.css">
 <style>
   #board{ background:color-mix(in srgb,var(--accent) 7%,var(--card)); }
@@ -17,6 +17,11 @@
   #board .box.b0{ fill:var(--azul); }
   #board .box.b1{ fill:var(--rojo); }
   #board .boxlab{ fill:#fff; font-weight:700; font-size:20px; text-anchor:middle; dominant-baseline:central; pointer-events:none; }
+  /* cadenas y bucles */
+  .larga{ --v:#e08a00; } .corta{ --v:#8a8f98; } .bucle{ --v:#0a9d8f; }
+  #board .vista{ fill:var(--v); opacity:.28; }
+  #board .hilo{ fill:none; stroke:var(--v); stroke-width:4; stroke-linecap:round; stroke-linejoin:round; pointer-events:none; }
+  .vk{ display:inline-block; width:.8em; height:.8em; border-radius:3px; background:var(--v); vertical-align:-.05em; }
   /* puntos */
   #board .dot{ fill:var(--ink); }
   /* pista */

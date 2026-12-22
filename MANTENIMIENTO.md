@@ -248,13 +248,22 @@ Puzzle de ajedrez en solitario (antetítulo «♟ Reto de ajedrez»; la pieza �
 
 ## Puntos y Cajas: problemas (`juego/puntos-y-cajas-problemas/`)
 
-**10 problemas** de Puntos y Cajas (★ a ★★★★, sobre 4) basados en la teoría de *Winning Ways*, vol. 3, cap. 16 (texto propio, fuente citada). Enlazada desde la tarjeta 🔲 de `juego/index.html` (justo después de «Retos matemáticos»). Es distinta del juego `juego/dots-and-boxes/`, que sigue igual.
+**10 problemas** de Puntos y Cajas (★ a ★★★★, sobre 4) basados en la teoría de *Winning Ways*, vol. 3, cap. 16 (texto propio, fuente citada). Enlazada desde la tarjeta 🔲 de `juego/index.html` (justo después de «Retos matemáticos»). Es distinta del juego `juego/dots-and-boxes/` (siguiente apartado).
 
 - **No se edita a mano:** las páginas (`index.html`, una carpeta por problema, `teoria/`) se generan con `web.py` desde el taller `C:\Proyectos\dots-and-boxes` (`solver/problemas.py` verifica y escribe `problemas.json`; `web/web.py` escribe aquí). Copia de los scripts en `verificacion/generador/`. Lógica común de los problemas en `comun.js` (teclado, selección de líneas, pistas de una en una, comprobación).
 - **Teoría:** `teoria/` con 11 apartados; cada problema enlaza a `teoria/?r=<id>`, que solo enseña los apartados que necesita.
 - **Lámina PDF:** `lamina_puntos_y_cajas.pdf` (estilo de las láminas de la Serie 21, numerada 57). Solo teoría, sin ayudas para los problemas.
 - **Verificación:** `verificacion/` (solvers en C y Python, resultados y `README.md`). Ningún problema se publica sin pasar `problemas.py`.
 - **Imágenes:** `preview.jpg` (1200×630, `og:image` con `?v=1`) y `estado_puntos_y_cajas.png` en la raíz (1080×1920, problema «La entrega dura», contenido entre 300 y 1480 px, sin pastilla de enlace).
+
+## Puntos y Cajas: el juego (`juego/dots-and-boxes/`)
+
+Tableros de 3×3, 4×4 (puede haber empate) y 5×5, y tres niveles de máquina.
+
+- **`cerebro.js`:** análisis exacto y máquina, sin dibujo. **Principiante** se come todo; **Aficionado** juega perfecto cuando ya no quedan jugadas seguras; **Experto** además busca el control (cálculo exacto si da tiempo y, si no, simulación; unos 0,6 s por jugada, y el 3×3 siempre exacto).
+- **`game.js`:** reglas, dibujo, «⛓️ Ver cadenas» y «⚖️ ¿Quién gana?» (exacto si se puede calcular en 0,9 s; si no, estimación por simulación y lo dice).
+- **Motor (`_engine/ui.js`):** añadidos opcionales `meta.niveles`, `meta.nivel`, `meta.vistas`, `marcador()`, `textoVista()` y empate (`winner()` = `null` con la partida acabada; la config lleva `empates: true` para `contract_test.mjs`).
+- **Comprobar tras tocar `cerebro.js`:** `node fase2.mjs <db> <cs>` en `puntos-y-cajas-problemas/verificacion/` (compara con los solvers en C) y `node juego/_engine/contract_test.mjs dots-and-boxes`.
 
 ## ¿De qué hablamos? (`juego/de-que-hablamos/`)
 

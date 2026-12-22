@@ -75,10 +75,10 @@ for (const cf of (game.configs || [])){
     if (!game.isTerminal(st)) notEmpty++;
     if (game.legalMoves(st).length !== 0) notEmpty++;
     const w = game.winner(st);
-    if (w !== 0 && w !== 1) badWinner++;
+    if (w !== 0 && w !== 1 && !(w === null && cf.empates)) badWinner++;
   }
   ok(notEmpty === 0, tag + 'todas las partidas llegan a terminal sin jugadas');
-  ok(badWinner === 0, tag + 'ganador siempre 0 o 1 en terminal');
+  ok(badWinner === 0, tag + 'ganador siempre 0 o 1 en terminal (o empate si la config lo declara)');
 
   // IA siempre legal
   let aiBad = 0, st = game.initial(cf.key);
