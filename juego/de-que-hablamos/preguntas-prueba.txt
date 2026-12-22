@@ -114,7 +114,7 @@ tiene algo que ver con los Reyes Magos|no|no
 ¿Es de la ONU?|no|no
 ¿Hace falta ser europeo?|no|no
 ¿Depende de la suerte?|no|no
-¿Hay que correr?|no|no
+¿Hay que correr?|no|si
 ¿Participan atletas?|no|si
 ¿Hay cantantes?|si|no
 ¿Se canta en inglés?|si|no
@@ -278,7 +278,7 @@ tiene algo que ver con los Reyes Magos|no|no
 ¿Suecia en 1912?|no|si
 ¿Ha pasado en Asia?|si|si
 ¿Los países son ricos?|no|no
-¿Tiene que ver con la música clásica?|si|no
+¿Tiene que ver con la música clásica?|no|no
 ¿Tiene que ver con óperas?|no|no
 ¿Es un videojuego?|no|no
 ¿Es la Copa del Mundo?|?|no
@@ -508,3 +508,146 @@ tiene algo que ver con los Reyes Magos|no|no
 ¿Es una lista de ganadores?|si|no
 ¿Es una lista de sedes?|no|si
 ¿Es una lista de fechas?|no|no
+¿Es una obra de teatro?|no|no
+¿Es un título nobiliario?|no|no
+¿Son condes o duques?|no|no
+¿Son títulos nobiliarios?|no|no
+¿Son submarinos nucleares?|no|no
+¿Son portaaviones?|no|no
+¿Son cabezas nucleares?|no|no
+¿Son vetos en la ONU?|no|no
+¿Son cascos azules?|no|no
+¿Son presidentas mujeres?|no|no
+¿Son veces que han cambiado de moneda?|no|no
+¿Son veces que han cambiado de bandera?|no|no
+¿Son veces que han sido invadidos?|no|no
+¿Son veces que han entrado en guerra?|no|no
+¿Son veces que han ganado algo?|si|no
+¿Son veces que han organizado algo?|no|si
+¿Son veces que han participado?|no|no
+¿Son veces que han quedado últimos?|no|no
+¿Son veces que han quedado segundos?|no|no
+¿Son las veces que ha venido el Papa?|no|no
+¿Cuántas veces ha ganado España?|abierta|abierta
+¿Quién ganó en 1969?|abierta|abierta
+¿Es el número de premios Nobel de Literatura?|no|no
+¿Es el número de playas?|no|no
+¿Es el número de ríos?|no|no
+¿Es el número de lenguas cooficiales?|no|no
+¿Es el número de vocales?|no|no
+¿Es el número de aeropuertos internacionales?|no|no
+¿Es el número de equipos en la Champions?|no|no
+¿Es el número de mundiales ganados?|no|no
+¿Es la cantidad de reyes que han tenido?|no|no
+¿Es la cantidad de capitales?|no|?
+¿Es la posición en una lista?|no|no
+¿Es el puesto que ocupan en algo?|no|no
+¿Es la hora que es allí?|no|no
+¿Es la edad de alguien?|no|no
+¿Es la altura de una montaña?|no|no
+¿Es el precio de algo?|no|no
+¿Es la distancia a España?|no|no
+¿Es algo que da prestigio?|si|si
+¿Es algo que hace ilusión?|si|si
+¿Es algo que da vergüenza?|no|no
+¿Es algo triste?|no|no
+¿Es algo político?|no|no
+¿Es algo religioso?|no|no
+¿Es algo militar?|no|no
+¿Es algo científico?|no|no
+¿Es algo gastronómico?|no|no
+¿Es algo musical?|si|no
+¿Es algo deportivo?|no|si
+¿Es algo cultural?|si|no
+¿Es algo natural?|no|no
+¿Es algo económico?|no|no
+¿Es algo tecnológico?|no|no
+¿Es algo geográfico?|no|no
+¿Es algo literario?|no|no
+¿Es algo turístico?|no|no
+¿Es algo que se hereda?|no|no
+¿Es algo que se construye?|no|no
+¿Es algo que se bebe?|no|no
+¿Es algo que se fabrica?|no|no
+¿Es algo que se juega?|no|si
+¿Es algo que se escucha?|si|no
+¿Es algo que se ve?|si|si
+¿Es algo que se baila?|no|no
+¿Es algo que se canta?|si|no
+¿Es algo que se lee?|no|no
+¿Es algo que se estudia?|no|no
+¿Es algo que se celebra?|si|si
+¿Es algo que se repite?|si|si
+¿Es algo que se vota?|si|si
+¿Es algo que ocurre una vez al año?|si|no
+¿Ocurre una vez cada cuatro años?|no|si
+¿Es bianual?|no|no
+¿Es trimestral?|no|no
+¿Es los sábados?|si|no
+¿Es en sábado?|si|no
+¿Es en domingo?|no|no
+¿Es un puente o festivo?|no|no
+¿Es fiesta nacional?|no|no
+¿Se da un premio en metálico?|no|no
+¿Los ganadores se hacen famosos?|si|si
+¿Participan profesionales?|si|si
+¿Participan niños?|no|no
+¿Participan soldados?|no|no
+¿Participan políticos?|no|no
+¿Hay que cantar en directo?|si|no
+¿Hay que nadar?|no|?
+¿Hay que saltar?|no|?
+¿Hay que bailar?|no|no
+¿Hay que votar?|si|si
+¿Hay que cocinar?|no|no
+¿Hay que saber de música?|?|no
+¿Hay que saber de deporte?|no|?
+¿Hay que ser mayor de edad?|no|no
+¿España lo hizo en el siglo XX?|si|si
+¿España lo hizo antes de 1990?|si|no
+¿España va primera?|no|no
+¿Francia va por delante de España?|si|si
+¿Francia supera a Italia?|si|si
+¿Grecia tiene menos que Alemania?|si|no
+¿Tienen lo mismo España y Alemania?|si|no
+¿Italia y Francia tienen lo mismo?|no|no
+¿Dinamarca está?|si|no
+¿Los daneses han ganado?|si|no
+¿Están los países nórdicos?|si|si
+¿Está algún país báltico?|si|no
+¿Está la Unión Soviética?|no|si
+¿Está Yugoslavia?|si|no
+¿Está Checoslovaquia?|no|no
+¿Hay algún país que ya no exista?|si|si
+¿Son todos países occidentales?|no|no
+¿Son países cristianos?|no|no
+¿Son países vecinos de España?|no|no
+¿Son países con submarinos?|no|no
+¿Son miembros del G7?|no|no
+¿Son países sin ejército?|no|no
+¿Hay algún país pequeño?|si|?
+¿Hay algún microestado?|si|no
+¿Se puede ver en YouTube?|si|si
+¿Lo dan en Netflix?|no|no
+¿Sale en el telediario?|si|si
+¿Lo patrocina Coca-Cola?|no|si
+¿Tiene página web?|si|si
+¿Tiene Wikipedia?|si|si
+¿Tiene que ver con la moda de París?|no|no
+¿Tiene que ver con las modelos?|no|no
+¿Tiene que ver con el flamenco?|no|no
+¿Tiene que ver con el rock?|si|no
+¿Tiene que ver con el jazz?|no|no
+¿Tiene que ver con la ópera?|no|no
+¿Tiene que ver con tambores?|no|no
+¿Tiene que ver con bandas sonoras?|no|no
+¿Tiene que ver con videoclips?|no|no
+¿Tiene que ver con espías?|no|no
+¿Tiene que ver con fantasmas?|no|no
+¿Tiene que ver con brujas?|no|no
+¿Tiene que ver con extraterrestres?|no|no
+¿Tiene que ver con piratas?|no|no
+¿Tiene que ver con muebles?|no|no
+¿Tiene que ver con carreras de caballos?|no|no
+¿Tiene que ver con el alpinismo?|no|no
+¿Tiene que ver con la natación sincronizada?|no|no

@@ -2,6 +2,37 @@
 // pregunta clara, que se enseña junto a la respuesta para que se vea qué se ha entendido.
 // [patrón (minúsculas, sin tildes), pregunta, respuesta reto 1, respuesta reto 2]. Gana la primera que encaja.
 const TEMAS=[
+[/nobiliari|\bcondes?\b|\bduques?\b|\bmarques(es)?\b|\bnobleza|\baristocra/,'¿Tiene que ver con la realeza o la nobleza?','no','no'],
+[/cascos azules|\bvetos?\b|naciones unidas/,'¿Tiene que ver con la ONU, la OTAN o algo parecido?','no','no'],
+[/qued\w* .*ultim|ultim[oa]s? (puesto|posicion|lugar)/,'¿Cuenta derrotas o últimos puestos?','no','no'],
+[/qued\w* .*(segund|tercer)/,'¿Cuenta segundos puestos o podios?','no','no'],
+[/mundial(es)? (ganad|de futbol)|ganad\w* mundial/,'¿Tiene que ver con el fútbol?','no','no'],
+[/(numero|cantidad) de (equipos|clubes)/,'¿El número cuenta equipos?','no','no'],
+[/(numero|cantidad) de (capitales|ciudades)/,'¿El número cuenta ciudades?','no','no'],
+[/premio.*(metalico|economico|en dinero)|ganan? dinero|\bcheque\b/,'¿El premio es dinero?','no','no'],
+[/ganador\w* .*famos|(hace|hacen) famos/,'¿Quien gana se hace famoso?','si','si'],
+[/profesionales/,'¿Participan profesionales?','si','si'],
+[/(particip|hay|son) \w*(aficionad|amateur)/,'¿Puede participar gente que no es profesional?','si','si'],
+[/cantar? en directo/,'¿Hay que cantar en directo?','si','no'],
+[/\bsaber de\b|hay que saber|conocimientos? de|hace falta saber/,'¿Hacen falta conocimientos muy especializados para adivinarlo?','no','no'],
+[/ilusion|\bemocion/,'¿Es algo que hace ilusión?','si','si'],
+[/verguenza|\btriste|\bpena\b|\blamentable|\bdesgraci|\bdrama|\bllorar/,'¿Es algo triste o vergonzoso?','no','no'],
+[/\bnatural(es)?\b|\bliterari|se lee\b|\bleer\b|\bhered|\bgenealog/,'¿Es algo de la naturaleza, de los libros o heredado?','no','no'],
+[/que se (celebra|festeja)$/,'¿Es algo que se celebra?','si','si'],
+[/que se juega|\bse juega\b|\bjugar\b/,'¿Hay que jugar a algo?','no','si'],
+[/que se repite|\bperiodic|con regularidad|\bregular\b/,'¿Se repite con regularidad?','si','si'],
+[/una vez (al|por|cada) ano/,'¿Suele ocurrir todos los años?','si','no'],
+[/bianual|bienal|trimestr|semestr|quinquen|\btrienal/,'¿Ocurre cada dos, tres, cinco o diez años?','no','no'],
+[/\bsabados?\b|fin de semana/,'¿Se decide un sábado?','si','no'],
+[/\b(lunes|martes|miercoles|jueves|viernes|domingos?)\b/,'¿Es siempre el mismo día entre lunes y viernes, o en domingo?','no','no'],
+[/hay que saltar|\bsaltar\b|hay que lanzar|\blanzar\b/,'¿Hay que saltar o lanzar algo?','no','si'],
+[/hay que nadar|\bnadar\b/,'¿Hay quien tiene que nadar?','no','si'],
+[/hay que correr|\bcorrer\b/,'¿Hay quien tiene que correr?','no','si'],
+[/coca cola|mcdonald|\bvisa\b|\bnike\b|\badidas\b/,'¿Lo patrocinan marcas como Coca-Cola o Visa?','no','si'],
+[/pagina web|\bweb\b|\bapp\b|aplicacion/,'¿Tiene página web?','si','si'],
+[/occidental|\bprimer mundo|tercer mundo/,'¿Son todos países occidentales?','no','no'],
+[/\bjazz\b|musica clasica|flamenco|reguet|\brap\b|bandas? sonoras?|videoclip|\bfolclor|\btambor|\bpiano|\bviolin|himno nacional/,'¿Tiene que ver con un estilo de música o un instrumento concreto?','no','no'],
+[/\bespias?\b|\bespionaje|fantasma|\bbruj|extraterrestre|\bovni|\bpirata|\bvampiro|\bzombi|\bmonstruo|\bdragon/,'¿Tiene que ver con misterios, espías o monstruos?','no','no'],
 [/aplau|\bvitore|\bovacion/,'¿Tiene público?','si','si'],
 [/(son|numero de|cuenta) (los )?(jugador|futbolist|entrenador|deportistas)/,'¿El número cuenta jugadores?','no','no'],
 [/celine dion|massiel|\bsalome\b|julio iglesias|\bchanel\b|\braphael\b|rosa lopez|chikilicuatre|loreen|conchita wurst|maneskin|\blena\b|\bnicole\b|johnny logan|sandie shaw|\blulu\b|france gall|toto cutugno|\bnemo\b|\blordi\b|mocedades|\bkarina\b|betty missiego|sobral|\bnetta\b|ruslana|rybak|\bmelody\b|blanca paloma|uribarri|\babba\b|serge gainsbourg|domenico modugno|cliff richard|manuel carrasco|pastora soler|\bruth lorenzo|\bedurne\b|amaia y alfred|miki nunez|tony audio/,'¿Tiene que ver con esa persona o ese grupo?','si','no'],
@@ -61,7 +92,7 @@ const TEMAS=[
 [/\ben (un|los|algun) libros?/,'¿Se puede encontrar en libros?','si','si'],
 [/del pasado|ya (acabo|termino|paso)|ya no se (hace|celebra)/,'¿Es solo algo del pasado?','no','no'],
 [/\boficial/,'¿Es algo oficial?','si','si'],
-[/reality|operacion triunfo|gran hermano|masterchef|supervivientes|telenovela|telediario/,'¿Es un programa de telerrealidad o una serie?','no','no'],
+[/reality|operacion triunfo|gran hermano|masterchef|supervivientes|telenovela|netflix|\bhbo\b/,'¿Es un programa de telerrealidad o una serie?','no','no'],
 [/\bdavis\b|libertadores|\btours?\b|\bgiros?\b|roland garros|wimbledon|superbowl|super bowl|\bnba\b|\beurobasket|gran(des)? premios?/,'¿Es un solo deporte concreto?','no','no'],
 [/\bvecin/,'¿Tiene que ver con la geografía?','no','no'],
 [/(ya )?no exist|desaparec/,'¿Hay algún país que ya no existe?','si','si'],
@@ -172,7 +203,7 @@ const TEMAS=[
 [/belleza|\bmiss\b|guap/,'¿Es un concurso de belleza?','no','no'],
 [/\bcine|pelicula|\boscar|actor|actriz/,'¿Tiene que ver con el cine?','no','no'],
 [/\btele(vision|visiv\w*)?\b|retransmi/,'¿Se ve por televisión?','si','si'],
-[/music|cancion|\bcant|himno|melodia|\bpop\b|\brock\b|\bdiscos?\b|\bvoz\b|\bvoces\b|compositor|\bletra de|instrumento|guitarra|orquesta|\bcoros?\b|\bbandas?\b/,'¿Tiene que ver con la música?','si','no'],
+[/music|cancion|\bcant(?!idad)|himno|melodia|\bpop\b|\brock\b|\bdiscos?\b|\bvoz\b|\bvoces\b|compositor|\bletra de|instrumento|guitarra|orquesta|\bcoros?\b|\bbandas?\b/,'¿Tiene que ver con la música?','si','no'],
 [/festival/,'¿Es un festival?','si','no'],
 [/\bbail|danza/,'¿Tiene que ver con el baile?','no','no'],
 [/tenis|baloncesto|ciclis|formula 1|\bmoto|rugby|boxeo|golf|natacion/,'¿Es un solo deporte concreto?','no','no'],
@@ -227,7 +258,7 @@ const TEMAS=[
 [/siglo (xx|20)\b/,'¿Empezó en el siglo XX?','si','no'],
 [/(es|empezo|nacio) (de|en) este (siglo|milenio)/,'¿Empezó en este siglo?','no','no'],
 [/este siglo|este milenio|siglo (xxi|21)\b|recient|ultimos anos/,'¿Ha ocurrido también en este siglo?','si','si'],
-[/noticia|periodico|\bprensa/,'¿Sale en las noticias?','si','si'],
+[/noticia|telediario|periodico|\bprensa/,'¿Sale en las noticias?','si','si'],
 [/\borden\b|ordenad/,'¿Importa el orden de las banderas?','no','no'],
 [/\bobjeto|\btocar\b|\bcosa fisica/,'¿Es un objeto?','no','no'],
 [/edificio|construc|construi|\btorres?\b|castillo|puente/,'¿Cuenta edificios o construcciones?','no','no'],
@@ -240,7 +271,7 @@ const TEMAS=[
 [/viaj|aeropuerto|emigr|inmigr/,'¿Tiene que ver con los viajes?','no','no'],
 [/naturaleza|\bplantas?\b|bosque|volcan|parques?/,'¿Tiene que ver con la naturaleza?','no','no'],
 [/internacional/,'¿Es algo internacional?','si','si'],
-[/publico|espectador|audiencia/,'¿Tiene público?','si','si'],
+[/publico|espectador|audiencia|que se ve\b|para ver\b/,'¿Tiene público?','si','si'],
 [/divert|diversion|\bocio\b/,'¿Es algo para divertirse?','si','si'],
 [/\bpersonas?\b|\bfamos/,'¿El número cuenta personas?','no','no'],
 [/\b(buen|mal|positiv|negativ)[oa]s?\b/,'¿Es algo bueno para el país?','si','si'],
@@ -280,7 +311,7 @@ const GRUPOS=[
 [/francofon|(habl|idioma|lengua).*frances/,'donde el francés es lengua oficial','Francia,Bélgica,Luxemburgo,Suiza,Mónaco,Canadá'],
 [/(habl|idioma|lengua).*aleman/,'donde el alemán es lengua oficial','Alemania,Austria,Suiza,Luxemburgo,Bélgica'],
 [/monarqui|\b(tienen|con|hay) (algun )?(un )?(rey|reyes)\b/,'con monarquía','Suecia,Países Bajos,Luxemburgo,Reino Unido,Dinamarca,Noruega,España,Mónaco,Bélgica,Japón,Australia,Canadá'],
-[/microestado|paises? (muy |mas )?(pequen|diminut)/,'muy pequeños','Mónaco,Luxemburgo'],
+[/microestado|pais(es)? (muy |mas )?(pequen|diminut)/,'muy pequeños','Mónaco,Luxemburgo'],
 [/(usa|tiene|zona|moneda)\w* .*\beuro\b|eurozona/,'que usan el euro','Irlanda,Países Bajos,Francia,Luxemburgo,Italia,Austria,España,Alemania,Mónaco,Bélgica,Estonia,Letonia,Grecia,Finlandia,Portugal,Bulgaria'],
 [/(son|hay|algun\w*|paises?) (una |unas )?islas?\b|insular/,'que son islas','Irlanda,Reino Unido,Japón,Australia'],
 [/hemisferio sur/,'del hemisferio sur','Australia,Brasil'],
@@ -304,7 +335,7 @@ function parecidas(a,b){
   const x=a.slice(i),y=b.slice(i);
   return a.length>6&&x.slice(1)===y.slice(1)&&a[0]===b[0]||x.slice(1)===y||x===y.slice(1)||x.length>1&&x[0]===y[1]&&x[1]===y[0]&&x.slice(2)===y.slice(2);
 }
-const COMUNES=/^(entre|sobre|otr[oa]s|tienen?|estan?|haber|haya[ns]?|puede[ns]?|donde|hacer|hacen|mucho|muchos|varios|siempre|nunca|tanto|menos|mayor|menor|parte|cosas?|forma|solos?|algun[oa]?s?|ellos|ellas|estos|estas|desde|hasta|ahora|antes|luego|primer[oa]?|segund[oa]|persona|numero|lista|tengo|pasar?|pasan?|gusta|visto|abuel[oa]|sabria|cosas|manera|normal|mejor|peor|sueno|ventana|jugador|jugadores|camino|cambia|quien|quiere|seria|igual|junto|juntos|llama|pagar|paga)$/;
+const COMUNES=/^(entre|sobre|otr[oa]s|tienen?|estan?|haber|haya[ns]?|puede[ns]?|donde|hacer|hacen|mucho|muchos|varios|siempre|nunca|tanto|menos|mayor|menor|parte|cosas?|forma|solos?|algun[oa]?s?|ellos|ellas|estos|estas|desde|hasta|ahora|antes|luego|primer[oa]?|segund[oa]|persona|numero|lista|tengo|pasar?|pasan?|gusta|visto|abuel[oa]|sabria|cosas|manera|normal|mejor|peor|sueno|ventana|jugador|jugadores|camino|cambia|quien|quiere|seria|igual|pensar|junto|juntos|llama|pagar|paga)$/;
 let RAICES;
 // Corrige erratas: cambia cada palabra larga desconocida por la raíz de TEMAS o GRUPOS o el país que más se le parece.
 function corrige(t,paises){
@@ -345,6 +376,8 @@ function interpreta(t,retos,k){
     const [a,b]=cit,na=de(a).length,nb=de(b).length;
     if(/\bmas\b.*\bque\b|supera/.test(t))return [`¿${a} tiene un número más alto que ${b}?`,sn(na>nb)];
     if(/\bmenos\b.*\bque\b/.test(t))return [`¿${a} tiene un número más bajo que ${b}?`,sn(na<nb)];
+    if(/por delante|por encima/.test(t))return [`¿${a} tiene un número más alto que ${b}?`,sn(na>nb)];
+    if(/por detras|por debajo/.test(t))return [`¿${a} tiene un número más bajo que ${b}?`,sn(na<nb)];
     if(/mism[oa]|igual|empat/.test(t))return [`¿${a} y ${b} tienen el mismo número?`,sn(na===nb)];
     if(/ y /.test(t)&&(!tema||/\blista\b|\baparece|\bsalen?\b/.test(t)))return [`¿Están ${a} y ${b} en la lista completa?`,sn(na&&nb)];
     return 'doble';
