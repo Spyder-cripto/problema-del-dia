@@ -2,6 +2,17 @@
 // pregunta clara, que se enseña junto a la respuesta para que se vea qué se ha entendido.
 // [patrón (minúsculas, sin tildes), pregunta, respuesta reto 1, respuesta reto 2]. Gana la primera que encaja.
 const TEMAS=[
+[/eurovis/,'¿Tiene que ver con Eurovisión?','si','no'],
+[/got talent|concurso de talentos|operacion triunfo|la voz\b.*(programa|concurso)|masterchef/,'¿Es un programa de talentos?','no','no'],
+[/aros\b|\banillos? (olimpic|de colores)/,'¿Tiene que ver con unos aros?','no','si'],
+[/(suspend|cancel|aplaz)\w* .*guerra/,'¿Se suspendió por una guerra?','no','si'],
+[/desde casa|en casa|desde el sofa/,'¿Se puede ver desde casa?','si','si'],
+[/represent\w* (a )?(su|cada|un|al) (pais|nacion)|en nombre de su pais/,'¿Los participantes representan a su país?','si','si'],
+[/(particip|concurs|compiten|gente)\w* .*(corren|nadan|saltan|lanzan|luchan|pelean)/,'¿Los participantes hacen deporte?','no','si'],
+[/(particip|concurs|gente)\w* .*(cantan|actuan|tocan)/,'¿Los participantes cantan?','si','no'],
+[/que ver con (una |las |la )?ceremonia|\bgalas?\b/,'¿Hay una ceremonia o una gala?','si','si'],
+[/numeros? (son|es) (un )?(anos?|fechas?)$/,'¿Los números son años o fechas?','no','no'],
+[/(es|son) (algo )?(de|del) (este siglo|siglo xxi)$/,'¿Empezó en este siglo?','no','no'],
 [/periodico deportivo|prensa deportiva|\bmarca\b.*\bas\b|seccion de deportes/,'¿Sale en las páginas de deportes?','no','si'],
 [/campeon\w* del mundo|campeonatos? (del mundo|mundial)/,'¿Cuenta mundiales ganados?','no','no'],
 [/(gana|ganador|vence)\w* .*(organiza|celebra|acoge).*(siguiente|despues|proxim)|en el pais (que gana|ganador)/,'¿El ganador organiza la siguiente edición?','si','no'],
@@ -424,6 +435,7 @@ function interpreta(t,retos,k){
   sin=sin.replace(/#+/g,' ').replace(/\s+/g,' ').trim();
   const de=p=>filas.find(x=>x[0]===p)?.[1]||[],anos=de(pais),todos=filas.flatMap(x=>x[1]),primero=Math.min(...todos),ultimo=Math.max(...todos),tope=Math.max(...filas.map(x=>x[1].length));
   const temas=TEMAS.filter(x=>x[0].test(sin)),tema=temas[0],grupo=!/good evening|\b(copa|liga|torneo) (de )?(america|africa|asia|europa)/.test(t)&&GRUPOS.find(x=>x[0].test(t));
+  if(!k&&cit.length===1&&pais==='Grecia'&&/que ver|relacion/.test(t))return ['¿Tiene que ver con Grecia en especial?','no'];
   // El que más tiene.
   if(!cit.length&&/\b(el|la|quien|pais) (que |con )?(mas|tiene mas|mas tiene)( tiene)?\b/.test(t)&&!/\d/.test(t)){
     const jefe=filas.find(f=>f[1].length===tope)[0],v=retos[k].visibles.map(c=>lista.find(x=>x[0]===c)[1]);
@@ -490,6 +502,8 @@ function interpreta(t,retos,k){
     if(!tema||/\blista\b|\bparticip|\baparece|\bsale\b|\bfalta\b|\bestaria\b|\bestan?\b/.test(t)||tema[2+k]==='si'&&/\bgan|\bvenc|consig|consegu|logr|organi|\bsede|\bacog|celebr|\bveces\b/.test(sin))return ['¿Está '+pais+' en la lista completa?',sn(fila)];
     return [tema[1],tema[2+k]];
   }
+  const siglos=/\bmas de un siglo\b|\bmas de cien anos\b/.test(t)&&/^(es|existe|tiene|lleva|viene)\b/.test(t);
+  if(siglos)return ['¿Existe desde hace más de 100 años?',sn(new Date().getFullYear()-primero>100)];
   const edad=/\btienen? (mas|menos) de (\d+|un|dos|veinte|treinta|cuarenta|cincuenta|cien) (anos|siglos?)\b/.exec(t);
   if(edad){const n=(edad[2]==='un'?1:CIFRAS[edad[2]]??+edad[2])*(edad[3]==='anos'?1:100),viejo=new Date().getFullYear()-primero;return [`¿Existe desde hace ${edad[1]==='mas'?'más':'menos'} de ${n} años?`,sn(edad[1]==='mas'?viejo>n:viejo<n)]}
   if(/empez|comenz|nacio|inici/.test(t)&&/siglo pasado/.test(t))return ['¿Empezó en el siglo XX?',sn(primero>1900&&primero<2001)];
@@ -521,7 +535,7 @@ function interpreta(t,retos,k){
   if(/anos? impares?/.test(t))return ['¿Ocurre solo en años impares?',sn(todos.every(a=>a%2))];
   if(/\bpares\b/.test(t))return ['¿Todos los números son pares?',sn(filas.every(f=>f[1].length%2===0))];
   if(/\bimpares\b/.test(t))return ['¿Todos los números son impares?',sn(filas.every(f=>f[1].length%2))];
-  if(num!=null&&!/\bcada\b|\bhace\b|g ?\d|una sola|siglo|formula/.test(t)){
+  if(num!=null&&!/\baros\b|\bcada\b|\bhace\b|g ?\d|una sola|siglo|formula/.test(t)){
     const n=lista.length,compara=(v,que)=>[`¿${que} ${mas?'más de ':menos?'menos de ':alMenos?'al menos ':'exactamente '}${num}?`,sn(mas?v>num:menos?v<num:alMenos?v>=num:v===num)];
     if(/\btodos\b/.test(t)&&!/\bsuma|total/.test(t)&&(mas||menos||alMenos))return [`¿Todos los números son ${alMenos?'como mínimo':mas?'mayores que':'menores que'} ${num}?`,sn(filas.every(f=>alMenos?f[1].length>=num:mas?f[1].length>num:f[1].length<num))];
     if(/mayoria|mas de la mitad/.test(t))return [`¿La mayoría de los países tiene un ${num}?`,sn(filas.filter(f=>f[1].length===num).length*2>filas.length)];

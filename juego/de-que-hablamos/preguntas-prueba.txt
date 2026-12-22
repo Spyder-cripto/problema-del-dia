@@ -657,7 +657,6 @@ son premios|si|no
 deporte?|no|si
 música|si|no
 cine|no|no
-eurovision no es verdad|?|?
 guerras|no|no
 comida?|no|no
 ¿Futbol?|no|no
@@ -993,3 +992,101 @@ es de politica no?|no|no
 ¿Necesito un diccionario?|no|no
 ¿Necesito una calculadora?|no|no
 ¿Necesito saber idiomas?|no|no
+¿Son competiciones deportivas?|no|si
+¿Los números son victorias?|si|no
+¿Los números son años?|no|no
+¿Los números son personas?|no|no
+¿Tiene que ver con el Eurobasket?|no|no
+¿Tiene que ver con la vela?|no|?
+¿Tiene que ver con concursos de belleza?|no|no
+¿Tiene que ver con concursos de cocina?|no|no
+¿Es un concurso de talentos?|?|no
+¿Es Miss Universo?|no|no
+¿Es Got Talent?|no|no
+¿Tiene que ver con la bolsa?|no|no
+¿Tiene que ver con la energía solar?|no|no
+¿Tiene que ver con volcanes?|no|no
+¿Tiene que ver con islas?|no|no
+¿Tiene que ver con trenes?|no|no
+¿Tiene que ver con el metro?|no|no
+¿Tiene que ver con coches?|no|no
+¿Tiene que ver con marcas de ropa?|no|no
+¿Tiene que ver con quesos?|no|no
+¿Tiene que ver con vinos?|no|no
+¿Tiene que ver con la pizza?|no|no
+¿Tiene que ver con estrellas Michelin?|no|no
+¿Tiene que ver con cumpleaños?|no|no
+¿Tiene que ver con colores?|no|no
+¿Tiene que ver con las estrellas de la bandera?|no|no
+¿Tiene que ver con las franjas?|no|no
+¿Tiene que ver con las letras del nombre?|no|no
+¿Tiene que ver con los husos horarios?|no|no
+¿Tiene que ver con el prefijo telefónico?|no|no
+¿Tiene que ver con parques nacionales?|no|no
+¿Tiene que ver con patrimonios de la humanidad?|no|no
+¿Tiene que ver con divorcios?|no|no
+¿Tiene que ver con hospitales?|no|no
+¿Tiene que ver con vacunas?|no|no
+¿Tiene que ver con mascotas?|no|?
+¿Tiene que ver con ceremonias?|si|si
+¿Tiene que ver con atletas?|no|si
+¿Tiene que ver con festivales?|si|no
+¿Tiene que ver con el espectáculo?|si|si
+¿Tiene que ver con Grecia?|no|si
+¿Tiene que ver con los cinco aros?|no|si
+¿Tiene que ver con jurados?|si|?
+¿Está Portugal?|si|no
+¿Está Japón?|no|si
+¿Está Marruecos?|no|no
+¿Está Argentina?|no|no
+¿Está México?|no|si
+¿Está Rusia?|si|?
+¿Está Israel?|si|no
+¿Portugal ha ganado una vez?|si|no
+¿Suecia ha ganado siete veces?|si|no
+¿Estados Unidos ha sido sede cuatro veces?|no|si
+¿Francia fue en 1924?|no|si
+¿España en 1992?|no|si
+¿España en 1968?|si|no
+¿Italia ganó en 2021?|si|no
+¿Ha sido sede España?|?|si
+¿Alguno ganó dos años seguidos?|si|no
+¿Hay algún país africano?|no|no
+¿Hay países de Oceanía?|no|si
+¿Hay países sudamericanos?|no|si
+¿Hay países árabes?|no|no
+¿Son todos de la Unión Europea?|no|no
+¿Se hace en verano?|no|si
+¿Se hace en primavera?|si|no
+¿Se hace cada año?|si|no
+¿Se hace cada cuatro años?|no|si
+¿Se canceló alguna vez?|si|si
+¿Se suspendió por la guerra?|no|si
+¿Lo veo desde casa?|si|si
+¿Hay trofeo?|si|?
+¿Hay medallas de oro?|no|si
+¿Hay mascota?|no|si
+¿Hay jueces?|si|si
+¿Hay presentadores?|si|?
+¿Los participantes representan a su país?|si|si
+¿Los participantes corren?|no|si
+¿Influye el idioma?|?|no
+¿Es algo de lo que estar orgulloso?|si|si
+¿Es peligroso?|no|no
+¿Es ilegal?|no|no
+¿Es de hace más de un siglo?|no|si
+¿Es del siglo XXI?|no|no
+¿La lista cambia cada año?|si|no
+¿La lista cambia con el tiempo?|si|si
+¿La lista está actualizada?|si|si
+¿Es una lista de campeones?|si|no
+¿Es una lista de anfitriones?|no|si
+¿Hablamos de sedes?|no|si
+¿Hablamos de canciones?|si|no
+¿Hablamos de los Juegos Olímpicos?|no|si
+¿Son los Juegos Olímpicos de invierno?|no|no
+¿Son victorias en Eurovisión?|si|no
+¿Son medallas olímpicas?|no|no
+¿Hablamos de Eurovisión?|si|no
+¿Es Eurovisión?|si|no
+¿Son las veces que han ganado Eurovisión?|si|no
