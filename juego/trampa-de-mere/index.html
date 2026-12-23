@@ -50,6 +50,21 @@ button:focus-visible{outline:3px solid #1f6fa8;outline-offset:2px}
 #tec button.on{background:#ffe3f0;border-color:#e0408a}
 @media(max-width:360px){#ejemplo table{border-spacing:2px;font-size:.88rem}#ejemplo td{min-width:30px;padding:5px 1px}}
 @media(max-width:560px){#mesa{gap:5px;padding:7px;border-width:6px}#tv{grid-template-columns:repeat(7,1fr)}}
+#tec #modo{grid-template-columns:1fr 1fr 1fr}#tec #modo button{font:700 1rem Georgia,serif}#tec #modo button.on{background:#dcebff;border-color:#1769c2}
+#tec #tr{grid-template-columns:repeat(4,1fr)}#tec #tr button{height:42px;font:700 .95rem Georgia,serif;background:#f1f7ff;border-color:#a9cbf5}
+#tec.ap button.on{background:#dcebff;border-color:#1769c2}
+#ayu{margin:0 0 6px;text-align:center;font-size:.95rem;color:#1769c2;text-wrap:balance}
+.ap-v,.ap-p{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;align-content:center;gap:0 calc(var(--c)*.07);width:96%;min-height:calc(var(--c)*.42);color:#1769c2;font:700 calc(var(--c)*.25)/1.12 Verdana,"DejaVu Sans",Arial,sans-serif}
+.ap-v.m{font-size:calc(var(--c)*.215)}.ap-v.s{font-size:max(8px,calc(var(--c)*.17));gap:0 calc(var(--c)*.05)}
+.ap-p{font:calc(var(--c)*.3)/1.05 'Segoe UI Symbol','Noto Sans Symbols 2','DejaVu Sans',Georgia,sans-serif;color:var(--negro);gap:0 1px}.ap-p .ro{font-weight:400}
+.carta.dorso.con{background:#f3e9fd}
+#cuad{border-color:#6fc7a3}.cu{border-top:1px solid #d6ebe1;padding:10px 0}.cu h3{margin:0 0 6px;font-size:1.05rem}
+.cu .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:7px}.cu label{display:block;font-size:.88rem}
+.cu input,.cu textarea{width:100%;font:700 1rem Verdana,"DejaVu Sans",Arial,sans-serif;color:var(--ink);padding:7px 8px;border:2px solid #b7dccb;border-radius:9px;background:#f9fffc}.cu input{text-transform:uppercase}.cu textarea{font-weight:400;min-height:110px;resize:vertical}
+.cu input:focus,.cu textarea:focus{outline:3px solid #1f6fa8;outline-offset:1px}
+.cu .pa{margin-top:7px}.cu .pa input{background:#fff7d6;border-color:#e8cf7a}
+.abc{display:grid;grid-template-columns:repeat(auto-fit,minmax(46px,1fr));gap:4px;font-size:.9rem;text-align:center}.abc span{background:#eef9f3;border-radius:6px;padding:3px 0;white-space:nowrap}
+.btn.cua{background:#d9f5e6;border-color:#6fc7a3}.btn.cua:hover{background:#c8efda}
 #msg{min-height:1.5em;text-align:center;font-weight:700;color:#b0276b;margin:8px 0}
 .notas{display:grid;gap:10px;margin:18px 0;padding:0;list-style:none}
 .notas li{display:flex;gap:13px;background:#ffffffd8;border-radius:14px;padding:11px 15px}
@@ -77,14 +92,19 @@ button:focus-visible{outline:3px solid #1f6fa8;outline-offset:2px}
 <h1>La trampa del caballero de Méré</h1>
 <p class="intro">El caballero de Méré, jugador y tramposo, retó a Pascal a una partida. Hay veinticinco cartas sobre la mesa: unas tienen manchas de vino, siete están boca abajo y <b>una de las que se ven es falsa</b>. Por suerte, Pascal lo había apuntado todo antes de la trampa.</p>
 <div id="mesa"></div>
-<div id="tec"><div class="f" id="tv" role="group" aria-label="Valor"></div><div class="f" id="tp" role="group" aria-label="Palo"></div><button id="bfal"></button></div>
+<div id="tec"><div class="f" id="modo"><button id="mesc" aria-pressed="true">🖊️ Escribir</button><button id="mapu" aria-pressed="false">✏️ Apuntes</button><button id="bdes">↩️ Deshacer</button></div><p id="ayu"></p><div class="f" id="tv" role="group" aria-label="Valor"></div><div class="f" id="tp" role="group" aria-label="Palo"></div><div class="f" id="tr" role="group" aria-label="Apuntar varios números" hidden><button data-r="8191">Todos</button><button data-r="2730">Pares</button><button data-r="5461">Impares</button><button data-r="0">Ninguno</button></div><button id="bfal"></button></div>
 <p id="msg" role="status" aria-live="polite"></p>
 <div class="fila-b">
+<button class="btn cua" id="bcua" aria-expanded="false" aria-controls="cuad">📝 Cuaderno</button>
 <button class="btn eje" id="beje" aria-expanded="false" aria-controls="ejemplo">📖 Ver un ejemplo</button>
 <button class="btn pis" id="bpis" aria-expanded="false" aria-controls="pistas">💡 Pistas</button>
 <button class="btn com" id="bcom">Comprobar</button>
 <button class="btn" id="blim">Borrar todo</button>
 </div>
+<section class="panel" id="cuad" hidden><h2>Tu cuaderno</h2><p>Se guarda solo. Apunta las letras posibles de cada fila o columna y busca la palabra.</p><div id="cus"></div>
+<div class="cu"><h3>Letras y números</h3><div class="abc" id="abc"></div></div>
+<div class="cu"><h3><label for="cul" style="font-size:inherit">Otras notas</label></h3><textarea id="cul" data-c="18" maxlength="4000"></textarea></div>
+<button class="btn" id="bbc">Borrar el cuaderno</button></section>
 <section class="panel" id="ejemplo" hidden><h2>Un ejemplo</h2>
 <p>Con cartas y palabras inventadas, que no son las de la mesa. Imagina que esta es una fila:</p>
 <table><tr><th>Carta</th><td class="r">9♦︎</td><td>4♣︎</td><td>K♠︎</td><td class="r">6♥︎</td><td class="r">8♥︎</td></tr><tr><th>Vale</th><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr><tr><th>Roja</th><td><b>16</b></td><td>0</td><td>0</td><td><b>2</b></td><td><b>1</b></td></tr><tr><th>Impar</th><td><b>16</b></td><td>0</td><td><b>4</b></td><td>0</td><td>0</td></tr></table>
@@ -95,7 +115,7 @@ button:focus-visible{outline:3px solid #1f6fa8;outline-offset:2px}
 <p><b>Si una letra no encaja,</b> puede que no te hayas equivocado: quizá la carta falsa está en esa línea.</p>
 <p><b>Nota 4.</b> Cada palabra es una orden. Con otras palabras sería así:</p>
 <ul><li>Si la primera fuera DIEZ, cada línea tendría que sumar 10, 20, 30, 40, 50 o 60.</li><li>Si la segunda fuera ALFIL, no podría haber dos cartas del mismo número en una misma diagonal, ni juntas ni separadas.</li><li>Si la tercera fuera DAMAS, en la mesa no habría ninguna Q.</li></ul>
-<p>Para los números, ten a mano papel y lápiz: apunta los que puede tener cada carta y ve tachando.</p></section>
+<p>No te hace falta papel. En el <b>📝 Cuaderno</b> puedes apuntar las letras posibles. Y con <b>✏️ Apuntes</b> anotas en cada carta los números y los palos que puede tener, y los vas tachando.</p></section>
 <section class="panel" id="pistas" hidden><h2>Pistas</h2><p>Ve en orden: cada apartado se apoya en los anteriores. Cada pista dice un poco más que la de antes, y la última casi te lo cuenta.</p><div id="gr"></div></section>
 <ol class="notas">
 <li><span class="num" style="background:#ef6c57">1</span><span><b>Los colores, por filas.</b> Cuentan las cartas rojas, <b class="ro">♥︎</b> y <b class="ro">♦︎</b>. En cada fila, la primera por la derecha vale 1, y cada una de las demás, el doble que la que tiene a su derecha. Lo que suma cada fila es una letra: A = 1, B = 2… hasta Z = 26, sin la Ñ. De arriba abajo se lee la primera palabra.</span></li>
@@ -117,30 +137,40 @@ const X=Z('eyJzIjoiM0QgOFQgMTBEIEFQIDRUIFFDIDZQIEFUIDRDIDNUIDdQIDNQIDhDIDEwVCBKR
 const V=[0,0,0,6,4,0,0,1,0,0,0,0,8,10,0,0,0,5,2,0,0,0,0,9,0],S='??DC?C?TC?PP??DTP??C??CT?';
 const SI={T:'♣\uFE0E',C:'♥\uFE0E',P:'♠\uFE0E',D:'♦\uFE0E'},NO={T:'trébol',C:'corazones',P:'picas',D:'diamantes'},NV=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 const $=i=>document.getElementById(i),LS='trampa-mere-v1',ve=i=>!!V[i]||S[i]!=='?';
-let mv=Array(25).fill(0),mp=Array(25).fill(''),sel=0,vis=[0,0,0,0,0,0],fal=-1;
-try{const g=JSON.parse(localStorage.getItem(LS));if(g&&g.mv.length===25&&g.mp.length===25&&g.vis.length===6){mv=g.mv;mp=g.mp;vis=g.vis;fal=g.fal}}catch(e){}
-const guarda=()=>{try{localStorage.setItem(LS,JSON.stringify({mv,mp,vis,fal}))}catch(e){}};
+let mv=Array(25).fill(0),mp=Array(25).fill(''),sel=0,vis=[0,0,0,0,0,0],fal=-1,av=Array(25).fill(0),ap=Array(25).fill(''),apu=false,hist=[];
+try{const g=JSON.parse(localStorage.getItem(LS));if(g&&g.mv.length===25&&g.mp.length===25&&g.vis.length===6){mv=g.mv;mp=g.mp;vis=g.vis;fal=g.fal;if(g.av){av=g.av;ap=g.ap}}}catch(e){}
+const guarda=()=>{try{localStorage.setItem(LS,JSON.stringify({mv,mp,vis,fal,av,ap}))}catch(e){}};
 const fv=i=>i!==fal&&!!V[i],fp=i=>i!==fal&&S[i]!=='?',val=i=>fv(i)?V[i]:mv[i],pal=i=>fp(i)?S[i]:mp[i];
 $('tv').innerHTML=NV.slice(1).map((n,i)=>`<button data-v="${i+1}">${n}</button>`).join('');
 $('tp').innerHTML=['P','C','D','T'].map(p=>`<button data-p="${p}" class="${'CD'.includes(p)?'r':'k'}" aria-label="${NO[p]}">${SI[p]}</button>`).join('')+'<button class="bor">⌫ Borrar</button>';
+const lista=m=>NV.filter((_,k)=>k&&m>>k-1&1);
+function notaV(m){const l=lista(m);return `<span class="ap-v${l.length>7?' s':l.length>4?' m':''}">${l.length===13?'A–K':l.map(x=>`<span>${x}</span>`).join('')}</span>`}
 function pinta(){$('mesa').innerHTML=V.map((_,i)=>{const v=val(i),p=pal(i),f=!fv(i)||!fp(i);
- const n=`Fila ${i/5+1|0}, columna ${i%5+1}: ${v?NV[v]:'valor tapado'}, ${p?NO[p]:'palo tapado'}${i===fal?' (marcada como falsa)':''}`;
- const cl='carta'+(p?('CD'.includes(p)?' r':''):' n')+(!v&&!p?' dorso':'')+(f?' f':'')+(i===fal?' fal':'')+(i===sel?' sel':'');
- const den=!v&&!p?'<span class="mancha">?</span>':(v?`<span class="v${fv(i)?'':' mio'}">${NV[v]}</span>`:'<span class="mancha">?</span>')+(p?`<span class="p${fp(i)?'':' mio'}">${SI[p]}</span>`:'<span class="mancha">?</span>');
+ const n=`Fila ${i/5+1|0}, columna ${i%5+1}: ${v?NV[v]:'valor tapado'}, ${p?NO[p]:'palo tapado'}${i===fal?' (marcada como falsa)':''}${!v&&av[i]?'; números apuntados: '+lista(av[i]).join(' '):''}${!p&&ap[i]?'; palos apuntados: '+[...ap[i]].map(x=>NO[x]).join(' '):''}`;
+ const cl='carta'+(p?('CD'.includes(p)?' r':''):' n')+(!v&&!p?' dorso'+(av[i]||ap[i]?' con':''):'')+(f?' f':'')+(i===fal?' fal':'')+(i===sel?' sel':'');
+ const M='<span class="mancha">?</span>',den=!v&&!p&&!av[i]&&!ap[i]?M:(v?`<span class="v${fv(i)?'':' mio'}">${NV[v]}</span>`:av[i]?notaV(av[i]):!p?'':M)+(p?`<span class="p${fp(i)?'':' mio'}">${SI[p]}</span>`:ap[i]?`<span class="ap-p">${[...ap[i]].map(x=>`<span class="${'CD'.includes(x)?'ro':''}">${SI[x]}</span>`).join('')}</span>`:!v?'':M);
  return `<button class="${cl}" data-i="${i}" aria-label="${n}">${den}</button>`}).join('');
- $('tv').querySelectorAll('button').forEach(b=>{b.disabled=fv(sel);b.classList.toggle('on',+b.dataset.v===val(sel))});
- $('tp').querySelectorAll('[data-p]').forEach(b=>{b.disabled=fp(sel);b.classList.toggle('on',b.dataset.p===pal(sel))});
+ $('tv').querySelectorAll('button').forEach(b=>{b.disabled=apu?!!val(sel):fv(sel);b.classList.toggle('on',apu&&!val(sel)?!!(av[sel]>>b.dataset.v-1&1):+b.dataset.v===val(sel))});
+ $('tp').querySelectorAll('[data-p]').forEach(b=>{b.disabled=apu?!!pal(sel):fp(sel);b.classList.toggle('on',apu&&!pal(sel)?ap[sel].includes(b.dataset.p):b.dataset.p===pal(sel))});
+ $('tec').classList.toggle('ap',apu);$('tr').hidden=!apu;$('tr').querySelectorAll('button').forEach(b=>b.disabled=!!val(sel));$('bdes').disabled=!hist.length;
+ for(const [k,x] of [['mesc',!apu],['mapu',apu]]){$(k).classList.toggle('on',x);$(k).setAttribute('aria-pressed',x)}
+ $('ayu').textContent=!apu?'':val(sel)&&pal(sel)?'Esta carta ya está completa: no necesita apuntes.':'Marca lo que puede ser esta carta. Pulsa otra vez para tacharlo.';
  $('bfal').disabled=!ve(sel);$('bfal').textContent=!ve(sel)?'🎭 Las cartas boca abajo no son la falsa':sel===fal?'↩️ Esta carta no es la falsa':'🎭 Marcar esta carta como falsa'}
 function mide(){const e=innerWidth<=560?[5,7,6]:[8,12,8],w=document.querySelector('main').clientWidth-28-4*e[0]-2*e[1]-2*e[2];document.documentElement.style.setProperty('--c',Math.min(84,Math.floor(w/5))+'px')}
 const foco=()=>{const b=$('mesa').querySelector('.sel');if(b)b.focus({preventScroll:true})};
+const foto=()=>JSON.stringify([mv,mp,fal,av,ap,sel]),recuerda=()=>{hist.push(foto());if(hist.length>300)hist.shift()};
+function deshaz(){if(!hist.length)return;[mv,mp,fal,av,ap,sel]=JSON.parse(hist.pop());cambia()}
+$('bdes').onclick=deshaz;$('mesc').onclick=()=>{apu=false;pinta()};$('mapu').onclick=()=>{apu=true;pinta()};
+$('tr').onclick=e=>{const b=e.target.closest('button');if(b&&av[sel]!==+b.dataset.r){recuerda();av[sel]=+b.dataset.r;cambia()}};
+const borra=()=>{recuerda();if(apu){if(!val(sel))av[sel]=0;if(!pal(sel))ap[sel]=''}else{mv[sel]=0;mp[sel]=''}cambia()};
 function quita(){if(fal<0)return;if(V[fal])mv[fal]=0;if(S[fal]!=='?')mp[fal]='';fal=-1}
-$('bfal').onclick=()=>{const o=fal;quita();if(o!==sel){fal=sel;mv[sel]=0;mp[sel]=''}cambia();if(fal>=0)$('msg').textContent='Ahora escribe tú la carta buena de ese sitio.'};
+$('bfal').onclick=()=>{recuerda();const o=fal;quita();if(o!==sel){fal=sel;mv[sel]=0;mp[sel]=''}cambia();if(fal>=0)$('msg').textContent='Ahora escribe tú la carta buena de ese sitio.'};
 function cambia(){$('msg').textContent='';guarda();pinta()}
 $('mesa').onclick=e=>{const b=e.target.closest('button');if(b){sel=+b.dataset.i;pinta();foco()}};
-$('tv').onclick=e=>{const b=e.target.closest('button');if(b){const z=+b.dataset.v;mv[sel]=mv[sel]===z?0:z;cambia()}};
-$('tp').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p)mp[sel]=mp[sel]===b.dataset.p?'':b.dataset.p;else{mv[sel]=0;mp[sel]=''}cambia()};
-addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey)return;const d={ArrowRight:1,ArrowLeft:-1,ArrowDown:5,ArrowUp:-5}[e.key];if(d){sel=(sel+d+25)%25;pinta();foco();e.preventDefault()}else if(e.key==='Backspace'||e.key==='Delete'){mv[sel]=0;mp[sel]='';cambia();foco()}});
-$('blim').onclick=()=>{mv.fill(0);mp.fill('');fal=-1;sel=0;cambia()};
+$('tv').onclick=e=>{const b=e.target.closest('button');if(b){const z=+b.dataset.v;recuerda();if(apu)av[sel]^=1<<z-1;else mv[sel]=mv[sel]===z?0:z;cambia()}};
+$('tp').onclick=e=>{const b=e.target.closest('button');if(!b)return;const z=b.dataset.p;if(!z)return borra();recuerda();if(apu)ap[sel]=[...'PCDT'].filter(x=>ap[sel].includes(x)!==(x===z)).join('');else mp[sel]=mp[sel]===z?'':z;cambia()};
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.ctrlKey&&!e.shiftKey&&e.key.toLowerCase()==='z'){deshaz();e.preventDefault();return}if(e.ctrlKey||e.altKey||e.metaKey)return;const d={ArrowRight:1,ArrowLeft:-1,ArrowDown:5,ArrowUp:-5}[e.key];if(d){sel=(sel+d+25)%25;pinta();foco();e.preventDefault()}else if(e.key==='Backspace'||e.key==='Delete'){borra();foco()}});
+$('blim').onclick=()=>{recuerda();av.fill(0);ap.fill('');mv.fill(0);mp.fill('');fal=-1;sel=0;cambia();$('msg').textContent='Mesa vacía. Si ha sido sin querer, pulsa «Deshacer».'};
 let ac;function tono(f,t,d){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.18,ac.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+t+d);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+d+.05)}
 function suena(ok){try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume();(ok?[[523,0,.15],[523,.16,.15],[523,.32,.15],[659,.48,.3],[784,.8,.3],[1047,1.12,.8]]:[[233,0,.25],[220,.27,.25],[196,.54,.6]]).forEach(a=>tono(...a))}catch(e){}}
 function papel(){const K=['#ff8a80','#ffb26b','#ffd95a','#b9e36b','#6fd6a0','#62d2dc','#7db8ff','#a99bff','#f29be0'];for(let i=0;i<90;i++){const c=document.createElement('i');c.className='conf';c.style.cssText=`left:${Math.random()*100}vw;background:${K[i%9]};animation-duration:${2+Math.random()*2.5}s;animation-delay:${Math.random()*.8}s`;document.body.append(c);setTimeout(()=>c.remove(),5600)}}
@@ -152,6 +182,13 @@ function pistas(){$('gr').innerHTML=T.map((t,k)=>{const a=X.p[k],m=vis[k];return
 $('gr').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;vis[k]++;guarda();pistas();const o=$('gr').querySelector(`[data-k="${k}"]`);if(o)o.focus({preventScroll:true})};
 $('bpis').onclick=()=>{const p=$('pistas');p.hidden=!p.hidden;$('bpis').setAttribute('aria-expanded',!p.hidden);$('bpis').textContent=p.hidden?'💡 Pistas':'🙈 Ocultar pistas';if(!p.hidden)p.scrollIntoView({block:'nearest',behavior:'smooth'})};
 $('beje').onclick=()=>{const p=$('ejemplo');p.hidden=!p.hidden;$('beje').setAttribute('aria-expanded',!p.hidden);$('beje').textContent=p.hidden?'📖 Ver un ejemplo':'🙈 Ocultar el ejemplo';if(!p.hidden)p.scrollIntoView({block:'start',behavior:'smooth'})};
+const LC=LS+'-cuaderno',cu=(()=>{try{const g=JSON.parse(localStorage.getItem(LC));if(Array.isArray(g)&&g.length===19)return g}catch(e){}return Array(19).fill('')})();
+$('cus').innerHTML=[['Nota 1: los colores','fila'],['Nota 2: las puntas','columna'],['Nota 3: los impares','fila']].map(([t,q],k)=>`<div class="cu"><h3>${t}</h3><div class="g">${[0,1,2,3,4].map(j=>`<label>${j+1}.ª ${q}<input data-c="${6*k+j}" maxlength="26" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>`).join('')}</div><label class="pa">La palabra<input data-c="${6*k+5}" maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false"></label></div>`).join('');
+$('abc').innerHTML=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((l,i)=>`<span><b>${l}</b> ${i+1}</span>`).join('');
+const campos=[...$('cuad').querySelectorAll('[data-c]')],ponC=()=>campos.forEach(x=>x.value=cu[x.dataset.c]),guardaC=()=>{try{localStorage.setItem(LC,JSON.stringify(cu))}catch(e){}};ponC();
+$('cuad').addEventListener('input',e=>{const k=e.target.dataset.c;if(k){cu[k]=e.target.value;guardaC()}});
+$('bcua').onclick=()=>{const p=$('cuad');p.hidden=!p.hidden;$('bcua').setAttribute('aria-expanded',!p.hidden);$('bcua').textContent=p.hidden?'📝 Cuaderno':'🙈 Cerrar cuaderno';if(!p.hidden)p.scrollIntoView({block:'nearest',behavior:'smooth'})};
+let segC=false;$('bbc').onclick=()=>{if(!segC){segC=true;$('bbc').textContent='¿Seguro? Pulsa otra vez para borrarlo';return}segC=false;$('bbc').textContent='Borrar el cuaderno';cu.fill('');ponC();guardaC()};
 let seguro=false;
 function muestra(){$('sol').innerHTML=X.h;$('sol').hidden=false;$('bsol').textContent='🙈 Ocultar la solución'}
 $('bsol').onclick=()=>{if(!$('sol').hidden){$('sol').hidden=true;$('bsol').textContent='👁️ Ver la solución';seguro=false;return}if(!seguro){seguro=true;$('bsol').textContent='¿Seguro? Pulsa otra vez para verla';return}muestra();$('sol').scrollIntoView({behavior:'smooth',block:'start'})};
