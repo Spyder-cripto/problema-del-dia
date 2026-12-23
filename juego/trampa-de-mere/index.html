@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La trampa del caballero de Méré</title>
+<meta name="description" content="Veinticinco cartas, seis notas y un tramposo: una de las cartas que se ven es falsa. ¿Cuál se guardó en la manga?">
+<meta property="og:title" content="La trampa del caballero de Méré">
+<meta property="og:description" content="Veinticinco cartas, seis notas y una carta falsa. Un acertijo con pistas y una sola solución.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://spyder-cripto.github.io/problema-del-dia/juego/trampa-de-mere/">
+<meta property="og:image" content="https://spyder-cripto.github.io/problema-del-dia/juego/trampa-de-mere/preview.png?v=1">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light;--ink:#33304d;--tit:#0b6f86;--rojo:#d42a45;--negro:#26233c;--mano:#1769c2;--c:62px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:linear-gradient(#e4f7ff,#fffaf0 460px,#fdeaf4);color:var(--ink);font:18px/1.45 Georgia,'Times New Roman',serif}
+main{max-width:760px;margin:0 auto;padding:22px 14px 60px}
+h1{margin:0 0 8px;text-align:center;color:var(--tit);font-size:clamp(2rem,8.5vw,3.3rem);line-height:1.08;text-wrap:balance}
+.intro{margin:0 auto 16px;max-width:640px;text-align:center;text-wrap:pretty}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #1f6fa8;outline-offset:2px}
+.btn{border:2px solid #d9c7a8;background:#fff;border-radius:99px;padding:9px 18px;font-weight:700;min-height:46px}
+.btn:hover{background:#fff8e6}
+.btn.pis{background:#ffd95a;border-color:#e0ac1c}.btn.com{background:#2f9e6e;border-color:#23805a;color:#fff}.btn.com:hover{background:#278a5f}
+.fila-b{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+#mesa{width:fit-content;margin:0 auto;padding:12px;border-radius:20px;border:8px solid #e08a4f;background:#d9d2fb radial-gradient(#ffffff66 1.5px,transparent 2px) 0 0/16px 16px;display:grid;grid-template-columns:repeat(5,var(--c));gap:8px}
+.carta{position:relative;width:var(--c);height:calc(var(--c)*1.42);padding:0;border:2px solid #cbb994;border-radius:calc(var(--c)*.12);background:#fffdf7;color:var(--negro);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;box-shadow:0 2px 0 #a99be0;line-height:1}
+.carta.f{border-color:#e0408a}
+.carta.fal{border:3px dashed #d9480f;background:#fff1d6}.fal::after{content:"🎭";position:absolute;right:-7px;top:-9px;font-size:calc(var(--c)*.36);line-height:1}
+.ro{color:var(--rojo)}
+#bfal{display:block;width:100%;height:auto!important;min-height:46px;background:#fff1d6!important;border-color:#e59a4c!important;font:700 1rem Georgia,serif!important}
+.carta.r{color:var(--rojo)}
+.carta.n{color:#5b6b8c}
+.carta .v{font:700 calc(var(--c)*.42)/1.2 Verdana,"DejaVu Sans",Arial,sans-serif}
+.carta .p{font-size:calc(var(--c)*.5);line-height:1.05;font-family:'Segoe UI Symbol','Noto Sans Symbols 2','DejaVu Sans',Georgia,sans-serif}
+.carta .mio{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:#e0408a;text-underline-offset:3px}
+.mancha{display:flex;align-items:center;justify-content:center;width:calc(var(--c)*.56);height:calc(var(--c)*.5);background:#c2447c;color:#fff;border-radius:58% 42% 55% 45%/48% 60% 40% 52%;font:700 calc(var(--c)*.34)/1 Georgia,serif;box-shadow:calc(var(--c)*.14) calc(var(--c)*.12) 0 calc(var(--c)*-.17) #c2447c}
+.carta.dorso{background:repeating-linear-gradient(45deg,#c79bea 0 6px,#e7cffa 6px 12px);border-color:#8d4fc0}
+.carta.dorso .mancha{background:#fff;color:#8d4fc0;box-shadow:none;border-radius:50%;width:calc(var(--c)*.56);height:calc(var(--c)*.56)}
+.carta.sel{outline:4px solid #ff9d1c;outline-offset:1px;z-index:1}
+#tec{max-width:600px;margin:16px auto 0}
+#tec .f{display:grid;gap:5px;margin-bottom:6px}
+#tv{grid-template-columns:repeat(13,1fr)}#tp{grid-template-columns:repeat(4,1fr) 1.4fr}
+#tec button{height:46px;border:2px solid #d9c7a8;background:#fff;border-radius:10px;font:700 1.05rem Verdana,"DejaVu Sans",Arial,sans-serif;padding:0}
+#tp button{font-size:1.5rem;font-family:'Segoe UI Symbol','Noto Sans Symbols 2','DejaVu Sans',Georgia,sans-serif}#tp .bor{font:700 1rem Georgia,serif}
+#tp .r{color:var(--rojo)}#tp .k{color:var(--negro)}
+#tec button:hover:not(:disabled){background:#fff3b0}#tec button:disabled{opacity:.32;cursor:default}
+#tec button.on{background:#ffe3f0;border-color:#e0408a}
+@media(max-width:360px){#ejemplo table{border-spacing:2px;font-size:.88rem}#ejemplo td{min-width:30px;padding:5px 1px}}
+@media(max-width:560px){#mesa{gap:5px;padding:7px;border-width:6px}#tv{grid-template-columns:repeat(7,1fr)}}
+#msg{min-height:1.5em;text-align:center;font-weight:700;color:#b0276b;margin:8px 0}
+.notas{display:grid;gap:10px;margin:18px 0;padding:0;list-style:none}
+.notas li{display:flex;gap:13px;background:#ffffffd8;border-radius:14px;padding:11px 15px}
+.num{flex:none;width:34px;height:34px;border-radius:50%;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.preg{text-align:center;color:#b0276b;font-weight:700;font-size:1.2rem;text-wrap:balance}
+.panel{background:#fff;border:2px solid #ffd95a;border-radius:18px;padding:16px;margin:14px 0}
+.panel h2{margin:0 0 4px;font-size:1.3rem}.panel p{margin:.5em 0}
+.btn.eje{background:#e3f0ff;border-color:#7db8ff}.btn.eje:hover{background:#d3e7ff}
+#ejemplo{border-color:#7db8ff}#ejemplo table{border-collapse:separate;border-spacing:4px;margin:10px auto}#ejemplo th{text-align:right;padding-right:5px;font-size:.92rem}#ejemplo td{min-width:clamp(30px,10vw,54px);padding:6px 2px;text-align:center;border:1px solid #cfdcf0;border-radius:6px;background:#f8fbff;white-space:nowrap}#ejemplo td.r{color:var(--rojo)}#ejemplo .par td{min-width:40px;font-weight:700}#ejemplo td.ce{background:#ffd95a}
+#ejemplo ul{padding-left:1.2em;margin:.4em 0}#ejemplo li{margin:5px 0}
+.gr{border-top:1px solid #eadfca;padding:12px 0}.gr h3{margin:0 0 6px;font-size:1.05rem}
+.gr ol{margin:0 0 8px;padding-left:1.4em}.gr li{margin:4px 0}.gr .btn{min-height:42px;padding:6px 14px;font-size:.95rem}
+#sol{border-color:#2f9e6e}#sol table{border-collapse:separate;border-spacing:4px;margin:10px auto}
+#sol td{text-align:center;font-weight:700;padding:6px 4px;min-width:46px;border:1px solid #d9c7a8;border-radius:6px;background:#fffdf7;white-space:nowrap}#sol td.r{color:var(--rojo)}#sol td.l{border:0;background:none;color:var(--tit);font-size:1.15rem;min-width:22px}
+@media(max-width:400px){#sol table{border-spacing:2px;font-size:.92rem}#sol td{min-width:36px;padding:6px 1px}#sol td.l{min-width:17px;font-size:1rem}}
+.pie{text-align:center;font-size:.95rem;margin-top:26px}.pie a{color:#1f6fa8}
+.conf{position:fixed;top:-20px;width:11px;height:16px;z-index:9;pointer-events:none;animation:cae linear forwards}
+@keyframes cae{to{transform:translateY(110vh) rotate(720deg)}}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.conf{display:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>La trampa del caballero de Méré</h1>
+<p class="intro">El caballero de Méré, jugador y tramposo, retó a Pascal a una partida. Hay veinticinco cartas sobre la mesa: unas tienen manchas de vino, siete están boca abajo y <b>una de las que se ven es falsa</b>. Por suerte, Pascal lo había apuntado todo antes de la trampa.</p>
+<div id="mesa"></div>
+<div id="tec"><div class="f" id="tv" role="group" aria-label="Valor"></div><div class="f" id="tp" role="group" aria-label="Palo"></div><button id="bfal"></button></div>
+<p id="msg" role="status" aria-live="polite"></p>
+<div class="fila-b">
+<button class="btn eje" id="beje" aria-expanded="false" aria-controls="ejemplo">📖 Ver un ejemplo</button>
+<button class="btn pis" id="bpis" aria-expanded="false" aria-controls="pistas">💡 Pistas</button>
+<button class="btn com" id="bcom">Comprobar</button>
+<button class="btn" id="blim">Borrar todo</button>
+</div>
+<section class="panel" id="ejemplo" hidden><h2>Un ejemplo</h2>
+<p>Con cartas y palabras inventadas, que no son las de la mesa. Imagina que esta es una fila:</p>
+<table><tr><th>Carta</th><td class="r">9♦︎</td><td>4♣︎</td><td>K♠︎</td><td class="r">6♥︎</td><td class="r">8♥︎</td></tr><tr><th>Vale</th><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr><tr><th>Roja</th><td><b>16</b></td><td>0</td><td>0</td><td><b>2</b></td><td><b>1</b></td></tr><tr><th>Impar</th><td><b>16</b></td><td>0</td><td><b>4</b></td><td>0</td><td>0</td></tr></table>
+<p><b>Nota 1.</b> Cuentan las rojas: 16 + 2 + 1 = 19. La letra 19 es la <b>S</b>.</p>
+<p><b>Nota 3.</b> En la misma fila cuentan ahora los números impares, el 9 y el rey (13): 16 + 4 = 20. La letra 20 es la <b>T</b>.</p>
+<p><b>Nota 2.</b> Se hace igual, pero en cada columna y con los palos que acaban en punta. La carta de arriba vale 16, y la de abajo, 1.</p>
+<p><b>Si hay algo tapado,</b> apunta todas las letras posibles. Si no se viera el palo del 6, la fila daría 19 si es rojo o 17 si es negro: S o Q.</p>
+<p><b>Si una letra no encaja,</b> puede que no te hayas equivocado: quizá la carta falsa está en esa línea.</p>
+<p><b>Nota 4.</b> Cada palabra es una orden. Con otras palabras sería así:</p>
+<ul><li>Si la primera fuera DIEZ, cada línea tendría que sumar 10, 20, 30, 40, 50 o 60.</li><li>Si la segunda fuera ALFIL, no podría haber dos cartas del mismo número en una misma diagonal, ni juntas ni separadas.</li><li>Si la tercera fuera DAMAS, en la mesa no habría ninguna Q.</li></ul>
+<p>Para los números, ten a mano papel y lápiz: apunta los que puede tener cada carta y ve tachando.</p></section>
+<section class="panel" id="pistas" hidden><h2>Pistas</h2><p>Ve en orden: cada apartado se apoya en los anteriores. Cada pista dice un poco más que la de antes, y la última casi te lo cuenta.</p><div id="gr"></div></section>
+<ol class="notas">
+<li><span class="num" style="background:#ef6c57">1</span><span><b>Los colores, por filas.</b> Cuentan las cartas rojas, <b class="ro">♥︎</b> y <b class="ro">♦︎</b>. En cada fila, la primera por la derecha vale 1, y cada una de las demás, el doble que la que tiene a su derecha. Lo que suma cada fila es una letra: A = 1, B = 2… hasta Z = 26, sin la Ñ. De arriba abajo se lee la primera palabra.</span></li>
+<li><span class="num" style="background:#2fa58a">2</span><span><b>Las puntas, por columnas.</b> Cuentan las picas <b>♠︎</b> y los diamantes <b class="ro">♦︎</b>, que por arriba acaban en punta. En cada columna, la carta de abajo vale 1, y cada una de las demás, el doble que la que tiene debajo. De izquierda a derecha se lee la segunda palabra.</span></li>
+<li><span class="num" style="background:#6a6fe0">3</span><span><b>Los impares, por filas.</b> Cuentan las cartas de número impar, y cada sitio vale lo mismo que en la nota 1. De arriba abajo se lee la tercera palabra. El as es 1; la jota, 11; la dama, 12, y el rey, 13.</span></li>
+<li><span class="num" style="background:#d9822b">4</span><span><b>Las tres palabras son órdenes.</b> La primera es un número: cada fila, cada columna y las dos diagonales grandes suman un múltiplo suyo, que puede ser distinto en cada línea. La segunda es una pieza de ajedrez: con sus movimientos, no se puede ir de una carta a otra del mismo número, ni aunque se quiten las que haya en medio. La tercera dice qué figuras no estaban en la mesa: ni una.</span></li>
+<li><span class="num" style="background:#c2447c">5</span><span><b>La baraja.</b> Era una sola, sin cartas repetidas.</span></li>
+<li><span class="num" style="background:#0b8aa6">6</span><span><b>La trampa.</b> Las notas 1 a 5 hablan de la mesa buena. Después, Méré se guardó una carta en la manga y puso otra en su lugar. La falsa es una de las que se ven, enteras o a medias. No te fíes de nada de lo que enseña: ni del número ni del palo.</span></li>
+</ol>
+<p class="preg">¿Qué cartas había en la mesa buena? ¿Y cuál se guardó Méré en la manga?</p>
+<div class="fila-b"><button class="btn" id="bsol">👁️ Ver la solución</button></div>
+<section class="panel" id="sol" hidden></section>
+<p class="pie">Hay una sola solución, y hacen falta las seis notas.<br>De la misma serie: <a href="../torre-de-leonardo/">La torre de Leonardo</a>, <a href="../faro-de-siracusa/">El faro de Siracusa</a> y <a href="../solitario-de-leibniz/">El solitario de Leibniz</a><br><a href="../">Más juegos y acertijos</a></p>
+</main>
+<script>
+const Z=t=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t),c=>c.charCodeAt(0))));
+const X=Z('eyJzIjoiM0QgOFQgMTBEIEFQIDRUIFFDIDZQIEFUIDRDIDNUIDdQIDNQIDhDIDEwVCBKRCA2VCBRUCA1UCAyRCBBQyBKVCAxMFAgMkMgOVQgN0QgMyIsInAiOltbIkVtcGllemEgcG9yIGxvcyBwYWxvcy4gTGFzIG5vdGFzIDEgeSAyIHNlIHJlc3VlbHZlbiBzaW4gbWlyYXIgbmluZ8O6biBuw7ptZXJvLCB5IGxhIDMgZMOpamFsYSBwYXJhIGRlc3B1w6lzLiIsIkhheiB1bmEgbGlzdGEgY29uIGxhcyBsZXRyYXMgcG9zaWJsZXMgZGUgY2FkYSBmaWxhIHkgZGUgY2FkYSBjb2x1bW5hLiBMYSBjYXJ0YSBmYWxzYSBlc3Ryb3BlYSB1bmEgZGUgbGFzIGZpbGFzIHkgdW5hIGRlIGxhcyBjb2x1bW5hcy4iXSxbIkVzIHVuIG7Dum1lcm8gcXVlIHNlIGVzY3JpYmUgY29uIGNpbmNvIGxldHJhcywgeSBoYXkgbXV5IHBvY29zLiBFc2Nyw61iZWxvcyB5IGNvbXDDoXJhbG9zIGNvbiB0dXMgbGlzdGFzLiIsIkxhcyBsZXRyYXMgcG9zaWJsZXMgc29uOiBlbiBsYSAxLsKqIGZpbGEsIEYsIEcsIE4sIE8sIFYgbyBXOyBlbiBsYSAyLsKqLCBSLCBTIG8gWjsgZW4gbGEgMy7CqiB5IGVuIGxhIDQuwqosIEEsIEMsIEUgbyBHOyBlbiBsYSA1LsKqLCBELCBFLCBMLCBNLCBUIG8gVS4gTmluZ8O6biBuw7ptZXJvIGVuY2FqYSBlbnRlcm8sIHBlcm8gaGF5IHVubyBxdWUgc29sbyBmYWxsYSBlbiB1bmEgZmlsYS4iLCJMYSBwYWxhYnJhIGVzIFRSRUNFLiBMYSBmaWxhIHF1ZSBmYWxsYSBlcyBsYSBwcmltZXJhLiJdLFsiTGFzIHBpZXphcyBkZSBhamVkcmV6IGNvbiBjaW5jbyBsZXRyYXMgc29uIHRyZXM6IFRPUlJFLCBSRUlOQSB5IEFMRklMLiIsIkxhcyBsZXRyYXMgcG9zaWJsZXMgc29uOiBlbiBsYSAxLsKqIGNvbHVtbmEsIEQsIEUsIFQgbyBVOyBlbiBsYSAyLsKqLCBGLCBHLCBOLCBPLCBWIG8gVzsgZW4gbGEgMy7CqiwgUCwgUiwgVCBvIFY7IGVuIGxhIDQuwqosIEIsIEQgbyBGOyBlbiBsYSA1LsKqLCBELCBFLCBMLCBNLCBUIG8gVS4gVGFtYmnDqW4gYXF1w60gZmFsbGEgdW5hIHNvbGEuIiwiTGEgcGFsYWJyYSBlcyBUT1JSRS4gTGEgY29sdW1uYSBxdWUgZmFsbGEgZXMgbGEgY3VhcnRhLiJdLFsiVW5hIGZpbGEgZmFsbGEgeSB1bmEgY29sdW1uYSBmYWxsYS4gwr9RdcOpIGNhcnRhIGVzdMOhIGVuIGxhcyBkb3M/IiwiRXMgZWwgNuKZpSwgbGEgY3VhcnRhIGNhcnRhIGRlIGxhIHByaW1lcmEgZmlsYS4gTcOhcmNhbGEgY29tbyBmYWxzYSB5IG9sdmlkYSB0YW1iacOpbiBzdSBuw7ptZXJvLiIsIkxhIFQgZGUgVFJFQ0UgZGljZSBxdWUgYWjDrSBoYWLDrWEgdW5hIGNhcnRhIG5lZ3JhOyBsYSBzZWd1bmRhIFIgZGUgVE9SUkUsIHF1ZSBhY2FiYWJhIGVuIHB1bnRhLiBFcmEgdW5hIHBpY2EuIENvbiBsYXMgZG9zIHBhbGFicmFzIHNhYmVzIHlhIGVsIHBhbG8gZGUgbGFzIHZlaW50aWNpbmNvIGNhcnRhcy4iXSxbIkxhcyBmaWd1cmFzIHNvbiB0cmVzLCBhc8OtIHF1ZSBsYSBwYWxhYnJhIGVzIEpPVEFTLCBEQU1BUyBvIFJFWUVTLiBNaXJhIHF1w6kgbsO6bWVyb3MgYSBsYSB2aXN0YSBzb24gcGFyZXMgeSBjdcOhbGVzIGltcGFyZXMsIHNpbiBjb250YXIgbGEgY2FydGEgZmFsc2EuIiwiRWwgYXMgZGUgbGEgc2VndW5kYSBmaWxhIGRlc2NhcnRhIERBTUFTLiBFbCA4IGRlIGxhIHRlcmNlcmEgZmlsYSBkZXNjYXJ0YSBKT1RBUy4iLCJMYSBwYWxhYnJhIGVzIFJFWUVTLiBObyBoYXkgbmluZ8O6biAxMyB5LCBhZGVtw6FzLCB5YSBzYWJlcyBkZSBjYWRhIGNhcnRhIHNpIGVzIHBhciBvIGltcGFyLiJdLFsiVG9kYXMgbGFzIGzDrW5lYXMgc3VtYW4gMTMsIDI2LCAzOSBvIDUyLiBDb21vIGxhcyBjYXJ0YXMgdmFuIGRlbCAxIGFsIDEyLCBzaSBlbiB1bmEgbMOtbmVhIGZhbHRhIHVuYSBzb2xhIGNhcnRhLCBsYSBzdW1hIHRlIGRpY2UgY3XDoWwgZXMuIFNpIGZhbHRhbiBkb3MsIHF1ZWRhbiBtdXkgcG9jYXMgcGFyZWphcy4iLCJFbXBpZXphIHBvciBsYSB0ZXJjZXJhIHkgbGEgY3VhcnRhIGNvbHVtbmE6IGVuIGNhZGEgdW5hIGZhbHRhbiBzb2xvIGRvcyBjYXJ0YXMuIEbDrWphdGUgZW4gc2kgc29uIHBhcmVzIG8gaW1wYXJlcywgZW4gbG9zIG7Dum1lcm9zIHF1ZSB5YSBlc3TDoW4gZW4gc3UgZmlsYSBvIGVuIHN1IGNvbHVtbmEgeSBlbiBsYXMgY2FydGFzIHJlcGV0aWRhcy4iLCJFbiBsYSB0ZXJjZXJhIGNvbHVtbmEsIGxvIHF1ZSBzZSB2ZSBzdW1hIDE0LCB5IGxhcyBkb3MgcXVlIGZhbHRhbiBzb24gcGFyZXM6IDEwIGFycmliYSB5IDIgYWJham8uIEVuIGxhIGN1YXJ0YSwgbG8gcXVlIHNlIHZlIHN1bWEgMjEsIHkgZmFsdGFuIHVuYSBpbXBhciBhcnJpYmEgeSB1bmEgcGFyIGRlYmFqbzogMSB5IDQuIiwiU2lndWUgcG9yIGxhIGRpYWdvbmFsIHF1ZSB2YSBkZSBhYmFqbyBhIGxhIGl6cXVpZXJkYSBoYXN0YSBhcnJpYmEgYSBsYSBkZXJlY2hhOiBsZSBmYWx0YW4gdW4gMTEgeSB1biAxMi4gRGVzcHXDqXMsIGxhIGN1YXJ0YSBmaWxhICg2IHkgMSkgeSBsYSBxdWludGEgKDEwIHkgNykuIiwiRW4gbGEgb3RyYSBkaWFnb25hbCBmYWx0YW4gdW4gMywgZW4gbGEgZXNxdWluYSwgeSB1biA2LiBDb24gZXNvLCBsYSBwcmltZXJhIGZpbGEgeSBsYSBzZWd1bmRhIGNvbHVtbmEgc2UgY2llcnJhbiBzb2xhcywgeSBsdWVnbyB0b2RhcyBsYXMgZGVtw6FzLiJdXSwiaCI6IjxoMj5MYSBzb2x1Y2nDs248L2gyPjx0YWJsZT48dHI+PHRkIGNsYXNzPVwiclwiPjPimabvuI48L3RkPjx0ZCBjbGFzcz1cIlwiPjjimaPvuI48L3RkPjx0ZCBjbGFzcz1cInJcIj4xMOKZpu+4jjwvdGQ+PHRkIGNsYXNzPVwiXCIgc3R5bGU9XCJiYWNrZ3JvdW5kOiNmZmQ5NWFcIj5B4pmg77iOPC90ZD48dGQgY2xhc3M9XCJcIj404pmj77iOPC90ZD48dGQgY2xhc3M9XCJsXCI+VDwvdGQ+PHRkIGNsYXNzPVwibFwiPlI8L3RkPjwvdHI+PHRyPjx0ZCBjbGFzcz1cInJcIj5R4pml77iOPC90ZD48dGQgY2xhc3M9XCJcIj424pmg77iOPC90ZD48dGQgY2xhc3M9XCJcIj5B4pmj77iOPC90ZD48dGQgY2xhc3M9XCJyXCI+NOKZpe+4jjwvdGQ+PHRkIGNsYXNzPVwiXCI+M+KZo++4jjwvdGQ+PHRkIGNsYXNzPVwibFwiPlI8L3RkPjx0ZCBjbGFzcz1cImxcIj5FPC90ZD48L3RyPjx0cj48dGQgY2xhc3M9XCJcIj434pmg77iOPC90ZD48dGQgY2xhc3M9XCJcIj4z4pmg77iOPC90ZD48dGQgY2xhc3M9XCJyXCI+OOKZpe+4jjwvdGQ+PHRkIGNsYXNzPVwiXCI+MTDimaPvuI48L3RkPjx0ZCBjbGFzcz1cInJcIj5K4pmm77iOPC90ZD48dGQgY2xhc3M9XCJsXCI+RTwvdGQ+PHRkIGNsYXNzPVwibFwiPlk8L3RkPjwvdHI+PHRyPjx0ZCBjbGFzcz1cIlwiPjbimaPvuI48L3RkPjx0ZCBjbGFzcz1cIlwiPlHimaDvuI48L3RkPjx0ZCBjbGFzcz1cIlwiPjXimaDvuI48L3RkPjx0ZCBjbGFzcz1cInJcIj4y4pmm77iOPC90ZD48dGQgY2xhc3M9XCJyXCI+QeKZpe+4jjwvdGQ+PHRkIGNsYXNzPVwibFwiPkM8L3RkPjx0ZCBjbGFzcz1cImxcIj5FPC90ZD48L3RyPjx0cj48dGQgY2xhc3M9XCJcIj5K4pmj77iOPC90ZD48dGQgY2xhc3M9XCJcIj4xMOKZoO+4jjwvdGQ+PHRkIGNsYXNzPVwiclwiPjLimaXvuI48L3RkPjx0ZCBjbGFzcz1cIlwiPjnimaPvuI48L3RkPjx0ZCBjbGFzcz1cInJcIj434pmm77iOPC90ZD48dGQgY2xhc3M9XCJsXCI+RTwvdGQ+PHRkIGNsYXNzPVwibFwiPlM8L3RkPjwvdHI+PHRyPjx0ZCBjbGFzcz1cImxcIj5UPC90ZD48dGQgY2xhc3M9XCJsXCI+TzwvdGQ+PHRkIGNsYXNzPVwibFwiPlI8L3RkPjx0ZCBjbGFzcz1cImxcIj5SPC90ZD48dGQgY2xhc3M9XCJsXCI+RTwvdGQ+PC90cj48L3RhYmxlPjxwPkVuIGFtYXJpbGxvLCBsYSBjYXJ0YSBxdWUgTcOpcsOpIHNlIGd1YXJkw7MgZW4gbGEgbWFuZ2E6IGVsIDxiPkHimaDvuI48L2I+LiDCoVVuIGFzLCBjbGFybyEgRW4gc3UgbHVnYXIgcHVzbyBlbCA24pml77iOLjwvcD48cD48Yj5MYXMgcGFsYWJyYXMgZGUgbG9zIHBhbG9zLjwvYj4gTG9zIGNvbG9yZXMsIHBvciBmaWxhcywgZGFuIDxiPlRSRUNFPC9iPi4gTGFzIHB1bnRhcywgcG9yIGNvbHVtbmFzLCBkYW4gPGI+VE9SUkU8L2I+LiBDb24gbGFzIGNhcnRhcyBxdWUgc2UgdmVuLCBUUkVDRSBzb2xvIGZhbGxhIGVuIGxhIHByaW1lcmEgZmlsYSwgeSBUT1JSRSwgZW4gbGEgY3VhcnRhIGNvbHVtbmEuIExhIGNhcnRhIHF1ZSBlc3TDoSBlbiBsYXMgZG9zIGVzIGVsIDbimaXvuI46IGVzYSBlcyBsYSBmYWxzYS4gTGEgYnVlbmEgZXJhIG5lZ3JhIHkgYWNhYmFiYSBlbiBwdW50YSwgYXPDrSBxdWUgZXJhIHVuYSBwaWNhLjwvcD48cD48Yj5MYSBwYWxhYnJhIGRlIGxvcyBuw7ptZXJvcy48L2I+IExvcyBpbXBhcmVzLCBwb3IgZmlsYXMsIGRhbiA8Yj5SRVlFUzwvYj4uIE5vIGhheSBuaW5nw7puIHJleSwgeSB5YSBzZSBzYWJlIHF1w6kgY2FydGFzIHNvbiBwYXJlcyB5IGN1w6FsZXMgaW1wYXJlcy48L3A+PHA+PGI+TGFzIMOzcmRlbmVzLjwvYj4gQ2FkYSBmaWxhLCBjYWRhIGNvbHVtbmEgeSBjYWRhIGRpYWdvbmFsIHN1bWEgMjYgbyAzOSwgcXVlIHNvbiBtw7psdGlwbG9zIGRlIHRyZWNlLiBZIG5vIGhheSBkb3MgY2FydGFzIGRlbCBtaXNtbyBuw7ptZXJvIGVuIGxhIG1pc21hIGZpbGEgbmkgZW4gbGEgbWlzbWEgY29sdW1uYSwgY29tbyBtYW5kYSBsYSB0b3JyZS48L3A+PHA+PGI+RWwgY2FtaW5vLjwvYj48L3A+PG9sPjxsaT4zLsKqIGNvbHVtbmE6IGZhbHRhbiAxMCB5IDIuPC9saT48bGk+NC7CqiBjb2x1bW5hOiBmYWx0YW4gMSB5IDQuIEVzZSAxIGVzIGVsIGFzIGRlIGxhIG1hbmdhLjwvbGk+PGxpPkRpYWdvbmFsIHF1ZSBzdWJlIGhhY2lhIGxhIGRlcmVjaGE6IGZhbHRhbiAxMSB5IDEyLjwvbGk+PGxpPjQuwqogZmlsYTogNiB5IDEuIDUuwqogZmlsYTogMTAgeSA3LjwvbGk+PGxpPkxhIG90cmEgZGlhZ29uYWw6IDMgeSA2LjwvbGk+PGxpPjEuwqogZmlsYTogOC4gMi7CqiBjb2x1bW5hOiAzLiAzLsKqIGZpbGE6IDcgeSAxMS4gMS7CqiBjb2x1bW5hOiAxMi4gMi7CqiBmaWxhOiAzLjwvbGk+PC9vbD48cD5FbCBjYWJhbGxlcm8gZGUgTcOpcsOpIGV4aXN0acOzLiBIYWNpYSAxNjU0IGxlIHBsYW50ZcOzIGEgPGI+UGFzY2FsPC9iPiB1bmFzIGR1ZGFzIHNvYnJlIGp1ZWdvcyBkZSBhemFyLCB5IGRlIGxhcyBjYXJ0YXMgcXVlIFBhc2NhbCBjcnV6w7MgY29uIEZlcm1hdCBwYXJhIHJlc29sdmVybGFzIG5hY2nDsyBlbCA8Yj5jw6FsY3VsbyBkZSBwcm9iYWJpbGlkYWRlczwvYj4uPC9wPiJ9');
+// lo que se ve: valor (0 = tapado) y palo (? = tapado). T trébol, C corazón, P pica, D diamante
+const V=[0,0,0,6,4,0,0,1,0,0,0,0,8,10,0,0,0,5,2,0,0,0,0,9,0],S='??DC?C?TC?PP??DTP??C??CT?';
+const SI={T:'♣\uFE0E',C:'♥\uFE0E',P:'♠\uFE0E',D:'♦\uFE0E'},NO={T:'trébol',C:'corazones',P:'picas',D:'diamantes'},NV=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+const $=i=>document.getElementById(i),LS='trampa-mere-v1',ve=i=>!!V[i]||S[i]!=='?';
+let mv=Array(25).fill(0),mp=Array(25).fill(''),sel=0,vis=[0,0,0,0,0,0],fal=-1;
+try{const g=JSON.parse(localStorage.getItem(LS));if(g&&g.mv.length===25&&g.mp.length===25&&g.vis.length===6){mv=g.mv;mp=g.mp;vis=g.vis;fal=g.fal}}catch(e){}
+const guarda=()=>{try{localStorage.setItem(LS,JSON.stringify({mv,mp,vis,fal}))}catch(e){}};
+const fv=i=>i!==fal&&!!V[i],fp=i=>i!==fal&&S[i]!=='?',val=i=>fv(i)?V[i]:mv[i],pal=i=>fp(i)?S[i]:mp[i];
+$('tv').innerHTML=NV.slice(1).map((n,i)=>`<button data-v="${i+1}">${n}</button>`).join('');
+$('tp').innerHTML=['P','C','D','T'].map(p=>`<button data-p="${p}" class="${'CD'.includes(p)?'r':'k'}" aria-label="${NO[p]}">${SI[p]}</button>`).join('')+'<button class="bor">⌫ Borrar</button>';
+function pinta(){$('mesa').innerHTML=V.map((_,i)=>{const v=val(i),p=pal(i),f=!fv(i)||!fp(i);
+ const n=`Fila ${i/5+1|0}, columna ${i%5+1}: ${v?NV[v]:'valor tapado'}, ${p?NO[p]:'palo tapado'}${i===fal?' (marcada como falsa)':''}`;
+ const cl='carta'+(p?('CD'.includes(p)?' r':''):' n')+(!v&&!p?' dorso':'')+(f?' f':'')+(i===fal?' fal':'')+(i===sel?' sel':'');
+ const den=!v&&!p?'<span class="mancha">?</span>':(v?`<span class="v${fv(i)?'':' mio'}">${NV[v]}</span>`:'<span class="mancha">?</span>')+(p?`<span class="p${fp(i)?'':' mio'}">${SI[p]}</span>`:'<span class="mancha">?</span>');
+ return `<button class="${cl}" data-i="${i}" aria-label="${n}">${den}</button>`}).join('');
+ $('tv').querySelectorAll('button').forEach(b=>{b.disabled=fv(sel);b.classList.toggle('on',+b.dataset.v===val(sel))});
+ $('tp').querySelectorAll('[data-p]').forEach(b=>{b.disabled=fp(sel);b.classList.toggle('on',b.dataset.p===pal(sel))});
+ $('bfal').disabled=!ve(sel);$('bfal').textContent=!ve(sel)?'🎭 Las cartas boca abajo no son la falsa':sel===fal?'↩️ Esta carta no es la falsa':'🎭 Marcar esta carta como falsa'}
+function mide(){const e=innerWidth<=560?[5,7,6]:[8,12,8],w=document.querySelector('main').clientWidth-28-4*e[0]-2*e[1]-2*e[2];document.documentElement.style.setProperty('--c',Math.min(84,Math.floor(w/5))+'px')}
+const foco=()=>{const b=$('mesa').querySelector('.sel');if(b)b.focus({preventScroll:true})};
+function quita(){if(fal<0)return;if(V[fal])mv[fal]=0;if(S[fal]!=='?')mp[fal]='';fal=-1}
+$('bfal').onclick=()=>{const o=fal;quita();if(o!==sel){fal=sel;mv[sel]=0;mp[sel]=''}cambia();if(fal>=0)$('msg').textContent='Ahora escribe tú la carta buena de ese sitio.'};
+function cambia(){$('msg').textContent='';guarda();pinta()}
+$('mesa').onclick=e=>{const b=e.target.closest('button');if(b){sel=+b.dataset.i;pinta();foco()}};
+$('tv').onclick=e=>{const b=e.target.closest('button');if(b){const z=+b.dataset.v;mv[sel]=mv[sel]===z?0:z;cambia()}};
+$('tp').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p)mp[sel]=mp[sel]===b.dataset.p?'':b.dataset.p;else{mv[sel]=0;mp[sel]=''}cambia()};
+addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey)return;const d={ArrowRight:1,ArrowLeft:-1,ArrowDown:5,ArrowUp:-5}[e.key];if(d){sel=(sel+d+25)%25;pinta();foco();e.preventDefault()}else if(e.key==='Backspace'||e.key==='Delete'){mv[sel]=0;mp[sel]='';cambia();foco()}});
+$('blim').onclick=()=>{mv.fill(0);mp.fill('');fal=-1;sel=0;cambia()};
+let ac;function tono(f,t,d){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.18,ac.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+t+d);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+d+.05)}
+function suena(ok){try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume();(ok?[[523,0,.15],[523,.16,.15],[523,.32,.15],[659,.48,.3],[784,.8,.3],[1047,1.12,.8]]:[[233,0,.25],[220,.27,.25],[196,.54,.6]]).forEach(a=>tono(...a))}catch(e){}}
+function papel(){const K=['#ff8a80','#ffb26b','#ffd95a','#b9e36b','#6fd6a0','#62d2dc','#7db8ff','#a99bff','#f29be0'];for(let i=0;i<90;i++){const c=document.createElement('i');c.className='conf';c.style.cssText=`left:${Math.random()*100}vw;background:${K[i%9]};animation-duration:${2+Math.random()*2.5}s;animation-delay:${Math.random()*.8}s`;document.body.append(c);setTimeout(()=>c.remove(),5600)}}
+$('bcom').onclick=()=>{const f=V.filter((_,i)=>!val(i)||!pal(i)).length;if(f){$('msg').textContent=f===1?'Te falta completar una carta.':`Te faltan ${f} cartas por completar.`;return}
+ if(fal<0){$('msg').textContent='La mesa está completa, pero te falta marcar la carta falsa.';return}
+ if(V.map((_,i)=>NV[val(i)]+pal(i)).join(' ')+' '+fal===X.s){$('msg').textContent='¡Exacto! Has descubierto la trampa y la carta de la manga.';suena(1);papel();muestra()}else{$('msg').textContent='Todavía no: alguna de las seis notas no se cumple.';suena(0)}};
+const T=['Para empezar','La primera palabra','La segunda palabra','La carta falsa','La tercera palabra','Los números'];
+function pistas(){$('gr').innerHTML=T.map((t,k)=>{const a=X.p[k],m=vis[k];return `<div class="gr"><h3>${t}</h3>${m?'<ol>'+a.slice(0,m).map(x=>`<li>${x}</li>`).join('')+'</ol>':''}${m<a.length?`<button class="btn" data-k="${k}">💭 ${m?'Otra pista':'Dame una pista'} (${m+1} de ${a.length})</button>`:''}</div>`}).join('')}
+$('gr').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;vis[k]++;guarda();pistas();const o=$('gr').querySelector(`[data-k="${k}"]`);if(o)o.focus({preventScroll:true})};
+$('bpis').onclick=()=>{const p=$('pistas');p.hidden=!p.hidden;$('bpis').setAttribute('aria-expanded',!p.hidden);$('bpis').textContent=p.hidden?'💡 Pistas':'🙈 Ocultar pistas';if(!p.hidden)p.scrollIntoView({block:'nearest',behavior:'smooth'})};
+$('beje').onclick=()=>{const p=$('ejemplo');p.hidden=!p.hidden;$('beje').setAttribute('aria-expanded',!p.hidden);$('beje').textContent=p.hidden?'📖 Ver un ejemplo':'🙈 Ocultar el ejemplo';if(!p.hidden)p.scrollIntoView({block:'start',behavior:'smooth'})};
+let seguro=false;
+function muestra(){$('sol').innerHTML=X.h;$('sol').hidden=false;$('bsol').textContent='🙈 Ocultar la solución'}
+$('bsol').onclick=()=>{if(!$('sol').hidden){$('sol').hidden=true;$('bsol').textContent='👁️ Ver la solución';seguro=false;return}if(!seguro){seguro=true;$('bsol').textContent='¿Seguro? Pulsa otra vez para verla';return}muestra();$('sol').scrollIntoView({behavior:'smooth',block:'start'})};
+addEventListener('resize',mide);sel=0;mide();pistas();pinta();
+</script>
+</body>
+</html>

@@ -293,3 +293,7 @@ Acertijo en `juego/torre-de-leonardo/` (un solo `index.html` y `preview.png`), e
 ## El solitario de Leibniz (22-dic-2026)
 
 Acertijo en `juego/solitario-de-leibniz/` (un solo `index.html` y `preview.png`), enlazado desde la tarjeta 🃏. **No editar a mano:** se genera en el taller local `solitario-de-leibniz/web` (`plantilla.html` + `montar.js`; prueba con `probar.js`, que admite la dirección publicada). Las pistas y la solución van codificadas para no destriparlas al ver el código. Imagen de estado: `estado_solitario_de_leibniz.png`.
+
+## La trampa del caballero de Méré (23-dic-2026)
+
+Acertijo en `juego/trampa-de-mere/` (un solo `index.html` y `preview.png`), enlazado desde la tarjeta 🎭. **No editar a mano:** se genera en el taller local `trampa-de-mere/web` (`plantilla.html` + `montar.js`; prueba con `probar.js`, que admite la dirección publicada). Las pistas y la solución van codificadas para no destriparlas al ver el código. Imagen de estado: `estado_trampa_de_mere.png`.
