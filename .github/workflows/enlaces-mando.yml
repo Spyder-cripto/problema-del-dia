@@ -41,7 +41,7 @@ jobs:
         run: |
           titulo="Enlaces del mando por revisar"
           informe="$RUNNER_TEMP/informe.md"
-          abierto=$(gh issue list --state open --author "app/github-actions" --limit 50 --json number,title --jq "[.[] | select(.title == \"$titulo\")][0].number // empty")
+          abierto=$(gh issue list --state open --limit 200 --json number,title,author --jq "[.[] | select(.author.is_bot and .title == \"$titulo\")][0].number // empty")
           if [ -s "$informe" ]; then
             if [ -n "$abierto" ]; then
               gh issue edit "$abierto" --body-file "$informe"
