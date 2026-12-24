@@ -324,3 +324,10 @@ Directorio de webs con forma de mando. Los datos están en `BOTONES` de `mando/i
 - **Enlaces:** `mando/?canal=415` abre en ese canal; `#mis=…` lleva favoritos y webs propias a otro aparato (van dentro del enlace; se pregunta antes de añadirlos).
 - **Webs que añade la persona:** del x51 en adelante, en su `localStorage`. Si una web fija nueva llega a ese número, la de la persona se muda sola (`libre`).
 - **Acceso directo en el móvil:** `app.webmanifest` + `icono-180/192/512.png` (se sacan de `icono.svg`). El botón «Poner el mando en la pantalla de inicio» usa el aviso de instalación de Chrome y, si no lo hay, explica los pasos. No sale si ya se abre como aplicación.
+
+## Doce juegos sacados de los libros (24-dic-2026)
+
+Sección «📚 Sacados de los libros» de `juego/index.html`: `el-dado-que-gira`, `las-tortitas`, `las-fichas-de-tait`, `temor-al-cuadrado`, `el-acertijo-del-reve`, `los-lobos-y-la-oveja`, `el-tablero-infectado`, `el-camino-negro`, `el-solitario-de-saltos`, `el-policia-y-el-ladron`, `las-jarras`, `mancala`.
+
+- **No editar aquí el `index.html` de cada juego:** se monta desde su taller `C:\Proyectos\<carpeta>` (`juego.js` + `ficha.json`) con la base común `C:\Proyectos\base-puzles-libros` (`montar.js`). Después se copian `index.html` y `preview.png`.
+- **Pruebas:** `node probar.js` en el taller; `node probar.js vivo` contra la web publicada. Reglas decididas y comprobaciones, en `FICHA.md` de cada taller.
