@@ -452,7 +452,7 @@ const guarda=(k,v)=>{try{localStorage.setItem(J.clave+":"+k,v);}catch(e){}};
 const lee=k=>{try{return localStorage.getItem(J.clave+":"+k);}catch(e){return null;}};
 let hechos=[];
 function sonido(t){try{sfx(t);}catch(e){}}
-function dice(h,c){const m=$("msg");m.innerHTML=h;m.className="msg px "+(c||"");}
+function dice(h,c){const m=$("msg");m.innerHTML=`<span>${h}</span>`;m.className="msg px "+(c||"");}
 /* pinta el tablero y desliza las piezas marcadas con data-k desde donde estaban */
 function pintar(anima){
  const t=$("tab"),antes={};
@@ -528,7 +528,7 @@ const juzga=n=>!!J.juicio&&!n.dos&&(!J.juez||J.juez(n));
 function voyBien(){
  if(!puedeJugar()||enDemo)return;const z=vuelta,l=H.length;dice("Déjame mirar…");
  setTimeout(()=>{if(z!==vuelta||l!==H.length||!puedeJugar())return;const v=J.juicio(S(),N());
- dice(v==null?"Todavía no está decidido, hasta donde alcanzo a ver.":v>0?"Sí: desde aquí puedes ganar.":v===0?"Desde aquí, si nadie falla, acaba en empate.":"No: si la máquina no falla, aquí ya no se gana."+(H.length>1?" Prueba a deshacer.":""),v>0?"bien":v<0?"mal":"");},RAP?0:40);
+ dice(v==null?"Todavía no está decidido, hasta donde alcanzo a ver.":v>0?J.esMaquina?"Sí: desde aquí puedes ganar.":"Sí: desde aquí se puede terminar.":v===0?"Desde aquí, si nadie falla, acaba en empate.":(J.esMaquina?"No: si la máquina no falla, aquí ya no se gana.":"No: desde aquí ya no hay manera de terminarlo.")+(H.length>1?" Prueba a deshacer.":""),v>0?"bien":v<0?"mal":"");},RAP?0:40);
 }
 /* resuelve el nivel delante del jugador, tocando las mismas casillas que tocaría él */
 async function verla(){

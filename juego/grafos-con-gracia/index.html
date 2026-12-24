@@ -452,7 +452,7 @@ const guarda=(k,v)=>{try{localStorage.setItem(J.clave+":"+k,v);}catch(e){}};
 const lee=k=>{try{return localStorage.getItem(J.clave+":"+k);}catch(e){return null;}};
 let hechos=[];
 function sonido(t){try{sfx(t);}catch(e){}}
-function dice(h,c){const m=$("msg");m.innerHTML=h;m.className="msg px "+(c||"");}
+function dice(h,c){const m=$("msg");m.innerHTML=`<span>${h}</span>`;m.className="msg px "+(c||"");}
 /* pinta el tablero y desliza las piezas marcadas con data-k desde donde estaban */
 function pintar(anima){
  const t=$("tab"),antes={};
