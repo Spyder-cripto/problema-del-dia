@@ -11,6 +11,8 @@ const casa = u => new URL(u).hostname.replace(/^www\./, '');
 const SOSPECHA = /casino|apuestas|slot|judi|poker online|betting|for sale|en venta|parked|domain not available|not found|no encontrada|suspend|desactivado/i;
 // Llevan a otra casa y está bien: ya se ha mirado. Si un día llevan a una distinta, avisa.
 const CONOCIDAS = { 111: 'youtube.com', 1044: 'blog.wolfram.com' };
+// En casa abren bien, pero no contestan a los ordenadores de GitHub: allí no cuentan como caídas (si cambian de dueño, sí avisa).
+const SOLO_EN_CASA = process.env.GITHUB_ACTIONS ? [128, 245] : [];
 const cerradas = [], copias = canales.filter(x => x.u.startsWith('https://web.archive.org/'));
 const espera = ms => new Promise(r => setTimeout(r, ms));
 // null si va bien; si no, { tipo: 'caida' | 'rara', que }
@@ -34,7 +36,7 @@ async function tanda(lista, alaVez) {
 let mal = await tanda(canales.filter(x => !copias.includes(x)), 24);
 // las que fallan se miran otras dos veces, con calma: muchas veces es un momento malo de esa web
 for (const ms of [5000, 15000]) if (mal.length) { await espera(ms); mal = await tanda(mal, 6); }
-mal.sort((a, b) => a.ch - b.ch);
+mal = mal.filter(x => !(x.tipo === 'caida' && SOLO_EN_CASA.includes(x.ch))).sort((a, b) => a.ch - b.ch);
 const de = t => mal.filter(x => x.tipo === t);
 const ver = (t, l) => { console.log(`\n${t}: ${l.length}`); l.forEach(x => console.log(`  ${x.ch} | ${x.n} | ${x.u} | ${x.que}`)); };
 ver('NO ABREN', de('caida')); ver('SOSPECHOSAS', de('rara'));
