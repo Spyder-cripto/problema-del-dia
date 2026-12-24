@@ -306,6 +306,16 @@ Juego de divisores y múltiplos para dos o contra la máquina (motor común `_en
 - **Pruebas:** `node juego/juniper-green/test.mjs` la compara con fuerza bruta en todas las posiciones de 2 a 14 fichas y en partidas al azar hasta 26. En todos los tableros ofrecidos puede ganar quien empieza (la persona): si se añade un tamaño, el test lo exige.
 - **Errata del artículo** (Ian Stewart, *Investigación y Ciencia*, mayo 1997): da el tablero de 9 fichas como victoria del primero; con la apertura par gana el segundo.
 
+## Carreras cuadriculadas (`juego/carreras/`)
+
+«Vector rally» en papel cuadriculado: contrarreloj, contra la máquina o para dos (tarjeta 🏎️ en `juego/index.html`, canal 429 del mando). Interfaz propia (`main.js`); reglas en `game.js`, sin DOM.
+
+- **Circuitos (`CIRCUITOS`):** línea central cerrada `[x, y, semianchura]`; el primer punto es la meta y debe estar en una recta vertical que se recorre hacia arriba. Tramos vecinos separados más que la suma de sus semianchuras. Enlace directo: `?pista=serpiente`.
+- **Máquina:** `distancias` calcula, hacia atrás desde la meta, los turnos mínimos desde cada posición y velocidad. De ahí salen el piloto perfecto, la pista, «lo mínimo posible» y la trazada perfecta.
+- **Salirse:** el coche queda parado en el borde y pierde `CASTIGO` = 2 turnos. Con 1 salía a cuenta estrellarse para frenar en La serpiente.
+- **Pruebas:** `node juego/carreras/test.mjs` compara el mínimo con una búsqueda hacia delante independiente y exige que salirse nunca compense. Pasarlo al añadir o tocar un circuito.
+- **Récords** en `localStorage`, clave `carreras-v1`.
+
 ## Mando a distancia (`mando/`)
 
 Directorio de webs con forma de mando. Los datos están en `BOTONES` de `mando/index.html`; el número de canal es la posición en la lista, así que **las webs nuevas van siempre al final de su botón** y, para no mover números ya conocidos, conviene sustituir una web caída por otra en vez de borrarla.
