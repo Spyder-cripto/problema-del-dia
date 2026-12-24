@@ -6,6 +6,10 @@
 <title>Mando de matemática recreativa</title>
 <meta name="claude:search" content="Un mando a distancia de juguete para saltar entre webs de matemática recreativa, puzzles, acertijos, juegos, vídeos, libros, blogs, revistas y ajedrez. Cada botón abre un desplegable de webs, cada web tiene un número de canal que se marca en el teclado, y se pueden guardar favoritas y añadir webs propias. Mando color crema con botones rojos, amarillos, azules y verdes sobre fondo cobalto. Directorio o lanzador de enlaces.">
 <meta name="description" content="Pulsa un botón y sintoniza una web de puzzles, acertijos o matemática recreativa.">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-180.png">
+<meta name="theme-color" content="#2450d8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -69,6 +73,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 .star svg{width:22px;height:22px}
 .own{grid-column:1/-1;padding:0 0 10px 50px}
 .txt{border:0;background:none;color:var(--link);text-decoration:underline;padding:0;min-height:44px;font-size:15px}
+.inst{text-align:center;margin:18px 8px -8px}
 .empty,.note{color:var(--soft);font-size:15px;margin:8px 0}
 .err{color:light-dark(#b3200d,#ff9d8c);font-weight:600;margin:0}
 form{display:grid;gap:10px}
@@ -98,6 +103,7 @@ form .k{background:var(--red);color:#fff;--keyedge:var(--rede);font-size:17px}
     <div class="lcd" aria-live="polite"><div class="num" id="num"></div><div><h2 id="name"></h2><small id="host"></small></div><p id="desc"></p></div>
     <div class="keys" id="keys"></div>
     <div class="pad" id="pad"></div>
+    <div class="inst" id="inst"><button class="txt" id="instalar">Poner el mando en la pantalla de inicio</button><p class="note" id="como" role="status" hidden></p></div>
   </section>
   <section class="tv" id="tv" aria-label="Pantalla"></section>
 </main>
@@ -196,6 +202,7 @@ const BOTONES = [
   ["Juegos de tablero", "http://manadadechangos.blogspot.com/", "Blog de juegos de tablero.", "es"],
   ["El primero que diga 51, gana", "https://mati.naukas.com/2013/12/23/el-primero-que-diga-51-gana/", "Mati explica la estrategia ganadora.", "es"],
   ["Juegos de iluminación", "https://www.geogebra.org/m/WG8PPmyg", "Apaga todas las luces, con soluciones, en GeoGebra.", "es"],
+  ['Juniper Green', CASA+'juego/juniper-green/', 'Divisores y múltiplos: deja al rival sin ficha.', 'es'],
  ]},
  {n:'Reto diario', i:'<path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5M9 15.500l2 2 4-4"/>', w:[
   ['El problema del día', CASA, 'El acertijo de hoy.', 'es'],
@@ -503,6 +510,21 @@ document.addEventListener('keydown', e => {
 });
 ancho.addEventListener('change', pinta);
 lcd(); pinta();
+
+// Acceso directo: Chrome ofrece instalarlo; en los demás se explica cómo.
+let instala = null;
+const enApp = matchMedia('(display-mode: standalone)');
+const verInst = () => { $('inst').hidden = enApp.matches || navigator.standalone === true; };
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); instala = e; });
+addEventListener('appinstalled', () => { $('inst').hidden = true; });
+enApp.addEventListener('change', verInst); verInst();
+$('instalar').addEventListener('click', () => {
+  if (instala) { instala.prompt(); instala = null; return; }
+  $('como').textContent = /iPhone|iPad/.test(navigator.userAgent)
+    ? 'En Safari, toca Compartir y luego «Añadir a pantalla de inicio».'
+    : 'En Chrome, toca los tres puntos ⋮ y luego «Añadir a pantalla de inicio» o «Instalar aplicación».';
+  $('como').hidden = false;
+});
 }
 </script>
 </body>

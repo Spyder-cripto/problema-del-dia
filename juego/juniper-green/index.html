@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juniper Green · El problema del día</title>
+<meta name="description" content="Juega a Juniper Green: coge por turnos un divisor o un múltiplo de la ficha anterior y deja al rival sin jugada. Para dos o contra la máquina, con 20, 40, 60 o 100 fichas.">
+<link rel="stylesheet" href="../_engine/style.css">
+<style>
+#board .ficha rect{fill:var(--cell);stroke:var(--line);stroke-width:1}
+#board .ficha text{font:600 17px var(--body);fill:var(--muted)}
+#board .puede text{fill:var(--ink)}
+#board .puede.j0 rect{fill:color-mix(in srgb,var(--azul) 20%,var(--card));stroke:var(--azul)}
+#board .puede.j1 rect{fill:color-mix(in srgb,var(--rojo) 20%,var(--card));stroke:var(--rojo)}
+#board .pulsable{cursor:pointer;outline:none}
+#board .pulsable:hover rect,#board .pulsable:focus-visible rect{stroke-width:3}
+#board .cogida rect{fill:none;stroke-dasharray:3 4}
+#board .cogida text{opacity:.35}
+#board .cogida.j0 text{fill:var(--azul)} #board .cogida.j1 text{fill:var(--rojo)}
+#board .ultima rect{stroke:none}
+#board .ultima.j0 rect{fill:var(--azul)} #board .ultima.j1 rect{fill:var(--rojo)}
+#board .cogida.ultima text{fill:var(--card);opacity:1}
+#board .ficha rect.halo{fill:none;stroke:var(--accent);stroke-width:4}
+details{margin:.6em 0} summary{cursor:pointer;color:var(--azul)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

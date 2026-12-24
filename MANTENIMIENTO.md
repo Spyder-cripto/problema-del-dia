@@ -297,3 +297,17 @@ Acertijo en `juego/solitario-de-leibniz/` (un solo `index.html` y `preview.png`)
 ## La trampa del caballero de Méré (23-dic-2026)
 
 Acertijo en `juego/trampa-de-mere/` (un solo `index.html` y `preview.png`), enlazado desde la tarjeta 🎭. **No editar a mano:** se genera en el taller local `trampa-de-mere/web` (`plantilla.html` + `montar.js`; prueba con `probar.js`, que admite la dirección publicada). Las pistas y la solución van codificadas para no destriparlas al ver el código. Imagen de estado: `estado_trampa_de_mere.png`.
+
+## Juniper Green (`juego/juniper-green/`)
+
+Juego de divisores y múltiplos para dos o contra la máquina (motor común `_engine/`, tarjeta 🌿 en `juego/index.html`, canal 415 del mando). Tableros de 40, 20, 60 y 100 fichas; se abre con número par.
+
+- **Teoría exacta:** `ganadoras(s)` usa emparejamientos máximos (algoritmo de las flores): coger una ficha gana si algún emparejamiento máximo de las fichas libres la deja sin pareja. De ahí salen la IA «Difícil», la pista y «¿Quién gana?».
+- **Pruebas:** `node juego/juniper-green/test.mjs` la compara con fuerza bruta en todas las posiciones de 2 a 14 fichas y en partidas al azar hasta 26. En todos los tableros ofrecidos puede ganar quien empieza (la persona): si se añade un tamaño, el test lo exige.
+- **Errata del artículo** (Ian Stewart, *Investigación y Ciencia*, mayo 1997): da el tablero de 9 fichas como victoria del primero; con la apertura par gana el segundo.
+
+## Mando a distancia (`mando/`)
+
+Directorio de webs con forma de mando. Los datos están en `BOTONES` de `mando/index.html`; el número de canal es la posición en la lista, así que **las webs nuevas van siempre al final de su botón** y, para no mover números ya conocidos, conviene sustituir una web caída por otra en vez de borrarla.
+
+- **Acceso directo en el móvil:** `app.webmanifest` + `icono-180/192/512.png` (se sacan de `icono.svg`). El botón «Poner el mando en la pantalla de inicio» usa el aviso de instalación de Chrome y, si no lo hay, explica los pasos. No sale si ya se abre como aplicación.

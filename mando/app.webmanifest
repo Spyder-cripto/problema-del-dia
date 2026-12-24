@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Mando de matemática recreativa",
+  "short_name": "Mando mates",
+  "description": "Pulsa un botón y sintoniza una web de puzzles, acertijos o matemática recreativa.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#2450d8",
+  "theme_color": "#2450d8",
+  "icons": [
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
