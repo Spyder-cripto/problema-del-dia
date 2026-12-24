@@ -1,0 +1,56 @@
+name: Enlaces del mando
+
+# El día 1 de cada mes mira las webs del mando. Si alguna no abre o ha cambiado de dueño, abre UN aviso
+# (o pone al día el que ya hubiera); cuando todo vuelve a ir bien, lo cierra solo. No cambia la web.
+on:
+  schedule:
+    - cron: "17 8 1 * *"
+  workflow_dispatch:
+    inputs:
+      prueba:
+        description: "Añadir una web que no existe, para probar el aviso"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency: enlaces-mando
+
+jobs:
+  mirar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Mirar las webs
+        env:
+          PRUEBA: ${{ inputs.prueba }}
+        run: node mando/comprobar-enlaces.mjs --informe "$RUNNER_TEMP/informe.md"
+
+      - name: Abrir, poner al día o cerrar el aviso
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          titulo="Enlaces del mando por revisar"
+          informe="$RUNNER_TEMP/informe.md"
+          abierto=$(gh issue list --state open --author "app/github-actions" --limit 50 --json number,title --jq "[.[] | select(.title == \"$titulo\")][0].number // empty")
+          if [ -s "$informe" ]; then
+            if [ -n "$abierto" ]; then
+              gh issue edit "$abierto" --body-file "$informe"
+              gh issue comment "$abierto" --body "Repasado otra vez: la lista de arriba está al día."
+            else
+              gh issue create --title "$titulo" --body-file "$informe" --assignee "$GITHUB_REPOSITORY_OWNER"
+            fi
+          elif [ -n "$abierto" ]; then
+            gh issue close "$abierto" --comment "Repasado: ya van todas bien."
+          else
+            echo "Todas las webs van bien."
+          fi
