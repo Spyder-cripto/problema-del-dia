@@ -298,6 +298,18 @@ const BOTONES = [
   ["Cubo de Bedlam", "https://es.wikipedia.org/wiki/Cubo_de_Bedlam", "Trece piezas para formar un cubo.", "es"],
   ["Puzzles deslizantes en Java", "https://web.archive.org/web/20100501161028/http://www.pro.or.jp/~fuji/java/puzzle/slide/index-eng.html", "Colección japonesa. Puede no funcionar en navegadores de ahora."],
   ['Carreras cuadriculadas', CASA+'juego/carreras/', 'Coches con inercia en papel cuadriculado.', 'es'],
+  ['El dado que gira', CASA+'juego/el-dado-que-gira/', 'Vuelca el dado y llega justo a la meta antes que la máquina. De Dudeney.', 'es'],
+  ['Las tortitas', CASA+'juego/las-tortitas/', 'Dales la vuelta con la espátula hasta ordenar la pila.', 'es'],
+  ['Las fichas de Tait', CASA+'juego/las-fichas-de-tait/', 'Separa los colores moviendo las fichas de dos en dos. De 1884.', 'es'],
+  ['Temor al cuadrado', CASA+'juego/temor-al-cuadrado/', 'Quien ocupa las cuatro esquinas de un cuadrado, pierde.', 'es'],
+  ['El acertijo del Reve', CASA+'juego/el-acertijo-del-reve/', 'La Torre de Hanoi de Dudeney: ocho quesos y cuatro taburetes.', 'es'],
+  ['Los lobos y la oveja', CASA+'juego/los-lobos-y-la-oveja/', 'Cuatro lobos que no retroceden contra una oveja. Elige bando.', 'es'],
+  ['El tablero infectado', CASA+'juego/el-tablero-infectado/', 'Elige las primeras casillas y mira cómo se extiende el contagio.', 'es'],
+  ['El camino negro', CASA+'juego/el-camino-negro/', 'Prolonga el camino con tres baldosas sin salirte del tablero.', 'es'],
+  ['El solitario de saltos', CASA+'juego/el-solitario-de-saltos/', 'Salta, retira y deja una sola ficha. Con los soldados de Conway.', 'es'],
+  ['El policía y el ladrón', CASA+'juego/el-policia-y-el-ladron/', 'Veinte jugadas para atrapar a un ladrón muy listo.', 'es'],
+  ['Las jarras', CASA+'juego/las-jarras/', 'Mide la cantidad exacta trasvasando de una jarra a otra.', 'es'],
+  ['El huerto de semillas', CASA+'juego/mancala/', 'El mancala africano: siembra, cosecha y gana al rival.', 'es'],
  ]},
  {n:'Reto diario', i:'<path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5M9 15.500l2 2 4-4"/>', w:[
   ['El problema del día', CASA, 'El acertijo de hoy.', 'es'],
@@ -610,8 +622,8 @@ function pinta(){
   if (o === null) return panel.remove();
   const aviso = S.es ? '<p class="note">Solo webs en español.</p>' : '';
   const deEste = typeof o === 'number' ? vis().filter(x => x.c === o) : [], vistas = deEste.filter(x => S.vis.includes(x.ch)).length;
-  const cuenta = vistas ? `<p class="note">Has visto ${vistas} de ${deEste.length}.</p>` : '';
-  if (typeof o === 'number') panel.innerHTML = `<h2>${limpio(BOTONES[o].n)}</h2>${deshacer()}${aviso}${cuenta}` + lista(deEste, 'No hay ninguna en español. Pulsa «En español» para verlas todas.');
+  const cuenta = vistas ? `<p class="note">Has visto ${vistas} de ${deEste.length}. <button class="txt" data-sinver>${S.sinver ? 'Ver todas' : 'Ver solo las que me faltan'}</button></p>` : '';
+  if (typeof o === 'number') panel.innerHTML = `<h2>${limpio(BOTONES[o].n)}</h2>${deshacer()}${aviso}${cuenta}` + (S.sinver && vistas === deEste.length && vistas ? '<p class="empty">Ya las has visto todas.</p>' : lista(S.sinver && vistas ? deEste.filter(x => !S.vis.includes(x.ch)) : deEste, 'No hay ninguna en español. Pulsa «En español» para verlas todas.'));
   if (o === 'fav') panel.innerHTML = `<h2>Favoritos</h2>${deshacer()}` + lista(todos().filter(x => S.fav.includes(x.ch)), 'Aún no hay ninguno. Toca la estrella de una web para guardarla aquí.')
     + (S.fav.length || S.own.length ? '<p class="note"><button class="txt" data-llevar>Llevar mis favoritos y mis webs a otro aparato</button></p>' : '');
   if (o === 'ult') panel.innerHTML = '<h2>Últimas que has abierto</h2>' + lista(S.ult.map(ch => todos().find(x => x.ch === ch)).filter(Boolean), 'Aún no has abierto ninguna. Aquí saldrán las 30 últimas.');
@@ -712,6 +724,7 @@ document.addEventListener('click', e => {
   if (d.ch) { sintoniza(+d.ch); abierta(+d.ch); }
   else if (b.id === 'go') abierta(S.ch);
   else if ('llevar' in d) comparte('Mi mando de matemática recreativa', enlaceMio(), 'Enlace copiado. Ábrelo en el otro aparato y pulsa «Añadirlos a este mando».');
+  else if ('sinver' in d) { S.sinver = !S.sinver; guarda(); pinta(); }
   else if (d.n) marca(d.n);
   else if (d.d) salta(+d.d);
   else if (b.id === 'star') favorito(S.ch);
@@ -761,6 +774,11 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'Escape') abre(null);
 });
 ancho.addEventListener('change', pinta);
+// Deslizar el dedo por la pantalla del mando: canal siguiente o anterior
+{ const p = document.querySelector('.lcd'); let x0 = null, y0 = 0;
+  p.addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, {passive:true});
+  p.addEventListener('touchend', e => { if (x0 === null) return; const t = e.changedTouches[0], dx = t.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 45 && Math.abs(t.clientY - y0) < 40) salta(dx < 0 ? 1 : -1); }); }
 
 // Enlaces: ?canal=415 sintoniza ese canal; #mis=… trae favoritos y webs de otro aparato.
 function entrada(){
