@@ -71,9 +71,16 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 .panel li span{grid-column:2;font-size:15px;line-height:1.35;color:var(--soft)}
 .star,.del{width:44px;height:44px;border:0;background:none;border-radius:12px;display:grid;place-items:center;color:var(--soft)}
 .star svg{width:22px;height:22px}
+.panel li em{font:600 13px/1.3 var(--f);font-style:normal;color:light-dark(#1c7a45,#8fdcae);white-space:nowrap}
 .own{grid-column:1/-1;padding:0 0 10px 50px}
 .txt{border:0;background:none;color:var(--link);text-decoration:underline;padding:0;min-height:44px;font-size:15px}
-.inst{text-align:center;margin:18px 8px -8px}
+.inst{text-align:center;margin:0 8px -8px}
+.pie{text-align:center;margin:16px 8px 0}
+.pie .txt{display:inline-grid;align-items:center}
+.pie .txt[hidden]{display:none}
+.pie kbd{font:600 14px var(--f);border:1px solid var(--edge);border-radius:6px;padding:0 6px}
+.pie .teclas{display:none}
+@media(min-width:900px) and (hover:hover){.pie .teclas{display:block}}
 .empty,.note{color:var(--soft);font-size:15px;margin:8px 0}
 .err{color:light-dark(#b3200d,#ff9d8c);font-weight:600;margin:0}
 form{display:grid;gap:10px}
@@ -103,6 +110,8 @@ form .k{background:var(--red);color:#fff;--keyedge:var(--rede);font-size:17px}
     <div class="lcd" aria-live="polite"><div class="num" id="num"></div><div><h2 id="name"></h2><small id="host"></small></div><p id="desc"></p></div>
     <div class="keys" id="keys"></div>
     <div class="pad" id="pad"></div>
+    <div class="pie"><a class="txt" id="copia" target="_blank" rel="noopener">¿No abre? Ver una copia antigua</a><p class="note" id="dicho" role="status" hidden></p>
+      <p class="note teclas">Con el teclado: números, <kbd>+</kbd> y <kbd>−</kbd> para zapear, <kbd>Intro</kbd> para abrir y <kbd>/</kbd> para buscar.</p></div>
     <div class="inst" id="inst"><button class="txt" id="instalar">Poner el mando en la pantalla de inicio</button><p class="note" id="como" role="status" hidden></p></div>
   </section>
   <section class="tv" id="tv" aria-label="Pantalla"></section>
@@ -120,7 +129,7 @@ const BOTONES = [
   ['El problema del día', CASA, 'Un problema de matemática recreativa cada mañana, con pistas y solución.', 'es'],
   ['Gaussianos', 'https://www.gaussianos.com/', 'Blog veterano de divulgación matemática, con problemas y curiosidades.', 'es'],
   ['Matemáticas cercanas', 'https://matematicascercanas.com/', 'Retos, humor y curiosidades matemáticas de Amadeo Artacho.', 'es'],
-  ['DivulgaMAT', 'https://www.divulgamat.net/', 'Portal de divulgación de la Real Sociedad Matemática Española.', 'es'],
+  ['DivulgaMAT', 'https://web.archive.org/web/20250409224139/https://www.divulgamat.net/', 'Portal de divulgación de la Real Sociedad Matemática Española.', 'es'],
   ['Gathering 4 Gardner', 'https://www.gathering4gardner.org/', 'La comunidad que mantiene vivo el legado de Martin Gardner.'],
   ['Cut the Knot', 'https://www.cut-the-knot.org/', 'Cientos de problemas explicados a fondo por Alexander Bogomolny.'],
   ['NRICH', 'https://nrich.maths.org/', 'Actividades y juegos por edades, de la Universidad de Cambridge.'],
@@ -131,7 +140,7 @@ const BOTONES = [
   ["Guirnalda matemática", "http://apolonio.es/guirnalda/", "Curiosidades de geometría y polígonos.", "es"],
   ["Matemáticas visuales", "http://www.matematicasvisuales.com/", "Geometría y probabilidad con animaciones interactivas.", "es"],
   ["Grupo Alquerque", "http://www.grupoalquerque.es/", "Juegos y matemáticas para el aula, desde Sevilla.", "es"],
-  ["Miguel de Guzmán", "http://www.mat.ucm.es/~guzman/", "La página del gran divulgador de los juegos matemáticos.", "es"],
+  ["Miguel de Guzmán", "https://web.archive.org/web/20160401084032/http://www.mat.ucm.es/~guzman/", "La página del gran divulgador de los juegos matemáticos.", "es"],
   ["Lewis Carroll", "https://expreso.co.cr/alicia/", "Sitio en español dedicado al autor de Alicia.", "es"],
   ["Dimates", "https://blogs.ua.es/dimates/", "Grupo de divulgación matemática de la Universidad de Alicante.", "es"],
   ["Rincón Matemático", "http://rinconmatematico.com/", "Foro en español para preguntar y resolver.", "es"],
@@ -141,7 +150,7 @@ const BOTONES = [
   ["Numbers Magic", "https://numbers-magic.com/", "Cuadrados mágicos y juegos con números."],
   ["Retos Matemáticos (Telegram)", "https://t.me/Retos_Matematicos", "Grupo de Telegram con retos.", "es"],
   ["La disección de Dudeney", "https://culturacientifica.com/2021/11/03/la-diseccion-de-dudeney-de-rompecabezas-matematico-a-creacion-artistica/", "De rompecabezas matemático a creación artística, en el Cuaderno de Cultura Científica.", "es"],
-  ["Gacetilla matemática", "http://www.arrakis.es/~mcj/index.htm", "Historias, citas y curiosidades matemáticas.", "es"],
+  ["Gacetilla matemática", "https://web.archive.org/web/20160315013555/http://www.arrakis.es/~mcj/index.htm", "Historias, citas y curiosidades matemáticas.", "es"],
   ["Matemáticas para ver y tocar", "https://ztfnews.wordpress.com/2017/02/28/matematicas-para-ver-y-tocar/", "Artículo de ZTFNews.", "es"],
   ["Guirnalda matemática: polígonos", "http://apolonio.es/guirnalda/category/poligonos/", "Entradas sobre polígonos.", "es"],
   ["Primos y geometría", "http://www.polprimos.com/", "Los números primos y perfectos, vistos con geometría.", "es"],
@@ -160,11 +169,11 @@ const BOTONES = [
   ["El cuadrado rectangular", "https://archive.nytimes.com/wordplay.blogs.nytimes.com/2013/06/03/square-2/", "Juego de números en el New York Times."],
   ["El problema con SET", "https://www.nytimes.com/2016/08/22/crosswords/the-problem-with-set.html", "Artículo del New York Times sobre el juego de cartas SET."],
   ["El número 1729", "https://zenodo.org/records/5799640", "El número de Hardy y Ramanujan."],
-  ["El solitario", "http://www.sinewton.org/numeros/numeros/static/almacen_05.php", "«Un juego con mucho juego», en la revista Números.", "es"],
-  ["All Lights y Lights Out", "http://revistasuma.es/revistas/40-junio-2002/all-lights-y-lights-out-una.html", "Investigación entre luces y sombras, en la revista SUMA.", "es"],
+  ["El solitario", "https://web.archive.org/web/20211024101136/http://www.sinewton.org/numeros/numeros/static/almacen_05.php", "«Un juego con mucho juego», en la revista Números.", "es"],
+  ["All Lights y Lights Out", "https://revistasuma.fespm.es/40-junio-2002/all-lights-y-lights-out-una-investigacion-entre-luces-y-sombras.html", "Investigación entre luces y sombras, en la revista SUMA.", "es"],
   ["Embaldosados", "http://www.jaapsch.net/tilings/index.htm", "La página de Jaap sobre teselaciones."],
   ["Divulgación en Alicante", "https://web.ua.es/es/dimates/grupo-de-divulgacion-matematica-de-la-universidad-de-alicante.html", "Grupo de divulgación matemática de su universidad.", "es"],
-  ["Matemáticas recreativas de Eduardo Ochoa", "http://eduardoochoa.com/joomla/", "Juegos, lógica e ingenio.", "es"],
+  ["Matemáticas recreativas de Eduardo Ochoa", "https://web.archive.org/web/20141123154359/http://eduardoochoa.com/joomla/", "Juegos, lógica e ingenio.", "es"],
  ]},
  {n:'Puzzles', i:'<path d="M4 4h16v16H4zM4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16"/><path fill="currentColor" d="M9.3 9.3h5.3v5.3H9.3z"/>', w:[
   ['Puzzles de Simon Tatham', 'https://www.chiark.greenend.org.uk/~sgtatham/puzzles/', 'Decenas de puzzles lógicos generados al azar, con dificultad a tu gusto.'],
@@ -179,14 +188,14 @@ const BOTONES = [
   ['Conecta colores', CASA+'juego/conecta-colores/', 'Une las parejas sin cruzar caminos y llena todo el tablero.', 'es'],
   ['Kurchan Puzzles: práctica', 'https://www.kurchanpuzzles.com/practice', 'Puzzles lógicos originales de Rodolfo Kurchan, para practicar.'],
   ["Junio Puzzles", "https://juniopuzzles.wordpress.com/", "Blog de puzzles, fuente de varios clásicos de esta casa.", "es"],
-  ["Blog de Rodolfo Kurchan", "http://www.rodolfokurchan.com.ar/", "Puzzles y libros del autor argentino.", "es"],
+  ["Blog de Rodolfo Kurchan", "https://web.archive.org/web/20141003202734/http://www.rodolfokurchan.com.ar/", "Puzzles y libros del autor argentino.", "es"],
   ["Sokoban Online", "https://www.sokobanonline.com/", "Miles de niveles de Sokoban para jugar y crear."],
   ["Stenciletto", "https://smileyworldgames.com/", "Puzzle geométrico de superponer plantillas."],
   ["Clickmazes", "http://www.clickmazes.com/", "Laberintos y puzzles interactivos muy originales."],
-  ["Puzzles.com", "http://www.puzzles.com/", "Recopilación clásica de puzzles de todo tipo."],
+  ["Puzzles.com", "https://web.archive.org/web/20190909091844/http://www.puzzles.com/", "Recopilación clásica de puzzles de todo tipo."],
   ["Sudoku Solutions", "https://www.sudoku-solutions.com/", "Resuelve sudokus con pistas paso a paso."],
   ["SudokuMania", "http://www.sudokumania.com.ar/", "Sudokus y entretenimiento inteligente.", "es"],
-  ["Sudoku diabólico", "http://www.fiendishsudoku.com/es/sudoku.html", "Sudokus muy difíciles.", "es"],
+  ["Sudoku diabólico", "https://www.fiendishsudoku.com/", "Sudokus muy difíciles.", "es"],
   ["Any Sudoku Solver", "https://anysudokusolver.com/", "Resuelve y genera sudokus."],
   ["Mondrian Art Puzzles", "https://mathpickle.com/project/mondrian-art-puzzles/", "Divide un cuadrado en rectángulos distintos, al estilo Mondrian."],
   ["MathPickle por cursos", "https://mathpickle.com/organized-by-grade/", "Puzzles de MathPickle ordenados por edad."],
@@ -194,25 +203,25 @@ const BOTONES = [
   ["¿Cuántos sudokus hay?", "http://desconciertos3.blogspot.com/2009/10/cuantos-sudokus-hay.html#:~:text=As%C3%AD%20que%2C%20para%20cada%20sudoku,no%20cuento%20los%20dos%20singulares).", "La cuenta de todos los sudokus posibles.", "es"],
   ["Matemáticas del sudoku", "https://en.wikipedia.org/wiki/Mathematics_of_Sudoku", "Todo lo que se sabe del sudoku, en Wikipedia."],
   ["El sudoku más difícil", "http://www.telegraph.co.uk/news/science/science-news/9359579/Worlds-hardest-sudoku-can-you-crack-it.html", "El que publicó el Telegraph."],
-  ["Sumando primos", "http://juegosdelogica.net/ingenio/sumandoprimos.php", "Juego de lógica con números primos.", "es"],
+  ["Sumando primos", "https://web.archive.org/web/20170907164734/http://juegosdelogica.net/ingenio/sumandoprimos.php", "Juego de lógica con números primos.", "es"],
   ["Mathpuzzle, diciembre 2010", "http://www.mathpuzzle.com/23Dec2010.html", "Una de las entregas de Ed Pegg."],
   ["Puzzles en cuadrícula", "https://community.wolfram.com/groups/-/m/t/3398855", "Juegos matemáticos en la comunidad de Wolfram."],
   ["JAM3 Game", "https://www.puzzlescript.net/play.html?p=1bca2d279640ab3839c0", "Un juego hecho con PuzzleScript."],
   ["Sticky Candy Puzzle Saga", "https://alan.draknek.org/games/puzzlescript/candy.php", "Puzzle de caramelos pegajosos, de Alan Hazelden."],
   ["Pistas de Chromatron", "https://silverspaceship.com/chromatron/hints/", "Consejos para el juego del canal 410."],
   ["Soluciones de Chromatron", "https://chromatron.blogspot.com/2009/05/chromatron-1-solutions.html", "Por si te atascas."],
-  ["Salón de la fama de PuzzleUp", "http://www.puzzles.com/Projects/PuzzleUpHallOfFame.htm", "En Puzzles.com."],
+  ["Salón de la fama de PuzzleUp", "https://web.archive.org/web/20190909092357/http://www.puzzles.com/Projects/PuzzleUpHallOfFame.htm", "En Puzzles.com."],
   ["Puzzleatomic: juegos 1", "http://www.puzzleatomic.com/GAMES_1.htm", "Primera página de juegos."],
   ["Puzzleatomic: juegos 2", "http://www.puzzleatomic.com/GAMES_2.htm", "Segunda página de juegos."],
   ["Puzzleatomic: enlaces", "http://www.puzzleatomic.com/LINKS_TO.htm", "Otras webs de puzzles."],
   ["Puzzles y más puzzles", "http://puzzlesab.blogspot.com/", "Blog de puzzles.", "es"],
-  ["Puzzlopia", "http://www.puzzlopia.es/blog", "Blog sobre puzzles.", "es"],
+  ["Puzzlopia", "https://puzzlopia.es/", "Blog sobre puzzles.", "es"],
   ["La charca", "http://nosolojuegos.blogspot.com/2011/01/la-charca.html", "Juego de lógica del blog No solo juegos.", "es"],
-  ["Puzzles de Ludoforum", "http://ludoforum.com/puzzles", "La sección de puzzles.", "es"],
+  ["Puzzles de Ludoforum", "https://web.archive.org/web/20161116221204/http://ludoforum.com/puzzles", "La sección de puzzles.", "es"],
   ["Mr Puzzle", "http://www.mrpuzzle.com.au/", "Tienda australiana de puzzles."],
   ["Brilliant Puzzles", "http://www.brilliantpuzzles.com/", "Tienda de puzzles de metal y madera."],
   ["Creative Crafthouse", "http://www.creativecrafthouse.com/index.php", "Tienda de puzzles de madera."],
-  ["Puzzles de Ingenio", "https://www.puzzlesdeingenio.com/", "Tienda de rompecabezas.", "es"],
+  ["Puzzles de Ingenio", "https://web.archive.org/web/20181226230651/http://www.puzzlesdeingenio.com/", "Tienda de rompecabezas.", "es"],
  ]},
  {n:'Acertijos', i:'<path d="M8 9a4 4 0 1 1 6 3.4c-1.500 1-2 1.600-2 3.100M12 20v.1"/>', w:[
   ['Retos matemáticos', CASA+'juego/retos/', '42 acertijos en una sola página, de dos a cinco estrellas.', 'es'],
@@ -220,14 +229,14 @@ const BOTONES = [
   ['Caballeros, escuderos y normales', CASA+'juego/caballeros-y-escuderos/', 'Quién dice la verdad, quién miente y quién va a ratos.', 'es'],
   ['El solitario de Leibniz', CASA+'juego/solitario-de-leibniz/', 'Reconstruye una partida de veinticinco cartas con cuatro notas.', 'es'],
   ['Relojes de arena', CASA+'juego/relojes-arena/', 'Mide un tiempo exacto con relojes de duraciones raras.', 'es'],
-  ['Acertijos y más cosas', 'http://acertijosymascosas.com/', 'Blog con miles de acertijos, juegos de ingenio y pensamiento lateral.', 'es'],
-  ['Juegos de lógica', 'http://www.juegosdelogica.com/', 'Acertijos clásicos con sus soluciones.', 'es'],
+  ['Acertijos y más cosas', 'https://acertijosymascosas.wordpress.com/', 'Blog con miles de acertijos, juegos de ingenio y pensamiento lateral.', 'es'],
+  ['Juegos de lógica', 'https://web.archive.org/web/20141217224725/http://juegosdelogica.com/', 'Acertijos clásicos con sus soluciones.', 'es'],
   ['Puzzling Stack Exchange', 'https://puzzling.stackexchange.com/', 'Comunidad donde se proponen y resuelven acertijos.'],
   ['Futility Closet', 'https://www.futilitycloset.com/category/puzzles/', 'Gabinete de curiosidades con una gran sección de acertijos.'],
   ["Juegos de ingenio de Mensa", "https://www.mensa.es/juegosmensa/index.html", "Problemas clasificados por dificultad.", "es"],
-  ["Acertijos.net", "http://www.acertijos.net/", "Acertijos y juegos de lógica.", "es"],
-  ["Acertijos y Enigmas", "http://www.acertijosyenigmas.com/", "Acertijos con respuesta.", "es"],
-  ["Juegos de Lógica y Estrategia", "http://juegosdelogica.net/", "Juegos de ingenio y retos numéricos.", "es"],
+  ["Acertijos.net", "https://web.archive.org/web/20161120152951/http://www.acertijos.net/", "Acertijos y juegos de lógica.", "es"],
+  ["Acertijos y Enigmas", "https://web.archive.org/web/20220918025946/http://www.acertijosyenigmas.com/", "Acertijos con respuesta.", "es"],
+  ["Juegos de Lógica y Estrategia", "https://web.archive.org/web/20170912092202/http://juegosdelogica.net/", "Juegos de ingenio y retos numéricos.", "es"],
   ["El gran libro de los acertijos", "http://acertijos-escudero.blogspot.com/", "Blog de acertijos de ingenio.", "es"],
   ["No solo juegos", "http://nosolojuegos.blogspot.com/", "Juegos de lógica explicados.", "es"],
   ["Problemate", "http://problemate.blogspot.com/", "Problemas matemáticos.", "es"],
@@ -245,19 +254,19 @@ const BOTONES = [
   ["Partículas que se clonan", "https://puzzling.stackexchange.com/questions/31682/what-is-the-minimum-number-of-steps-to-solve-this-cloning-particles-on-chessboar", "El mínimo de pasos en un tablero de ajedrez, en Puzzling."],
   ["Decirlo todo sin decir nada", "https://sferrerobravo.wordpress.com/2008/09/09/decirlo-todo-sin-decir-nada-dos-acertijos/", "Dos acertijos, en matemaTICs.", "es"],
   ["El cumpleaños de Cheryl", "http://gaussianos.com/explicacion-del-problema-del-cumpleanos-de-cheryl/", "La explicación, en Gaussianos.", "es"],
-  ["Enigma vacacional", "http://blogs.cadenaser.com/grado-361/2012/08/01/enigma-vacacional/", "Enigma matemático de verano, en Grado 361.", "es"],
-  ["De Elche a Burgos", "http://acertijosymascosas.com/de-elche-a-burgos/", "En Acertijos y más cosas.", "es"],
-  ["Operaciones", "http://acertijosymascosas.com/operaciones-2/", "En Acertijos y más cosas.", "es"],
-  ["Laberinto", "http://acertijosymascosas.com/laberinto-2/", "En Acertijos y más cosas.", "es"],
-  ["Más laberintos", "http://acertijosymascosas.com/tag/laberintos/page/4/", "Todos los de Acertijos y más cosas.", "es"],
-  ["El acertijo de la luna 2", "http://www.puzzleclopedia.com/el-acertijo-de-la-luna-2/", "En Puzzleclopedia.", "es"],
+  ["Enigma vacacional", "https://web.archive.org/web/20130522004834/http://blogs.cadenaser.com/grado-361/2012/08/01/enigma-vacacional/", "Enigma matemático de verano, en Grado 361.", "es"],
+  ["De Elche a Burgos", "https://acertijosymascosas.wordpress.com/2020/06/05/de-elche-a-burgos/", "En Acertijos y más cosas.", "es"],
+  ["Operaciones", "https://web.archive.org/web/20200929083342/http://acertijosymascosas.com/operaciones-2/", "En Acertijos y más cosas.", "es"],
+  ["Laberinto", "https://web.archive.org/web/20211015212100/http://acertijosymascosas.com/laberinto-2/", "En Acertijos y más cosas.", "es"],
+  ["Más laberintos", "https://acertijosymascosas.wordpress.com/tag/laberintos/", "Todos los de Acertijos y más cosas.", "es"],
+  ["El acertijo de la luna 2", "https://web.archive.org/web/20160302190624/http://www.puzzleclopedia.com/el-acertijo-de-la-luna-2/", "En Puzzleclopedia.", "es"],
   ["Desafío 54", "https://clubpitagoricos.wordpress.com/2013/01/03/desafio-54-2/", "Del Club Pitagóricos.", "es"],
   ["Problemas de Mensa por dificultad", "https://www.mensa.es/juegosmensa/enundif.html", "La lista ordenada de fácil a difícil.", "es"],
   ["Test orientativo de Mensa", "https://www.mensa.es/test/test.html", "Para medirte un poco.", "es"],
-  ["Zumo de neuronas: enlaces", "http://www.juegosdelogica.com/neuronas/enlaces.htm", "Más webs de lógica.", "es"],
+  ["Zumo de neuronas: enlaces", "https://web.archive.org/web/20171110215607/http://www.juegosdelogica.com/neuronas/enlaces.htm", "Más webs de lógica.", "es"],
   ["150 problemas de lógica", "http://matematica1.com/razonamiento-logico-150-problemas-resueltos-en-pdf/", "Razonamiento lógico, con soluciones.", "es"],
   ["Criptoaritmética", "http://matematica1.com/habilidad-operativa-cifras-terminales-y-cripto-aritmetica-ejercicios-resueltos-pdf/", "Cifras terminales y letras por números, con soluciones.", "es"],
-  ["Acertijos.net", "http://www.acertijos.net/jocs.php", "Juegos de lógica.", "es"],
+  ["Acertijos.net", "https://web.archive.org/web/20171228202411/http://www.acertijos.net/jocs.php", "Juegos de lógica.", "es"],
  ]},
  {n:'Juegos', i:'<path d="M12 3a3.500 3.500 0 0 1 2 6.400L16 17H8l2-7.600A3.500 3.500 0 0 1 12 3zM6 21h12"/>', w:[
   ['Todos los juegos', CASA+'juego/', 'Clásicos de estrategia contra la máquina, con pistas.', 'es'],
@@ -270,7 +279,7 @@ const BOTONES = [
   ['Hexapawn', CASA+'juego/hexapawn/', 'Un robot de cajas de cerillas que aprende de cada derrota.', 'es'],
   ['Eleusis', CASA+'juego/eleusis/', 'Descubre la regla secreta carta a carta.', 'es'],
   ["Chromatron", "https://www.silverspaceship.com/chromatron/", "Dirige rayos láser con espejos hasta su color."],
-  ["Ludoforum", "http://ludoforum.com/", "Foro y recursos de juegos abstractos.", "es"],
+  ["Ludoforum", "https://web.archive.org/web/20161117204842/http://ludoforum.com/", "Foro y recursos de juegos abstractos.", "es"],
   ["Juegos de tablero", "http://manadadechangos.blogspot.com/", "Blog de juegos de tablero.", "es"],
   ["El primero que diga 51, gana", "https://mati.naukas.com/2013/12/23/el-primero-que-diga-51-gana/", "Mati explica la estrategia ganadora.", "es"],
   ["Juegos de iluminación", "https://www.geogebra.org/m/WG8PPmyg", "Apaga todas las luces, con soluciones, en GeoGebra.", "es"],
@@ -278,16 +287,16 @@ const BOTONES = [
   ["Juego del molino", "https://es.wikipedia.org/wiki/Juego_del_molino", "Reglas e historia, en Wikipedia.", "es"],
   ["Alquerque", "https://es.wikipedia.org/wiki/Alquerque", "El antepasado de las damas, en Wikipedia.", "es"],
   ["Algoritmos de juegos de luces", "http://www.anarkasis.net/rafa/homees.htm", "Cómo calcular la solución de los juegos de luces.", "es"],
-  ["Let It Slide", "http://www.abroy.com/play/puzzle-games/let-it-slide/", "Juego de piezas deslizantes."],
+  ["Let It Slide", "https://web.archive.org/web/20191202234151/http://www.abroy.com/play/puzzle-games/let-it-slide/", "Juego de piezas deslizantes."],
   ["Pretentious Game 3", "http://armorgames.com/play/15443/pretentious-game-3", "Puzzle de plataformas, en Armor Games."],
-  ["Ziggy", "http://www.jaapsch.net/ziggy/index.htm", "En la web de Jaap."],
-  ["Juegos de lógica online", "http://www.metajuegos.com/juegos-online-logica/", "La sección de lógica de Metajuegos.", "es"],
+  ["Ziggy", "https://web.archive.org/web/20170325135645/https://www.jaapsch.net/ziggy/index.htm", "En la web de Jaap."],
+  ["Juegos de lógica online", "https://web.archive.org/web/20170306211801/http://www.metajuegos.com/juegos-online-logica/", "La sección de lógica de Metajuegos.", "es"],
   ["Klotski en Wikipedia", "https://en.wikipedia.org/wiki/Klotski", "Historia de este puzzle deslizante."],
-  ["Glotski", "http://gfpoken.bigw.org/glotski/", "Versión para ordenador del Klotski."],
-  ["Página de Klotski", "http://phil.freehackers.org/klotski/", "Otra versión del juego."],
+  ["Glotski", "https://web.archive.org/web/20181203030703/http://gfpoken.bigw.org/glotski/", "Versión para ordenador del Klotski."],
+  ["Página de Klotski", "https://web.archive.org/web/20120919163745/http://phil.freehackers.org/klotski/", "Otra versión del juego."],
   ["Instant Insanity", "https://en.wikipedia.org/wiki/Instant_Insanity", "Cuatro cubos de colores que vuelven loco."],
   ["Cubo de Bedlam", "https://es.wikipedia.org/wiki/Cubo_de_Bedlam", "Trece piezas para formar un cubo.", "es"],
-  ["Puzzles deslizantes en Java", "http://www.pro.or.jp/~fuji/java/puzzle/slide/index-eng.html", "Colección japonesa. Puede no funcionar en navegadores de ahora."],
+  ["Puzzles deslizantes en Java", "https://web.archive.org/web/20100501161028/http://www.pro.or.jp/~fuji/java/puzzle/slide/index-eng.html", "Colección japonesa. Puede no funcionar en navegadores de ahora."],
   ['Carreras cuadriculadas', CASA+'juego/carreras/', 'Coches con inercia en papel cuadriculado.', 'es'],
  ]},
  {n:'Reto diario', i:'<path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5M9 15.500l2 2 4-4"/>', w:[
@@ -307,12 +316,12 @@ const BOTONES = [
  {n:'Rompe\u00adcabezas', i:'<path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/>', w:[
   ["Rob's Puzzle Page", 'https://robspuzzlepage.com/', 'Museo virtual de rompecabezas mecánicos, clasificados por tipo.'],
   ["Jaap's Puzzle Page", 'https://www.jaapsch.net/puzzles/', 'El cubo de Rubik y sus parientes, con soluciones y matemáticas.'],
-  ['Puzzle World', 'https://johnrausch.com/', 'Rompecabezas artesanos, diseñadores y artículos, por John Rausch.'],
+  ['Puzzle World', 'https://puzzleworld.org/PuzzleWorld/', 'Rompecabezas artesanos, diseñadores y artículos, por John Rausch.'],
   ['Puzzles de Jim Storer', 'https://www.cs.brandeis.edu/~storer/JimPuzzles/index.html', 'Una enorme colección particular, documentada pieza a pieza.'],
   ['BurrTools', 'https://burrtools.sourceforge.net/', 'Programa gratuito que resuelve y diseña rompecabezas de encajar piezas.'],
   ['Crossteaser', CASA+'juego/crossteaser/', 'Ocho cruces de colores que ruedan alrededor de un hueco.', 'es'],
-  ["Puzzles de piezas deslizantes", "http://www.johnrausch.com/slidingblockpuzzles/", "La gran colección de Nick Baxter."],
-  ["El ocho tumbado", "http://www.euskalnet.net/el8tumbado/index.htm", "Puzzles de movimientos secuenciales y piezas deslizantes.", "es"],
+  ["Puzzles de piezas deslizantes", "https://puzzleworld.org/SlidingBlockPuzzles/", "La gran colección de Nick Baxter."],
+  ["El ocho tumbado", "https://web.archive.org/web/20110907070715/http://www.euskalnet.net/el8tumbado/index.htm", "Puzzles de movimientos secuenciales y piezas deslizantes.", "es"],
   ["Klotski Solver", "http://klotskisolver.sourceforge.net/", "Resuelve puzzles de tipo Klotski."],
   ["Neil Bickford", "http://neilbickford.com/sbprender/sbps5x4.htm", "Los puzzles deslizantes más difíciles en 5×4."],
   ["Twisty Puzzles", "http://twistypuzzles.com/", "Museo y comunidad de puzzles giratorios."],
@@ -323,25 +332,25 @@ const BOTONES = [
   ["Puzzleatomic", "http://www.puzzleatomic.com/", "Los puzzles giratorios de Doug Engel."],
   ["Pentominós", "http://puzzler.sourceforge.net/docs/pentominoes.html", "Puzzles de poliominós y sus soluciones."],
   ["3D Puzzles", "http://www.2ndlook.nl/3dpuzzles/engmainmenu.htm", "Rompecabezas de piezas en tres dimensiones."],
-  ["Wittingen Puzzels", "https://wittingen-puzzels.jimdo.com/", "Puzzles deslizantes y giratorios."],
-  ["Puzzleplans", "https://sites.google.com/site/puzzleplans/", "Planos para construir rompecabezas."],
-  ["Mathematical Puzzles", "http://lohe.gmxhome.de/", "Rompecabezas matemáticos."],
+  ["Wittingen Puzzels", "https://web.archive.org/web/20170321182838/https://wittingen-puzzels.jimdo.com/", "Puzzles deslizantes y giratorios."],
+  ["Puzzle will be played…", "https://www.puzzlewillbeplayed.com/", "Rompecabezas de montar, con el dibujo de sus piezas."],
+  ["Mathematical Puzzles", "https://web.archive.org/web/20151002045609/http://lohe.gmxhome.de/", "Rompecabezas matemáticos."],
   ["Puzzle Master", "https://www.puzzlemaster.ca/", "Tienda canadiense con miles de rompecabezas por dificultad."],
   ["Hexaflexagon Toolkit", "https://hexaflexagon.sourceforge.net/", "Herramientas para hacer hexaflexágonos."],
   ["Flexagon.net", "https://www.flexagon.net/", "Plantillas imprimibles de flexágonos de muchos tipos."],
-  ["Puzzles cúbicos de bloques", "http://www.johnrausch.com/PuzzlingWorld/chap03.htm", "Capítulo 3 de The Puzzling World."],
+  ["Puzzles cúbicos de bloques", "https://puzzleworld.org/PuzzlingWorld/chap03.htm", "Capítulo 3 de The Puzzling World."],
   ["Block Ten", "http://www.cs.brandeis.edu/~storer/JimPuzzles/ZPAGES/zzzBlockTen.html", "Un deslizante de la colección de Jim Storer."],
   ["Deslizantes de Rob", "http://www.robspuzzlepage.com/sliding.htm", "Los de piezas deslizantes de Rob's Puzzle Page."],
-  ["Minoru Abe", "http://www.johnrausch.com/SlidingBlockPuzzles/abe.htm", "Puzzles deslizantes de este diseñador japonés."],
+  ["Minoru Abe", "https://puzzleworld.org/SlidingBlockPuzzles/abe.htm", "Puzzles deslizantes de este diseñador japonés."],
   ["Geduldspiele 2013", "https://sites.google.com/site/geduldspiele/2013", "Web de rompecabezas."],
-  ["Kuhn Phaen Escapes", "http://www.cleverwood.com/kuhn_phaen_escapes.htm", "Versiones de este clásico deslizante."],
+  ["Kuhn Phaen Escapes", "https://web.archive.org/web/20150906182301/http://www.cleverwood.com/kuhn_phaen_escapes.htm", "Versiones de este clásico deslizante."],
   ["Khun Phaen", "https://matemelga.wordpress.com/2015/05/04/khun-phaen/", "La explicación de Sobre todo, Matemáticas.", "es"],
   ["Puzzles de Neil Bickford", "https://nbickford.wordpress.com/category/puzzles/", "Blog con mucho puzzle deslizante."],
   ["Deslizantes, parte 3", "https://nbickford.wordpress.com/2012/01/22/sliding-block-puzzles-part-3/", "Del blog de Neil Bickford."],
   ["Deslizantes, parte 4", "https://nbickford.wordpress.com/2013/11/13/sliding-block-puzzles-part-4-of-3/", "Del blog de Neil Bickford."],
-  ["Web Puzzle Compendium", "http://www.bsswebsite.me.uk/Puzzlewebsite/page4.html", "Aquí, el Ball Push Puzzle y el Pennant."],
-  ["Age of Puzzles", "http://www.ageofpuzzles.com/home.htm", "Un viaje por puzzles de patrones."],
-  ["Vesa Timonen", "http://www.sloyd.fi/vesa-timonen-c-151_153.html", "Puzzles de este diseñador finlandés."],
+  ["Web Puzzle Compendium", "https://web.archive.org/web/20101027184123/http://www.bsswebsite.me.uk/Puzzlewebsite/page4.html", "Aquí, el Ball Push Puzzle y el Pennant."],
+  ["Age of Puzzles", "https://web.archive.org/web/20170103060831/http://www.ageofpuzzles.com/home.htm", "Un viaje por puzzles de patrones."],
+  ["Vesa Timonen", "https://web.archive.org/web/20170226084656/http://www.sloyd.fi/vesa-timonen-c-151_153.html", "Puzzles de este diseñador finlandés."],
   ["Douglas Engel", "http://twistypuzzles.com/cgi-bin/pdb-search.cgi?&act=inv&key=55&off=15", "Sus puzzles, en el museo de TwistyPuzzles."],
   ["Rombos 2x2x2", "http://twistypuzzles.com/articles/other-twistypuzzlesthatjumble/", "Artículo de TwistyPuzzles."],
   ["Manual de puzzles de círculos", "http://www.jaapsch.net/puzzles/circleman.htm", "De Jaap, para puzzles giratorios."],
@@ -349,7 +358,7 @@ const BOTONES = [
   ["Turnstile para jugar", "http://www.jaapsch.net/puzzles/javascript/turnstlj.htm", "La versión de Jaap en el navegador."],
   ["Enlaces de Jaap", "http://www.jaapsch.net/puzzles/puzzlink.htm", "Muchas más webs de puzzles."],
   ["Crossteaser según Jaap", "https://www.jaapsch.net/puzzles/crosstsr.htm", "La página de Jaap sobre este puzzle."],
-  ["Solución del Crossteaser", "http://www.rost.com.pl/Lamiglowki/CrossTeaser_Solution.htm", "En una web polaca de rompecabezas."],
+  ["Solución del Crossteaser", "https://web.archive.org/web/20120117013157/http://www.rost.com.pl/Lamiglowki/CrossTeaser_Solution.htm", "En una web polaca de rompecabezas."],
   ["Crossover de Nintendo", "http://www.teknoplof.com/2017/09/22/asi-era-el-ingenioso-puzle-crossover-que-comercializo-nintendo-en-1981/", "El puzle que vendió Nintendo en 1981.", "es"],
   ["El cubo de Steinhaus", "http://www.aulamatematica.com/cubos3D/dados_celtas.htm", "Un cubo hecho con pocas piezas.", "es"],
   ["Meet Me at the Corner", "https://sites.google.com/site/geduldspiele/SolutionMeetMeAtTheCorner", "La solución de este rompecabezas."],
@@ -368,22 +377,22 @@ const BOTONES = [
   ['Amusements in Mathematics', 'https://www.gutenberg.org/ebooks/16713', 'El clásico de Henry Dudeney, gratis en Project Gutenberg.'],
   ['The Canterbury Puzzles', 'https://www.gutenberg.org/ebooks/27635', 'Los puzzles de Canterbury, de Dudeney, también gratis.'],
   ['Más libros de puzzles', 'https://www.gutenberg.org/ebooks/subject/8155', 'Todos los libros de puzzles de Project Gutenberg.'],
-  ['The Puzzling World', 'https://www.johnrausch.com/PuzzlingWorld/contents.htm', 'Stewart Coffin y sus disecciones poliédricas, libro completo en línea.'],
+  ['The Puzzling World', 'https://puzzleworld.org/PuzzlingWorld/contents.htm', 'Stewart Coffin y sus disecciones poliédricas, libro completo en línea.'],
   ["100 problemas maravillosos", "https://es.slideshare.net/slideshow/100-problemas-maravillosos-de-matemticas-libro-1/36596357", "Primer libro de una serie de dieciocho.", "es"],
   ["Matemática recreativa libre", "https://www.gutenberg.org/ebooks/subject/7597", "Todos los libros de recreaciones matemáticas de Project Gutenberg."],
-  ["El palacio de los precisos cristales", "http://www.rodolfokurchan.com.ar/2009/02/libro-el-palacio-de-los-precisos.html", "Un libro de Rodolfo Kurchan.", "es"],
+  ["El palacio de los precisos cristales", "https://web.archive.org/web/20141003202734/http://www.rodolfokurchan.com.ar/", "Un libro de Rodolfo Kurchan. Es la portada de su página: el artículo ya no existe.", "es"],
   ["Carlos Ivorra", "http://www.uv.es/~ivorra/", "Libros gratuitos de matemáticas en su página de la Universidad de Valencia.", "es"],
   ["Libros de mates", "https://librosdemates.blogspot.com/", "Reseñas de libros de matemáticas.", "es"],
-  ["Libros Guijarro", "http://www.librosguijarro.es/", "Librería especializada en matemáticas.", "es"],
-  ["MSRI Books", "http://library.msri.org/books/", "Libros en línea, con volúmenes sobre teoría de juegos."],
+  ["Libros Guijarro", "https://web.archive.org/web/20140113165937/http://librosguijarro.es/", "Librería especializada en matemáticas.", "es"],
+  ["MSRI Books", "https://web.archive.org/web/20190107205419/http://library.msri.org/books", "Libros en línea, con volúmenes sobre teoría de juegos."],
   ["Libros de rompecabezas", "https://robspuzzlepage.com/puzzlebooks.htm", "La biblioteca de Rob Stegmann, comentada."],
   ["A Tangled Tale", "https://www.gutenberg.org/ebooks/29042", "Diez «nudos» matemáticos de Lewis Carroll, gratis."],
   ["The Game of Logic", "https://www.gutenberg.org/ebooks/4763", "Lewis Carroll enseña lógica con un tablero y fichas."],
   ["Symbolic Logic", "https://www.gutenberg.org/ebooks/28696", "La lógica simbólica de Lewis Carroll, con sus silogismos absurdos."],
   ["Mathematical Recreations and Essays", "https://www.gutenberg.org/ebooks/26839", "El clásico de W. W. Rouse Ball, gratis."],
-  ["Matemática… ¿estás ahí?", "https://www.educ.ar/recursos/151016/matematica-estas-ahi-sobre-nmero-personajes-problemas-y-curiosidades-de-adrian-paenza", "El primer libro de Adrián Paenza, en el portal educativo argentino.", "es"],
-  ["Matemática… ¿estás ahí? Episodio 3,14", "https://www.educ.ar/recursos/151018/matematica-estas-ahi-espisodio-3-14-de-adrian-paenza", "Más problemas y curiosidades de Adrián Paenza.", "es"],
-  ["Matemática… ¿estás ahí? Episodio 100", "https://www.educ.ar/recursos/151020/matematica-estas-ahi-espisodio-100-de-adrian-paenza", "Otro libro de la serie de Adrián Paenza.", "es"],
+  ["Matemática… ¿estás ahí?", "https://web.archive.org/web/20210125150907/https://www.educ.ar/recursos/151016/matematica-estas-ahi-sobre-nmero-personajes-problemas-y-curiosidades-de-adrian-paenza", "El primer libro de Adrián Paenza, en el portal educativo argentino.", "es"],
+  ["Matemática… ¿estás ahí? Episodio 3,14", "https://web.archive.org/web/20210128042254/https://www.educ.ar/recursos/151018/matematica-estas-ahi-espisodio-3-14-de-adrian-paenza", "Más problemas y curiosidades de Adrián Paenza.", "es"],
+  ["Matemática… ¿estás ahí? Episodio 100", "https://web.archive.org/web/20210121213027/https://www.educ.ar/recursos/151020/matematica-estas-ahi-espisodio-100-de-adrian-paenza", "Otro libro de la serie de Adrián Paenza.", "es"],
   ["PIGTIKAL", "https://arxiv.org/abs/0906.0290", "Problemas de geometría de Anton Petrunin, nivel universitario. Libre en arXiv."],
   ["Conway: juegos y números", "https://arxiv.org/abs/math/0410026", "Introducción de Schleicher y Stoll a la teoría de juegos de Conway."],
   ["Libros para divulgar", "http://matemolivares.blogia.com/temas/libros-divulgacion-matematicas.php", "Reseñas de divulgación matemática, en Matemolivares.", "es"],
@@ -401,7 +410,7 @@ const BOTONES = [
   ["Sliding Block Puzzle Solver", "http://analogbit.com/software/puzzletools/", "Resuelve puzzles de piezas deslizantes."],
   ["Mathematics Stack Exchange", "https://math.stackexchange.com/", "Preguntas y respuestas de matemáticas."],
   ["MathOverflow", "https://mathoverflow.net/", "El foro de los matemáticos profesionales."],
-  ["Geometría con Cabri II", "http://roble.pntic.mec.es/~jarran2/index.htm", "Construcciones geométricas.", "es"],
+  ["Geometría con Cabri II", "https://web.archive.org/web/20131208190029/http://roble.pntic.mec.es/~jarran2/index.htm", "Construcciones geométricas.", "es"],
   ["Generador de sudokus", "https://anysudokusolver.com/sudoku-generator.html", "Crea sudokus nuevos."],
   ["Resolver sudokus con Python", "https://towardsdatascience.com/solve-sudokus-automatically-4032b2203b64", "Artículo con el programa explicado."],
   ["Solucionador de Sokoban", "https://github.com/dangarfield/sokoban-solver", "Programa libre que resuelve niveles."],
@@ -420,7 +429,7 @@ const BOTONES = [
   ["ZTFNews", "https://ztfnews.wordpress.com/category/matematicas/", "Efemérides, arte y matemáticas.", "es"],
   ["Mati y sus mateaventuras", "https://mati.naukas.com/", "Matemáticas contadas para todas las edades.", "es"],
   ["La Ciencia de la Mula Francis", "http://francis.naukas.com/", "El blog de Francis Villatoro.", "es"],
-  ["La esfera de los números", "http://laesfera.net/", "Entre el cero y el infinito.", "es"],
+  ["La esfera de los números", "https://web.archive.org/web/20140105233319/http://laesfera.net/", "Entre el cero y el infinito.", "es"],
   ["Sobre todo, Matemáticas", "https://matemelga.wordpress.com/", "Curiosidades, números y rompecabezas.", "es"],
   ["Club Pitagóricos", "https://clubpitagoricos.wordpress.com/", "Desafíos matemáticos.", "es"],
   ["Carnaval de Matemáticas", "https://carnavaldematematicas.wordpress.com/", "Punto de encuentro de blogs matemáticos.", "es"],
@@ -438,11 +447,11 @@ const BOTONES = [
   ["Carlo Frabetti en El País", "http://elpais.com/autor/carlo_frabetti/a/", "El juego de la ciencia: acertijos y paradojas.", "es"],
   ["Nathaniel Johnston", "http://www.njohnston.ca/", "Matemáticas, puzzles y el Juego de la Vida."],
   ["Alex Bellos", "https://www.theguardian.com/profile/alexbellos", "Los puzzles de Alex Bellos en The Guardian."],
-  ["Matemáticas de Antonio Pérez Sanz", "http://platea.pntic.mec.es/~aperez4/", "La web del creador de «Más por menos».", "es"],
+  ["Matemáticas de Antonio Pérez Sanz", "https://web.archive.org/web/20141223114343/http://platea.pntic.mec.es/~aperez4/", "La web del creador de «Más por menos».", "es"],
   ["Blog de Antonio Pérez Sanz", "http://aperez4.blogspot.com/", "Su blog de matemáticas.", "es"],
   ["La última clase de Antonio Pérez", "http://jlmat.blogspot.com/2014/01/ultima-clase-de-antonio-perez.html", "En el blog de José Luis Muñoz.", "es"],
   ["Ignacio Remeses", "http://ireneses.wordpress.com/", "Blog personal.", "es"],
-  ["Artículos llenos de dibujos", "http://laesfera.net/mis-articulos-de-investigacion-estan-llenos-de-dibujos/", "En La esfera de los números.", "es"],
+  ["Artículos llenos de dibujos", "https://web.archive.org/web/20131104205546/http://laesfera.net/mis-articulos-de-investigacion-estan-llenos-de-dibujos/", "En La esfera de los números.", "es"],
   ["Primversos", "https://matemelga.wordpress.com/2015/12/09/primversos-simetricos-y-no-simetricos/", "Primos que también lo son al revés.", "es"],
   ["La colección de Matemelga", "https://matemelga.wordpress.com/la-coleccion/", "De Sobre todo, Matemáticas.", "es"],
   ["El indomable Will Hunting", "http://francis.naukas.com/2013/02/21/el-indomable-will-hunting-y-los-arboles-irreducibles-con-10-vertices/", "El problema de los árboles de la película.", "es"],
@@ -457,29 +466,29 @@ const BOTONES = [
   ["Ciencia de Sofá", "http://cienciadesofa.com/category/matematicas", "Su sección de matemáticas.", "es"],
   ["Recremat", "http://recremat.blogspot.com/2007/", "Blog de recreaciones matemáticas.", "es"],
   ["Las matemáticas asoman en la red", "http://www.madrimasd.org/", "Portal de ciencia madri+d.", "es"],
-  ["Estímulos matemáticos", "http://estimulos-matematicos.aprenderapensar.net/", "Blog de Aprender a Pensar.", "es"],
+  ["Estímulos matemáticos", "https://web.archive.org/web/20150203121425/http://estimulos-matematicos.aprenderapensar.net/", "Blog de Aprender a Pensar.", "es"],
   ["Blog de Wolfram Alpha", "http://blog.wolframalpha.com/", "Curiosidades calculadas."],
   ["Peter Gallin", "https://www.gallin.ch/", "Su web, donde publicó un trabajo sobre el Crossteaser."],
  ]},
  {n:'Revistas', i:'<path d="M5 3h11v18H5zM16 7h3v14h-3M8 7h5M8 11h5M8 15h3"/>', w:[
-  ["Revista Números", "http://www.sinewton.org/numeros/", "Didáctica de las matemáticas, de la Sociedad Isaac Newton.", "es"],
-  ["Revista SUMA", "http://revistasuma.es/", "Revista de la Federación de Profesores de Matemáticas.", "es"],
-  ["Carrollia", "https://www.mensa.es/carrollia/index.html", "La revista de matemática recreativa de Mensa España.", "es"],
+  ["Revista Números", "https://web.archive.org/web/20201230143812/http://www.sinewton.org/numeros/", "Didáctica de las matemáticas, de la Sociedad Isaac Newton.", "es"],
+  ["Revista SUMA", "https://revistasuma.fespm.es/", "Revista de la Federación de Profesores de Matemáticas.", "es"],
+  ["Carrollia", "https://web.archive.org/web/20130116083019/http://www.mensa.es/carrollia/", "La revista de matemática recreativa de Mensa España.", "es"],
   ["Games and Puzzles Journal", "http://www.mayhematics.com/j/j.htm", "Archivo de la revista de George Jelliss."],
-  ["Matemática, Educación e Internet", "http://www.tec-digital.itcr.ac.cr/revistamatematica/", "Revista digital del Tecnológico de Costa Rica.", "es"],
+  ["Matemática, Educación e Internet", "https://revistas.tec.ac.cr/index.php/matematica", "Revista digital del Tecnológico de Costa Rica.", "es"],
   ["Boletín de Matemáticas de la UAL", "http://boletinmatematico.ual.es/", "Divulgación, concursos y problemas desde Almería.", "es"],
-  ["Boletín de la UAL", "http://boletinmatematico.ual.es/Boletin/Bienvenida.html", "Boletín de matemáticas de la Universidad de Almería.", "es"],
+  ["Boletín de la UAL", "https://boletinmatematico.ual.es/", "Boletín de matemáticas de la Universidad de Almería.", "es"],
   ["Games and Puzzles Journal", "https://www.mayhematics.com/p/p.htm", "Índice de esta revista de juegos y puzzles."],
-  ["Revista Números, volumen 70", "https://issuu.com/revistanumeros/docs/volumen_70", "Número de abril de 2009.", "es"],
-  ["Sociedad Isaac Newton", "http://www.sinewton.org/web/index.php", "Quienes publican la revista Números.", "es"],
-  ["Más revistas", "http://www.sinewton.org/web/index.php/enlaces-mainmenu-130/40-revistas/141-revistas", "Lista de revistas de matemáticas.", "es"],
+  ["Revista Números, volumen 70", "https://web.archive.org/web/20230304194918/https://issuu.com/revistanumeros/docs/volumen_70", "Número de abril de 2009.", "es"],
+  ["Sociedad Isaac Newton", "https://web.archive.org/web/20191205212431/http://www.sinewton.org/web/index.php", "Quienes publican la revista Números.", "es"],
+  ["Más revistas", "https://web.archive.org/web/20180702041434/http://www.sinewton.org/web/index.php/enlaces-mainmenu-130/40-revistas/141-revistas", "Lista de revistas de matemáticas.", "es"],
  ]},
  {n:'Ajedrez', i:'<path d="M8 20h9c0-6 1-12-6-14L10 3 9 7l-4 5 2 2 4-2c0 3-3 4-3 8zM6 20h13"/>', w:[
   ["Lichess", "https://lichess.org/", "Juega, resuelve problemas y edita posiciones, gratis.", "es"],
   ["Mayhematics", "http://www.mayhematics.com/index.htm", "Recorridos de caballo y matemáticas del tablero."],
   ["Chessboard Tasks", "http://www.mathpuzzle.com/MAA/36-Chessboard%20Tasks/mathgames_04_11_05.html", "Problemas matemáticos sobre el tablero, de Ed Pegg Jr."],
   ["El problema de Guarini", "https://culturacientifica.com/2021/01/13/ajedrez-y-matematicas-el-problema-de-guarini/", "Cuatro caballos, un tablero de 3×3 y un truco.", "es"],
-  ["Coloca 14 caballos", "http://acertijosymascosas.com/coloca-14-caballos-de-ajedrez/", "Un acertijo de Acertijos y más cosas.", "es"],
+  ["Coloca 14 caballos", "https://acertijosymascosas.wordpress.com/2020/06/30/coloca-14-caballos-de-ajedrez/", "Un acertijo de Acertijos y más cosas.", "es"],
   ["Ajedrez y matemática recreativa", "https://divulgadores.com/ajedrez-y-matematica-recreativa-soluciones/", "Problemas y soluciones.", "es"],
   ["El problema de las reinas", "https://developers.google.com/optimization/cp/queens", "Cómo lo resuelve un ordenador con OR-Tools."],
   ["Tabla de Flandes", "http://www.tabladeflandes.com/", "Portal de ajedrez.", "es"],
@@ -487,12 +496,12 @@ const BOTONES = [
   ["Ajedrez en pion.ch", "http://www.pion.ch/echecs/index.php", "Sitio web de ajedrez."],
   ["Caminos que no se cruzan", "http://mayhematics.com/t/2n.htm", "Recorridos de caballo sin cortes."],
   ["Intercambiar alfiles", "http://nosolojuegos.blogspot.com/2012/04/intercambiar-alfiles.html", "Juego de lógica con alfiles.", "es"],
-  ["Antonio Gude", "http://blog.antoniogude.com/", "Blog de este autor de ajedrez.", "es"],
-  ["Todo Ajedrez", "http://www.todoajedrez.com.ar/consejos.php", "Consejos prácticos.", "es"],
+  ["Antonio Gude", "https://web.archive.org/web/20160306234039/http://blog.antoniogude.com/", "Blog de este autor de ajedrez.", "es"],
+  ["Todo Ajedrez", "https://www.todoajedrez.com.ar/", "Consejos prácticos.", "es"],
   ["Ajedrez de Río Cuarto", "http://chessr4.blogspot.com/", "Blog argentino de ajedrez.", "es"],
   ["Seis autores de ajedrez", "http://entrenadorajedrez.blogspot.com/2012/11/6-autores-de-libros-de-ajedrez-que-no.html", "Los que no deberías perderte.", "es"],
   ["Editor de tablero de Lichess", "https://lichess.org/editor", "Monta cualquier posición.", "es"],
-  ["Ajedrez en el C64", "http://www.chessrookies.com/C64/", "Ajedrez y Commodore 64."],
+  ["Ajedrez en el C64", "https://www.chessprogramming.org/Commodore_64", "Los programas de ajedrez del Commodore 64 (en inglés)."],
  ]},
 ];
 const FUNCIONES = [
@@ -500,6 +509,9 @@ const FUNCIONES = [
  ['find','Buscar','<circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5 5"/>'],
  ['add','Añadir web','<path d="M12 5v14M5 12h14"/>'],
  ['rnd','Sorpresa','<path d="M4 7h3c5 0 5 10 10 10h3M4 17h3c5 0 5-10 10-10h3M17.500 4.500L20 7l-2.500 2.500M17.500 14.500L20 17l-2.500 2.500"/>'],
+ ['hoy','Canal de hoy','<path d="M12 7.500a4.500 4.500 0 1 0 0 9 4.500 4.500 0 1 0 0-9zM12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M5 5l1.700 1.700M17.300 17.300L19 19M5 19l1.700-1.700M17.300 6.700L19 5"/>'],
+ ['ult','Últimas','<path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v4.500h4.500M12 8v4.500l3 2"/>'],
+ ['comp','Compartir','<path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/>'],
  ['es','En español','<path d="M4 5h16v11h-9l-4 4v-4H4z"/>'],
  ['off','Recoger','<path d="M12 3v8M7 6.500a7.500 7.500 0 1 0 10 0"/>'],
 ];
@@ -513,11 +525,29 @@ const ESTRELLA = ico(FUNCIONES[0][2]);
 
 /* Lo que recuerda este navegador */
 const KEY = 'mando-recreativo';
-let S = {ch:201, es:false, fav:[], own:[], draft:{}, q:''};
+let S = {ch:201, es:false, fav:[], own:[], ult:[], vis:[], draft:{}, q:''};   // ult: últimas abiertas; vis: todas las abiertas
 try { S = {...S, ...JSON.parse(localStorage.getItem(KEY) || '{}')}; } catch {}
 const guarda = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 
 const FIJOS = BOTONES.flatMap((b,c) => b.w.map(([n,u,d,l],i) => ({ch:(c+1)*100+i+1, c, n, u, d, es:l==='es'})));
+const ARCHIVO = 'https://web.archive.org/web/';
+const original = u => u.startsWith(ARCHIVO) ? u.slice(ARCHIVO.length).replace(/^\d+\//,'') : u;   // la web de la que es copia
+
+/* Tus webs van del x51 en adelante, saltando los números que ya use una fija. */
+function libre(c){
+  const base = (c+1)*100, usados = new Set([...FIJOS, ...S.own].map(x => x.ch));
+  for (let ch = base+51; ch < base+100; ch++) if (!usados.has(ch)) return ch;
+  return 0;
+}
+{ // si una web fija nueva ha ocupado el número de una tuya, la tuya se muda
+  const fijos = new Set(FIJOS.map(x => x.ch));
+  for (const o of S.own) if (fijos.has(o.ch)) {
+    const viejo = o.ch, ch = libre(o.c); if (!ch) continue;
+    o.ch = ch; for (const k of ['fav','ult','vis']) S[k] = S[k].map(x => x === viejo ? ch : x);
+    if (S.ch === viejo) S.ch = ch;
+    guarda();
+  }
+}
 const todos = () => [...FIJOS, ...S.own.map(o => ({...o, own:true}))].sort((a,b) => a.ch-b.ch);
 const vis = () => todos().filter(x => !S.es || x.es);
 const actual = () => todos().find(x => x.ch === S.ch) || FIJOS[0];
@@ -538,7 +568,8 @@ let borrado = null;
 function lcd(){
   const x = actual();
   $('num').textContent = x.ch; $('name').textContent = x.n;
-  $('host').textContent = new URL(x.u).hostname.replace(/^www\./,'');
+  $('host').textContent = new URL(original(x.u)).hostname.replace(/^www\./,'') + (x.u.startsWith(ARCHIVO) ? ' · copia antigua' : '');
+  $('copia').href = ARCHIVO + '2/' + original(x.u); $('copia').hidden = x.u.startsWith(ARCHIVO);
   $('desc').textContent = x.d || limpio(BOTONES[x.c].n);
   $('go').href = x.u; $('go').setAttribute('aria-label', 'Abrir '+x.n);
   const f = S.fav.includes(x.ch);
@@ -546,17 +577,26 @@ function lcd(){
 }
 let tLed;
 function sintoniza(ch){
-  S.ch = ch; guarda(); lcd();
+  S.ch = ch; guarda(); lcd(); $('dicho').hidden = true;
   $('led').classList.add('on'); clearTimeout(tLed); tLed = setTimeout(() => $('led').classList.remove('on'), 180);
 }
-const fila = x => `<li><a href="${esc(x.u)}" target="_blank" rel="noopener" data-ch="${x.ch}"><i>${x.ch}</i><b>${esc(x.n)}</b>${x.d?`<span>${esc(x.d)}</span>`:''}</a>
+function abierta(ch){   // se ha abierto esa web: a «Últimas» y con su marca de vista
+  S.ult = [ch, ...S.ult.filter(x => x !== ch)].slice(0, 30);
+  if (!S.vis.includes(ch)) S.vis.push(ch);
+  guarda();
+  setTimeout(() => { if (S.open === 'find') $('res').innerHTML = resultados(); else if (S.open !== 'add') pinta(); }, 400);
+}
+const di = t => { $('dicho').textContent = t; $('dicho').hidden = false; };
+const fila = x => `<li><a href="${esc(x.u)}" target="_blank" rel="noopener" data-ch="${x.ch}"><i>${x.ch}</i><b>${esc(x.n)}</b>${x.d?`<span>${esc(x.d)}</span>`:''}${marcas(x)}</a>
   <button class="star ${S.fav.includes(x.ch)?'on':''}" data-star="${x.ch}" aria-pressed="${S.fav.includes(x.ch)}" aria-label="Favorito: ${esc(x.n)}">${ESTRELLA}</button>
   ${x.own?`<div class="own"><button class="txt" data-del="${x.ch}">Quitar esta web</button></div>`:''}</li>`;
+const marcas = x => { const m = [S.vis.includes(x.ch) && '✓ Vista', x.u.startsWith(ARCHIVO) && 'Copia antigua: la web ya no existe'].filter(Boolean);
+  return m.length ? `<span><em>${m.join(' · ')}</em></span>` : ''; };
 const lista = (a, vacio) => a.length ? `<ul>${a.map(fila).join('')}</ul>` : `<p class="empty">${vacio}</p>`;
 const deshacer = () => borrado ? `<p class="note">Has quitado «${esc(borrado.n)}». <button class="txt" data-undo>Deshacer</button></p>` : '';
 function resultados(){
-  const q = plano(S.q.trim());
-  return q ? lista(vis().filter(x => plano(x.n+' '+(x.d||'')+' '+BOTONES[x.c].n+' '+x.ch).includes(q)), 'Nada por aquí. Prueba con otra palabra.')
+  const q = plano(S.q).split(/\s+/).filter(Boolean);   // tienen que estar todas las palabras, en cualquier orden
+  return q.length ? lista(vis().filter(x => { const t = plano(x.n+' '+(x.d||'')+' '+BOTONES[x.c].n+' '+x.ch+' '+original(x.u)); return q.every(p => t.includes(p)); }), 'Nada por aquí. Prueba con otra palabra.')
            : '<p class="empty">Escribe algo: «sudoku», «cartas», «Gardner»…</p>';
 }
 function pinta(){
@@ -565,12 +605,18 @@ function pinta(){
     const k = b.dataset.k, on = k === 'es' ? S.es : k === String(o);
     b.classList.toggle('in', on);
     if (k === 'es') b.setAttribute('aria-pressed', on);
-    else if (k !== 'rnd' && k !== 'off') b.setAttribute('aria-expanded', on);
+    else if (!['rnd','off','hoy','comp'].includes(k)) b.setAttribute('aria-expanded', on);
   });
   if (o === null) return panel.remove();
   const aviso = S.es ? '<p class="note">Solo webs en español.</p>' : '';
-  if (typeof o === 'number') panel.innerHTML = `<h2>${limpio(BOTONES[o].n)}</h2>${deshacer()}${aviso}` + lista(vis().filter(x => x.c === o), 'No hay ninguna en español. Pulsa «En español» para verlas todas.');
-  if (o === 'fav') panel.innerHTML = `<h2>Favoritos</h2>${deshacer()}` + lista(todos().filter(x => S.fav.includes(x.ch)), 'Aún no hay ninguno. Toca la estrella de una web para guardarla aquí.');
+  const deEste = typeof o === 'number' ? vis().filter(x => x.c === o) : [], vistas = deEste.filter(x => S.vis.includes(x.ch)).length;
+  const cuenta = vistas ? `<p class="note">Has visto ${vistas} de ${deEste.length}.</p>` : '';
+  if (typeof o === 'number') panel.innerHTML = `<h2>${limpio(BOTONES[o].n)}</h2>${deshacer()}${aviso}${cuenta}` + lista(deEste, 'No hay ninguna en español. Pulsa «En español» para verlas todas.');
+  if (o === 'fav') panel.innerHTML = `<h2>Favoritos</h2>${deshacer()}` + lista(todos().filter(x => S.fav.includes(x.ch)), 'Aún no hay ninguno. Toca la estrella de una web para guardarla aquí.')
+    + (S.fav.length || S.own.length ? '<p class="note"><button class="txt" data-llevar>Llevar mis favoritos y mis webs a otro aparato</button></p>' : '');
+  if (o === 'ult') panel.innerHTML = '<h2>Últimas que has abierto</h2>' + lista(S.ult.map(ch => todos().find(x => x.ch === ch)).filter(Boolean), 'Aún no has abierto ninguna. Aquí saldrán las 30 últimas.');
+  if (o === 'trae') panel.innerHTML = `<h2>Favoritos de otro aparato</h2><p>Este enlace trae ${plural(TRAE.fav.length,'favorito','favoritos')} y ${plural(TRAE.own.length,'web añadida','webs añadidas')} a mano. Lo que ya tengas aquí no se borra.</p>${TRAE.own.length ? `<ul>${TRAE.own.map(w => `<li><a href="${esc(w.u)}" target="_blank" rel="noopener"><i>＋</i><b>${esc(w.n)}</b><span>${esc(w.u)}</span></a></li>`).join('')}</ul>` : ''}
+    <form id="ftrae"><button class="k">Añadirlos a este mando</button></form><p><button class="txt" data-k="off">No, gracias</button></p>`;
   if (o === 'find') panel.innerHTML = `<h2>Buscar</h2>${aviso}<label for="q">Qué buscas<input id="q" type="search" autocomplete="off" value="${esc(S.q)}"></label><div id="res">${resultados()}</div>`;
   if (o === 'add') { const d = S.draft; panel.innerHTML = `<h2>Añadir una web</h2><form id="f" novalidate>
     <label for="web-name">Nombre<input id="web-name" maxlength="60" autocomplete="off" value="${esc(d['web-name']||'')}"></label>
@@ -585,6 +631,44 @@ function pinta(){
     const ks = [...$('keys').querySelectorAll('[data-k]')], i = ks.findIndex(b => b.dataset.k === String(o));
     ks[Math.min(i - i%3 + 2, ks.length-1)].after(panel);
   }
+}
+/* Llevar favoritos y webs propias a otro aparato: van dentro del enlace, no pasan por ningún servidor. */
+const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
+let TRAE = null;
+function enlaceMio(){
+  const bytes = new TextEncoder().encode(JSON.stringify({f:S.fav, o:S.own.map(({ch,c,n,u,d,es}) => [ch,c,n,u,d||'',es?1:0])}));
+  return location.origin + location.pathname + '#mis=' + btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function lee(txt){
+  try {
+    const {f, o} = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(txt.replace(/-/g,'+').replace(/_/g,'/')), x => x.charCodeAt(0))));
+    const own = o.slice(0,200).filter(w => Number.isInteger(w[1]) && BOTONES[w[1]] && /^https?:\/\//i.test(w[3]) && URL.canParse(w[3]))
+      .map(([ch,c,n,u,d,es]) => ({ch:+ch, c, n:String(n).slice(0,60), u:String(u), d:String(d).slice(0,120), es:!!es}));
+    const vale = new Set([...FIJOS, ...own].map(x => x.ch));
+    const fav = [...new Set(f)].filter(ch => vale.has(ch));
+    return fav.length || own.length ? {fav, own} : null;
+  } catch { return null; }
+}
+function junta(){
+  const cambio = {}; let llenos = 0;
+  for (const w of TRAE.own) {
+    const ya = S.own.find(x => x.u === w.u); if (ya) { cambio[w.ch] = ya.ch; continue; }
+    const ch = libre(w.c); if (!ch) { llenos++; cambio[w.ch] = 0; continue; }
+    cambio[w.ch] = ch; S.own.push({...w, ch});
+  }
+  for (const ch of TRAE.fav) { const n = cambio[ch] ?? ch; if (n && !S.fav.includes(n)) S.fav.push(n); }
+  TRAE = null; abre('fav'); lcd();
+  di(llenos ? `Hecho, menos ${plural(llenos,'web','webs')}: su botón está lleno.` : 'Hecho: ya están en este mando.');
+}
+async function comparte(titulo, url, hecho){
+  if (navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({title:titulo, url}); } catch {} return; }
+  try { await navigator.clipboard.writeText(url); di(hecho); } catch { di(url); }
+}
+/* El canal de hoy: el mismo para todos, y no cambia aunque se añadan webs a otros botones. */
+function deHoy(){
+  const f = new Date(), dia = f.getFullYear()*372 + f.getMonth()*31 + f.getDate();
+  const suerte = ch => { let h = (dia*7919) ^ (ch*104729); h = Math.imul(h ^ (h>>>15), 2246822519); h = Math.imul(h ^ (h>>>13), 3266489917); return (h ^ (h>>>16)) >>> 0; };
+  return FIJOS.filter(x => (!S.es || x.es) && !x.u.startsWith(CASA)).reduce((a,b) => suerte(b.ch) > suerte(a.ch) ? b : a).ch;
 }
 function abre(o, foco){
   borrado = null; S.open = o; guarda(); pinta();
@@ -624,14 +708,17 @@ function decide(){
 document.addEventListener('click', e => {
   const b = e.target.closest('button,a'); if (!b) return;
   const d = b.dataset;
-  if (d.ch) sintoniza(+d.ch);
+  if (b.classList.contains('k')) navigator.vibrate?.(8);
+  if (d.ch) { sintoniza(+d.ch); abierta(+d.ch); }
+  else if (b.id === 'go') abierta(S.ch);
+  else if ('llevar' in d) comparte('Mi mando de matemática recreativa', enlaceMio(), 'Enlace copiado. Ábrelo en el otro aparato y pulsa «Añadirlos a este mando».');
   else if (d.n) marca(d.n);
   else if (d.d) salta(+d.d);
   else if (b.id === 'star') favorito(S.ch);
   else if (d.star) { const c = +d.star; favorito(c); document.querySelector(`[data-star="${c}"]`)?.focus(); }
   else if (d.del) {
     const c = +d.del; borrado = {...S.own.find(x => x.ch === c), fav:S.fav.includes(c)};
-    S.own = S.own.filter(x => x.ch !== c); S.fav = S.fav.filter(x => x !== c);
+    S.own = S.own.filter(x => x.ch !== c); for (const k of ['fav','ult','vis']) S[k] = S[k].filter(x => x !== c);
     if (S.ch === c) S.ch = 201;
     guarda(); lcd(); if (S.open === 'find') $('res').innerHTML = deshacer() + resultados(); else pinta();
   }
@@ -639,7 +726,10 @@ document.addEventListener('click', e => {
     const {fav, ...w} = borrado; borrado = null; S.own.push(w); if (fav) S.fav.push(w.ch);
     guarda(); if (S.open === 'find') $('res').innerHTML = resultados(); else pinta();
   }
-  else if (d.k === 'rnd') { const v = vis().filter(x => x.ch !== S.ch); if (v.length) sintoniza(v[Math.floor(Math.random()*v.length)].ch); }
+  else if (d.k === 'rnd') { let v = vis().filter(x => x.ch !== S.ch); const nuevas = v.filter(x => !S.vis.includes(x.ch)); if (nuevas.length) v = nuevas;   // primero, las que no has visto
+    if (v.length) sintoniza(v[Math.floor(Math.random()*v.length)].ch); }
+  else if (d.k === 'hoy') { sintoniza(deHoy()); di('El canal de hoy. Mañana, otro.'); }
+  else if (d.k === 'comp') { const x = actual(); comparte(x.n, x.own ? x.u : `${location.origin}${location.pathname}?canal=${x.ch}`, `Enlace copiado: «${x.n}».`); }
   else if (d.k === 'es') { S.es = !S.es; guarda(); pinta(); }
   else if (d.k === 'off') abre(null);
   else if (d.k) { const o = isNaN(d.k) ? d.k : +d.k; abre(S.open === o && !ancho.matches ? null : o, true); }
@@ -651,13 +741,13 @@ panel.addEventListener('input', e => {
 });
 panel.addEventListener('submit', e => {
   e.preventDefault();
+  if (e.target.id === 'ftrae') return junta();
   const n = $('web-name').value.trim(), t = $('web-url').value.trim(), c = +$('web-cat').value;
   let u; try { u = new URL(/^[a-z][a-z\d+.-]*:\/\//i.test(t) ? t : 'https://'+t); } catch {}
   if (!n) { $('err').textContent = 'Ponle un nombre.'; return $('web-name').focus(); }
   if (!u || !/^https?:$/.test(u.protocol) || !u.hostname.includes('.')) { $('err').textContent = 'Esa dirección no parece una web.'; return $('web-url').focus(); }
-  const base = (c+1)*100, usados = S.own.map(x => x.ch);
-  let ch = base+51; while (usados.includes(ch)) ch++;          // las tuyas, del x51 en adelante
-  if (ch > base+99) { $('err').textContent = 'Ese botón ya está lleno.'; return; }
+  const ch = libre(c);
+  if (!ch) { $('err').textContent = 'Ese botón ya está lleno.'; return; }
   S.own.push({ch, c, n, u:u.href, d:$('web-note').value.trim(), es:$('web-lang').value === 'es'});
   S.draft = {}; if ($('web-lang').value !== 'es') S.es = false;
   abre(c); sintoniza(ch);
@@ -665,10 +755,23 @@ panel.addEventListener('submit', e => {
 document.addEventListener('keydown', e => {
   if (e.target.closest('input,select') || e.ctrlKey || e.metaKey || e.altKey) return;
   if (/^\d$/.test(e.key)) marca(e.key);
+  else if (e.key === '+' || e.key === '-') salta(e.key === '+' ? 1 : -1);
+  else if (e.key === '/') { e.preventDefault(); abre('find', true); }
+  else if (e.key === 'Enter' && !e.target.closest('button,a')) $('go').click();
   else if (e.key === 'Escape') abre(null);
 });
 ancho.addEventListener('change', pinta);
-lcd(); pinta();
+
+// Enlaces: ?canal=415 sintoniza ese canal; #mis=… trae favoritos y webs de otro aparato.
+function entrada(){
+  const c = +new URLSearchParams(location.search).get('canal');
+  if (FIJOS.some(x => x.ch === c)) { S.ch = c; guarda(); }
+  if (location.hash.startsWith('#mis=')) { TRAE = lee(location.hash.slice(5)); if (TRAE) S.open = 'trae'; else di('Ese enlace de favoritos está incompleto. Cópialo otra vez entero.'); }
+  if (c || location.hash) history.replaceState(null, '', location.pathname);
+}
+if (S.open === 'trae') S.open = null;
+entrada(); lcd(); pinta(); if (S.open === 'trae') panel.scrollIntoView({block:'nearest'});
+addEventListener('hashchange', () => { if (location.hash.startsWith('#mis=')) { entrada(); pinta(); } });
 
 // Acceso directo: Chrome ofrece instalarlo; en los demás se explica cómo.
 let instala = null;
