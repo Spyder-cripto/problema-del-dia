@@ -329,7 +329,7 @@ Directorio de webs con forma de mando. Los datos están en `BOTONES` de `mando/i
 
 ## Doce juegos sacados de los libros (24-dic-2026)
 
-Sección «📚 Sacados de los libros» de `juego/index.html`: `el-dado-que-gira`, `las-tortitas`, `las-fichas-de-tait`, `temor-al-cuadrado`, `el-acertijo-del-reve`, `los-lobos-y-la-oveja`, `el-tablero-infectado`, `el-camino-negro`, `el-solitario-de-saltos`, `el-policia-y-el-ladron`, `las-jarras`, `mancala`. Añadidos después: `voltea-el-bloque`, `la-rueda-de-flandes`.
+Sección «📚 Sacados de los libros» de `juego/index.html`: `el-dado-que-gira`, `las-tortitas`, `las-fichas-de-tait`, `temor-al-cuadrado`, `el-acertijo-del-reve`, `los-lobos-y-la-oveja`, `el-tablero-infectado`, `el-camino-negro`, `el-solitario-de-saltos`, `el-policia-y-el-ladron`, `las-jarras`, `mancala`. Añadidos después: `voltea-el-bloque`, `la-rueda-de-flandes`, `la-estrella-del-templo`.
 
 - **No editar aquí el `index.html` de cada juego:** se monta desde su taller `C:\Proyectos\<carpeta>` (`juego.js` + `ficha.json`) con la base común `C:\Proyectos\base-puzles-libros` (`montar.js`). Después se copian `index.html` y `preview.png`.
 - **Pruebas:** `node probar.js` en el taller; `node probar.js vivo` contra la web publicada. Reglas decididas y comprobaciones, en `FICHA.md` de cada taller.

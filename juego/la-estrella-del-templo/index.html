@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La estrella del templo</title>
+<meta name="description" content="Un solitario de estrellas y fichas como los que hay grabados en un templo egipcio. Cuatro puzles y cinco duelos contra la máquina.">
+<meta property="og:title" content="La estrella del templo">
+<meta property="og:description" content="Un solitario de estrellas y fichas como los que hay grabados en un templo egipcio. Cuatro puzles y cinco duelos contra la máquina.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://spyder-cripto.github.io/problema-del-dia/juego/la-estrella-del-templo/">
+<meta property="og:image" content="https://spyder-cripto.github.io/problema-del-dia/juego/la-estrella-del-templo/preview.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⭐</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;700;800;900&display=swap">
+<style>
+:root{--ink:#1d1147;--c1:#ff3d81;--c2:#ffd400;--c3:#00d1b2;--c4:#3d7bff;--c5:#ff8a00;color-scheme:light}
+*{box-sizing:border-box;font-variant-ligatures:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:'Nunito','Trebuchet MS',sans-serif;font-size:16px;line-height:1.45;
+ background:linear-gradient(135deg,#ffb3d1 0%,#ffdca6 28%,#fff6b0 48%,#b4f0da 70%,#b5d3ff 100%);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:linear-gradient(#fff 2px,transparent 2px),linear-gradient(90deg,#fff 2px,transparent 2px);background-size:24px 24px}
+.w{position:relative;max-width:900px;margin:0 auto;padding:10px 12px 40px}
+button{font-family:'Nunito','Trebuchet MS',sans-serif;font-weight:800;color:var(--ink);cursor:pointer;touch-action:manipulation}
+button:focus-visible,[tabindex]:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #3d7bff;outline-offset:3px}
+.px{background:var(--f,#fff);box-shadow:0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink);margin:4px}
+h1{font-family:'Press Start 2P',monospace;font-size:clamp(18px,5.4vw,38px);line-height:1.35;margin:8px 0 6px;text-align:center;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill}
+h1 span{display:inline-block}
+.lema{text-align:center;font-weight:700;margin:0 auto 14px;max-width:640px;text-wrap:balance}
+.niv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 12px;margin:10px auto 18px;max-width:820px}
+.niv button{border:0;padding:7px 3px;font-size:14px;line-height:1.2;min-width:0;min-height:58px;position:relative}
+.niv button small{display:block;font-size:12px;font-weight:700;letter-spacing:1px;color:#8a4b00}
+.niv button.act{background:#1d1147;color:#fff}.niv button.act small{color:var(--c2)}
+.niv button .ok{position:absolute;right:-4px;top:-8px;background:#22d16b;border:2px solid var(--ink);border-radius:50%;width:22px;height:22px;font-size:13px;line-height:18px;color:var(--ink)}
+.prog{text-align:center;font-weight:800;font-size:14px;margin:-6px 0 0}
+.sig{margin:16px 0 4px}
+.regla{scroll-margin-top:10px;font-weight:700;font-size:15px;margin:14px auto;padding:10px 14px;--f:#fff7c2;max-width:780px;text-align:center;text-wrap:pretty}
+.msg{min-height:50px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:16px;padding:6px 12px;margin:14px auto;max-width:780px;text-wrap:balance}
+.msg.mal{--f:#ffd1dc}.msg.bien{--f:#c9f58b}
+.tab{padding:8px;max-width:var(--ancho,560px);margin:0 auto}
+.tab svg{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.tab .tocable{cursor:pointer}
+.tab .tocable:focus{outline:none}
+.tab .tocable:focus-visible .foco,.tab .tocable:hover .foco{stroke:#ff3d81;stroke-width:4}
+.info{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:14px 0 4px}
+.info>div{padding:4px 12px;font-weight:800;font-size:15px}
+.bt{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:16px 0}
+.bt button{border:0;padding:9px 14px;font-size:15px;min-height:44px}
+.bt button:disabled{opacity:.45;cursor:not-allowed}
+.caja{padding:10px 14px;margin:14px auto;max-width:780px;font-weight:700}
+.caja p{margin:6px 0}
+.caja .rev{border:0;padding:7px 12px;min-height:44px}
+#pistas ol{margin:6px 0;padding-left:24px}
+.pie{text-align:center;font-size:13px;font-weight:700;margin-top:22px}
+.pie a,#teo a{color:#1f3fae}
+#teo{--f:#fffdf5;padding:14px 18px 22px;max-width:780px;margin:14px auto}
+#teo h2{font-size:22px;font-weight:900;line-height:1.2;margin:26px 0 8px;padding-top:8px;border-top:3px dashed #ffb84d;scroll-margin-top:12px}
+#teo h2:first-of-type{border:0}
+#teo p,#teo li{font-weight:600;font-size:17px;line-height:1.55;text-wrap:pretty}
+#teo .fig{max-width:460px;margin:14px auto}
+#teo .fig svg{display:block;width:100%;height:auto}
+#teo table{border-collapse:collapse;margin:12px auto;font-weight:700}
+#teo td,#teo th{border:2px solid var(--ink);padding:5px 10px;text-align:center;font-variant-numeric:tabular-nums}
+#teo th{background:#ffe45e}
+#teo .tw{overflow-x:auto}
+#teo h2.aqui{background:#fff2a8}
+[hidden]{display:none!important}
+@media(max-width:560px){.niv{gap:12px 9px}.niv button{font-size:12.5px}.regla{font-size:14.5px}.w{padding:8px 8px 36px}.bt{gap:12px}.bt button{font-size:14px;padding:8px 11px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="w" id="app"></div>
+<script>
+const RAP=/rapido/.test(location.search);
+const papel=document.createElement("canvas");papel.id="papel";papel.style.cssText="position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:40";
+document.body.append(papel);const pg2=papel.getContext("2d");
+function medirPapel(){papel.width=Math.max(1,window.innerWidth);papel.height=Math.max(1,window.innerHeight);}
+medirPapel();window.addEventListener("resize",medirPapel);
+const trozos=[];let lluviaHasta=0,bucle=false;
+const COL_P=["#ff3d81","#ffd400","#00d1b2","#3d7bff","#ff8a00","#9b5cff","#7be04a","#ff5252","#ffffff","#4dd2ff"];
+function trozo(x,y,vx,vy,serp){
+ const c=COL_P[Math.floor(Math.random()*COL_P.length)];
+ trozos.push({x,y,vx,vy,col:c,ph:Math.random()*6.28,vph:.12+Math.random()*.22,s:serp?3:5+Math.floor(Math.random()*5),l:serp?26+Math.random()*34:6+Math.floor(Math.random()*7),rot:Math.random()*6.28,vrot:(Math.random()-.5)*.25,serp,sw:Math.random()*6.28});
+}
+function salva(k){
+ const iw=window.innerWidth,ih=window.innerHeight;
+ for(let i=0;i<Math.round(130*k);i++){trozo(0,ih,3+Math.random()*10,-(10+Math.random()*13),Math.random()<.18);trozo(iw,ih,-(3+Math.random()*10),-(10+Math.random()*13),Math.random()<.18);}
+ for(let i=0;i<Math.round(60*k);i++)trozo(iw/2,ih*.9,(Math.random()-.5)*9,-(12+Math.random()*11),Math.random()<.2);
+ if(!bucle){bucle=true;requestAnimationFrame(cuadroPapel);}
+}
+function papelillos(seg){
+ if(RAP){seg=0.2;}
+ lluviaHasta=performance.now()+seg*1000;
+ const iw=window.innerWidth,ih=window.innerHeight;
+ salva(1);
+ if(!bucle){bucle=true;requestAnimationFrame(cuadroPapel);}
+}
+function cuadroPapel(){
+ const iw=papel.width,ih=papel.height,ahora=performance.now();
+ pg2.clearRect(0,0,iw,ih);
+ // lluvia continua mientras dure la fanfarria
+ if(ahora<lluviaHasta){const resto=(lluviaHasta-ahora)/1000,n=trozos.length>1400?0:(resto>3?3:1);for(let i=0;i<n;i++)trozo(Math.random()*iw,-12,(Math.random()-.5)*1.4,1+Math.random()*1.6,Math.random()<.16);}
+ for(let i=trozos.length-1;i>=0;i--){
+  const t=trozos[i];
+  t.vy+=.22;t.vx*=.985;if(t.vy>3.2+(t.serp?.4:0))t.vy*=.93;           // caída lenta, aleteo
+  t.sw+=.05;t.x+=t.vx+Math.sin(t.sw)*.9;t.y+=t.vy;t.ph+=t.vph;t.rot+=t.vrot;
+  if(t.y>ih+40||t.x<-60||t.x>iw+60){trozos.splice(i,1);continue;}
+  pg2.save();pg2.translate(Math.round(t.x),Math.round(t.y));pg2.rotate(t.rot);
+  const w=Math.max(1,Math.round(Math.abs(Math.cos(t.ph))*t.s));
+  pg2.fillStyle=t.col;pg2.fillRect(-Math.floor(w/2),0,w,Math.round(t.l));
+  if(t.serp){pg2.fillStyle="rgba(255,255,255,.35)";pg2.fillRect(-Math.floor(w/2),0,1,Math.round(t.l));}
+  pg2.restore();
+ }
+ if(trozos.length>0||ahora<lluviaHasta)requestAnimationFrame(cuadroPapel);else{bucle=false;pg2.clearRect(0,0,iw,ih);}
+}
+function confeti(){papelillos(28);}
+/* ============================================================
+   SONIDO (WebAudio sintetizado: fanfarria larguísima y efectos)
+   ============================================================ */
+const AUD={ctx:null,master:null,salida:null,ruido:null,fan:null,mudo:false};
+try{AUD.mudo=localStorage.getItem("la-estrella-del-templo:mudo")==="1";AUD.estilo=localStorage.getItem("la-estrella-del-templo:fanfarria")||"trompetas";}catch(e){}
+AUD.estilo=AUD.estilo||"trompetas";
+function audio(){
+ if(AUD.ctx)return AUD.ctx;
+ const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
+ try{
+  const ctx=new C();AUD.ctx=ctx;AUD.master=ctx.createGain();AUD.master.gain.value=.42;
+  const comp=ctx.createDynamicsCompressor();AUD.master.connect(comp);comp.connect(ctx.destination);AUD.salida=AUD.master;
+  const len=ctx.sampleRate*2,b=ctx.createBuffer(1,len,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;AUD.ruido=b;
+  return ctx;
+ }catch(e){AUD.ctx=null;return null;}
+}
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function voz(t0,m,dur,o){
+ const ctx=AUD.ctx;o=o||{};
+ const g=ctx.createGain(),f=ctx.createBiquadFilter();f.type="lowpass";
+ const A=o.ataque||.03,vol=o.vol||.2,rel=o.rel||.12;
+ g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+A);g.gain.setValueAtTime(vol*(o.sost||.85),t0+Math.max(A,dur-.06));g.gain.linearRampToValueAtTime(0,t0+dur+rel);
+ const br=o.brillo||3400;f.frequency.setValueAtTime(br*.3,t0);f.frequency.linearRampToValueAtTime(br,t0+A+.07);
+ g.connect(f);f.connect(AUD.salida);
+ const tipos=o.tipos||["sawtooth","sawtooth"],dets=o.dets||[-7,7];
+ tipos.forEach((tp,i)=>{const os=ctx.createOscillator();os.type=tp;os.frequency.value=mf(m);os.detune.value=dets[i]||0;os.connect(g);os.start(t0);os.stop(t0+dur+rel+.05);});
+}
+function bombo(t0,v){const ctx=AUD.ctx,o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(170,t0);o.frequency.exponentialRampToValueAtTime(44,t0+.15);g.gain.setValueAtTime(v||.9,t0);g.gain.exponentialRampToValueAtTime(.001,t0+.32);o.connect(g);g.connect(AUD.salida);o.start(t0);o.stop(t0+.35);}
+function timbal(t0,m,v){const ctx=AUD.ctx,o=ctx.createOscillator(),g=ctx.createGain();o.type="triangle";o.frequency.setValueAtTime(mf(m)*1.6,t0);o.frequency.exponentialRampToValueAtTime(mf(m),t0+.12);g.gain.setValueAtTime(v||.55,t0);g.gain.exponentialRampToValueAtTime(.001,t0+.45);o.connect(g);g.connect(AUD.salida);o.start(t0);o.stop(t0+.5);}
+function golpe(t0,dur,fq,vol,tipo){const ctx=AUD.ctx,s=ctx.createBufferSource();s.buffer=AUD.ruido;const f=ctx.createBiquadFilter();f.type=tipo||"highpass";f.frequency.value=fq;const g=ctx.createGain();g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.001,t0+dur);s.connect(f);f.connect(g);g.connect(AUD.salida);s.start(t0);s.stop(t0+dur+.05);}
+const redoble=(t,v)=>golpe(t,.14,2200,v||.35,"bandpass");
+const platillo=(t,v)=>golpe(t,1.9,5500,v||.4,"highpass");
+function detenerFanfarria(seg){
+ if(AUD.timers){AUD.timers.forEach(clearTimeout);AUD.timers=null;}
+ if(!AUD.fan||!AUD.ctx)return;const f=AUD.fan;AUD.fan=null;
+ try{f.gain.cancelScheduledValues(AUD.ctx.currentTime);f.gain.setValueAtTime(f.gain.value,AUD.ctx.currentTime);f.gain.linearRampToValueAtTime(0,AUD.ctx.currentTime+(seg||.5));}catch(e){}
+ lluviaHasta=0;
+}
+/* ---------- fanfarrias: preparación común, eco de sala, trompeta y gaita ---------- */
+function prepararFan(sepre){
+ const ctx=audio();if(!ctx||AUD.mudo)return null;
+ try{ctx.resume();}catch(e){}
+ detenerFanfarria(.05);
+ const fan=ctx.createGain();fan.gain.value=1;fan.connect(AUD.master);AUD.fan=fan;AUD.salida=fan;
+ return {ctx,fan,t0:ctx.currentTime+(sepre||.06)};
+}
+function reverb(ctx,fan,mezcla){
+ const len=Math.floor(ctx.sampleRate*1.0),b=ctx.createBuffer(2,len,ctx.sampleRate);
+ for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.4);}
+ const conv=ctx.createConvolver();conv.buffer=b;const wet=ctx.createGain();wet.gain.value=mezcla;const mix=ctx.createGain();
+ mix.connect(fan);mix.connect(conv);conv.connect(wet);wet.connect(fan);return mix;
+}
+function trompeta(t0,m,dur,vol,vib){
+ const ctx=AUD.ctx,g=ctx.createGain(),f=ctx.createBiquadFilter();f.type="lowpass";f.Q.value=1.5;
+ const v=vol||.18;
+ g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+.018);g.gain.setValueAtTime(v*.9,t0+Math.max(.03,dur-.05));g.gain.linearRampToValueAtTime(0,t0+dur+.09);
+ // el «blat» metálico: el filtro se abre de golpe y se cierra un poco
+ f.frequency.setValueAtTime(600,t0);f.frequency.exponentialRampToValueAtTime(5600,t0+.03);f.frequency.exponentialRampToValueAtTime(3200,t0+.16);
+ g.connect(f);f.connect(AUD.salida);
+ [-4,4].forEach(d=>{
+  const o=ctx.createOscillator();o.type="sawtooth";o.frequency.value=mf(m);o.detune.value=d;
+  if(vib&&dur>.5){const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=5.6;lg.gain.value=10;lfo.connect(lg);lg.connect(o.detune);lfo.start(t0+.25);lfo.stop(t0+dur+.1);}
+  o.connect(g);o.start(t0);o.stop(t0+dur+.12);
+ });
+}
+function caramillo(t0,m,dur,vol){
+ const ctx=AUD.ctx,f=ctx.createBiquadFilter();f.type="lowpass";f.frequency.value=2600;f.Q.value=2.5;
+ const pk=ctx.createBiquadFilter();pk.type="peaking";pk.frequency.value=1350;pk.gain.value=10;pk.Q.value=1.4;
+ const g=ctx.createGain(),v=vol||.14;
+ g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+.008);g.gain.setValueAtTime(v,t0+Math.max(.01,dur-.02));g.gain.linearRampToValueAtTime(0,t0+dur+.015);
+ g.connect(pk);pk.connect(f);f.connect(AUD.salida);
+ [["sawtooth",0],["square",3]].forEach(([tp,det])=>{const o=ctx.createOscillator();o.type=tp;o.frequency.value=mf(m+.35);o.detune.value=det;o.connect(g);o.start(t0);o.stop(t0+dur+.03);});
+}
+function dron(t0,dur,m,vol){
+ const ctx=AUD.ctx,f=ctx.createBiquadFilter();f.type="lowpass";f.frequency.value=750;f.Q.value=3;const g=ctx.createGain();
+ g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.15);g.gain.setValueAtTime(vol,t0+dur);g.gain.linearRampToValueAtTime(0,t0+dur+.35);
+ g.connect(f);f.connect(AUD.salida);
+ [-5,5].forEach(d=>{const o=ctx.createOscillator();o.type="sawtooth";o.frequency.value=mf(m+.35);o.detune.value=d;o.connect(g);o.start(t0);o.stop(t0+dur+.4);});
+}
+/* --- estilo A: trompetas heráldicas (3 trompetas en acorde, eco de sala) --- */
+function fanfarriaTrompetas(){
+ const p=prepararFan(.06);if(!p)return 0;const {ctx,fan,t0}=p;
+ AUD.salida=reverb(ctx,fan,.3);
+ const B=.3,T=b=>t0+b*B;
+ const tr=(b,acorde,d,v)=>acorde.forEach((m,i)=>trompeta(T(b),m,d*B,(v||.15)*(i?0.72:1),true));
+ const C1=[72,67,64],C2=[79,76,72],G1=[74,71,67],G2=[79,74,71];
+ // primera llamada: ta-ta-ta-TAAA
+ tr(0,C1,.32);tr(.5,C1,.32);tr(1,C1,.32);tr(1.5,C2,1.4,.17);
+ // segunda llamada, un grado más arriba
+ tr(3.2,G1,.32);tr(3.7,G1,.32);tr(4.2,G1,.32);tr(4.7,G2,1.4,.17);
+ // carrera ascendente
+ [[6.5,79],[6.85,81],[7.2,83],[7.55,84]].forEach(n=>{trompeta(T(n[0]),n[1],.3*B,.17,false);trompeta(T(n[0]),n[1]-12,.3*B,.12,false);});
+ // acorde final
+ [84,79,76,72,67].forEach((m,i)=>trompeta(T(8.2),m,3.6*B,.19-i*.015,true));
+ voz(T(8.2),36,3.6*B,{tipos:["square","triangle"],dets:[0,0],vol:.17,brillo:700,ataque:.015,sost:.7});voz(T(8.2),48,3.6*B,{tipos:["square"],dets:[0],vol:.12,brillo:900,ataque:.015});
+ for(let b=0;b<7;b+=1.5)bombo(T(b),.6);
+ for(let k=0;k<8;k++)redoble(T(6.5+k*.15),.14+k*.04);
+ bombo(T(8.2),1);timbal(T(8.2),40,.6);timbal(T(8.7),43,.5);platillo(T(8.2),.5);platillo(T(8.22),.35);
+ AUD.salida=AUD.master;
+ AUD.timers=[];if(!RAP)AUD.timers.push(setTimeout(()=>salva(.9),8.2*B*1000));
+ return 11.8*B+.9;
+}
+/* --- estilo B: gaitas (caramillo con adornos, roncones y redoble de banda) --- */
+function fanfarriaGaitas(){
+ const p=prepararFan(.14);if(!p)return 0;const {ctx,fan,t0}=p;
+ AUD.salida=reverb(ctx,fan,.14);
+ const B=.3,T=b=>t0+b*B,fin=12;
+ // roncones (drones): un bajo y dos tenores en La
+ dron(T(0),fin*B,45,.1);dron(T(0),fin*B,57,.085);dron(T(0),fin*B,57,.07);
+ const mel=[[0,69,.7],[.75,73,.25],[1,76,1],[2.5,81,.7],[3.25,79,.25],[3.5,78,.5],[4,76,.5],[4.5,74,.5],[5,73,.5],[5.5,71,.5],[6,69,.7],[6.75,73,.25],[7,76,.7],[7.75,81,.25],[8,83,.5],[8.5,81,3.5]];
+ mel.forEach((n,i)=>{
+  if(i%3===0)caramillo(T(n[0])-.055,n[1]+14<93?n[1]+14:93,.04,.12);          // nota de adorno (gracenote)
+  caramillo(T(n[0]),n[1],n[2]*B,.15);
+ });
+ // banda de gaitas: redoble de redoble, bombo y platillo final
+ for(let k=0;k<10;k++)redoble(t0+k*.06,.12+k*.03);
+ [0,2,4,6,8].forEach(b=>bombo(T(b),.8));
+ [1,3,5,7].forEach(b=>redoble(T(b),.3));
+ for(let k=0;k<7;k++)redoble(T(8+k*.07/B),.15+k*.04);
+ bombo(T(8.5),1);platillo(T(8.5),.45);
+ AUD.salida=AUD.master;
+ AUD.timers=[];if(!RAP)AUD.timers.push(setTimeout(()=>salva(.9),8.5*B*1000));
+ return fin*B+.8;
+}
+/* --- estilo C: la clásica (trompetas y arpa) --- */
+function fanfarriaClasica(){
+ const p=prepararFan(.05);if(!p)return 0;const {ctx,fan,t0}=p;
+ const B=.3,T=b=>t0+b*B;
+ const trom=(b,m,d,v,sub)=>{voz(T(b),m,d*B,{vol:v||.17,brillo:3800});voz(T(b),m-(sub===undefined?4:sub),d*B,{vol:(v||.17)*.65,brillo:3000});};
+ const corno=(b,m,d,v)=>voz(T(b),m-12,d*B,{vol:v||.14,brillo:1800,tipos:["sawtooth","square"],dets:[0,5]});
+ const bajo=(b,m,d)=>voz(T(b),m,d*B,{tipos:["square","triangle"],dets:[0,0],vol:.17,brillo:700,ataque:.015,sost:.7});
+ trom(0,67,.3);trom(.33,67,.3);trom(.66,67,.3);trom(1,72,1,.18);trom(2,76,1,.18);trom(3,79,1.4,.19);
+ [[4.6,72],[5,76],[5.4,79],[5.8,84]].forEach(n=>trom(n[0],n[1],.38,.19,3));
+ [[6.3,83],[6.7,84]].forEach(n=>trom(n[0],n[1],.38,.2,3));
+ bajo(0,36,3);bajo(3,43,1.3);bajo(4.6,48,1.8);
+ for(let b=0;b<4;b++)bombo(T(b),.8);
+ for(let k=0;k<9;k++)redoble(T(4+k*.3),.15+k*.04);
+ [72,76,79,84].forEach((m,i)=>trom(7.6,m,5.4,.21-i*.02,0));
+ corno(7.6,84,5.4,.16);bajo(7.6,36,5.4);bajo(7.6,48,5.4);
+ bombo(T(7.6),1);timbal(T(7.6),40,.6);timbal(T(8.1),43,.5);
+ platillo(T(7.6),.5);platillo(T(7.62),.35);
+ [88,91,93,96,100,103].forEach((m,i)=>voz(T(8+i*.35),m,.3*B,{tipos:["triangle"],dets:[0],vol:.08,brillo:6000,ataque:.005,rel:.3}));
+ AUD.salida=AUD.master;
+ AUD.timers=[];if(!RAP)AUD.timers.push(setTimeout(()=>salva(.9),7.6*B*1000));
+ return 13*B+.9;
+}
+const ESTILOS=[["trompetas","trompetas"],["gaitas","gaitas"],["clasica","clásica"]];
+function fanfarria(est){
+ est=est||AUD.estilo||"trompetas";
+ return est==="gaitas"?fanfarriaGaitas():est==="clasica"?fanfarriaClasica():fanfarriaTrompetas();
+}
+function trombonTriste(t0){
+ const ctx=AUD.ctx;
+ // notas: Si♭3, La3, La♭3 y un Sol3 largo que baja con vibrato
+ const notas=[[0,58,.38],[.46,57,.38],[.92,56,.38],[1.38,55,1.5]];
+ notas.forEach((n,i)=>{
+  const t=t0+n[0],dur=n[2],ultima=i===notas.length-1;
+  const g=ctx.createGain(),f=ctx.createBiquadFilter();f.type="lowpass";f.Q.value=5;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+.04);g.gain.setValueAtTime(.26,t+dur*.75);g.gain.linearRampToValueAtTime(0,t+dur+.06);
+  // efecto «wah» de la sordina: el filtro se abre y se cierra en cada nota
+  f.frequency.setValueAtTime(260,t);f.frequency.linearRampToValueAtTime(1500,t+dur*.38);f.frequency.linearRampToValueAtTime(420,t+dur);
+  g.connect(f);f.connect(AUD.salida);
+  [["sawtooth",-6],["square",6]].forEach(([tp,det])=>{
+   const o=ctx.createOscillator();o.type=tp;o.frequency.setValueAtTime(mf(n[1]),t);
+   if(ultima){o.frequency.setValueAtTime(mf(n[1]),t+.35);o.frequency.exponentialRampToValueAtTime(mf(n[1]-2.2),t+dur);
+    const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=5.5;lg.gain.value=28;lfo.connect(lg);lg.connect(o.detune);lfo.start(t+.3);lfo.stop(t+dur+.1);}
+   else o.frequency.exponentialRampToValueAtTime(mf(n[1]-.35),t+dur);
+   o.detune.value=det;o.connect(g);o.start(t);o.stop(t+dur+.1);
+  });
+ });
+}
+/* efectos cortos */
+function sfx(tipo){
+ if(AUD.mudo)return;const ctx=audio();if(!ctx)return;try{ctx.resume();}catch(e){}
+ const t=ctx.currentTime+.01;AUD.salida=AUD.master;
+ const n=(d,m,dur,v)=>voz(t+d,m,dur,{tipos:["triangle"],dets:[0],vol:v||.15,brillo:5000,ataque:.005});
+ if(tipo==="moneda"){n(0,83,.06);n(.06,88,.16);}
+ else if(tipo==="subir"){n(0,79,.07,.1);}
+ else if(tipo==="bajar"){n(0,81,.08);n(.07,74,.1);}
+ else if(tipo==="no"){voz(t,43,.18,{tipos:["square","sawtooth"],vol:.16,brillo:900});}
+ else if(tipo==="pista"){n(0,84,.07);n(.08,88,.07);n(.16,91,.14);}
+ else if(tipo==="desastre"){golpe(t,.12,900,.4,"bandpass");bombo(t,.8);trombonTriste(t+.4);}
+}
+
+function detener(){detenerFanfarria(.15);lluviaHasta=0;trozos.length=0;}
+/* Fanfarrias de 8 bits, una por nivel. Usan el sintetizador de la web (voz, golpe, bombo, prepararFan).
+   Partitura: [inicio, nota MIDI, duración] en pulsos. Golpes: b = bombo, c = caja, p = platillo. */
+function tocar8(pulso,melodia,segunda,bajo,golpes){
+ const p=prepararFan(.06);if(!p)return;const T=b=>p.t0+b*pulso;
+ const n=(b,m,d,v,tipo)=>voz(T(b),m,Math.max(.05,d*pulso*.92),{tipos:[tipo||"square"],dets:[0],vol:v,brillo:tipo?3000:5000,ataque:.004,rel:.05,sost:.8});
+ melodia.forEach(([b,m,d])=>n(b,m,d,.22));
+ segunda.forEach(([b,m,d])=>n(b,m,d,.11));
+ bajo.forEach(([b,m,d])=>n(b,m,d,.4,"triangle"));
+ golpes.forEach(([b,que])=>{if(que==="b")bombo(T(b),.5);else if(que==="c")golpe(T(b),.09,2400,.22,"bandpass");else golpe(T(b),.8,6000,.18,"highpass");});
+ AUD.salida=AUD.master;
+ /* salva de papelillos con el último acorde */
+ AUD.timers=[];if(!RAP)AUD.timers.push(setTimeout(()=>salva(.9),melodia[melodia.length-1][0]*pulso*1000));
+}
+const seguidas=(desde,paso,notas)=>notas.map((m,i)=>[desde+i*paso,m,paso]);
+const golpesEn=(que,...donde)=>donde.map(b=>[b,que]);
+
+/* Aprendiz · Primer paso */
+function primerPaso(){
+ tocar8(.11,
+  [[0,72,1],[1,76,1],[2,79,1],[3,84,1],[5,81,1],[6,84,1],[8.2,83,1],[9.2,86,1],[11.4,88,4],
+   /* segunda vuelta, un peldaño más arriba */
+   [17,74,1],[18,77,1],[19,81,1],[20,86,1],[22,84,1],[23,86,1],[25.2,88,1],[26.2,91,1],[28.4,89,3],
+   /* remate */
+   ...seguidas(32,1,[79,83,86,91]),[37,88,1],[38,91,1],[39.5,96,11]],
+  [[11.4,84,4],[28.4,84,3],[39.5,91,11],[39.5,88,11]],
+  [[0,48,2.7],[5,53,2.7],[8.2,55,2.7],[11.4,48,4],[17,50,2.7],[22,53,2.7],[25.2,55,2.7],[28.4,53,3],[32,55,5],[37,43,2],[39.5,48,11]],
+  [...golpesEn("b",11.4,17,22,28.4,39.5),...golpesEn("c",32,33,34,35,37,38),[39.5,"p"]]);
+}
+/* Escudero · Trote del escudero */
+function troteDelEscudero(){
+ tocar8(.13,
+  [[0,67,1],[1,71,1],[2,74,2],[4,71,1],[5,74,1],[6,79,2],[8,76,1],[9,72,1],[10,76,1],[11,81,1],[12,78,1],[13,81,1],[14,86,2],
+   ...seguidas(16,.5,[83,86,83,86]),[18,91,7]],
+  [[2,71,2],[6,74,2],[10,72,2],[14,81,2],[18,86,7],[18,83,7]],
+  [[0,43,2],[2,50,2],[4,43,2],[6,50,2],[8,48,2],[10,52,2],[12,50,2],[14,45,2],[16,50,2],[18,43,7]],
+  [...golpesEn("b",0,4,8,12,18),...golpesEn("c",2,6,10,14,16,17),[18,"p"]]);
+}
+/* Mercader · Feria de monedas */
+function feriaDeMonedas(){
+ tocar8(.12,
+  [[0,77,2],[2,81,1],[3,84,2],[5,81,1],[6,82,2],[8,86,1],[9,84,2],[11,81,1],[12,79,2],[14,82,1],[15,88,2],[17,86,1],
+   ...seguidas(18,1,[84,89,84,89,93,89]),[24,101,1],[25,96,1],[26,101,8]],
+  [[3,81,2],[9,81,2],[15,84,2],[26,93,8],[26,89,8]],
+  [[0,53,2],[3,48,2],[6,58,2],[9,53,2],[12,55,2],[15,48,2],[18,53,3],[21,48,3],[24,48,2],[26,41,8]],
+  [...golpesEn("b",0,6,12,18,26),...golpesEn("c",3,5,9,11,15,17,21,23),[26,"p"]]);
+}
+/* Alquimista · La pócima: burbujea en menor y estalla en mayor */
+function laPocima(){
+ tocar8(.1,
+  [...seguidas(0,1,[69,72,76,72,70,73,77,73,71,74,78,74,72,76,79,76]),...seguidas(16,.5,[73,76,81,85,76,81,85,88]),
+   [20,85,2],[22,88,2],[24,93,12]],
+  [[20,81,2],[22,85,2],[24,88,12],[24,85,12]],
+  [[0,45,4],[4,46,4],[8,47,4],[12,48,4],[16,52,4],[20,50,2],[22,52,2],[24,45,12]],
+  [...golpesEn("c",0,2,4,6,8,10,12,14),...golpesEn("b",16,20,22,24),[24,"p"]]);
+}
+/* Maestro · Marcha del castillo */
+function marchaDelCastillo(){
+ tocar8(.2,
+  [[0,67,.5],[.5,67,.5],[1,72,1.5],[2.5,67,.5],[3,76,2],[5,74,.5],[5.5,76,.5],[6,77,1.5],[7.5,76,.5],[8,74,1],[9,79,2],
+   [11,76,.5],[11.5,79,.5],[12,81,1],[13,83,1],...seguidas(14,.5,[84,79,84,88]),[16,91,6]],
+  [[1,64,1.5],[3,67,2],[6,69,1.5],[9,71,2],[12,72,1],[13,74,1],[14,76,2],[16,88,6],[16,84,6]],
+  [[0,48,1],[1,48,1],[2,43,1],[3,48,2],[5,43,1],[6,53,2],[8,55,1],[9,43,2],[11,45,1],[12,53,1],[13,55,1],[14,48,2],[16,36,6]],
+  [...golpesEn("b",0,1,3,6,9,12,13,16),...golpesEn("c",4,7,10,14,14.5,15,15.5),[16,"p"]]);
+}
+/* Oráculo · Campanas del oráculo: arpegios serenos que se abren */
+function campanasDelOraculo(){
+ tocar8(.19,
+  [...seguidas(0,.5,[86,81,78,74]),...seguidas(2,.5,[88,83,80,76]),...seguidas(4,.5,[90,85,81,78]),...seguidas(6,.5,[91,86,83,79]),
+   [8,81,1],[9,86,1],[10,90,2],[12,88,1],[13,85,1],[14,81,.5],[14.5,85,.5],[15,88,.5],[15.5,93,.5],[16,98,7]],
+  [[0,69,2],[2,71,2],[4,73,2],[6,74,2],[8,78,2],[10,81,2],[12,80,2],[14,81,2],[16,90,7],[16,86,7]],
+  [[0,50,2],[2,52,2],[4,54,2],[6,55,2],[8,50,2],[10,54,2],[12,52,2],[14,45,2],[16,38,7]],
+  [...golpesEn("b",0,4,8,12,16),[8,"p"],[16,"p"]]);
+}
+/* Hechicero · El conjuro: escalera cromática y destello */
+function elConjuro(){
+ tocar8(.075,
+  [...seguidas(0,1,[60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75]),[16,76,3],[20,76,1],[22,79,3],[26,84,6],
+   [33,82,2],[35,86,2],[37,89,4],[42,87,2],[44,86,2],[46,84,2],[48,86,4],...seguidas(53,1,[79,83,86,91,95]),[58,96,18]],
+  [[16,72,3],[22,76,3],[26,79,6],[37,82,4],[48,83,4],[58,91,18],[58,88,18]],
+  [[0,36,8],[8,40,8],[16,48,4],[22,48,4],[26,52,6],[33,46,8],[42,51,6],[48,55,10],[58,48,18]],
+  [...golpesEn("b",16,22,26,33,37,42,48,58),...golpesEn("c",20,31,46,53,54,55,56,57),[26,"p"],[58,"p"]]);
+}
+/* Archimago · El cofre del tesoro */
+function cofreDelTesoro(){
+ tocar8(.11,
+  [...seguidas(0,1,[60,64,67,72,64,67,72,76,67,72,76,79]),...seguidas(12,1,[65,69,72,77,69,72,77,81]),...seguidas(20,1,[67,71,74,79,71,74,79,83]),
+   [28,84,3],[31,79,1],[32,84,2],...seguidas(34,1,[88,91,88,91,88,91]),[40,96,12]],
+  [[28,76,3],[32,76,2],[34,84,6],[40,88,12],[40,84,12]],
+  [[0,48,4],[4,48,4],[8,48,4],[12,53,4],[16,53,4],[20,55,4],[24,55,4],[28,48,3],[32,52,2],[34,55,6],[40,48,12]],
+  [...golpesEn("b",0,4,8,12,16,20,24,28,32,40),...golpesEn("c",26,36,38),[28,"p"],[40,"p"]]);
+}
+/* Dragón · El vuelo del dragón: tambores y menor que acaba en mayor */
+function vueloDelDragon(){
+ tocar8(.14,
+  [[0,64,1],[1,64,.5],[1.5,67,.5],[2,71,2],[4,69,1],[5,67,.5],[5.5,69,.5],[6,71,2],
+   [8,76,1],[9,76,.5],[9.5,79,.5],[10,83,2],[12,81,1],[13,79,1],[14,78,1],[15,75,1],
+   [16,76,1],[17,79,1],[18,83,1],[19,86,1],[20,84,1.5],[21.5,83,.5],[22,81,1],[23,83,1],
+   ...seguidas(24,.5,[76,80,83,88,80,83,88,92]),[28,95,9]],
+  [[2,67,2],[6,66,2],[10,76,2],[14,71,2],[18,79,2],[20,76,2],[22,78,2],[28,88,9],[28,92,9]],
+  [[0,40,2],[2,40,2],[4,45,2],[6,47,2],[8,40,2],[10,43,2],[12,45,2],[14,47,2],[16,40,2],[18,43,2],[20,48,2],[22,47,2],[24,52,4],[28,40,9]],
+  [...golpesEn("b",0,2,4,6,8,10,12,14,16,18,20,22,28),...golpesEn("c",1,3,5,7,9,11,13,15,17,19,21,23,24,24.5,25,25.5,26,26.5,27,27.5),[16,"p"],[28,"p"]]);
+}
+/* Titán · Paso de gigante: lento, grave y enorme */
+function pasoDeGigante(){
+ tocar8(.24,
+  [[0,60,1.5],[1.5,60,.5],[2,67,2],[4,65,1.5],[5.5,65,.5],[6,72,2],[8,70,1],[9,74,1],[10,77,2],
+   [12,75,.5],[12.5,74,.5],[13,72,1],[14,74,2],[16,79,1],[17,84,1],...seguidas(18,.5,[86,88,89,91]),[20,96,8]],
+  [[2,64,2],[6,69,2],[10,74,2],[14,71,2],[16,76,2],[18,83,2],[20,91,8],[20,88,8]],
+  [[0,36,2],[2,36,2],[4,41,2],[6,41,2],[8,46,2],[10,46,2],[12,44,2],[14,43,2],[16,45,2],[18,43,2],[20,36,8]],
+  [...golpesEn("b",0,1,2,4,5,6,8,10,12,14,16,17,18,20),...golpesEn("c",3,7,11,15,19,19.5),[10,"p"],[20,"p"]]);
+}
+/* Leyenda · Gran victoria */
+function granVictoria(){
+ tocar8(.17,
+  [...seguidas(0,.5,[72,74,76,79]),[2,84,1.5],[3.5,79,.5],[4,81,1],[5,84,1],[6,79,2],
+   ...seguidas(8,.5,[74,76,77,81]),[10,86,1.5],[11.5,81,.5],[12,83,1],[13,86,1],[14,88,2],
+   [16,89,1],[17,88,.5],[17.5,86,.5],[18,84,1],[19,81,1],[20,83,1],[21,86,1],[22,91,1.5],[23.5,91,.5],
+   [24,88,.5],[24.5,91,.5],[25,96,7]],
+  [[2,76,1.5],[4,77,1],[5,81,1],[6,76,2],[10,77,1.5],[12,79,1],[13,83,1],[14,84,2],[16,81,2],[18,76,1],[19,77,1],[20,79,2],[22,83,2],[25,91,7],[25,88,7]],
+  [[0,48,2],[2,48,1],[3,55,1],[4,53,2],[6,48,2],[8,50,2],[10,50,1],[11,57,1],[12,55,2],[14,48,2],[16,53,2],[18,45,2],[20,55,2],[22,43,2],[24,55,1],[25,48,7]],
+  [...golpesEn("b",0,2,4,6,8,10,12,14,16,18,20,25),...golpesEn("c",3,7,11,15,22,22.5,23,23.5,24),[25,"p"]]);
+}
+/* Récord · Al galope */
+function alGalope(){
+ const galope=(b,m)=>[[b,m,.5],[b+.5,m,.25],[b+.75,m,.25]];
+ tocar8(.17,
+  [...galope(0,74),...galope(1,78),...galope(2,81),[3,86,1],...galope(4,76),...galope(5,79),...galope(6,83),[7,88,1],
+   ...galope(8,78),...galope(9,81),...galope(10,85),[11,90,1],[12,91,1],[13,90,.5],[13.5,88,.5],[14,85,1],[15,88,1],[16,86,.5],[16.5,90,.5],[17,98,6]],
+  [[3,81,1],[7,83,1],[11,85,1],[12,86,2],[14,81,2],[17,93,6],[17,90,6]],
+  [[0,50,1],[1,45,1],[2,50,1],[3,45,1],[4,52,1],[5,47,1],[6,52,1],[7,47,1],[8,54,1],[9,49,1],[10,54,1],[11,49,1],[12,55,2],[14,57,2],[16,45,1],[17,50,6]],
+  [...golpesEn("b",0,1,2,3,4,5,6,7,8,9,10,11,12,14,17),...golpesEn("c",13,15,16,16.25,16.5,16.75),[17,"p"]]);
+}
+
+
+
+/* Armazón común de los juegos sacados de los libros: niveles, pistas de una en una, ojo, teoría, deshacer, máquina y fanfarria.
+   Cada juego define window.J = {clave,titulo,lema,ancho,niveles,teoria,fuente,nuevo,pinta,fin,maquina,cuenta} y llama a arrancar().
+   Opcional (mejoras.js de cada taller):
+    J.demo(n)      lista de casillas que hay que tocar para resolver el nivel (o funciones que la calculan): «Verla en marcha».
+    J.juicio(s,n)  1 si el jugador aún puede ganar, 0 tablas, -1 perdido, null si no se sabe: «¿Voy bien?» y «volver a donde ganabas».
+    J.sortea(n,az) rellena el nivel con n.azar; az() da un número de 0 a 1 y az.e(k) un entero de 0 a k-1, siempre los mismos para cada número de partida. */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const copia=o=>JSON.parse(JSON.stringify(o));
+const esp=ms=>new Promise(r=>setTimeout(r,RAP?Math.min(ms,5):ms));
+let NV=0,H=[],REH=[],sem=0,enDemo=false,mejor=[],altura=0,ocupado=false,acabado=false,pistasVistas=0,vuelta=0;
+const S=()=>H[H.length-1];
+const N=()=>J.niveles[NV];
+const guarda=(k,v)=>{try{localStorage.setItem(J.clave+":"+k,v);}catch(e){}};
+const lee=k=>{try{return localStorage.getItem(J.clave+":"+k);}catch(e){return null;}};
+let hechos=[];
+function sonido(t){try{sfx(t);}catch(e){}}
+function dice(h,c){const m=$("msg");m.innerHTML=h;m.className="msg px "+(c||"");}
+/* pinta el tablero y desliza las piezas marcadas con data-k desde donde estaban */
+function pintar(anima){
+ const t=$("tab"),antes={};
+ t.querySelectorAll("[data-k]").forEach(e=>antes[e.dataset.k]=[+e.dataset.x,+e.dataset.y]);
+ const foco=document.activeElement&&t.contains(document.activeElement)?document.activeElement.dataset.id:null;
+ t.innerHTML=J.pinta(S(),N(),{libre:puedeJugar()});
+ if(anima!==false&&!RAP&&!matchMedia("(prefers-reduced-motion:reduce)").matches)t.querySelectorAll("[data-k]").forEach(e=>{
+  const a=antes[e.dataset.k];if(!a)return;const dx=a[0]-e.dataset.x,dy=a[1]-e.dataset.y;if(!dx&&!dy)return;
+  const i=e.firstElementChild;if(i&&i.animate)i.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:"none"}],{duration:J.dur||260,easing:"ease-out"});});
+ if(foco!=null){const f=t.querySelector(`[data-id="${foco}"]`);if(f)f.focus({preventScroll:true});}
+ $("info").innerHTML=(J.info?J.info(S(),N(),cuenta()):[["Movimientos",cuenta()]]).concat(N().min!=null&&!N().azar&&mejor[NV]?[["Tu mejor",mejor[NV]]]:[],N().azar?[["Partida n.º",sem]]:[]).map(([a,b],i)=>`<div class="px" style="--f:${["#d6f5ff","#ffe0f0","#e9ffd1","#ffe9c9"][i%4]}">${a}: <b>${b}</b></div>`).join("");
+ $("bDes").disabled=H.length<2||ocupado&&!enDemo;$("bReh").disabled=!REH.length||ocupado||enDemo;$("bRei").disabled=ocupado&&!enDemo;
+ $("bVoy").disabled=!puedeJugar()||enDemo;
+ if(!enDemo){if(H.length>1&&!acabado)guarda("partida",JSON.stringify({n:NV,s:sem,r:N().regla,h:H}));else guarda("partida","");}
+}
+const cuenta=()=>J.cuenta?J.cuenta(S(),H):H.length-1;
+const turnoMaq=()=>!!(J.esMaquina&&J.esMaquina(S(),N()));
+const puedeJugar=()=>!ocupado&&!acabado&&!turnoMaq();
+/* el juego llama a jugar(nuevoEstado) cuando el jugador hace una jugada legal */
+async function jugar(e,son){if(!puedeJugar())return;REH=[];await poner(e,son);}
+async function poner(e,son){
+ const v=vuelta;H.push(e);sonido(son||"subir");pintar();
+ if(J.trans){ocupado=true;pintar(false);await J.trans(v);if(v!==vuelta)return;ocupado=false;pintar(false);}
+ if(final())return;
+ if(turnoMaq()){
+  ocupado=true;pintar(false);dice(J.pensando||"Juega la máquina…");
+  await esp(J.espera||650);if(v!==vuelta)return;
+  const m=J.maquina(S(),N());ocupado=false;
+  await poner(m,"bajar");return;
+ }
+ const a=J.aviso&&J.aviso(S(),N(),H);dice(a||(J.turno?J.turno(S(),N()):"Te toca."));
+}
+/* cambia algo de la selección sin gastar jugada */
+function retocar(e,son){if(!puedeJugar())return;H[H.length-1]=e;if(son)sonido(son);pintar(false);}
+function final(){
+ const f=J.fin(S(),N(),cuenta());if(!f)return false;
+ acabado=true;pintar(false);
+ if(enDemo){dice("Así se hace. Pulsa <b>Empezar de nuevo</b> y prueba tú.","bien");return true;}
+ if(f.gana){
+  const n=N(),c=cuenta();let t=f.txt||"¡Conseguido!";
+  if(n.min!=null&&!f.sinMin){t+=c<=n.min?` En <b>${c}</b>: no se puede con menos. ★`:` Lo has hecho en <b>${c}</b>, y se puede con menos.`;}
+  if(!n.dos){hechos[NV]=(n.min==null||c<=n.min||f.sinMin)?2:Math.max(1,hechos[NV]||0);guarda("hechos",JSON.stringify(hechos));
+   if(n.min!=null&&!f.sinMin&&!n.azar&&(!mejor[NV]||c<mejor[NV])){if(mejor[NV])t+=" ¡Has mejorado tu marca!";mejor[NV]=c;guarda("mejor",JSON.stringify(mejor));}botones();}
+  dice(t,"bien");seguir(true);
+  if(!AUD.mudo){try{[primerPaso,troteDelEscudero,marchaDelCastillo,campanasDelOraculo,granVictoria][(n.est||1)-1]();}catch(e){}}
+  papelillos(n.est>3?14:8);
+ }else{dice(f.txt||"Esta vez no ha salido. Deshaz o empieza de nuevo.","mal");if(!f.callado)sonido("desastre");seguir(false);}
+ return true;
+}
+/* lo que se ofrece al acabar: seguir, compartir o volver al último momento en que se podía ganar */
+const cuentan=()=>J.niveles.map((n,i)=>i).filter(i=>!J.niveles[i].dos&&!J.niveles[i].azar);
+function seguir(gana){
+ const n=N(),q=$("sig"),b=[];
+ if(gana){
+  if(n.azar)b.push(["bSig","#c9f58b","🎲 Otra partida",()=>elegir(NV)]);
+  else if(!n.dos){const l=cuentan(),p=l.find(i=>i>NV&&!hechos[i])??l.find(i=>!hechos[i]);
+   if(p!=null)b.push(["bSig","#c9f58b","▶ Siguiente: "+J.niveles[p].t,()=>elegir(p)]);
+   else{const a=J.niveles.findIndex(x=>x.azar);if(a>=0)b.push(["bSig","#c9f58b","🏆 ¡Todos superados! Juega al azar",()=>elegir(a)]);}}
+  if(!n.dos)b.push(["bCom","#d6f5ff","📣 Retar a alguien",compartir]);
+ }else if(J.juicio&&!J.lento&&juzga(n)){
+  let i=H.length-2;for(;i>=0;i--){const g=H.splice(i+1),bien=!turnoMaq()&&J.juicio(S(),n)>0;H.push(...g);if(bien)break;}
+  if(i>=0)b.push(["bGan","#fff2a8","↶ Volver a donde aún ganabas",()=>{parar();H.length=i+1;REH=[];acabado=false;sonido("moneda");pintar();q.hidden=true;dice("Desde aquí se puede ganar. "+(J.turno?J.turno(S(),n):""));}]);
+ }
+ q.innerHTML=b.map(([id,c,t])=>`<button class="px" id="${id}" style="--f:${c}">${t}</button>`).join("");b.forEach(([id,,,f])=>$(id).onclick=f);q.hidden=!b.length;
+}
+async function compartir(){
+ const n=N(),m=document.querySelector('meta[property="og:url"]'),url=(m?m.content:location.href.split("?")[0])+"?n="+(NV+1)+(n.azar?"&s="+sem:"");
+ const t=n.azar?`He superado la partida ${sem} de «${J.titulo}». ¿Puedes tú con la misma?`:`He superado «${n.t}» en «${J.titulo}». ¿Te atreves?`;
+ try{if(navigator.share){await navigator.share({title:J.titulo,text:t,url});return;}}catch(e){if(e&&e.name==="AbortError")return;}
+ try{await navigator.clipboard.writeText(t+" "+url);$("bCom").textContent="✓ Copiado: pégalo donde quieras";}catch(e){prompt("Copia este enlace:",url);}
+}
+const juzga=n=>!!J.juicio&&!n.dos&&(!J.juez||J.juez(n));
+function voyBien(){
+ if(!puedeJugar()||enDemo)return;const z=vuelta,l=H.length;dice("Déjame mirar…");
+ setTimeout(()=>{if(z!==vuelta||l!==H.length||!puedeJugar())return;const v=J.juicio(S(),N());
+ dice(v==null?"Todavía no está decidido, hasta donde alcanzo a ver.":v>0?"Sí: desde aquí puedes ganar.":v===0?"Desde aquí, si nadie falla, acaba en empate.":"No: si la máquina no falla, aquí ya no se gana."+(H.length>1?" Prueba a deshacer.":""),v>0?"bien":v<0?"mal":"");},RAP?0:40);
+}
+/* resuelve el nivel delante del jugador, tocando las mismas casillas que tocaría él */
+async function verla(){
+ const l=J.demo(N());empezar(NV,true);enDemo=true;const v=vuelta;dice("Mira cómo se hace…");pintar(false);$("tab").scrollIntoView({block:"nearest"});
+ for(const x of l){
+  await esp(650);while(v===vuelta&&ocupado)await esp(40);if(v!==vuelta||acabado)return;
+  const id=typeof x==="function"?x(S(),N()):x;if(id!=null)J.toca(String(id),S(),N());
+ }
+}
+/* camino más corto: sig(s) da [[movimiento, estado], …]. Devuelve los movimientos, o null */
+function masCorto(ini,sig,meta,cl){
+ const de=new Map([[cl(ini),null]]);let q=[ini];if(meta(ini))return[];
+ while(q.length){const w=[];for(const s of q)for(const[m,t]of sig(s)){const k=cl(t);if(de.has(k))continue;de.set(k,[cl(s),m]);
+   if(meta(t)){const r=[];let z=k;while(de.get(z)){r.push(de.get(z)[1]);z=de.get(z)[0];}return r.reverse();}w.push(t);}q=w;}
+ return null;
+}
+function dado0(s){let a=(s*2654435761)>>>0;const f=()=>{a=(a+0x6D2B79F5)>>>0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};f.e=k=>Math.floor(f()*k);f.baraja=l=>{const r=l.slice();for(let i=r.length-1;i>0;i--){const j=f.e(i+1);[r[i],r[j]]=[r[j],r[i]];}return r;};return f;}
+function parar(){vuelta++;ocupado=false;enDemo=false;try{detener();}catch(e){}}
+/* elegir: el jugador pide un nivel (partida nueva si es al azar). empezar: lo coloca, con la misma partida si ya la había */
+function elegir(k,s){sem=0;empezar(k,false,s);const r=$("tab").getBoundingClientRect();if(r.bottom>innerHeight||r.top<0)$("regla").scrollIntoView({block:"start"});}
+function empezar(k,quieto,s){
+ parar();if(k!==NV)sem=0;NV=k;acabado=false;REH=[];$("sig").hidden=true;const v=vuelta;
+ if(N().azar&&(s||!sem)){sem=s||1+Math.floor(Math.random()*999999);J.sortea(N(),dado0(sem));}
+ H=[J.nuevo(N())];$("bOtro").hidden=!N().azar;$("bVoy").hidden=!juzga(N());
+ guarda("nivel",k);$("regla").innerHTML=N().regla;
+ $("bOjo").hidden=!N().ojo;$("bOjo").innerHTML="👁 "+(N().ojoT||"Ver el mínimo");$("ojo").hidden=true;$("ojo").innerHTML=N().ojo||"";
+ $("bSol").hidden=!N().sol;$("sol").hidden=true;$("sol").innerHTML=(N().sol||"")+(N().sol&&J.demo?'<br><button class="rev px" id="bVer" style="--f:#c9f58b;margin-top:12px">▶ Verla en marcha</button>':"");if($("bVer"))$("bVer").onclick=verla;$("bSol").innerHTML="👁 Ver la solución";
+ pistasVistas=0;verPistas();$("bTeo").innerHTML="📖 Teoría de este nivel";
+ botones();pintar(false);dice(N().inicio||(J.turno?J.turno(S(),N()):"¡Adelante!"));
+ if(!quieto&&turnoMaq()){ocupado=true;pintar(false);dice(J.pensando||"Empieza la máquina…");esp(J.espera||650).then(()=>{if(v!==vuelta)return;const m=J.maquina(S(),N());ocupado=false;poner(m);});}
+}
+function deshacer(){
+ if(enDemo){empezar(NV);return;}
+ if(H.length<2||ocupado)return;parar();acabado=false;$("sig").hidden=true;const g=[H.pop()];
+ while(H.length>1&&(turnoMaq()||(J.saltar&&J.saltar(S(),N()))))g.unshift(H.pop());
+ if(turnoMaq()){empezar(NV);return;}REH.push(g);
+ sonido("moneda");pintar();dice(J.turno?J.turno(S(),N()):"Jugada deshecha.");
+}
+function rehacer(){
+ if(!REH.length||ocupado||enDemo)return;H.push(...REH.pop());sonido("subir");pintar();
+ if(!final())dice(J.turno?J.turno(S(),N()):"Jugada rehecha.");
+}
+function verPistas(){
+ const p=N().pistas||[];$("pistas").hidden=!p.length;
+ $("pistas").innerHTML=(pistasVistas?`<ol>${p.slice(0,pistasVistas).map(x=>`<li>${x}</li>`).join("")}</ol>`:"")+
+  (pistasVistas<p.length?`<button class="rev px" id="bPis" style="--f:#ffe45e">💡 ${pistasVistas?"Otra pista":"Pista"} (${pistasVistas+1} de ${p.length})</button>`:"");
+ if($("bPis"))$("bPis").onclick=()=>{pistasVistas++;verPistas();};
+}
+function botones(){
+ $("niv").innerHTML=J.niveles.map((n,i)=>`<button class="px ${i===NV?"act":""}" style="--f:${["#ffd1e8","#fff3a8","#c8f7e1","#cfe3ff","#ffe0c2","#e6d6ff","#d3f8ff","#ffd9d0"][i%8]}" data-n="${i}" ${i===NV?'aria-current="true"':""}>${n.t}<small aria-label="${n.azar?"partida nueva cada vez":n.est?n.est+" estrellas de 5":"dos jugadores"}">${n.azar?"🎲":n.est?"★".repeat(n.est):"👥"}</small>${hechos[i]?`<span class="ok">${hechos[i]===2?"★":"✓"}</span>`:""}</button>`).join("");
+ $("niv").querySelectorAll("button").forEach(b=>b.onclick=()=>elegir(+b.dataset.n));
+ const l=cuentan(),m=l.filter(i=>hechos[i]).length;$("prog").textContent=m?`Superados: ${m} de ${l.length}`+(m===l.length?" 🏆":""):"";$("prog").hidden=!m;
+}
+function abrirTeoria(id){
+ altura=scrollY;try{history.pushState({teo:1},"");}catch(e){}
+ $("juego").hidden=true;$("teo").hidden=false;$("bVol2").hidden=false;
+ $("teo").querySelectorAll("h2").forEach(h=>h.classList.toggle("aqui",h.id==="t-"+id));
+ const h=id&&$("t-"+id);if(h)h.scrollIntoView();else scrollTo(0,0);
+}
+function cerrarTeoria(){if($("teo").hidden)return;$("juego").hidden=false;$("teo").hidden=true;$("bVol2").hidden=true;scrollTo(0,altura);if(history.state&&history.state.teo)history.back();}
+/* flechas: pasa a la casilla más cercana en esa dirección */
+function flecha(k){
+ const l=[...$("tab").querySelectorAll("[data-id]")],a=document.activeElement;if(!l.length)return;if(!l.includes(a)){l[0].focus();return;}
+ const c=e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2];},[x,y]=c(a),[u,v]={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[k];
+ let b=null,m=1e9;for(const e of l){if(e===a)continue;const[p,q]=c(e),d=(p-x)*u+(q-y)*v,t=Math.abs((p-x)*v)+Math.abs((q-y)*u);if(d<4)continue;const z=d+3*t;if(z<m){m=z;b=e;}}if(b)b.focus();
+}
+/* piezas de dibujo */
+const pieza=(k,x,y,dentro,mas)=>`<g data-k="${k}" data-x="${x}" data-y="${y}" transform="translate(${x},${y})" ${mas||""}><g>${dentro}</g></g>`;
+const toca=(id,nombre,dentro,on)=>on===false?`<g>${dentro}</g>`:`<g class="tocable" tabindex="0" role="button" data-id="${id}" aria-label="${esc(nombre)}">${dentro}</g>`;
+const caja=(x,y,w,h,f,r,s,g)=>`<rect class="foco" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r==null?4:r}" fill="${f}" stroke="${s||"#1d1147"}" stroke-width="${g==null?2.5:g}"/>`;
+const texto=(x,y,t,s,f,m)=>`<text x="${x}" y="${y}" font-size="${s||16}" fill="${f||"#1d1147"}" text-anchor="middle" dominant-baseline="central" font-weight="900" font-family="Nunito,'Trebuchet MS',sans-serif" ${m||""}>${t}</text>`;
+const svg=(w,h,d,al)=>`<svg viewBox="0 0 ${w} ${h}" role="group" aria-label="${esc(al||"Tablero")}">${d}</svg>`;
+function arrancar(){
+ document.title=J.titulo;
+ try{hechos=JSON.parse(lee("hechos")||"[]")||[];}catch(e){hechos=[];}
+ try{mejor=JSON.parse(lee("mejor")||"[]")||[];}catch(e){mejor=[];}
+ const C=["#ff3d81","#ffd400","#00d1b2","#3d9bff","#ff8a00","#b07bff","#7be04a"];let k=0;
+ document.querySelector("#app").innerHTML=`<h1>${J.titulo.split(" ").map(p=>`<span>${[...p].map(l=>`<span style="color:${C[k++%7]}">${l}</span>`).join("")}</span>`).join(" ")}</h1>
+ <p class="lema">${J.lema}</p>
+ <div id="juego"><div class="niv" id="niv"></div><p class="prog" id="prog" hidden></p><div class="regla px" id="regla"></div>
+ <div class="msg px" id="msg" role="status" aria-live="polite"></div>
+ <div class="tab px" id="tab" style="--ancho:${J.ancho||560}px"></div><div class="bt sig" id="sig" hidden></div><div class="info" id="info"></div>
+ <div class="bt" id="bt"><button class="px" id="bDes" style="--f:#fff2a8">↶ Deshacer</button><button class="px" id="bReh" style="--f:#fff2a8">↷ Rehacer</button><button class="px" id="bRei" style="--f:#c9f58b">⟲ Empezar de nuevo</button><button class="px" id="bOtro" style="--f:#ffd1e8">🎲 Otra partida</button>
+ <button class="px" id="bVoy" style="--f:#e9ffd1">🧭 ¿Voy bien?</button>
+ <button class="px" id="bOjo" style="--f:#ffd9d0"></button><button class="px" id="bSol" style="--f:#ffd9d0"></button><button class="px" id="bTeo" style="--f:#d6f5ff"></button><button class="px" id="bSon" style="--f:#d9c2ff"></button></div>
+ <div class="caja px" id="ojo" style="--f:#ffeae4" hidden></div><div class="caja px" id="sol" style="--f:#ffeae4" hidden></div>
+ <div class="caja px" id="pistas" style="--f:#fffbe0"></div></div>
+ <article id="teo" class="px" hidden><button class="px" id="bVol" style="--f:#c9f58b;border:0;padding:9px 14px">← Volver al juego</button>${J.teoria.map(t=>`<h2 id="t-${t.id}">${t.t}</h2>${t.h}`).join("")}<h2>Fuente</h2>${J.fuente}</article>
+ <div class="bt"><button class="px" id="bVol2" style="--f:#c9f58b" hidden>← Volver al juego</button></div>
+ <div class="pie"><a href="../">Más juegos</a></div>`;
+ $("bDes").onclick=deshacer;$("bReh").onclick=rehacer;$("bVoy").onclick=voyBien;$("bOtro").onclick=()=>{sonido("moneda");elegir(NV);};$("bRei").onclick=()=>{sonido("moneda");empezar(NV);};
+ $("bOjo").onclick=()=>{$("ojo").hidden=!$("ojo").hidden;$("bOjo").innerHTML=$("ojo").hidden?"👁 "+(N().ojoT||"Ver el mínimo"):"🙈 Ocultar";};
+ $("bSol").onclick=()=>{$("sol").hidden=!$("sol").hidden;$("bSol").innerHTML=$("sol").hidden?"👁 Ver la solución":"🙈 Ocultar la solución";};
+ $("bTeo").onclick=()=>abrirTeoria(N().teo);$("bVol").onclick=$("bVol2").onclick=cerrarTeoria;
+ const son=()=>$("bSon").textContent=AUD.mudo?"🔇 Sin sonido":"🔊 Sonido";son();
+ $("bSon").onclick=()=>{AUD.mudo=!AUD.mudo;guarda("mudo",AUD.mudo?"1":"0");if(AUD.mudo)detener();son();};
+ const t=$("tab");
+ const act=e=>{const g=e.target.closest("[data-id]");if(g&&puedeJugar()&&!enDemo)J.toca(g.dataset.id,S(),N());};
+ t.addEventListener("click",act);t.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();act(e);}});
+ addEventListener("popstate",()=>{if(!$("teo").hidden&&!(history.state&&history.state.teo))cerrarTeoria();});
+ addEventListener("keydown",e=>{if(e.altKey||e.metaKey||!$("teo").hidden){if(e.key==="Escape")cerrarTeoria();return;}const k=e.key.toLowerCase();
+  if(k==="z"&&!e.shiftKey){e.preventDefault();deshacer();}else if(k==="y"||k==="z"){e.preventDefault();rehacer();}else if(k==="r"&&!e.ctrlKey){empezar(NV);}
+  else if(e.key.startsWith("Arrow")&&!e.ctrlKey&&t.contains(document.activeElement)){e.preventDefault();flecha(e.key);}});
+ const Q=new URLSearchParams(location.search),q=Q.get("n"),s0=+(Q.get("s")||0)||0;
+ let k0=q?+q-1:+(lee("nivel")||0);if(!(k0>=0&&k0<J.niveles.length))k0=0;
+ let p=null;if(!q)try{p=JSON.parse(lee("partida")||"null");}catch(e){}
+ if(p&&p.n===k0&&p.h&&p.h.length>1)try{
+  empezar(k0,true,p.s);if(p.r!==N().regla)throw 0;parar();H=p.h;while(H.length>1&&(turnoMaq()||J.fin(S(),N(),cuenta())))H.pop();
+  if(H.length<2)throw 0;pintar(false);dice("Sigues donde lo dejaste. "+(J.turno?J.turno(S(),N()):""));return;
+ }catch(e){}
+ empezar(k0,false,s0>0&&s0<1e9?Math.floor(s0):0);
+}
+
+/* Figuras: puntos p y líneas l. Jugada [a,m,b]: la ficha entra en a (vacío), pasa por m (da igual) y se queda en b (vacío).
+   estado: f = 0 vacío o número de orden de la ficha, q = de quién es (0 tú, 1 la máquina), t = turno, sel = punto de entrada, u = última jugada */
+const _F={};
+function figura(k){if(_F[k])return _F[k];const p=[],l=[],n=+k[1];
+ if(k[0]==="e"){const R=184,r=R*Math.cos(2*Math.PI/n)/Math.cos(Math.PI/n),pt=(i,z)=>{const a=2*Math.PI*i/n-Math.PI/2;return[235+z*Math.cos(a),(n===5?250:235)+z*Math.sin(a)];};
+  for(let i=0;i<n;i++)p.push(pt(i,R));for(let i=0;i<n;i++)p.push(pt(i+.5,r));for(let i=0;i<n;i++)l.push([i,n+i,n+(i+1)%n,(i+2)%n]);}
+ else{const I=(r,x)=>r*(r+1)/2+x,s=(a,b,g)=>Array.from({length:b-a},(_,i)=>g(a+i));for(let r=0;r<n;r++)for(let x=0;x<=r;x++)p.push([235+(x-r/2)*94,62+r*86]);
+  for(let i=0;i<n;i++)l.push(s(0,i+1,x=>I(i,x)),s(i,n,r=>I(r,i)),s(i,n,r=>I(r,r-i)));}
+ const j=[];l.forEach(z=>{for(let i=2;i<z.length;i++)j.push([z[i-2],z[i-1],z[i]],[z[i],z[i-1],z[i-2]]);});
+ return _F[k]={p,l:l.filter(z=>z.length>2),j};}
+const saltos=(f,k)=>figura(k).j.filter(([a,,b])=>!f[a]&&!f[b]);
+/* quién gana cada posición del duelo (1, quien mueve). Las fichas solo se añaden, así que se va del tablero lleno al vacío */
+const _G={};
+function ganas(k){if(_G[k])return _G[k];const F=figura(k),n=F.p.length,g=new Uint8Array(1<<n),J=F.j.map(([a,,b])=>[1<<a|1<<b,1<<b]);
+ for(let s=(1<<n)-1;s>=0;s--)for(const[x,b]of J)if(!(s&x)&&!g[s|b]){g[s]=1;break;}return _G[k]=g;}
+const bits=f=>f.reduce((a,x,i)=>x?a|1<<i:a,0);
+const buenas=(f,n)=>{const g=ganas(n.k),s=bits(f);return saltos(f,n.k).filter(([,,b])=>!g[s|1<<b]);};
+/* orden para dejar un hueco en cada parte: se quitan primero los puntos más lejanos. Si hay hueco marcado, ese es el último */
+function resuelve(n){const F=figura(n.k),f=n.ini,v=new Set(f.flatMap((x,i)=>x?[i]:[])),r=[];
+ for(const c of(n.meta!=null?[n.meta]:[]).concat(F.p.map((_,i)=>i))){if(v.has(c))continue;v.add(c);const q=[c];for(const x of q)for(const[a,m,b]of F.j)if(a===x&&!v.has(b)){v.add(b);q.push(b);r.push([a,m,b]);}}
+ return r.reverse();}
+const pon=(k,l)=>{const f=Array(figura(k).p.length).fill(0);l.forEach((i,z)=>f[i]=-1-z);return f;};
+const COMO="Toca un punto vacío y cuenta <b>uno, dos, tres</b> por una línea recta. El segundo punto da igual cómo esté, pero el tercero tiene que estar vacío: <b>ahí se queda la ficha</b>. ";
+const puz=(t,est,k,tot,meta,txt,teo,pistas)=>({t,est,k,tot,meta,ini:pon(k,[]),teo,pistas,sol:"#",regla:COMO+txt});
+const due=(t,est,k,l,yo,txt,teo,pistas,mas)=>({t,est,k,duelo:true,ini:pon(k,l),yo,teo,pistas,regla:COMO+"Se juega por turnos y <b>gana quien coloca la última ficha</b>. "+txt,...mas});
+window.J={clave:"la-estrella-del-templo",titulo:"La estrella del templo",ancho:470,espera:1000,
+ lema:"Uno, dos, tres… y la ficha se queda ahí.",
+ niveles:[
+ puz("La pirámide",1,"p5",11,null,"Coloca <b>once fichas</b>: no cabe ni una más.","huecos",["Una partida se estropea cuando un hueco se queda aislado: desde él ya no se puede contar hasta otro hueco.","Los rincones de la pirámide son los que antes se aíslan. Llénalos pronto."]),
+ puz("Seis puntas",2,"e6",9,null,"Coloca <b>nueve fichas</b>: no cabe ni una más.","anillos",["Desde cada punto solo se puede llegar a otros dos. Mira cuáles.","Los doce puntos forman tres grupos que no se mezclan. En cada grupo tiene que quedar un solo hueco."]),
+ puz("La estrella del templo",3,"e5",9,null,"Es el solitario antiguo. Coloca <b>nueve fichas</b> y deja un solo hueco.","truco",["No basta con que haya huecos: tiene que haber dos huecos a tres pasos en línea recta.","Fíjate en el punto de donde salió la última ficha. Sigue vacío: ¿cómo puedes llenarlo?","Prueba a acabar cada ficha justo donde empezó la anterior."]),
+ puz("El hueco marcado",3,"e7",13,10,"Coloca <b>trece fichas</b> de modo que el único hueco sea <b>el punto marcado</b>.","truco",["Si ya sabes llenar la estrella de cinco puntas, aquí sirve lo mismo. La novedad es elegir bien el principio.","El último hueco es el punto del que sale la última ficha. Piénsalo desde el final.","Puedes seguir por los dos lados: no hace falta ir siempre en la misma dirección."]),
+ due("Rival despistado",1,"e5",[],1,"Empieza la máquina, que juega casi sin mirar.","duelo",["Cerca del final, cuenta las jugadas que quedan. Si son impares y te toca, la última será tuya.","Aislar un hueco quita una jugada de la partida. A veces conviene."],{falla:.8}),
+ due("Duelo en el templo",3,"e5",[],1,"Empieza la máquina, que no se equivoca. <b>Aun así puedes ganar siempre.</b>","duelo",["Después de la primera ficha, los nueve huecos forman una fila aunque no lo parezca.","Llenar un hueco del centro de la fila la parte en dos. Dos filas iguales son una buena noticia para quien no mueve.","Si dejas dos mitades iguales, puedes copiar en una lo que la máquina haga en la otra."]),
+ due("Duelo en la pirámide",3,"p5",[],1,"Empieza la máquina, que no se equivoca. <b>Aun así puedes ganar siempre.</b>","duelo",["La pirámide tiene cuatro grupos de huecos que no se mezclan. Búscalos.","Tres de los grupos son iguales, de tres huecos cada uno.","En un grupo de tres siempre caben dos fichas: si la máquina pone una, tú puedes poner la otra."]),
+ due("Duelo de siete puntas",4,"e7",[],1,"Empieza la máquina, que no se equivoca. <b>Aun así puedes ganar siempre.</b>","oficiales",["Tras la primera ficha queda una fila de trece huecos.","Trece es impar: hay un hueco justo en el medio.","Parte la fila en dos mitades iguales y copia a la máquina."]),
+ due("Tres puntas ocupadas",5,"e8",[0,1,2],0,"Ya hay tres fichas en las puntas. Empiezas tú, la máquina no se equivoca y <b>solo hay un punto donde poner la primera ficha y ganar</b>.","oficiales",["Las tres fichas parten el anillo de la estrella en varias filas de huecos. Averigua de qué largo son.","Un hueco suelto no cuenta para nada. Una fila de dos da una sola jugada; una de tres puede dar una o dos.","Con la tabla de los oficiales, busca la jugada que deja la suma en cero."],{ojoT:"Ver la primera jugada"}),
+ due("Para dos",0,"e7",[],0,"Para dos jugadores en la misma pantalla. Empieza el azul.","duelo",[],{dos:true})],
+ nuevo:n=>({f:n.ini.slice(),q:n.ini.map(()=>0),t:n.duelo?n.yo:0,sel:-1,u:null}),
+ esMaquina:(s,n)=>!!n.duelo&&!n.dos&&s.t===1&&saltos(s.f,n.k).length>0,
+ maquina(s,n){const L=saltos(s.f,n.k),al=l=>coloca(s,l[Math.floor(Math.random()*l.length)]);
+  if(n.falla&&Math.random()<n.falla)return al(L);let l=buenas(s.f,n);
+  /* si va perdiendo, deja la posición en la que sea más difícil acertar */
+  if(!l.length){const v=L.map(j=>{const f=coloca(s,j).f,t=saltos(f,n.k).length;return t?buenas(f,n).length/t:1;}),m=Math.min(...v);l=L.filter((_,i)=>v[i]===m);}
+  return al(l);},
+ fin(s,n){if(n.duelo){if(saltos(s.f,n.k).length)return null;const g=1-s.t;
+   if(n.dos)return{gana:true,txt:`No caben más. Gana el ${g?"rojo":"azul"}.`};return g===0?{gana:true,txt:"¡Has puesto la última ficha! Has ganado."}:{gana:false,txt:"No caben más: la última ficha es de la máquina. Deshaz o empieza de nuevo."};}
+  return puestas(s)===n.tot&&(n.meta==null||!s.f[n.meta])?{gana:true,txt:n.tot===9&&n.k==="e6"||n.k==="p5"?"¡Todas las que caben!":"¡Un solo hueco!"}:null;},
+ turno:(s,n)=>s.sel>=0?"Uno… ahora toca el tercer punto, donde se queda la ficha.":(n.dos?`Juega el ${s.t?"rojo":"azul"}: toca`:"Toca")+" el punto vacío donde empiezas a contar.",
+ aviso:(s,n)=>n.duelo||saltos(s.f,n.k).length?null:puestas(s)===n.tot?"Están todas, pero el hueco no es el marcado. Deshaz o empieza de nuevo.":"No quedan jugadas: hay huecos aislados. Deshaz o empieza de nuevo.",
+ info:(s,n,c)=>n.duelo?[["Fichas",s.f.filter(x=>x).length],["Jugadas",c]]:[["Fichas",puestas(s)+" de "+n.tot]],
+ toca(id,s,n){const c=+id,L=saltos(s.f,n.k);
+  if(s.sel>=0){const j=L.find(z=>z[0]===s.sel&&z[2]===c);if(j){H[H.length-1]={...s,sel:-1,g:0};jugar(coloca(s,j));return;}
+   if(c===s.sel){retocar({...s,sel:-1,g:0},"bajar");dice(J.turno(S(),n));return;}}
+  if(s.f[c]){sonido("no");dice(s.sel>=0?"La ficha tiene que acabar en un punto vacío, el tercero de la cuenta.":"Ahí ya hay una ficha. Se empieza en un punto vacío.");return;}
+  if(!L.some(z=>z[0]===c)){sonido("no");dice("Desde ese hueco ya no se llega a ningún otro: está aislado.");return;}
+  retocar({...s,sel:c,g:0},"subir");dice(J.turno(S(),n));},
+ pinta(s,n,{libre}){const F=figura(n.k),L=saltos(s.f,n.k),r=n.k==="e5"?29:26,z=x=>x.toFixed(1),des=s.sel<0?[]:L.filter(j=>j[0]===s.sel).map(j=>j[2]),cu=["#1fa7a0","#ffc93c","#e8505b","#3f6fd8"];
+  let d=`<rect x="2" y="2" width="466" height="466" rx="16" fill="#ffe6ad" stroke="#1d1147" stroke-width="3"/>`;
+  for(let i=0;i<22;i++){const c=cu[i%4],x=15+i*20;d+=`<rect x="${x}" y="9" width="17" height="9" fill="${c}"/><rect x="${x}" y="452" width="17" height="9" fill="${c}"/>`;}
+  for(let i=0;i<70;i++){const x=16+(i*137)%438,y=26+(i*89)%418;d+=`<rect x="${x}" y="${y}" width="${3+i%3*2}" height="3" fill="${i%2?"#f3cf86":"#fff3cf"}"/>`;}
+  const li=(a,c,g)=>`<path d="M${a.map(i=>z(F.p[i][0])+","+z(F.p[i][1])).join(" L")}" fill="none" stroke="${c}" stroke-width="${g}" stroke-linecap="round"/>`;
+  F.l.forEach(l=>d+=li(l,"#fff6dc",13));F.l.forEach(l=>d+=li(l,"#8a5a2b",6));
+  if(s.u&&s.sel<0)d+=li(s.u,n.duelo?(s.q[s.u[2]]?"#e8505b":"#2f7bff"):"#ff8a00",9);
+  if(s.sel>=0)L.filter(j=>j[0]===s.sel).forEach(j=>d+=li(j,"#ff8a00",9));
+  F.p.forEach(([x,y],i)=>{const v=s.f[i],on=des.includes(i),se=s.sel===i,sale=L.some(j=>j[0]===i),me=n.meta===i;
+   const co=v<0?["#b9a58a","#e6d8bf"]:n.duelo?(s.q[i]?["#ff5a4d","#ffd0ca"]:["#2f7bff","#cfe1ff"]):["#ffc400","#fff1a6"];
+   let g=v?`<circle class="foco" r="${r}" fill="${co[0]}" stroke="#1d1147" stroke-width="3.5"/><circle r="${r*.66}" fill="none" stroke="${co[1]}" stroke-width="3"/>${v<0?"":`<path d="M${-r*.42},0 Q0,${-r*.5} ${r*.42},0 Q0,${r*.5} ${-r*.42},0 Z" fill="#fff" stroke="#1d1147" stroke-width="2"/><circle r="${r*.17}" fill="#1d1147"/>`}`
+    :`<circle class="foco" r="${on||se?r:r*.72}" fill="${se?"#ff8a00":on?"#fff06a":me?"#b8ffcf":sale?"#fffdf2":"#e3cfa4"}" stroke="${sale||on||me?"#1d1147":"#a98a58"}" stroke-width="${on||me?4:3}"/>`+(se?texto(0,1,"1",24):on?texto(0,1,"3",24):me?`<circle r="${r*.3}" fill="#1f9d57"/>`:sale?"":`<path d="M-7,-7 L7,7 M7,-7 L-7,7" stroke="#a98a58" stroke-width="4" stroke-linecap="round"/>`);
+   if(v&&s.g&&s.u&&s.u[2]===i){const[a,b]=F.p[s.u[0]];g=`<g class="cae" style="--x:${z(a-x)}px;--y:${z(b-y)}px">${g}</g>`;}
+   d+=toca(i,`Punto ${i+1}: ${v?"ocupado":se?"principio de la cuenta":on?"la ficha puede quedarse aquí":sale?"vacío":"vacío y aislado"}${me?", hueco marcado":""}`,`<g transform="translate(${z(x)},${z(y)})"><circle r="${r+6}" fill="transparent"/>${g}</g>`,libre);});
+  return svg(470,470,`<style>.cae{animation:cae .5s ease-in-out}@keyframes cae{from{transform:translate(var(--x),var(--y))}}@media(prefers-reduced-motion:reduce){.cae{animation:none}}</style>`+d,"Tablero grabado en piedra: "+(n.k[0]==="e"?`estrella de ${n.k[1]} puntas`:"pirámide de cinco pisos"));},
+ juez:n=>!!n.duelo,
+ juicio:(s,n)=>ganas(n.k)[bits(s.f)]?1:-1,
+ sortea(n,az){for(;;){const k=["e7","e8","p5"][az.e(3)],m=figura(k).p.length,l=az.baraja([...Array(m).keys()]).slice(0,2+az.e(4)),f=pon(k,l),b=new Set(buenas(f,{k}).map(j=>j[2])),t=new Set(saltos(f,k).map(j=>j[2]));
+  if(b.size!==1||t.size<7)continue;
+  Object.assign(n,due("Al azar",0,k,l,0,"Algunos puntos ya están ocupados. Empiezas tú, la máquina no se equivoca y <b>solo hay un punto donde poner la primera ficha y ganar</b>.","oficiales",["Busca qué huecos están unidos entre sí por una cuenta de tres y qué grupos forman.","Si puedes dejar dos grupos iguales, copia después lo que haga la máquina."],{ojoT:"Ver la primera jugada"}),{azar:true});ponOjo(n);return;}},
+ teoria:[
+ {id:"huecos",t:"Huecos vivos y huecos aislados",h:`<p>Cada ficha entra por un hueco, pasa por el de al lado y se queda en el tercero. El punto del que salió <b>sigue vacío</b>. Así que en cada jugada importan solo dos huecos: el de entrada y el de llegada, separados por un punto en línea recta. A dos huecos así los llamaremos <b>vecinos</b>, aunque en el dibujo haya otro punto en medio.</p><p>Un hueco sin ningún hueco vecino está <b>aislado</b>: no sirve para entrar ni se puede llegar a él. Ya no se llenará nunca. En el tablero lo verás con un aspa.</p><p>La última ficha siempre deja al menos un hueco, el de su entrada. Por eso en diez puntos caben nueve fichas como mucho.</p>`},
+ {id:"anillos",t:"Desenredar la estrella",h:`<p>Dibuja aparte los puntos y une con una raya los que sean vecinos en el sentido de antes. En la estrella de seis puntas cada punto tiene exactamente dos vecinos, y al desenredar el dibujo salen <b>tres anillos sueltos de cuatro puntos</b>. Como de un anillo no se pasa a otro, en cada uno queda al menos un hueco: doce menos tres, nueve fichas.</p><p>¿Y con otras estrellas en las que cada línea une una punta con la que está dos más allá? Al seguir las cuentas de tres en la misma dirección, cada dos pasos se avanza tres puntas. Eso decide si se recorren todas antes de volver al principio.</p><details><summary>Ver para qué estrellas sale un solo anillo</summary><p>Para todas las que tienen un número de puntas que <b>no es múltiplo de tres</b>: cinco, siete, ocho, diez… En ellas se puede dejar un solo hueco. Con seis, nueve o doce puntas salen tres anillos y quedan tres huecos.</p></details>`},
+ {id:"truco",t:"Cómo llenar la estrella",h:`<p>La estrella de cinco puntas, desenredada, es <b>un solo anillo de diez puntos</b>. La primera ficha lo corta y deja una fila de nueve huecos. A partir de ahí, llenar un hueco de en medio parte la fila en dos trozos, y cada trozo acabará dejando su propio hueco: ya se ha perdido.</p><p>Por eso una partida al azar sale bien una vez de cada cuarenta mil, más o menos.</p><details><summary>Ver el truco</summary><p>Hay que llenar siempre un <b>extremo</b> de la fila. La manera más fácil de recordarlo: que cada ficha acabe justo en el punto donde empezó la anterior. Ese punto está vacío y es siempre un extremo.</p></details>`},
+ {id:"duelo",t:"El juego para dos",h:`<p>Con dos jugadores ya no se trata de llenar el tablero, sino de poner la última ficha. Aislar un hueco deja de ser un error: es una manera de cambiar quién llega el último.</p><p>La mejor arma es la <b>copia</b>. Si los huecos forman dos grupos iguales y le toca al otro, responde en un grupo lo mismo que él haga en el otro. Siempre tendrás respuesta, así que la última ficha será tuya.</p><details><summary>Ver cómo se usa en la estrella</summary><p>La primera ficha deja una fila de nueve huecos. Quien juega segundo llena el del centro, deja dos filas de cuatro y desde entonces copia. Vale para cualquier estrella de un solo anillo, porque tras la primera ficha siempre queda un número impar de huecos en fila.</p></details>`},
+ {id:"oficiales",t:"Los oficiales de Conway",h:`<p>Una fila de huecos se comporta como un montón en un juego que los matemáticos conocen con el nombre de <i>Officers</i>, «Oficiales»: se quita una ficha de un montón y, si se quiere, se parte lo que queda en dos; pero <b>un montón de una sola ficha no se puede tocar</b>. El hueco suelto es el hueco aislado.</p><p>A cada fila se le asigna un número de juego. Con varias filas se hace la suma nim: se descompone cada número en potencias de 2 y se tachan las repetidas de dos en dos. <b>Si la suma es cero, pierde quien mueve.</b></p><div class="tw"><table><tr><th>Huecos en fila</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr><tr><th>Número</th><td>0</td><td>1</td><td>2</td><td>0</td><td>1</td><td>2</td><td>3</td><td>1</td><td>2</td><td>3</td><td>4</td><td>0</td><td>3</td></tr></table></div><p>El número de una fila es el menor que no sale en ninguna de sus jugadas. Parece que la lista vaya a repetirse, pero no lo hace: se ha calculado hasta filas larguísimas y, que sepamos, nadie ha encontrado un patrón.</p>`},
+ {id:"historia",t:"Historia",h:`<p>En las losas del tejado del templo de Seti I en Kurna, junto a Luxor, hay varios dibujos grabados que parecen tableros de juego. Uno es una estrella de cinco puntas y otro, el tablero del alquerque de nueve. Nadie sabe con seguridad quién los hizo ni cuándo: pudieron ser los canteros que trabajaban allí o visitantes de siglos después.</p><p>En Grecia se juega un solitario sobre esa misma estrella, el <i>pentalfa</i>, que recibe su nombre de las cinco letras A que se ven en el dibujo. Las reglas de este juego son las suyas. Dennis Olivastro cree que puede venir de aquel tablero egipcio, pero es una conjetura.</p>`}],
+ fuente:`<p>Dennis Olivastro, <i>Ancient Puzzles</i>, Bantam, 1993, capítulo sobre los tableros del templo: la estrella de cinco puntas y la pregunta sobre las de seis y más. La pirámide, el hueco marcado y los duelos son propios.</p>`
+};
+const puestas=s=>s.f.filter(x=>x>0).length;
+function coloca(s,j){const f=s.f.slice(),q=s.q.slice();f[j[2]]=1+puestas(s);q[j[2]]=s.t;return{f,q,t:1-s.t,sel:-1,u:j,g:1};}
+/* solución dibujada: el número de cada punto dice en qué orden se llena */
+function dibujaSol(n){const F=figura(n.k),o={};n.jug.forEach((j,i)=>o[j[2]]=i+1);
+ return`Llena los puntos en este orden. Cada ficha puede entrar por cualquier hueco vecino.<br>`+svg(470,470,F.l.map(l=>`<path d="M${l.map(i=>F.p[i].map(x=>x.toFixed(1)).join(",")).join(" L")}" stroke="#c9a36a" stroke-width="5" fill="none"/>`).join("")+F.p.map(([x,y],i)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="24" fill="${o[i]?"#ffd84d":"#fff"}" stroke="#1d1147" stroke-width="3"/>`+(o[i]?texto(x.toFixed(1),y.toFixed(1),o[i],24):"")).join(""),"Orden de la solución").replace("<svg ",'<svg style="max-width:300px;display:block;margin:10px auto" ');}
+function ponOjo(n){const F=figura(n.k),b=buenas(n.ini,n)[0][2],t=[...new Set(saltos(n.ini,n.k).map(j=>j[2]))];n.gana=b;
+ n.ojo=`De los ${t.length} puntos donde puede quedarse la primera ficha, solo gana el que está en verde:<br>`+svg(470,470,F.l.map(l=>`<path d="M${l.map(i=>F.p[i].map(x=>x.toFixed(1)).join(",")).join(" L")}" stroke="#c9a36a" stroke-width="5" fill="none"/>`).join("")+F.p.map(([x,y],i)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="20" fill="${i===b?"#3fd07c":n.ini[i]?"#b9a58a":"#fff"}" stroke="#1d1147" stroke-width="3"/>`).join(""),"La jugada que gana").replace("<svg ",'<svg style="max-width:260px;display:block;margin:10px auto" ');}
+J.niveles.forEach(n=>{if(!n.duelo){n.jug=resuelve(n);n.sol=dibujaSol(n);}else if(n.ojoT)ponOjo(n);});
+J.demo=n=>n.jug.flatMap(([a,,b])=>[a,b]);
+J.niveles.push({azar:true,t:"Al azar",est:0});
+
+arrancar();
+</script>
+</body>
+</html>
