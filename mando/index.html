@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mando de matemática recreativa</title>
-<meta name="claude:search" content="Un mando a distancia de juguete para saltar entre webs de matemática recreativa, puzzles, acertijos, juegos, vídeos y libros. Cada botón abre un desplegable de webs, cada web tiene un número de canal que se marca en el teclado, y se pueden guardar favoritas y añadir webs propias. Mando color crema con botones rojos, amarillos y azules sobre fondo cobalto. Directorio o lanzador de enlaces.">
+<meta name="claude:search" content="Un mando a distancia de juguete para saltar entre webs de matemática recreativa, puzzles, acertijos, juegos, vídeos, libros, blogs, revistas y ajedrez. Cada botón abre un desplegable de webs, cada web tiene un número de canal que se marca en el teclado, y se pueden guardar favoritas y añadir webs propias. Mando color crema con botones rojos, amarillos, azules y verdes sobre fondo cobalto. Directorio o lanzador de enlaces.">
 <meta name="description" content="Pulsa un botón y sintoniza una web de puzzles, acertijos o matemática recreativa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
@@ -44,6 +44,7 @@ h1{font:700 22px/1.05 var(--f);margin:0;text-wrap:balance}
 .cat{flex-direction:column;gap:5px;min-height:76px;color:#fff;background:var(--red);--keyedge:var(--rede)}
 .cat svg{width:26px;height:26px}
 .cat.y{background:var(--yel);--keyedge:var(--yele);color:#1b1d26}
+.cat.g{background:#1c7a45;--keyedge:#0d4a28}
 .cat.b{background:var(--blu);--keyedge:var(--blue)}
 .k.in{outline:3px solid var(--ink);outline-offset:2px}
 .k.in:focus-visible{outline-color:#ff8a00}
@@ -105,7 +106,7 @@ form .k{background:var(--red);color:#fff;--keyedge:var(--rede);font-size:17px}
 const CASA = 'https://spyder-cripto.github.io/problema-del-dia/';
 
 /* ---- CANALES ----
-   Cada botón tiene su centena: el primero 101, 102…; el segundo 201, 202…
+   Cada botón tiene su centena: el primero 101, 102…; el segundo 201, 202…; el décimo 1001, 1002…
    Para añadir una web fija, ponla AL FINAL de su lista (así no cambian los números).
    Formato: [nombre, dirección, descripción, 'es' si está en español]                */
 const BOTONES = [
@@ -119,6 +120,20 @@ const BOTONES = [
   ['NRICH', 'https://nrich.maths.org/', 'Actividades y juegos por edades, de la Universidad de Cambridge.'],
   ['Mathpuzzle', 'https://www.mathpuzzle.com/', 'La página de Ed Pegg Jr.: teselas, disecciones y novedades.'],
   ['Blog de Tanya Khovanova', 'https://blog.tanyakhovanova.com/', 'Matemáticas y acertijos con mucho ingenio.'],
+  ["Heureka!", "http://www.rodoval.com/heureka/index.html", "Páginas lúdico-matemáticas de Rodolfo Valeiras.", "es"],
+  ["El Paraíso de las Matemáticas", "http://www.matematicas.net/", "Portal clásico de recursos matemáticos en español.", "es"],
+  ["Guirnalda matemática", "http://apolonio.es/guirnalda/", "Curiosidades de geometría y polígonos.", "es"],
+  ["Matemáticas visuales", "http://www.matematicasvisuales.com/", "Geometría y probabilidad con animaciones interactivas.", "es"],
+  ["Grupo Alquerque", "http://www.grupoalquerque.es/", "Juegos y matemáticas para el aula, desde Sevilla.", "es"],
+  ["Miguel de Guzmán", "http://www.mat.ucm.es/~guzman/", "La página del gran divulgador de los juegos matemáticos.", "es"],
+  ["Lewis Carroll", "https://expreso.co.cr/alicia/", "Sitio en español dedicado al autor de Alicia.", "es"],
+  ["Dimates", "https://blogs.ua.es/dimates/", "Grupo de divulgación matemática de la Universidad de Alicante.", "es"],
+  ["Rincón Matemático", "http://rinconmatematico.com/", "Foro en español para preguntar y resolver.", "es"],
+  ["MathPickle", "https://mathpickle.com/", "Puzzles para clase ordenados por curso."],
+  ["Erich Friedman", "https://erich-friedman.github.io/", "Problemas de empaquetado, teselas y números."],
+  ["Prime Puzzles", "https://www.primepuzzles.net/", "Rompecabezas y problemas con números primos, por Carlos Rivera."],
+  ["Numbers Magic", "https://numbers-magic.com/", "Cuadrados mágicos y juegos con números."],
+  ["Retos Matemáticos (Telegram)", "https://t.me/Retos_Matematicos", "Grupo de Telegram con retos.", "es"],
  ]},
  {n:'Puzzles', i:'<path d="M4 4h16v16H4zM4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16"/><path fill="currentColor" d="M9.3 9.3h5.3v5.3H9.3z"/>', w:[
   ['Puzzles de Simon Tatham', 'https://www.chiark.greenend.org.uk/~sgtatham/puzzles/', 'Decenas de puzzles lógicos generados al azar, con dificultad a tu gusto.'],
@@ -132,6 +147,16 @@ const BOTONES = [
   ['Calcos', CASA+'juego/calcos/', 'Apila plantillas de colores hasta reproducir el dibujo.', 'es'],
   ['Conecta colores', CASA+'juego/conecta-colores/', 'Une las parejas sin cruzar caminos y llena todo el tablero.', 'es'],
   ['Kurchan Puzzles: práctica', 'https://www.kurchanpuzzles.com/practice', 'Puzzles lógicos originales de Rodolfo Kurchan, para practicar.'],
+  ["Junio Puzzles", "https://juniopuzzles.wordpress.com/", "Blog de puzzles, fuente de varios clásicos de esta casa.", "es"],
+  ["Blog de Rodolfo Kurchan", "http://www.rodolfokurchan.com.ar/", "Puzzles y libros del autor argentino.", "es"],
+  ["Sokoban Online", "https://www.sokobanonline.com/", "Miles de niveles de Sokoban para jugar y crear."],
+  ["Stenciletto", "https://smileyworldgames.com/", "Puzzle geométrico de superponer plantillas."],
+  ["Clickmazes", "http://www.clickmazes.com/", "Laberintos y puzzles interactivos muy originales."],
+  ["Puzzles.com", "http://www.puzzles.com/", "Recopilación clásica de puzzles de todo tipo."],
+  ["Sudoku Solutions", "https://www.sudoku-solutions.com/", "Resuelve sudokus con pistas paso a paso."],
+  ["SudokuMania", "http://www.sudokumania.com.ar/", "Sudokus y entretenimiento inteligente.", "es"],
+  ["Sudoku diabólico", "http://www.fiendishsudoku.com/es/sudoku.html", "Sudokus muy difíciles.", "es"],
+  ["Any Sudoku Solver", "https://anysudokusolver.com/", "Resuelve y genera sudokus."],
  ]},
  {n:'Acertijos', i:'<path d="M8 9a4 4 0 1 1 6 3.4c-1.500 1-2 1.600-2 3.100M12 20v.1"/>', w:[
   ['Retos matemáticos', CASA+'juego/retos/', '42 acertijos en una sola página, de dos a cinco estrellas.', 'es'],
@@ -143,6 +168,18 @@ const BOTONES = [
   ['Juegos de lógica', 'http://www.juegosdelogica.com/', 'Acertijos clásicos con sus soluciones.', 'es'],
   ['Puzzling Stack Exchange', 'https://puzzling.stackexchange.com/', 'Comunidad donde se proponen y resuelven acertijos.'],
   ['Futility Closet', 'https://www.futilitycloset.com/category/puzzles/', 'Gabinete de curiosidades con una gran sección de acertijos.'],
+  ["Juegos de ingenio de Mensa", "https://www.mensa.es/juegosmensa/index.html", "Problemas clasificados por dificultad.", "es"],
+  ["Acertijos.net", "http://www.acertijos.net/", "Acertijos y juegos de lógica.", "es"],
+  ["Acertijos y Enigmas", "http://www.acertijosyenigmas.com/", "Acertijos con respuesta.", "es"],
+  ["Juegos de Lógica y Estrategia", "http://juegosdelogica.net/", "Juegos de ingenio y retos numéricos.", "es"],
+  ["El gran libro de los acertijos", "http://acertijos-escudero.blogspot.com/", "Blog de acertijos de ingenio.", "es"],
+  ["No solo juegos", "http://nosolojuegos.blogspot.com/", "Juegos de lógica explicados.", "es"],
+  ["Problemate", "http://problemate.blogspot.com/", "Problemas matemáticos.", "es"],
+  ["Solumate", "http://solumate.blogspot.com/", "Soluciones a problemas matemáticos.", "es"],
+  ["Enigmatic Code", "https://enigmaticcode.wordpress.com/", "Enigmas de New Scientist resueltos con Python."],
+  ["The Puzzle Toad", "https://www.cs.cmu.edu/puzzle/", "Acertijos matemáticos de la Universidad Carnegie Mellon."],
+  ["Puzzle a Day", "https://puzzleaday.wordpress.com/", "Archivo de puzzles, acertijos y juegos."],
+  ["Trening Mozga", "https://www.treningmozga.com/en/start.php", "Adivinanzas y problemas de lógica con dibujos."],
  ]},
  {n:'Juegos', i:'<path d="M12 3a3.500 3.500 0 0 1 2 6.400L16 17H8l2-7.600A3.500 3.500 0 0 1 12 3zM6 21h12"/>', w:[
   ['Todos los juegos', CASA+'juego/', 'Clásicos de estrategia contra la máquina, con pistas.', 'es'],
@@ -154,6 +191,11 @@ const BOTONES = [
   ['Sprouts', CASA+'juego/sprouts/', 'Une puntos con curvas que no se cruzan.', 'es'],
   ['Hexapawn', CASA+'juego/hexapawn/', 'Un robot de cajas de cerillas que aprende de cada derrota.', 'es'],
   ['Eleusis', CASA+'juego/eleusis/', 'Descubre la regla secreta carta a carta.', 'es'],
+  ["Chromatron", "https://www.silverspaceship.com/chromatron/", "Dirige rayos láser con espejos hasta su color."],
+  ["Ludoforum", "http://ludoforum.com/", "Foro y recursos de juegos abstractos.", "es"],
+  ["Juegos de tablero", "http://manadadechangos.blogspot.com/", "Blog de juegos de tablero.", "es"],
+  ["El primero que diga 51, gana", "https://mati.naukas.com/2013/12/23/el-primero-que-diga-51-gana/", "Mati explica la estrategia ganadora.", "es"],
+  ["Juegos de iluminación", "https://www.geogebra.org/m/WG8PPmyg", "Apaga todas las luces, con soluciones, en GeoGebra.", "es"],
  ]},
  {n:'Reto diario', i:'<path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5M9 15.500l2 2 4-4"/>', w:[
   ['El problema del día', CASA, 'El acertijo de hoy.', 'es'],
@@ -167,6 +209,7 @@ const BOTONES = [
   ['Playlin', 'https://playlin.io/', 'Catálogo con más de mil juegos diarios.'],
   ['The Fiddler', 'https://thefiddler.substack.com/', 'Problemas de matemáticas todos los viernes. Parte es de pago.'],
   ['Kurchan Puzzles', 'https://www.kurchanpuzzles.com/', 'Puzzles lógicos originales de Rodolfo Kurchan, nuevos cada día.'],
+  ["Los problemas de Dimates", "https://web.ua.es/es/dimates/losproblemasdedimates.html", "Problemas propuestos por la Universidad de Alicante.", "es"],
  ]},
  {n:'Rompe\u00adcabezas', i:'<path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/>', w:[
   ["Rob's Puzzle Page", 'https://robspuzzlepage.com/', 'Museo virtual de rompecabezas mecánicos, clasificados por tipo.'],
@@ -175,6 +218,24 @@ const BOTONES = [
   ['Puzzles de Jim Storer', 'https://www.cs.brandeis.edu/~storer/JimPuzzles/index.html', 'Una enorme colección particular, documentada pieza a pieza.'],
   ['BurrTools', 'https://burrtools.sourceforge.net/', 'Programa gratuito que resuelve y diseña rompecabezas de encajar piezas.'],
   ['Crossteaser', CASA+'juego/crossteaser/', 'Ocho cruces de colores que ruedan alrededor de un hueco.', 'es'],
+  ["Puzzles de piezas deslizantes", "http://www.johnrausch.com/slidingblockpuzzles/", "La gran colección de Nick Baxter."],
+  ["El ocho tumbado", "http://www.euskalnet.net/el8tumbado/index.htm", "Puzzles de movimientos secuenciales y piezas deslizantes.", "es"],
+  ["Klotski Solver", "http://klotskisolver.sourceforge.net/", "Resuelve puzzles de tipo Klotski."],
+  ["Neil Bickford", "http://neilbickford.com/sbprender/sbps5x4.htm", "Los puzzles deslizantes más difíciles en 5×4."],
+  ["Twisty Puzzles", "http://twistypuzzles.com/", "Museo y comunidad de puzzles giratorios."],
+  ["Meffert's", "http://www.mefferts.com/", "La casa del Pyraminx y el Megaminx."],
+  ["Buttonius", "http://www.buttonius.com/", "Rompecabezas y plásticos de un aficionado."],
+  ["Colección Jerry Slocum", "http://webapp1.dlib.indiana.edu/images/splash.htm?scope=lilly/slocum", "Rompecabezas mecánicos de la Universidad de Indiana."],
+  ["Gabriel Fernandes", "http://mypuzzlecollection.blogspot.com/", "Blog de un coleccionista de rompecabezas."],
+  ["Puzzleatomic", "http://www.puzzleatomic.com/", "Los puzzles giratorios de Doug Engel."],
+  ["Pentominós", "http://puzzler.sourceforge.net/docs/pentominoes.html", "Puzzles de poliominós y sus soluciones."],
+  ["3D Puzzles", "http://www.2ndlook.nl/3dpuzzles/engmainmenu.htm", "Rompecabezas de piezas en tres dimensiones."],
+  ["Wittingen Puzzels", "https://wittingen-puzzels.jimdo.com/", "Puzzles deslizantes y giratorios."],
+  ["Puzzleplans", "https://sites.google.com/site/puzzleplans/", "Planos para construir rompecabezas."],
+  ["Mathematical Puzzles", "http://lohe.gmxhome.de/", "Rompecabezas matemáticos."],
+  ["Puzzle Master", "https://www.puzzlemaster.ca/", "Tienda canadiense con miles de rompecabezas por dificultad."],
+  ["Hexaflexagon Toolkit", "https://hexaflexagon.sourceforge.net/", "Herramientas para hacer hexaflexágonos."],
+  ["Flexagon.net", "https://www.flexagon.net/", "Plantillas imprimibles de flexágonos de muchos tipos."],
  ]},
  {n:'Vídeos', i:'<path d="M3 5h18v14H3z"/><path fill="currentColor" d="M10 9l5 3-5 3z"/>', w:[
   ['Derivando', 'https://www.youtube.com/@Derivando', 'Eduardo Sáenz de Cabezón cuenta matemáticas con humor.', 'es'],
@@ -191,6 +252,23 @@ const BOTONES = [
   ['The Canterbury Puzzles', 'https://www.gutenberg.org/ebooks/27635', 'Los puzzles de Canterbury, de Dudeney, también gratis.'],
   ['Más libros de puzzles', 'https://www.gutenberg.org/ebooks/subject/8155', 'Todos los libros de puzzles de Project Gutenberg.'],
   ['The Puzzling World', 'https://www.johnrausch.com/PuzzlingWorld/contents.htm', 'Stewart Coffin y sus disecciones poliédricas, libro completo en línea.'],
+  ["100 problemas maravillosos", "https://es.slideshare.net/slideshow/100-problemas-maravillosos-de-matemticas-libro-1/36596357", "Primer libro de una serie de dieciocho.", "es"],
+  ["Matemática recreativa libre", "https://www.gutenberg.org/ebooks/subject/7597", "Todos los libros de recreaciones matemáticas de Project Gutenberg."],
+  ["El palacio de los precisos cristales", "http://www.rodolfokurchan.com.ar/2009/02/libro-el-palacio-de-los-precisos.html", "Un libro de Rodolfo Kurchan.", "es"],
+  ["Carlos Ivorra", "http://www.uv.es/~ivorra/", "Libros gratuitos de matemáticas en su página de la Universidad de Valencia.", "es"],
+  ["Libros de mates", "https://librosdemates.blogspot.com/", "Reseñas de libros de matemáticas.", "es"],
+  ["Libros Guijarro", "http://www.librosguijarro.es/", "Librería especializada en matemáticas.", "es"],
+  ["MSRI Books", "http://library.msri.org/books/", "Libros en línea, con volúmenes sobre teoría de juegos."],
+  ["Libros de rompecabezas", "https://robspuzzlepage.com/puzzlebooks.htm", "La biblioteca de Rob Stegmann, comentada."],
+  ["A Tangled Tale", "https://www.gutenberg.org/ebooks/29042", "Diez «nudos» matemáticos de Lewis Carroll, gratis."],
+  ["The Game of Logic", "https://www.gutenberg.org/ebooks/4763", "Lewis Carroll enseña lógica con un tablero y fichas."],
+  ["Symbolic Logic", "https://www.gutenberg.org/ebooks/28696", "La lógica simbólica de Lewis Carroll, con sus silogismos absurdos."],
+  ["Mathematical Recreations and Essays", "https://www.gutenberg.org/ebooks/26839", "El clásico de W. W. Rouse Ball, gratis."],
+  ["Matemática… ¿estás ahí?", "https://www.educ.ar/recursos/151016/matematica-estas-ahi-sobre-nmero-personajes-problemas-y-curiosidades-de-adrian-paenza", "El primer libro de Adrián Paenza, en el portal educativo argentino.", "es"],
+  ["Matemática… ¿estás ahí? Episodio 3,14", "https://www.educ.ar/recursos/151018/matematica-estas-ahi-espisodio-3-14-de-adrian-paenza", "Más problemas y curiosidades de Adrián Paenza.", "es"],
+  ["Matemática… ¿estás ahí? Episodio 100", "https://www.educ.ar/recursos/151020/matematica-estas-ahi-espisodio-100-de-adrian-paenza", "Otro libro de la serie de Adrián Paenza.", "es"],
+  ["PIGTIKAL", "https://arxiv.org/abs/0906.0290", "Problemas de geometría de Anton Petrunin, nivel universitario. Libre en arXiv."],
+  ["Conway: juegos y números", "https://arxiv.org/abs/math/0410026", "Introducción de Schleicher y Stoll a la teoría de juegos de Conway."],
  ]},
  {n:'Herra\u00admientas', i:'<path d="M4 20V5l15 15zM8 16v-2.500l2.500 2.500z"/>', w:[
   ['GeoGebra', 'https://www.geogebra.org/', 'Geometría y gráficas interactivas para probar ideas.', 'es'],
@@ -199,6 +277,56 @@ const BOTONES = [
   ['WolframAlpha', 'https://www.wolframalpha.com/', 'Calcula casi cualquier cosa que le preguntes.'],
   ['Project Euler', 'https://projecteuler.net/', 'Problemas para resolver con matemáticas y programación.'],
   ['Penpa-edit', 'https://github.com/ropeko/penpa-edit', 'Editor para dibujar tus propios puzzles de lápiz.'],
+  ["MathWorld", "https://mathworld.wolfram.com/", "Enciclopedia matemática de Wolfram."],
+  ["PuzzleScript", "https://www.puzzlescript.net/", "Crea tus propios juegos de empujar cajas en el navegador."],
+  ["Sliding Block Puzzle Solver", "http://analogbit.com/software/puzzletools/", "Resuelve puzzles de piezas deslizantes."],
+  ["Mathematics Stack Exchange", "https://math.stackexchange.com/", "Preguntas y respuestas de matemáticas."],
+  ["MathOverflow", "https://mathoverflow.net/", "El foro de los matemáticos profesionales."],
+ ]},
+ {n:'Blogs', i:'<path d="M4 20l1-4L16 5l3 3L8 19zM13 8l3 3"/>', w:[
+  ["Tito Eliatron Dixit", "http://eliatron.blogspot.com/", "Blog de divulgación matemática.", "es"],
+  ["Matemáticas en Culturacientífica", "https://culturacientifica.com/", "Cuaderno de Cultura Científica, con muchos artículos de matemáticas.", "es"],
+  ["ZTFNews", "https://ztfnews.wordpress.com/category/matematicas/", "Efemérides, arte y matemáticas.", "es"],
+  ["Mati y sus mateaventuras", "https://mati.naukas.com/", "Matemáticas contadas para todas las edades.", "es"],
+  ["La Ciencia de la Mula Francis", "http://francis.naukas.com/", "El blog de Francis Villatoro.", "es"],
+  ["La esfera de los números", "http://laesfera.net/", "Entre el cero y el infinito.", "es"],
+  ["Sobre todo, Matemáticas", "https://matemelga.wordpress.com/", "Curiosidades, números y rompecabezas.", "es"],
+  ["Club Pitagóricos", "https://clubpitagoricos.wordpress.com/", "Desafíos matemáticos.", "es"],
+  ["Carnaval de Matemáticas", "https://carnavaldematematicas.wordpress.com/", "Punto de encuentro de blogs matemáticos.", "es"],
+  ["¡Mates, Mates!", "https://matesmates.wordpress.com/", "La cara bonita de las matemáticas.", "es"],
+  ["Mathematicae", "https://mathematicae.wordpress.com/", "Blog de matemáticas y ejercicios.", "es"],
+  ["Divulgadores", "https://divulgadores.com/category/matematica-recreativa/", "Sección de matemática recreativa.", "es"],
+  ["Que no te aburran las M@tes", "http://matesnoaburridas.wordpress.com/", "Matemáticas para todos.", "es"],
+  ["Teoría de números", "http://sselbergg.wordpress.com/", "Lo fascinante de la teoría de números.", "es"],
+  ["Juan de Mairena", "http://demairena.blogspot.com/", "Blog de matemáticas.", "es"],
+  ["Noticiario Matemático", "http://noticiariomatematico.blogspot.com/", "Noticias del mundo matemático.", "es"],
+  ["El mundo de Rafalillo", "https://elmundoderafalillo.blogspot.com/", "Blog de matemáticas.", "es"],
+  ["PhiLambda", "https://javiermathprimes.blogspot.com/", "Blog sobre números primos.", "es"],
+  ["A todo Gauss", "https://medium.com/atodogauss", "Publicación de matemáticas en Medium.", "es"],
+  ["Cuentos Cuánticos", "http://cuentos-cuanticos.com/", "Física y matemáticas contadas con claridad.", "es"],
+  ["Carlo Frabetti en El País", "http://elpais.com/autor/carlo_frabetti/a/", "El juego de la ciencia: acertijos y paradojas.", "es"],
+  ["Nathaniel Johnston", "http://www.njohnston.ca/", "Matemáticas, puzzles y el Juego de la Vida."],
+  ["Alex Bellos", "https://www.theguardian.com/profile/alexbellos", "Los puzzles de Alex Bellos en The Guardian."],
+ ]},
+ {n:'Revistas', i:'<path d="M5 3h11v18H5zM16 7h3v14h-3M8 7h5M8 11h5M8 15h3"/>', w:[
+  ["Revista Números", "http://www.sinewton.org/numeros/", "Didáctica de las matemáticas, de la Sociedad Isaac Newton.", "es"],
+  ["Revista SUMA", "http://revistasuma.es/", "Revista de la Federación de Profesores de Matemáticas.", "es"],
+  ["Carrollia", "https://www.mensa.es/carrollia/index.html", "La revista de matemática recreativa de Mensa España.", "es"],
+  ["Games and Puzzles Journal", "http://www.mayhematics.com/j/j.htm", "Archivo de la revista de George Jelliss."],
+  ["Matemática, Educación e Internet", "http://www.tec-digital.itcr.ac.cr/revistamatematica/", "Revista digital del Tecnológico de Costa Rica.", "es"],
+  ["Boletín de Matemáticas de la UAL", "http://boletinmatematico.ual.es/", "Divulgación, concursos y problemas desde Almería.", "es"],
+ ]},
+ {n:'Ajedrez', i:'<path d="M8 20h9c0-6 1-12-6-14L10 3 9 7l-4 5 2 2 4-2c0 3-3 4-3 8zM6 20h13"/>', w:[
+  ["Lichess", "https://lichess.org/", "Juega, resuelve problemas y edita posiciones, gratis.", "es"],
+  ["Mayhematics", "http://www.mayhematics.com/index.htm", "Recorridos de caballo y matemáticas del tablero."],
+  ["Chessboard Tasks", "http://www.mathpuzzle.com/MAA/36-Chessboard%20Tasks/mathgames_04_11_05.html", "Problemas matemáticos sobre el tablero, de Ed Pegg Jr."],
+  ["El problema de Guarini", "https://culturacientifica.com/2021/01/13/ajedrez-y-matematicas-el-problema-de-guarini/", "Cuatro caballos, un tablero de 3×3 y un truco.", "es"],
+  ["Coloca 14 caballos", "http://acertijosymascosas.com/coloca-14-caballos-de-ajedrez/", "Un acertijo de Acertijos y más cosas.", "es"],
+  ["Ajedrez y matemática recreativa", "https://divulgadores.com/ajedrez-y-matematica-recreativa-soluciones/", "Problemas y soluciones.", "es"],
+  ["El problema de las reinas", "https://developers.google.com/optimization/cp/queens", "Cómo lo resuelve un ordenador con OR-Tools."],
+  ["Tabla de Flandes", "http://www.tabladeflandes.com/", "Portal de ajedrez.", "es"],
+  ["Ajedrez 365", "http://www.ajedrez365.com/", "Partidas, historia y curiosidades.", "es"],
+  ["Ajedrez en pion.ch", "http://www.pion.ch/echecs/index.php", "Sitio web de ajedrez."],
  ]},
 ];
 const FUNCIONES = [
@@ -229,7 +357,7 @@ const vis = () => todos().filter(x => !S.es || x.es);
 const actual = () => todos().find(x => x.ch === S.ch) || FIJOS[0];
 
 $('keys').innerHTML = BOTONES.map((b,i) =>
-  `<button class="k cat ${['','y','b'][Math.floor(i/3)]}" data-k="${i}">${ico(b.i)}<span>${b.n}</span></button>`).join('') +
+  `<button class="k cat ${['','y','b','g'][Math.floor(i/3)]}" data-k="${i}">${ico(b.i)}<span>${b.n}</span></button>`).join('') +
   FUNCIONES.map(([k,n,p]) => `<button class="k" data-k="${k}">${ico(p)}<span>${n}</span></button>`).join('');
 const dig = n => `<button class="k" data-n="${n}">${n}</button>`;
 $('pad').innerHTML = dig(1)+dig(2)+dig(3)+`<button class="k ch" data-d="1" aria-label="Canal siguiente">${ico('<path d="M6 15l6-6 6 6"/>')}CH</button>`+
@@ -310,17 +438,21 @@ function salta(d){
   sintoniza(n.ch);
 }
 
-/* Teclado numérico: tres cifras sintonizan; una sola abre su botón */
+/* Teclado numérico: 1-12 abre un botón; tres o cuatro cifras sintonizan.
+   Si el número puede seguir (101 → 1010), espera un momento antes de decidir. */
 let buf = '', tBuf;
 function marca(n){
   clearTimeout(tBuf); buf += n;
   $('num').textContent = buf.padEnd(3,'–');
-  if (buf.length === 3) {
-    const ch = +buf; buf = '';
-    if (todos().some(x => x.ch === ch)) return sintoniza(ch);
-    $('num').textContent = ch; $('name').textContent = 'Sin señal'; $('host').textContent = '';
-    $('desc').textContent = 'No hay ninguna web en ese canal.'; tBuf = setTimeout(lcd, 1800);
-  } else tBuf = setTimeout(() => { const b = buf; buf = ''; lcd(); if (b.length === 1 && b !== '0') abre(+b-1); }, 1600);
+  const sigue = todos().some(x => String(x.ch).startsWith(buf) && String(x.ch).length > buf.length);
+  if (buf.length > 2 && !sigue) decide(); else tBuf = setTimeout(decide, 1500);
+}
+function decide(){
+  const n = +buf, corto = buf.length < 3; buf = '';
+  if (todos().some(x => x.ch === n)) return sintoniza(n);
+  if (corto) { lcd(); if (n && n <= BOTONES.length) abre(n-1); return; }
+  $('num').textContent = n; $('name').textContent = 'Sin señal'; $('host').textContent = '';
+  $('desc').textContent = 'No hay ninguna web en ese canal.'; tBuf = setTimeout(lcd, 1800);
 }
 
 document.addEventListener('click', e => {
