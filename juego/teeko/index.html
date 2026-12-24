@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teeko</title>
+<meta name="description" content="Cuatro fichas para cada uno en un tablero de cinco por cinco. Forma una fila de cuatro o un cuadrado antes que la máquina: primero se colocan y después se mueven. Retos de ganar, de aguantar y partidas enteras.">
+<meta property="og:title" content="Teeko">
+<meta property="og:description" content="Cuatro fichas para cada uno en un tablero de cinco por cinco. Forma una fila de cuatro o un cuadrado antes que la máquina: primero se colocan y después se mueven. Retos de ganar, de aguantar y partidas enteras.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://spyder-cripto.github.io/problema-del-dia/juego/teeko/">
+<meta property="og:image" content="https://spyder-cripto.github.io/problema-del-dia/juego/teeko/preview.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🟡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;700;800;900&display=swap">
+<style>
+:root{--ink:#1d1147;--c1:#ff3d81;--c2:#ffd400;--c3:#00d1b2;--c4:#3d7bff;--c5:#ff8a00;color-scheme:light}
+*{box-sizing:border-box;font-variant-ligatures:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:'Nunito','Trebuchet MS',sans-serif;font-size:16px;line-height:1.45;
+ background:linear-gradient(135deg,#ffb3d1 0%,#ffdca6 28%,#fff6b0 48%,#b4f0da 70%,#b5d3ff 100%);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:linear-gradient(#fff 2px,transparent 2px),linear-gradient(90deg,#fff 2px,transparent 2px);background-size:24px 24px}
+.w{position:relative;max-width:900px;margin:0 auto;padding:10px 12px 40px}
+button{font-family:'Nunito','Trebuchet MS',sans-serif;font-weight:800;color:var(--ink);cursor:pointer;touch-action:manipulation}
+button:focus-visible,[tabindex]:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #3d7bff;outline-offset:3px}
+.px{background:var(--f,#fff);box-shadow:0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink);margin:4px}
+h1{font-family:'Press Start 2P',monospace;font-size:clamp(18px,5.4vw,38px);line-height:1.35;margin:8px 0 6px;text-align:center;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill}
+h1 span{display:inline-block}
+.lema{text-align:center;font-weight:700;margin:0 auto 14px;max-width:640px;text-wrap:balance}
+.niv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 12px;margin:10px auto 18px;max-width:820px}
+.niv button{border:0;padding:7px 3px;font-size:14px;line-height:1.2;min-width:0;min-height:58px;position:relative}
+.niv button small{display:block;font-size:12px;font-weight:700;letter-spacing:1px;color:#8a4b00}
+.niv button.act{background:#1d1147;color:#fff}.niv button.act small{color:var(--c2)}
+.niv button .ok{position:absolute;right:-4px;top:-8px;background:#22d16b;border:2px solid var(--ink);border-radius:50%;width:22px;height:22px;font-size:13px;line-height:18px;color:var(--ink)}
+.prog{text-align:center;font-weight:800;font-size:14px;margin:-6px 0 0}
+.sig{margin:16px 0 4px}
+.regla{scroll-margin-top:10px;font-weight:700;font-size:15px;margin:14px auto;padding:10px 14px;--f:#fff7c2;max-width:780px;text-align:center;text-wrap:pretty}
+.msg{min-height:50px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:16px;padding:6px 12px;margin:14px auto;max-width:780px;text-wrap:balance}
+.msg.mal{--f:#ffd1dc}.msg.bien{--f:#c9f58b}
+.tab{padding:8px;max-width:var(--ancho,560px);margin:0 auto}
+.tab svg{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.tab .tocable{cursor:pointer}
+.tab .tocable:focus{outline:none}
+.tab .tocable:focus-visible .foco,.tab .tocable:hover .foco{stroke:#ff3d81;stroke-width:4}
+.info{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:14px 0 4px}
+.info>div{padding:4px 12px;font-weight:800;font-size:15px}
+.bt{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:16px 0}
+.bt button{border:0;padding:9px 14px;font-size:15px;min-height:44px}
+.bt button:disabled{opacity:.45;cursor:not-allowed}
+.caja{padding:10px 14px;margin:14px auto;max-width:780px;font-weight:700}
+.caja p{margin:6px 0}
+.caja .rev{border:0;padding:7px 12px;min-height:44px}
+#pistas ol{margin:6px 0;padding-left:24px}
+.pie{text-align:center;font-size:13px;font-weight:700;margin-top:22px}
+.pie a,#teo a{color:#1f3fae}
+#teo{--f:#fffdf5;padding:14px 18px 22px;max-width:780px;margin:14px auto}
+#teo h2{font-size:22px;font-weight:900;line-height:1.2;margin:26px 0 8px;padding-top:8px;border-top:3px dashed #ffb84d;scroll-margin-top:12px}
+#teo h2:first-of-type{border:0}
+#teo p,#teo li{font-weight:600;font-size:17px;line-height:1.55;text-wrap:pretty}
+#teo .fig{max-width:460px;margin:14px auto}
+#teo .fig svg{display:block;width:100%;height:auto}
+#teo table{border-collapse:collapse;margin:12px auto;font-weight:700}
+#teo td,#teo th{border:2px solid var(--ink);padding:5px 10px;text-align:center;font-variant-numeric:tabular-nums}
+#teo th{background:#ffe45e}
+#teo .tw{overflow-x:auto}
+#teo h2.aqui{background:#fff2a8}
+[hidden]{display:none!important}
+@media(max-width:560px){.niv{gap:12px 9px}.niv button{font-size:12.5px}.regla{font-size:14.5px}.w{padding:8px 8px 36px}.bt{gap:12px}.bt button{font-size:14px;padding:8px 11px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="w" id="app"></div>
+<script>
+const RAP=/rapido/.test(location.search);
+const papel=document.createElement("canvas");papel.id="papel";papel.style.cssText="position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:40";
+document.body.append(papel);const pg2=papel.getContext("2d");
+function medirPapel(){papel.width=Math.max(1,window.innerWidth);papel.height=Math.max(1,window.innerHeight);}
+medirPapel();window.addEventListener("resize",medirPapel);
+const trozos=[];let lluviaHasta=0,bucle=false;
+const COL_P=["#ff3d81","#ffd400","#00d1b2","#3d7bff","#ff8a00","#9b5cff","#7be04a","#ff5252","#ffffff","#4dd2ff"];
+function trozo(x,y,vx,vy,serp){
+ const c=COL_P[Math.floor(Math.random()*COL_P.length)];
+ trozos.push({x,y,vx,vy,col:c,ph:Math.random()*6.28,vph:.12+Math.random()*.22,s:serp?3:5+Math.floor(Math.random()*5),l:serp?26+Math.random()*34:6+Math.floor(Math.random()*7),rot:Math.random()*6.28,vrot:(Math.random()-.5)*.25,serp,sw:Math.random()*6.28});
+}
+function salva(k){
+ const iw=window.innerWidth,ih=window.innerHeight;
+ for(let i=0;i<Math.round(130*k);i++){trozo(0,ih,3+Math.random()*10,-(10+Math.random()*13),Math.random()<.18);trozo(iw,ih,-(3+Math.random()*10),-(10+Math.random()*13),Math.random()<.18);}
+ for(let i=0;i<Math.round(60*k);i++)trozo(iw/2,ih*.9,(Math.random()-.5)*9,-(12+Math.random()*11),Math.random()<.2);
+ if(!bucle){bucle=true;requestAnimationFrame(cuadroPapel);}
+}
+function papelillos(seg){
+ if(RAP){seg=0.2;}
+ lluviaHasta=performance.now()+seg*1000;
+ const iw=window.innerWidth,ih=window.innerHeight;
+ salva(1);
+ if(!bucle){bucle=true;requestAnimationFrame(cuadroPapel);}
+}
+function cuadroPapel(){
+ const iw=papel.width,ih=papel.height,ahora=performance.now();
+ pg2.clearRect(0,0,iw,ih);
+ // lluvia continua mientras dure la fanfarria
+ if(ahora<lluviaHasta){const resto=(lluviaHasta-ahora)/1000,n=trozos.length>1400?0:(resto>3?3:1);for(let i=0;i<n;i++)trozo(Math.random()*iw,-12,(Math.random()-.5)*1.4,1+Math.random()*1.6,Math.random()<.16);}
+ for(let i=trozos.length-1;i>=0;i--){
+  const t=trozos[i];
+  t.vy+=.22;t.vx*=.985;if(t.vy>3.2+(t.serp?.4:0))t.vy*=.93;           // caída lenta, aleteo
+  t.sw+=.05;t.x+=t.vx+Math.sin(t.sw)*.9;t.y+=t.vy;t.ph+=t.vph;t.rot+=t.vrot;
+  if(t.y>ih+40||t.x<-60||t.x>iw+60){trozos.splice(i,1);continue;}
+  pg2.save();pg2.translate(Math.round(t.x),Math.round(t.y));pg2.rotate(t.rot);
+  const w=Math.max(1,Math.round(Math.abs(Math.cos(t.ph))*t.s));
+  pg2.fillStyle=t.col;pg2.fillRect(-Math.floor(w/2),0,w,Math.round(t.l));
+  if(t.serp){pg2.fillStyle="rgba(255,255,255,.35)";pg2.fillRect(-Math.floor(w/2),0,1,Math.round(t.l));}
+  pg2.restore();
+ }
+ if(trozos.length>0||ahora<lluviaHasta)requestAnimationFrame(cuadroPapel);else{bucle=false;pg2.clearRect(0,0,iw,ih);}
+}
+function confeti(){papelillos(28);}
+/* ============================================================
+   SONIDO (WebAudio sintetizado: fanfarria larguísima y efectos)
+   ============================================================ */
+const AUD={ctx:null,master:null,salida:null,ruido:null,fan:null,mudo:false};
+try{AUD.mudo=localStorage.getItem("teeko:mudo")==="1";AUD.estilo=localStorage.getItem("teeko:fanfarria")||"trompetas";}catch(e){}
+AUD.estilo=AUD.estilo||"trompetas";
+function audio(){
+ if(AUD.ctx)return AUD.ctx;
+ const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
+ try{
+  const ctx=new C();AUD.ctx=ctx;AUD.master=ctx.createGain();AUD.master.gain.value=.42;
+  const comp=ctx.createDynamicsCompressor();AUD.master.connect(comp);comp.connect(ctx.destination);AUD.salida=AUD.master;
+  const len=ctx.sampleRate*2,b=ctx.createBuffer(1,len,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;AUD.ruido=b;
+  return ctx;
+ }catch(e){AUD.ctx=null;return null;}
+}
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function voz(t0,m,dur,o){
+ const ctx=AUD.ctx;o=o||{};
+ const g=ctx.createGain(),f=ctx.createBiquadFilter();f.type="lowpass";
+ const A=o.ataque||.03,vol=o.vol||.2,rel=o.rel||.12;
+ g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+A);g.gain.setValueAtTime(vol*(o.sost||.85),t0+Math.max(A,dur-.06));g.gain.linearRampToValueAtTime(0,t0+dur+rel);
+ const br=o.brillo||3400;f.frequency.setValueAtTime(br*.3,t0);f.frequency.linearRampToValueAtTime(br,t0+A+.07);
+ g.connect(f);f.connect(AUD.salida);
+ const tipos=o.tipos||["sawtooth","sawtooth"],dets=o.dets||[-7,7];
+ tipos.forEach((tp,i)=>{const os=ctx.createOscillator();os.type=tp;os.frequency.value=mf(m);os.detune.value=dets[i]||0;os.connect(g);os.start(t0);os.stop(t0+dur+rel+.05);});
+}
+function bombo(t0,v){const ctx=AUD.ctx,o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(170,t0);o.frequency.exponentialRampToValueAtTime(44,t0+.15);g.gain.setValueAtTime(v||.9,t0);g.gain.exponentialRampToValueAtTime(.001,t0+.32);o.connect(g);g.connect(AUD.salida);o.start(t0);o.stop(t0+.35);}
+function timbal(t0,m,v){const ctx=AUD.ctx,o=ctx.createOscillator(),g=ctx.createGain();o.type="triangle";o.frequency.setValueAtTime(mf(m)*1.6,t0);o.frequency.exponentialRampToValueAtTime(mf(m),t0+.12);g.gain.setValueAtTime(v||.55,t0);g.gain.exponentialRampToValueAtTime(.001,t0+.45);o.connect(g);g.connect(AUD.salida);o.start(t0);o.stop(t0+.5);}
+function golpe(t0,dur,fq,vol,tipo){const ctx=AUD.ctx,s=ctx.createBufferSource();s.buffer=AUD.ruido;const f=ctx.createBiquadFilter();f.type=tipo||"highpass";f.frequency.value=fq;const g=ctx.createGain();g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.001,t0+dur);s.connect(f);f.connect(g);g.connect(AUD.salida);s.start(t0);s.stop(t0+dur+.05);}
+const redoble=(t,v)=>golpe(t,.14,2200,v||.35,"bandpass");
+const platillo=(t,v)=>golpe(t,1.9,5500,v||.4,"highpass");
+function detenerFanfarria(seg){
+ if(AUD.timers){AUD.timers.forEach(clearTimeout);AUD.timers=null;}
+ if(!AUD.fan||!AUD.ctx)return;const f=AUD.fan;AUD.fan=null;
+ try{f.gain.cancelScheduledValues(AUD.ctx.currentTime);f.gain.setValueAtTime(f.gain.value,AUD.ctx.currentTime);f.gain.linearRampToValueAtTime(0,AUD.ctx.currentTime+(seg||.5));}catch(e){}
+ lluviaHasta=0;
+}
+/* ---------- fanfarrias: preparación común, eco de sala, trompeta y gaita ---------- */
+function prepararFan(sepre){
+ const ctx=audio();if(!ctx||AUD.mudo)return null;
+ try{ctx.resume();}catch(e){}
+ detenerFanfarria(.05);
+ const fan=ctx.createGain();fan.gain.value=1;fan.connect(AUD.master);AUD.fan=fan;AUD.salida=fan;
+ return {ctx,fan,t0:ctx.currentTime+(sepre||.06)};
+}
+function reverb(ctx,fan,mezcla){
+ const len=Math.floor(ctx.sampleRate*1.0),b=ctx.createBuffer(2,len,ctx.sampleRate);
+ for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.4);}
+ const conv=ctx.createConvolver();conv.buffer=b;const wet=ctx.createGain();wet.gain.value=mezcla;const mix=ctx.createGain();
+ mix.connect(fan);mix.connect(conv);conv.connect(wet);wet.connect(fan);return mix;
+}
+function trompeta(t0,m,dur,vol,vib){
+ const ctx=AUD.ctx,g=ctx.createGain(),f=ctx.createBiquadFilter();f.type="lowpass";f.Q.value=1.5;
+ const v=vol||.18;
+ g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+.018);g.gain.setValueAtTime(v*.9,t0+Math.max(.03,dur-.05));g.gain.linearRampToValueAtTime(0,t0+dur+.09);
+ // el «blat» metálico: el filtro se abre de golpe y se cierra un poco
+ f.frequency.setValueAtTime(600,t0);f.frequency.exponentialRampToValueAtTime(5600,t0+.03);f.frequency.exponentialRampToValueAtTime(3200,t0+.16);
+ g.connect(f);f.connect(AUD.salida);
+ [-4,4].forEach(d=>{
+  const o=ctx.createOscillator();o.type="sawtooth";o.frequency.value=mf(m);o.detune.value=d;
+  if(vib&&dur>.5){const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=5.6;lg.gain.value=10;lfo.connect(lg);lg.connect(o.detune);lfo.start(t0+.25);lfo.stop(t0+dur+.1);}
+  o.connect(g);o.start(t0);o.stop(t0+dur+.12);
+ });
+}
+function caramillo(t0,m,dur,vol){
+ const ctx=AUD.ctx,f=ctx.createBiquadFilter();f.type="lowpass";f.frequency.value=2600;f.Q.value=2.5;
+ const pk=ctx.createBiquadFilter();pk.type="peaking";pk.frequency.value=1350;pk.gain.value=10;pk.Q.value=1.4;
+ const g=ctx.createGain(),v=vol||.14;
+ g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+.008);g.gain.setValueAtTime(v,t0+Math.max(.01,dur-.02));g.gain.linearRampToValueAtTime(0,t0+dur+.015);
+ g.connect(pk);pk.connect(f);f.connect(AUD.salida);
+ [["sawtooth",0],["square",3]].forEach(([tp,det])=>{const o=ctx.createOscillator();o.type=tp;o.frequency.value=mf(m+.35);o.detune.value=det;o.connect(g);o.start(t0);o.stop(t0+dur+.03);});
+}
+function dron(t0,dur,m,vol){
+ const ctx=AUD.ctx,f=ctx.createBiquadFilter();f.type="lowpass";f.frequency.value=750;f.Q.value=3;const g=ctx.createGain();
+ g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.15);g.gain.setValueAtTime(vol,t0+dur);g.gain.linearRampToValueAtTime(0,t0+dur+.35);
+ g.connect(f);f.connect(AUD.salida);
+ [-5,5].forEach(d=>{const o=ctx.createOscillator();o.type="sawtooth";o.frequency.value=mf(m+.35);o.detune.value=d;o.connect(g);o.start(t0);o.stop(t0+dur+.4);});
+}
+/* --- estilo A: trompetas heráldicas (3 trompetas en acorde, eco de sala) --- */
+function fanfarriaTrompetas(){
+ const p=prepararFan(.06);if(!p)return 0;const {ctx,fan,t0}=p;
+ AUD.salida=reverb(ctx,fan,.3);
+ const B=.3,T=b=>t0+b*B;
+ const tr=(b,acorde,d,v)=>acorde.forEach((m,i)=>trompeta(T(b),m,d*B,(v||.15)*(i?0.72:1),true));
+ const C1=[72,67,64],C2=[79,76,72],G1=[74,71,67],G2=[79,74,71];
+ // primera llamada: ta-ta-ta-TAAA
+ tr(0,C1,.32);tr(.5,C1,.32);tr(1,C1,.32);tr(1.5,C2,1.4,.17);
+ // segunda llamada, un grado más arriba
+ tr(3.2,G1,.32);tr(3.7,G1,.32);tr(4.2,G1,.32);tr(4.7,G2,1.4,.17);
+ // carrera ascendente
+ [[6.5,79],[6.85,81],[7.2,83],[7.55,84]].forEach(n=>{trompeta(T(n[0]),n[1],.3*B,.17,false);trompeta(T(n[0]),n[1]-12,.3*B,.12,false);});
+ // acorde final
+ [84,79,76,72,67].forEach((m,i)=>trompeta(T(8.2),m,3.6*B,.19-i*.015,true));
+ voz(T(8.2),36,3.6*B,{tipos:["square","triangle"],dets:[0,0],vol:.17,brillo:700,ataque:.015,sost:.7});voz(T(8.2),48,3.6*B,{tipos:["square"],dets:[0],vol:.12,brillo:900,ataque:.015});
+ for(let b=0;b<7;b+=1.5)bombo(T(b),.6);
+ for(let k=0;k<8;k++)redoble(T(6.5+k*.15),.14+k*.04);
+ bombo(T(8.2),1);timbal(T(8.2),40,.6);timbal(T(8.7),43,.5);platillo(T(8.2),.5);platillo(T(8.22),.35);
+ AUD.salida=AUD.master;
+ AUD.timers=[];if(!RAP)AUD.timers.push(setTimeout(()=>salva(.9),8.2*B*1000));
+ return 11.8*B+.9;
+}
+/* --- estilo B: gaitas (caramillo con adornos, roncones y redoble de banda) --- */
+function fanfarriaGaitas(){
+ const p=prepararFan(.14);if(!p)return 0;const {ctx,fan,t0}=p;
+ AUD.salida=reverb(ctx,fan,.14);
+ const B=.3,T=b=>t0+b*B,fin=12;
+ // roncones (drones): un bajo y dos tenores en La
+ dron(T(0),fin*B,45,.1);dron(T(0),fin*B,57,.085);dron(T(0),fin*B,57,.07);
+ const mel=[[0,69,.7],[.75,73,.25],[1,76,1],[2.5,81,.7],[3.25,79,.25],[3.5,78,.5],[4,76,.5],[4.5,74,.5],[5,73,.5],[5.5,71,.5],[6,69,.7],[6.75,73,.25],[7,76,.7],[7.75,81,.25],[8,83,.5],[8.5,81,3.5]];
+ mel.forEach((n,i)=>{
+  if(i%3===0)caramillo(T(n[0])-.055,n[1]+14<93?n[1]+14:93,.04,.12);          // nota de adorno (gracenote)
+  caramillo(T(n[0]),n[1],n[2]*B,.15);
+ });
+ // banda de gaitas: redoble de redoble, bombo y platillo final
+ for(let k=0;k<10;k++)redoble(t0+k*.06,.12+k*.03);
+ [0,2,4,6,8].forEach(b=>bombo(T(b),.8));
+ [1,3,5,7].forEach(b=>redoble(T(b),.3));
+ for(let k=0;k<7;k++)redoble(T(8+k*.07/B),.15+k*.04);
+ bombo(T(8.5),1);platillo(T(8.5),.45);
+ AUD.salida=AUD.master;
+ AUD.timers=[];if(!RAP)AUD.timers.push(setTimeout(()=>salva(.9),8.5*B*1000));
+ return fin*B+.8;
+}
+/* --- estilo C: la clásica (trompetas y arpa) --- */
+function fanfarriaClasica(){
+ const p=prepararFan(.05);if(!p)return 0;const {ctx,fan,t0}=p;
+ const B=.3,T=b=>t0+b*B;
+ const trom=(b,m,d,v,sub)=>{voz(T(b),m,d*B,{vol:v||.17,brillo:3800});voz(T(b),m-(sub===undefined?4:sub),d*B,{vol:(v||.17)*.65,brillo:3000});};
+ const corno=(b,m,d,v)=>voz(T(b),m-12,d*B,{vol:v||.14,brillo:1800,tipos:["sawtooth","square"],dets:[0,5]});
+ const bajo=(b,m,d)=>voz(T(b),m,d*B,{tipos:["square","triangle"],dets:[0,0],vol:.17,brillo:700,ataque:.015,sost:.7});
+ trom(0,67,.3);trom(.33,67,.3);trom(.66,67,.3);trom(1,72,1,.18);trom(2,76,1,.18);trom(3,79,1.4,.19);
+ [[4.6,72],[5,76],[5.4,79],[5.8,84]].forEach(n=>trom(n[0],n[1],.38,.19,3));
+ [[6.3,83],[6.7,84]].forEach(n=>trom(n[0],n[1],.38,.2,3));
+ bajo(0,36,3);bajo(3,43,1.3);bajo(4.6,48,1.8);
+ for(let b=0;b<4;b++)bombo(T(b),.8);
+ for(let k=0;k<9;k++)redoble(T(4+k*.3),.15+k*.04);
+ [72,76,79,84].forEach((m,i)=>trom(7.6,m,5.4,.21-i*.02,0));
+ corno(7.6,84,5.4,.16);bajo(7.6,36,5.4);bajo(7.6,48,5.4);
+ bombo(T(7.6),1);timbal(T(7.6),40,.6);timbal(T(8.1),43,.5);
+ platillo(T(7.6),.5);platillo(T(7.62),.35);
+ [88,91,93,96,100,103].forEach((m,i)=>voz(T(8+i*.35),m,.3*B,{tipos:["triangle"],dets:[0],vol:.08,brillo:6000,ataque:.005,rel:.3}));
+ AUD.salida=AUD.master;
+ AUD.timers=[];if(!RAP)AUD.timers.push(setTimeout(()=>salva(.9),7.6*B*1000));
+ return 13*B+.9;
+}
+const ESTILOS=[["trompetas","trompetas"],["gaitas","gaitas"],["clasica","clásica"]];
+function fanfarria(est){
+ est=est||AUD.estilo||"trompetas";
+ return est==="gaitas"?fanfarriaGaitas():est==="clasica"?fanfarriaClasica():fanfarriaTrompetas();
+}
+function trombonTriste(t0){
+ const ctx=AUD.ctx;
+ // notas: Si♭3, La3, La♭3 y un Sol3 largo que baja con vibrato
+ const notas=[[0,58,.38],[.46,57,.38],[.92,56,.38],[1.38,55,1.5]];
+ notas.forEach((n,i)=>{
+  const t=t0+n[0],dur=n[2],ultima=i===notas.length-1;
+  const g=ctx.createGain(),f=ctx.createBiquadFilter();f.type="lowpass";f.Q.value=5;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+.04);g.gain.setValueAtTime(.26,t+dur*.75);g.gain.linearRampToValueAtTime(0,t+dur+.06);
+  // efecto «wah» de la sordina: el filtro se abre y se cierra en cada nota
+  f.frequency.setValueAtTime(260,t);f.frequency.linearRampToValueAtTime(1500,t+dur*.38);f.frequency.linearRampToValueAtTime(420,t+dur);
+  g.connect(f);f.connect(AUD.salida);
+  [["sawtooth",-6],["square",6]].forEach(([tp,det])=>{
+   const o=ctx.createOscillator();o.type=tp;o.frequency.setValueAtTime(mf(n[1]),t);
+   if(ultima){o.frequency.setValueAtTime(mf(n[1]),t+.35);o.frequency.exponentialRampToValueAtTime(mf(n[1]-2.2),t+dur);
+    const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=5.5;lg.gain.value=28;lfo.connect(lg);lg.connect(o.detune);lfo.start(t+.3);lfo.stop(t+dur+.1);}
+   else o.frequency.exponentialRampToValueAtTime(mf(n[1]-.35),t+dur);
+   o.detune.value=det;o.connect(g);o.start(t);o.stop(t+dur+.1);
+  });
+ });
+}
+/* efectos cortos */
+function sfx(tipo){
+ if(AUD.mudo)return;const ctx=audio();if(!ctx)return;try{ctx.resume();}catch(e){}
+ const t=ctx.currentTime+.01;AUD.salida=AUD.master;
+ const n=(d,m,dur,v)=>voz(t+d,m,dur,{tipos:["triangle"],dets:[0],vol:v||.15,brillo:5000,ataque:.005});
+ if(tipo==="moneda"){n(0,83,.06);n(.06,88,.16);}
+ else if(tipo==="subir"){n(0,79,.07,.1);}
+ else if(tipo==="bajar"){n(0,81,.08);n(.07,74,.1);}
+ else if(tipo==="no"){voz(t,43,.18,{tipos:["square","sawtooth"],vol:.16,brillo:900});}
+ else if(tipo==="pista"){n(0,84,.07);n(.08,88,.07);n(.16,91,.14);}
+ else if(tipo==="desastre"){golpe(t,.12,900,.4,"bandpass");bombo(t,.8);trombonTriste(t+.4);}
+}
+
+function detener(){detenerFanfarria(.15);lluviaHasta=0;trozos.length=0;}
+/* Fanfarrias de 8 bits, una por nivel. Usan el sintetizador de la web (voz, golpe, bombo, prepararFan).
+   Partitura: [inicio, nota MIDI, duración] en pulsos. Golpes: b = bombo, c = caja, p = platillo. */
+function tocar8(pulso,melodia,segunda,bajo,golpes){
+ const p=prepararFan(.06);if(!p)return;const T=b=>p.t0+b*pulso;
+ const n=(b,m,d,v,tipo)=>voz(T(b),m,Math.max(.05,d*pulso*.92),{tipos:[tipo||"square"],dets:[0],vol:v,brillo:tipo?3000:5000,ataque:.004,rel:.05,sost:.8});
+ melodia.forEach(([b,m,d])=>n(b,m,d,.22));
+ segunda.forEach(([b,m,d])=>n(b,m,d,.11));
+ bajo.forEach(([b,m,d])=>n(b,m,d,.4,"triangle"));
+ golpes.forEach(([b,que])=>{if(que==="b")bombo(T(b),.5);else if(que==="c")golpe(T(b),.09,2400,.22,"bandpass");else golpe(T(b),.8,6000,.18,"highpass");});
+ AUD.salida=AUD.master;
+ /* salva de papelillos con el último acorde */
+ AUD.timers=[];if(!RAP)AUD.timers.push(setTimeout(()=>salva(.9),melodia[melodia.length-1][0]*pulso*1000));
+}
+const seguidas=(desde,paso,notas)=>notas.map((m,i)=>[desde+i*paso,m,paso]);
+const golpesEn=(que,...donde)=>donde.map(b=>[b,que]);
+
+/* Aprendiz · Primer paso */
+function primerPaso(){
+ tocar8(.11,
+  [[0,72,1],[1,76,1],[2,79,1],[3,84,1],[5,81,1],[6,84,1],[8.2,83,1],[9.2,86,1],[11.4,88,4],
+   /* segunda vuelta, un peldaño más arriba */
+   [17,74,1],[18,77,1],[19,81,1],[20,86,1],[22,84,1],[23,86,1],[25.2,88,1],[26.2,91,1],[28.4,89,3],
+   /* remate */
+   ...seguidas(32,1,[79,83,86,91]),[37,88,1],[38,91,1],[39.5,96,11]],
+  [[11.4,84,4],[28.4,84,3],[39.5,91,11],[39.5,88,11]],
+  [[0,48,2.7],[5,53,2.7],[8.2,55,2.7],[11.4,48,4],[17,50,2.7],[22,53,2.7],[25.2,55,2.7],[28.4,53,3],[32,55,5],[37,43,2],[39.5,48,11]],
+  [...golpesEn("b",11.4,17,22,28.4,39.5),...golpesEn("c",32,33,34,35,37,38),[39.5,"p"]]);
+}
+/* Escudero · Trote del escudero */
+function troteDelEscudero(){
+ tocar8(.13,
+  [[0,67,1],[1,71,1],[2,74,2],[4,71,1],[5,74,1],[6,79,2],[8,76,1],[9,72,1],[10,76,1],[11,81,1],[12,78,1],[13,81,1],[14,86,2],
+   ...seguidas(16,.5,[83,86,83,86]),[18,91,7]],
+  [[2,71,2],[6,74,2],[10,72,2],[14,81,2],[18,86,7],[18,83,7]],
+  [[0,43,2],[2,50,2],[4,43,2],[6,50,2],[8,48,2],[10,52,2],[12,50,2],[14,45,2],[16,50,2],[18,43,7]],
+  [...golpesEn("b",0,4,8,12,18),...golpesEn("c",2,6,10,14,16,17),[18,"p"]]);
+}
+/* Mercader · Feria de monedas */
+function feriaDeMonedas(){
+ tocar8(.12,
+  [[0,77,2],[2,81,1],[3,84,2],[5,81,1],[6,82,2],[8,86,1],[9,84,2],[11,81,1],[12,79,2],[14,82,1],[15,88,2],[17,86,1],
+   ...seguidas(18,1,[84,89,84,89,93,89]),[24,101,1],[25,96,1],[26,101,8]],
+  [[3,81,2],[9,81,2],[15,84,2],[26,93,8],[26,89,8]],
+  [[0,53,2],[3,48,2],[6,58,2],[9,53,2],[12,55,2],[15,48,2],[18,53,3],[21,48,3],[24,48,2],[26,41,8]],
+  [...golpesEn("b",0,6,12,18,26),...golpesEn("c",3,5,9,11,15,17,21,23),[26,"p"]]);
+}
+/* Alquimista · La pócima: burbujea en menor y estalla en mayor */
+function laPocima(){
+ tocar8(.1,
+  [...seguidas(0,1,[69,72,76,72,70,73,77,73,71,74,78,74,72,76,79,76]),...seguidas(16,.5,[73,76,81,85,76,81,85,88]),
+   [20,85,2],[22,88,2],[24,93,12]],
+  [[20,81,2],[22,85,2],[24,88,12],[24,85,12]],
+  [[0,45,4],[4,46,4],[8,47,4],[12,48,4],[16,52,4],[20,50,2],[22,52,2],[24,45,12]],
+  [...golpesEn("c",0,2,4,6,8,10,12,14),...golpesEn("b",16,20,22,24),[24,"p"]]);
+}
+/* Maestro · Marcha del castillo */
+function marchaDelCastillo(){
+ tocar8(.2,
+  [[0,67,.5],[.5,67,.5],[1,72,1.5],[2.5,67,.5],[3,76,2],[5,74,.5],[5.5,76,.5],[6,77,1.5],[7.5,76,.5],[8,74,1],[9,79,2],
+   [11,76,.5],[11.5,79,.5],[12,81,1],[13,83,1],...seguidas(14,.5,[84,79,84,88]),[16,91,6]],
+  [[1,64,1.5],[3,67,2],[6,69,1.5],[9,71,2],[12,72,1],[13,74,1],[14,76,2],[16,88,6],[16,84,6]],
+  [[0,48,1],[1,48,1],[2,43,1],[3,48,2],[5,43,1],[6,53,2],[8,55,1],[9,43,2],[11,45,1],[12,53,1],[13,55,1],[14,48,2],[16,36,6]],
+  [...golpesEn("b",0,1,3,6,9,12,13,16),...golpesEn("c",4,7,10,14,14.5,15,15.5),[16,"p"]]);
+}
+/* Oráculo · Campanas del oráculo: arpegios serenos que se abren */
+function campanasDelOraculo(){
+ tocar8(.19,
+  [...seguidas(0,.5,[86,81,78,74]),...seguidas(2,.5,[88,83,80,76]),...seguidas(4,.5,[90,85,81,78]),...seguidas(6,.5,[91,86,83,79]),
+   [8,81,1],[9,86,1],[10,90,2],[12,88,1],[13,85,1],[14,81,.5],[14.5,85,.5],[15,88,.5],[15.5,93,.5],[16,98,7]],
+  [[0,69,2],[2,71,2],[4,73,2],[6,74,2],[8,78,2],[10,81,2],[12,80,2],[14,81,2],[16,90,7],[16,86,7]],
+  [[0,50,2],[2,52,2],[4,54,2],[6,55,2],[8,50,2],[10,54,2],[12,52,2],[14,45,2],[16,38,7]],
+  [...golpesEn("b",0,4,8,12,16),[8,"p"],[16,"p"]]);
+}
+/* Hechicero · El conjuro: escalera cromática y destello */
+function elConjuro(){
+ tocar8(.075,
+  [...seguidas(0,1,[60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75]),[16,76,3],[20,76,1],[22,79,3],[26,84,6],
+   [33,82,2],[35,86,2],[37,89,4],[42,87,2],[44,86,2],[46,84,2],[48,86,4],...seguidas(53,1,[79,83,86,91,95]),[58,96,18]],
+  [[16,72,3],[22,76,3],[26,79,6],[37,82,4],[48,83,4],[58,91,18],[58,88,18]],
+  [[0,36,8],[8,40,8],[16,48,4],[22,48,4],[26,52,6],[33,46,8],[42,51,6],[48,55,10],[58,48,18]],
+  [...golpesEn("b",16,22,26,33,37,42,48,58),...golpesEn("c",20,31,46,53,54,55,56,57),[26,"p"],[58,"p"]]);
+}
+/* Archimago · El cofre del tesoro */
+function cofreDelTesoro(){
+ tocar8(.11,
+  [...seguidas(0,1,[60,64,67,72,64,67,72,76,67,72,76,79]),...seguidas(12,1,[65,69,72,77,69,72,77,81]),...seguidas(20,1,[67,71,74,79,71,74,79,83]),
+   [28,84,3],[31,79,1],[32,84,2],...seguidas(34,1,[88,91,88,91,88,91]),[40,96,12]],
+  [[28,76,3],[32,76,2],[34,84,6],[40,88,12],[40,84,12]],
+  [[0,48,4],[4,48,4],[8,48,4],[12,53,4],[16,53,4],[20,55,4],[24,55,4],[28,48,3],[32,52,2],[34,55,6],[40,48,12]],
+  [...golpesEn("b",0,4,8,12,16,20,24,28,32,40),...golpesEn("c",26,36,38),[28,"p"],[40,"p"]]);
+}
+/* Dragón · El vuelo del dragón: tambores y menor que acaba en mayor */
+function vueloDelDragon(){
+ tocar8(.14,
+  [[0,64,1],[1,64,.5],[1.5,67,.5],[2,71,2],[4,69,1],[5,67,.5],[5.5,69,.5],[6,71,2],
+   [8,76,1],[9,76,.5],[9.5,79,.5],[10,83,2],[12,81,1],[13,79,1],[14,78,1],[15,75,1],
+   [16,76,1],[17,79,1],[18,83,1],[19,86,1],[20,84,1.5],[21.5,83,.5],[22,81,1],[23,83,1],
+   ...seguidas(24,.5,[76,80,83,88,80,83,88,92]),[28,95,9]],
+  [[2,67,2],[6,66,2],[10,76,2],[14,71,2],[18,79,2],[20,76,2],[22,78,2],[28,88,9],[28,92,9]],
+  [[0,40,2],[2,40,2],[4,45,2],[6,47,2],[8,40,2],[10,43,2],[12,45,2],[14,47,2],[16,40,2],[18,43,2],[20,48,2],[22,47,2],[24,52,4],[28,40,9]],
+  [...golpesEn("b",0,2,4,6,8,10,12,14,16,18,20,22,28),...golpesEn("c",1,3,5,7,9,11,13,15,17,19,21,23,24,24.5,25,25.5,26,26.5,27,27.5),[16,"p"],[28,"p"]]);
+}
+/* Titán · Paso de gigante: lento, grave y enorme */
+function pasoDeGigante(){
+ tocar8(.24,
+  [[0,60,1.5],[1.5,60,.5],[2,67,2],[4,65,1.5],[5.5,65,.5],[6,72,2],[8,70,1],[9,74,1],[10,77,2],
+   [12,75,.5],[12.5,74,.5],[13,72,1],[14,74,2],[16,79,1],[17,84,1],...seguidas(18,.5,[86,88,89,91]),[20,96,8]],
+  [[2,64,2],[6,69,2],[10,74,2],[14,71,2],[16,76,2],[18,83,2],[20,91,8],[20,88,8]],
+  [[0,36,2],[2,36,2],[4,41,2],[6,41,2],[8,46,2],[10,46,2],[12,44,2],[14,43,2],[16,45,2],[18,43,2],[20,36,8]],
+  [...golpesEn("b",0,1,2,4,5,6,8,10,12,14,16,17,18,20),...golpesEn("c",3,7,11,15,19,19.5),[10,"p"],[20,"p"]]);
+}
+/* Leyenda · Gran victoria */
+function granVictoria(){
+ tocar8(.17,
+  [...seguidas(0,.5,[72,74,76,79]),[2,84,1.5],[3.5,79,.5],[4,81,1],[5,84,1],[6,79,2],
+   ...seguidas(8,.5,[74,76,77,81]),[10,86,1.5],[11.5,81,.5],[12,83,1],[13,86,1],[14,88,2],
+   [16,89,1],[17,88,.5],[17.5,86,.5],[18,84,1],[19,81,1],[20,83,1],[21,86,1],[22,91,1.5],[23.5,91,.5],
+   [24,88,.5],[24.5,91,.5],[25,96,7]],
+  [[2,76,1.5],[4,77,1],[5,81,1],[6,76,2],[10,77,1.5],[12,79,1],[13,83,1],[14,84,2],[16,81,2],[18,76,1],[19,77,1],[20,79,2],[22,83,2],[25,91,7],[25,88,7]],
+  [[0,48,2],[2,48,1],[3,55,1],[4,53,2],[6,48,2],[8,50,2],[10,50,1],[11,57,1],[12,55,2],[14,48,2],[16,53,2],[18,45,2],[20,55,2],[22,43,2],[24,55,1],[25,48,7]],
+  [...golpesEn("b",0,2,4,6,8,10,12,14,16,18,20,25),...golpesEn("c",3,7,11,15,22,22.5,23,23.5,24),[25,"p"]]);
+}
+/* Récord · Al galope */
+function alGalope(){
+ const galope=(b,m)=>[[b,m,.5],[b+.5,m,.25],[b+.75,m,.25]];
+ tocar8(.17,
+  [...galope(0,74),...galope(1,78),...galope(2,81),[3,86,1],...galope(4,76),...galope(5,79),...galope(6,83),[7,88,1],
+   ...galope(8,78),...galope(9,81),...galope(10,85),[11,90,1],[12,91,1],[13,90,.5],[13.5,88,.5],[14,85,1],[15,88,1],[16,86,.5],[16.5,90,.5],[17,98,6]],
+  [[3,81,1],[7,83,1],[11,85,1],[12,86,2],[14,81,2],[17,93,6],[17,90,6]],
+  [[0,50,1],[1,45,1],[2,50,1],[3,45,1],[4,52,1],[5,47,1],[6,52,1],[7,47,1],[8,54,1],[9,49,1],[10,54,1],[11,49,1],[12,55,2],[14,57,2],[16,45,1],[17,50,6]],
+  [...golpesEn("b",0,1,2,3,4,5,6,7,8,9,10,11,12,14,17),...golpesEn("c",13,15,16,16.25,16.5,16.75),[17,"p"]]);
+}
+
+
+
+/* Armazón común de los juegos sacados de los libros: niveles, pistas de una en una, ojo, teoría, deshacer, máquina y fanfarria.
+   Cada juego define window.J = {clave,titulo,lema,ancho,niveles,teoria,fuente,nuevo,pinta,fin,maquina,cuenta} y llama a arrancar().
+   Opcional (mejoras.js de cada taller):
+    J.demo(n)      lista de casillas que hay que tocar para resolver el nivel (o funciones que la calculan): «Verla en marcha».
+    J.juicio(s,n)  1 si el jugador aún puede ganar, 0 tablas, -1 perdido, null si no se sabe: «¿Voy bien?» y «volver a donde ganabas».
+    J.sortea(n,az) rellena el nivel con n.azar; az() da un número de 0 a 1 y az.e(k) un entero de 0 a k-1, siempre los mismos para cada número de partida. */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const copia=o=>JSON.parse(JSON.stringify(o));
+const esp=ms=>new Promise(r=>setTimeout(r,RAP?Math.min(ms,5):ms));
+let NV=0,H=[],REH=[],sem=0,enDemo=false,mejor=[],altura=0,ocupado=false,acabado=false,pistasVistas=0,vuelta=0;
+const S=()=>H[H.length-1];
+const N=()=>J.niveles[NV];
+const guarda=(k,v)=>{try{localStorage.setItem(J.clave+":"+k,v);}catch(e){}};
+const lee=k=>{try{return localStorage.getItem(J.clave+":"+k);}catch(e){return null;}};
+let hechos=[];
+function sonido(t){try{sfx(t);}catch(e){}}
+function dice(h,c){const m=$("msg");m.innerHTML=`<span>${h}</span>`;m.className="msg px "+(c||"");}
+/* pinta el tablero y desliza las piezas marcadas con data-k desde donde estaban */
+function pintar(anima){
+ const t=$("tab"),antes={};
+ t.querySelectorAll("[data-k]").forEach(e=>antes[e.dataset.k]=[+e.dataset.x,+e.dataset.y]);
+ const foco=document.activeElement&&t.contains(document.activeElement)?document.activeElement.dataset.id:null;
+ t.innerHTML=J.pinta(S(),N(),{libre:puedeJugar()});
+ if(anima!==false&&!RAP&&!matchMedia("(prefers-reduced-motion:reduce)").matches)t.querySelectorAll("[data-k]").forEach(e=>{
+  const a=antes[e.dataset.k];if(!a)return;const dx=a[0]-e.dataset.x,dy=a[1]-e.dataset.y;if(!dx&&!dy)return;
+  const i=e.firstElementChild;if(i&&i.animate)i.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:"none"}],{duration:J.dur||260,easing:"ease-out"});});
+ if(foco!=null){const f=t.querySelector(`[data-id="${foco}"]`);if(f)f.focus({preventScroll:true});}
+ $("info").innerHTML=(J.info?J.info(S(),N(),cuenta()):[["Movimientos",cuenta()]]).concat(N().min!=null&&!N().azar&&mejor[NV]?[["Tu mejor",mejor[NV]]]:[],N().azar?[["Partida n.º",sem]]:[]).map(([a,b],i)=>`<div class="px" style="--f:${["#d6f5ff","#ffe0f0","#e9ffd1","#ffe9c9"][i%4]}">${a}: <b>${b}</b></div>`).join("");
+ $("bDes").disabled=H.length<2||ocupado&&!enDemo;$("bReh").disabled=!REH.length||ocupado||enDemo;$("bRei").disabled=ocupado&&!enDemo;
+ $("bVoy").disabled=!puedeJugar()||enDemo;
+ if(!enDemo){if(H.length>1&&!acabado)guarda("partida",JSON.stringify({n:NV,s:sem,r:N().regla,h:H}));else guarda("partida","");}
+}
+const cuenta=()=>J.cuenta?J.cuenta(S(),H):H.length-1;
+const turnoMaq=()=>!!(J.esMaquina&&J.esMaquina(S(),N()));
+const puedeJugar=()=>!ocupado&&!acabado&&!turnoMaq();
+/* el juego llama a jugar(nuevoEstado) cuando el jugador hace una jugada legal */
+async function jugar(e,son){if(!puedeJugar())return;REH=[];await poner(e,son);}
+async function poner(e,son){
+ const v=vuelta;H.push(e);sonido(son||"subir");pintar();
+ if(J.trans){ocupado=true;pintar(false);await J.trans(v);if(v!==vuelta)return;ocupado=false;pintar(false);}
+ if(final())return;
+ if(turnoMaq()){
+  ocupado=true;pintar(false);dice(J.pensando||"Juega la máquina…");
+  await esp(J.espera||650);if(v!==vuelta)return;
+  const m=J.maquina(S(),N());ocupado=false;
+  await poner(m,"bajar");return;
+ }
+ const a=J.aviso&&J.aviso(S(),N(),H);dice(a||(J.turno?J.turno(S(),N()):"Te toca."));
+}
+/* cambia algo de la selección sin gastar jugada */
+function retocar(e,son){if(!puedeJugar())return;H[H.length-1]=e;if(son)sonido(son);pintar(false);}
+function final(){
+ const f=J.fin(S(),N(),cuenta());if(!f)return false;
+ acabado=true;pintar(false);
+ if(enDemo){dice("Así se hace. Pulsa <b>Empezar de nuevo</b> y prueba tú.","bien");return true;}
+ if(f.gana){
+  const n=N(),c=cuenta();let t=f.txt||"¡Conseguido!";
+  if(n.min!=null&&!f.sinMin){t+=c<=n.min?` En <b>${c}</b>: no se puede con menos. ★`:` Lo has hecho en <b>${c}</b>, y se puede con menos.`;}
+  if(!n.dos){hechos[NV]=(n.min==null||c<=n.min||f.sinMin)?2:Math.max(1,hechos[NV]||0);guarda("hechos",JSON.stringify(hechos));
+   if(n.min!=null&&!f.sinMin&&!n.azar&&(!mejor[NV]||c<mejor[NV])){if(mejor[NV])t+=" ¡Has mejorado tu marca!";mejor[NV]=c;guarda("mejor",JSON.stringify(mejor));}botones();}
+  dice(t,"bien");seguir(true);
+  if(!AUD.mudo){try{[primerPaso,troteDelEscudero,marchaDelCastillo,campanasDelOraculo,granVictoria][(n.est||1)-1]();}catch(e){}}
+  papelillos(n.est>3?14:8);
+ }else{dice(f.txt||"Esta vez no ha salido. Deshaz o empieza de nuevo.","mal");if(!f.callado)sonido("desastre");seguir(false);}
+ return true;
+}
+/* lo que se ofrece al acabar: seguir, compartir o volver al último momento en que se podía ganar */
+const cuentan=()=>J.niveles.map((n,i)=>i).filter(i=>!J.niveles[i].dos&&!J.niveles[i].azar);
+function seguir(gana){
+ const n=N(),q=$("sig"),b=[];
+ if(gana){
+  if(n.azar)b.push(["bSig","#c9f58b","🎲 Otra partida",()=>elegir(NV)]);
+  else if(!n.dos){const l=cuentan(),p=l.find(i=>i>NV&&!hechos[i])??l.find(i=>!hechos[i]);
+   if(p!=null)b.push(["bSig","#c9f58b","▶ Siguiente: "+J.niveles[p].t,()=>elegir(p)]);
+   else{const a=J.niveles.findIndex(x=>x.azar);if(a>=0)b.push(["bSig","#c9f58b","🏆 ¡Todos superados! Juega al azar",()=>elegir(a)]);}}
+  if(!n.dos)b.push(["bCom","#d6f5ff","📣 Retar a alguien",compartir]);
+ }else if(J.juicio&&!J.lento&&juzga(n)){
+  let i=H.length-2;for(;i>=0;i--){const g=H.splice(i+1),bien=!turnoMaq()&&J.juicio(S(),n)>0;H.push(...g);if(bien)break;}
+  if(i>=0)b.push(["bGan","#fff2a8","↶ Volver a donde aún ganabas",()=>{parar();H.length=i+1;REH=[];acabado=false;sonido("moneda");pintar();q.hidden=true;dice("Desde aquí se puede ganar. "+(J.turno?J.turno(S(),n):""));}]);
+ }
+ q.innerHTML=b.map(([id,c,t])=>`<button class="px" id="${id}" style="--f:${c}">${t}</button>`).join("");b.forEach(([id,,,f])=>$(id).onclick=f);q.hidden=!b.length;
+}
+async function compartir(){
+ const n=N(),m=document.querySelector('meta[property="og:url"]'),url=(m?m.content:location.href.split("?")[0])+"?n="+(NV+1)+(n.azar?"&s="+sem:"");
+ const t=n.azar?`He superado la partida ${sem} de «${J.titulo}». ¿Puedes tú con la misma?`:`He superado «${n.t}» en «${J.titulo}». ¿Te atreves?`;
+ try{if(navigator.share){await navigator.share({title:J.titulo,text:t,url});return;}}catch(e){if(e&&e.name==="AbortError")return;}
+ try{await navigator.clipboard.writeText(t+" "+url);$("bCom").textContent="✓ Copiado: pégalo donde quieras";}catch(e){prompt("Copia este enlace:",url);}
+}
+const juzga=n=>!!J.juicio&&!n.dos&&(!J.juez||J.juez(n));
+function voyBien(){
+ if(!puedeJugar()||enDemo)return;const z=vuelta,l=H.length;dice("Déjame mirar…");
+ setTimeout(()=>{if(z!==vuelta||l!==H.length||!puedeJugar())return;const v=J.juicio(S(),N());
+ dice(v==null?"Todavía no está decidido, hasta donde alcanzo a ver.":v>0?J.esMaquina?"Sí: desde aquí puedes ganar.":"Sí: desde aquí se puede terminar.":v===0?"Desde aquí, si nadie falla, acaba en empate.":(J.esMaquina?"No: si la máquina no falla, aquí ya no se gana.":"No: desde aquí ya no hay manera de terminarlo.")+(H.length>1?" Prueba a deshacer.":""),v>0?"bien":v<0?"mal":"");},RAP?0:40);
+}
+/* resuelve el nivel delante del jugador, tocando las mismas casillas que tocaría él */
+async function verla(){
+ const l=J.demo(N());empezar(NV,true);enDemo=true;const v=vuelta;dice("Mira cómo se hace…");pintar(false);$("tab").scrollIntoView({block:"nearest"});
+ for(const x of l){
+  await esp(650);while(v===vuelta&&ocupado)await esp(40);if(v!==vuelta||acabado)return;
+  const id=typeof x==="function"?x(S(),N()):x;if(id!=null)J.toca(String(id),S(),N());
+ }
+}
+/* camino más corto: sig(s) da [[movimiento, estado], …]. Devuelve los movimientos, o null */
+function masCorto(ini,sig,meta,cl){
+ const de=new Map([[cl(ini),null]]);let q=[ini];if(meta(ini))return[];
+ while(q.length){const w=[];for(const s of q)for(const[m,t]of sig(s)){const k=cl(t);if(de.has(k))continue;de.set(k,[cl(s),m]);
+   if(meta(t)){const r=[];let z=k;while(de.get(z)){r.push(de.get(z)[1]);z=de.get(z)[0];}return r.reverse();}w.push(t);}q=w;}
+ return null;
+}
+function dado0(s){let a=(s*2654435761)>>>0;const f=()=>{a=(a+0x6D2B79F5)>>>0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};f.e=k=>Math.floor(f()*k);f.baraja=l=>{const r=l.slice();for(let i=r.length-1;i>0;i--){const j=f.e(i+1);[r[i],r[j]]=[r[j],r[i]];}return r;};return f;}
+function parar(){vuelta++;ocupado=false;enDemo=false;try{detener();}catch(e){}}
+/* elegir: el jugador pide un nivel (partida nueva si es al azar). empezar: lo coloca, con la misma partida si ya la había */
+function elegir(k,s){sem=0;empezar(k,false,s);const r=$("tab").getBoundingClientRect();if(r.bottom>innerHeight||r.top<0)$("regla").scrollIntoView({block:"start"});}
+function empezar(k,quieto,s){
+ parar();if(k!==NV)sem=0;NV=k;acabado=false;REH=[];$("sig").hidden=true;const v=vuelta;
+ if(N().azar&&(s||!sem)){sem=s||1+Math.floor(Math.random()*999999);J.sortea(N(),dado0(sem));}
+ H=[J.nuevo(N())];$("bOtro").hidden=!N().azar;$("bVoy").hidden=!juzga(N());
+ guarda("nivel",k);$("regla").innerHTML=N().regla;
+ $("bOjo").hidden=!N().ojo;$("bOjo").innerHTML="👁 "+(N().ojoT||"Ver el mínimo");$("ojo").hidden=true;$("ojo").innerHTML=N().ojo||"";
+ $("bSol").hidden=!N().sol;$("sol").hidden=true;$("sol").innerHTML=(N().sol||"")+(N().sol&&J.demo?'<br><button class="rev px" id="bVer" style="--f:#c9f58b;margin-top:12px">▶ Verla en marcha</button>':"");if($("bVer"))$("bVer").onclick=verla;$("bSol").innerHTML="👁 Ver la solución";
+ pistasVistas=0;verPistas();$("bTeo").innerHTML="📖 Teoría de este nivel";
+ botones();pintar(false);dice(N().inicio||(J.turno?J.turno(S(),N()):"¡Adelante!"));
+ if(!quieto&&turnoMaq()){ocupado=true;pintar(false);dice(J.pensando||"Empieza la máquina…");esp(J.espera||650).then(()=>{if(v!==vuelta)return;const m=J.maquina(S(),N());ocupado=false;poner(m);});}
+}
+function deshacer(){
+ if(enDemo){empezar(NV);return;}
+ if(H.length<2||ocupado)return;parar();acabado=false;$("sig").hidden=true;const g=[H.pop()];
+ while(H.length>1&&(turnoMaq()||(J.saltar&&J.saltar(S(),N()))))g.unshift(H.pop());
+ if(turnoMaq()){empezar(NV);return;}REH.push(g);
+ sonido("moneda");pintar();dice(J.turno?J.turno(S(),N()):"Jugada deshecha.");
+}
+function rehacer(){
+ if(!REH.length||ocupado||enDemo)return;H.push(...REH.pop());sonido("subir");pintar();
+ if(!final())dice(J.turno?J.turno(S(),N()):"Jugada rehecha.");
+}
+function verPistas(){
+ const p=N().pistas||[];$("pistas").hidden=!p.length;
+ $("pistas").innerHTML=(pistasVistas?`<ol>${p.slice(0,pistasVistas).map(x=>`<li>${x}</li>`).join("")}</ol>`:"")+
+  (pistasVistas<p.length?`<button class="rev px" id="bPis" style="--f:#ffe45e">💡 ${pistasVistas?"Otra pista":"Pista"} (${pistasVistas+1} de ${p.length})</button>`:"");
+ if($("bPis"))$("bPis").onclick=()=>{pistasVistas++;verPistas();};
+}
+function botones(){
+ $("niv").innerHTML=J.niveles.map((n,i)=>`<button class="px ${i===NV?"act":""}" style="--f:${["#ffd1e8","#fff3a8","#c8f7e1","#cfe3ff","#ffe0c2","#e6d6ff","#d3f8ff","#ffd9d0"][i%8]}" data-n="${i}" ${i===NV?'aria-current="true"':""}>${n.t}<small aria-label="${n.azar?"partida nueva cada vez":n.est?n.est+" estrellas de 5":"dos jugadores"}">${n.azar?"🎲":n.est?"★".repeat(n.est):"👥"}</small>${hechos[i]?`<span class="ok">${hechos[i]===2?"★":"✓"}</span>`:""}</button>`).join("");
+ $("niv").querySelectorAll("button").forEach(b=>b.onclick=()=>elegir(+b.dataset.n));
+ const l=cuentan(),m=l.filter(i=>hechos[i]).length;$("prog").textContent=m?`Superados: ${m} de ${l.length}`+(m===l.length?" 🏆":""):"";$("prog").hidden=!m;
+}
+function abrirTeoria(id){
+ altura=scrollY;try{history.pushState({teo:1},"");}catch(e){}
+ $("juego").hidden=true;$("teo").hidden=false;$("bVol2").hidden=false;
+ $("teo").querySelectorAll("h2").forEach(h=>h.classList.toggle("aqui",h.id==="t-"+id));
+ const h=id&&$("t-"+id);if(h)h.scrollIntoView();else scrollTo(0,0);
+}
+function cerrarTeoria(){if($("teo").hidden)return;$("juego").hidden=false;$("teo").hidden=true;$("bVol2").hidden=true;scrollTo(0,altura);if(history.state&&history.state.teo)history.back();}
+/* flechas: pasa a la casilla más cercana en esa dirección */
+function flecha(k){
+ const l=[...$("tab").querySelectorAll("[data-id]")],a=document.activeElement;if(!l.length)return;if(!l.includes(a)){l[0].focus();return;}
+ const c=e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2];},[x,y]=c(a),[u,v]={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[k];
+ let b=null,m=1e9;for(const e of l){if(e===a)continue;const[p,q]=c(e),d=(p-x)*u+(q-y)*v,t=Math.abs((p-x)*v)+Math.abs((q-y)*u);if(d<4)continue;const z=d+3*t;if(z<m){m=z;b=e;}}if(b)b.focus();
+}
+/* piezas de dibujo */
+const pieza=(k,x,y,dentro,mas)=>`<g data-k="${k}" data-x="${x}" data-y="${y}" transform="translate(${x},${y})" ${mas||""}><g>${dentro}</g></g>`;
+const toca=(id,nombre,dentro,on)=>on===false?`<g>${dentro}</g>`:`<g class="tocable" tabindex="0" role="button" data-id="${id}" aria-label="${esc(nombre)}">${dentro}</g>`;
+const caja=(x,y,w,h,f,r,s,g)=>`<rect class="foco" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r==null?4:r}" fill="${f}" stroke="${s||"#1d1147"}" stroke-width="${g==null?2.5:g}"/>`;
+const texto=(x,y,t,s,f,m)=>`<text x="${x}" y="${y}" font-size="${s||16}" fill="${f||"#1d1147"}" text-anchor="middle" dominant-baseline="central" font-weight="900" font-family="Nunito,'Trebuchet MS',sans-serif" ${m||""}>${t}</text>`;
+const svg=(w,h,d,al)=>`<svg viewBox="0 0 ${w} ${h}" role="group" aria-label="${esc(al||"Tablero")}">${d}</svg>`;
+function arrancar(){
+ document.title=J.titulo;
+ try{hechos=JSON.parse(lee("hechos")||"[]")||[];}catch(e){hechos=[];}
+ try{mejor=JSON.parse(lee("mejor")||"[]")||[];}catch(e){mejor=[];}
+ const C=["#ff3d81","#ffd400","#00d1b2","#3d9bff","#ff8a00","#b07bff","#7be04a"];let k=0;
+ document.querySelector("#app").innerHTML=`<h1>${J.titulo.split(" ").map(p=>`<span>${[...p].map(l=>`<span style="color:${C[k++%7]}">${l}</span>`).join("")}</span>`).join(" ")}</h1>
+ <p class="lema">${J.lema}</p>
+ <div id="juego"><div class="niv" id="niv"></div><p class="prog" id="prog" hidden></p><div class="regla px" id="regla"></div>
+ <div class="msg px" id="msg" role="status" aria-live="polite"></div>
+ <div class="tab px" id="tab" style="--ancho:${J.ancho||560}px"></div><div class="bt sig" id="sig" hidden></div><div class="info" id="info"></div>
+ <div class="bt" id="bt"><button class="px" id="bDes" style="--f:#fff2a8">↶ Deshacer</button><button class="px" id="bReh" style="--f:#fff2a8">↷ Rehacer</button><button class="px" id="bRei" style="--f:#c9f58b">⟲ Empezar de nuevo</button><button class="px" id="bOtro" style="--f:#ffd1e8">🎲 Otra partida</button>
+ <button class="px" id="bVoy" style="--f:#e9ffd1">🧭 ¿Voy bien?</button>
+ <button class="px" id="bOjo" style="--f:#ffd9d0"></button><button class="px" id="bSol" style="--f:#ffd9d0"></button><button class="px" id="bTeo" style="--f:#d6f5ff"></button><button class="px" id="bSon" style="--f:#d9c2ff"></button></div>
+ <div class="caja px" id="ojo" style="--f:#ffeae4" hidden></div><div class="caja px" id="sol" style="--f:#ffeae4" hidden></div>
+ <div class="caja px" id="pistas" style="--f:#fffbe0"></div></div>
+ <article id="teo" class="px" hidden><button class="px" id="bVol" style="--f:#c9f58b;border:0;padding:9px 14px">← Volver al juego</button>${J.teoria.map(t=>`<h2 id="t-${t.id}">${t.t}</h2>${t.h}`).join("")}<h2>Fuente</h2>${J.fuente}</article>
+ <div class="bt"><button class="px" id="bVol2" style="--f:#c9f58b" hidden>← Volver al juego</button></div>
+ <div class="pie"><a href="../">Más juegos</a></div>`;
+ $("bDes").onclick=deshacer;$("bReh").onclick=rehacer;$("bVoy").onclick=voyBien;$("bOtro").onclick=()=>{sonido("moneda");elegir(NV);};$("bRei").onclick=()=>{sonido("moneda");empezar(NV);};
+ $("bOjo").onclick=()=>{$("ojo").hidden=!$("ojo").hidden;$("bOjo").innerHTML=$("ojo").hidden?"👁 "+(N().ojoT||"Ver el mínimo"):"🙈 Ocultar";};
+ $("bSol").onclick=()=>{$("sol").hidden=!$("sol").hidden;$("bSol").innerHTML=$("sol").hidden?"👁 Ver la solución":"🙈 Ocultar la solución";};
+ $("bTeo").onclick=()=>abrirTeoria(N().teo);$("bVol").onclick=$("bVol2").onclick=cerrarTeoria;
+ const son=()=>$("bSon").textContent=AUD.mudo?"🔇 Sin sonido":"🔊 Sonido";son();
+ $("bSon").onclick=()=>{AUD.mudo=!AUD.mudo;guarda("mudo",AUD.mudo?"1":"0");if(AUD.mudo)detener();son();};
+ const t=$("tab");
+ const act=e=>{const g=e.target.closest("[data-id]");if(g&&puedeJugar()&&!enDemo)J.toca(g.dataset.id,S(),N());};
+ t.addEventListener("click",act);t.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();act(e);}});
+ addEventListener("popstate",()=>{if(!$("teo").hidden&&!(history.state&&history.state.teo))cerrarTeoria();});
+ addEventListener("keydown",e=>{if(e.altKey||e.metaKey||!$("teo").hidden){if(e.key==="Escape")cerrarTeoria();return;}const k=e.key.toLowerCase();
+  if(k==="z"&&!e.shiftKey){e.preventDefault();deshacer();}else if(k==="y"||k==="z"){e.preventDefault();rehacer();}else if(k==="r"&&!e.ctrlKey){empezar(NV);}
+  else if(e.key.startsWith("Arrow")&&!e.ctrlKey&&t.contains(document.activeElement)){e.preventDefault();flecha(e.key);}});
+ const Q=new URLSearchParams(location.search),q=Q.get("n"),s0=+(Q.get("s")||0)||0;
+ let k0=q?+q-1:+(lee("nivel")||0);if(!(k0>=0&&k0<J.niveles.length))k0=0;
+ let p=null;if(!q)try{p=JSON.parse(lee("partida")||"null");}catch(e){}
+ if(p&&p.n===k0&&p.h&&p.h.length>1)try{
+  empezar(k0,true,p.s);if(p.r!==N().regla)throw 0;parar();H=p.h;while(H.length>1&&(turnoMaq()||J.fin(S(),N(),cuenta())))H.pop();
+  if(H.length<2)throw 0;pintar(false);dice("Sigues donde lo dejaste. "+(J.turno?J.turno(S(),N()):""));return;
+ }catch(e){}
+ empezar(k0,false,s0>0&&s0<1e9?Math.floor(s0):0);
+}
+
+/* Teeko en 5×5 con máscaras de bits. a = fichas de quien mueve, b = del otro */
+const TODO=0x1ffffff,VE=[],LI=[],LC=Array.from({length:25},()=>[]);
+for(let i=0;i<25;i++){VE[i]=0;for(let j=0;j<25;j++)if(i!==j&&Math.abs(i%5-j%5)<2&&Math.abs((i/5|0)-(j/5|0))<2)VE[i]|=1<<j;}
+for(let f=0;f<5;f++)for(let c=0;c<5;c++){for(const[x,y]of[[1,0],[0,1],[1,1],[-1,1]]){if(c+3*x<0||c+3*x>4||f+3*y>4)continue;let m=0;for(let k=0;k<4;k++)m|=1<<((f+k*y)*5+c+k*x);LI.push(m);}if(c<4&&f<4)LI.push(99<<(f*5+c));}
+LI.forEach(m=>{for(let i=0;i<25;i++)if(m>>i&1)LC[i].push(m);});
+const SL=new Set(LI),cuatro=m=>SL.has(m),bits=m=>{let n=0;while(m){m&=m-1;n++;}return n;},cas=m=>{const r=[];while(m){const l=m&-m;r.push(31-Math.clz32(l));m^=l;}return r;};
+/* jugadas de quien mueve: [desde, hasta]; al colocar, desde = −1 */
+function movs(a,b){const o=TODO&~(a|b),r=[];if(bits(a)<4){for(const i of cas(o))r.push([-1,i]);return r;}for(const i of cas(a))for(const j of cas(VE[i]&o))r.push([i,j]);return r;}
+const mueve=(a,[i,j])=>(i<0?a:a^(1<<i))|1<<j;
+/* ¿puede completar el cuatro ya? */
+function remata(a,b){const o=TODO&~(a|b),n=bits(a);if(n<3)return null;for(const m of LI){const f=m&~a;if(f&(f-1)||!(f&o))continue;const j=31-Math.clz32(f);if(n===3)return[-1,j];const x=a&~m;if(VE[j]&x)return[31-Math.clz32(x),j];}return null;}
+const TT=new Map(),cl=(a,b)=>a*33554432+b;
+/* ¿gana quien mueve en k turnos suyos como mucho? */
+function gana(a,b,k){if(remata(a,b))return true;if(k<2)return false;const c=cl(a,b),e=TT.get(c)||0,s=e>>4,n=e&15;if(s&&k>=s)return true;if(k<=n)return false;
+ let r=false;const M=movs(a,b).map(m=>{const x=mueve(a,m);return[remata(x,b)?0:1,x];});M.sort((p,q)=>p[0]-q[0]);for(const[,x]of M)if(pierde(b,x,k-1)){r=true;break;}
+ const e2=TT.get(c)||0;TT.set(c,r?(k<<4)|(e2&15):(e2&~15)|Math.max(k,e2&15));return r;}
+/* ¿pierde quien mueve (a) si el otro tiene k turnos? */
+function pierde(a,b,k){if(remata(a,b))return false;let M=movs(a,b);const t=remata(b,a);if(!t&&k<2)return false;for(const m of M)if(!gana(b,mueve(a,m),k))return false;return true;}
+const limpia=()=>{if(TT.size>6e5)TT.clear();};
+/* estado: a = tus fichas, b = las otras, q turno (0 tú), sel ficha elegida, u última jugada, v turnos tuyos hechos, w turnos de la máquina */
+const de=l=>l.split(",").reduce((m,i)=>l?m|1<<+i:0,0),yo=s=>s.q?s.b:s.a,otro=s=>s.q?s.a:s.b,LIM=25;
+const tras=(s,m)=>({...s,[s.q?"b":"a"]:mueve(yo(s),m),q:1-s.q,sel:-1,u:m,v:s.v+(s.q?0:1),w:s.w+(s.q?1:0)});
+const G0="Tú llevas las fichas <b>amarillas</b> y la máquina, las <b>azules</b>. ",G1="En tu turno mueves una ficha a una casilla libre <b>de al lado</b>, también en diagonal. ",G2="Gana quien junte sus cuatro fichas en una <b>fila seguida</b>, en cualquier dirección, o en un <b>cuadrado de 2 × 2</b>. ",G3="Primero ponéis una ficha cada uno por turno, hasta que haya cuatro y cuatro. Después, en cada turno se mueve una ficha a una casilla libre <b>de al lado</b>, también en diagonal. ";
+const RE={g:n=>G0+G1+G2+`Empiezas tú, y <b>puedes ganar en ${n.k} turnos</b> haga lo que haga la máquina.`,e:n=>G0+G1+G2+`Aquí mandan las azules: <b>aguanta ${n.k} turnos de la máquina</b> sin que gane.`,p:()=>G0+G3+G2+`Si llegas a ${LIM} turnos sin perder, son <b>tablas</b>, y también vale.`};
+const nv=(t,est,tipo,k,a,b,teo,pistas,mas)=>{const n={t,est,tipo,k,a,b,teo,pistas,falla:0,D:3,...mas};n.regla=RE[tipo](n);return n;};
+/* lo prometedora que es una posición para x contra y */
+const valor=(x,y)=>{let v=0;for(const m of LI){const p=bits(m&x),r=bits(m&y);if(!r)v+=[0,1,4,12,99][p];if(!p)v-=[0,1,4,12,99][r];}return v;};
+function mejorMaquina(s,n){const x=yo(s),y=otro(s),R=remata(x,y);if(R)return R;limpia();const al=l=>l[Math.floor(Math.random()*l.length)],M=movs(x,y),K=n.tipo==="e"?n.k-s.w:n.D;
+ for(let k=2;k<=K;k++){const g=M.filter(m=>pierde(y,mueve(x,m),k-1));if(g.length)return al(g);}
+ const T=n.tipo==="g"?5:n.D;const L=M.map(m=>{const x2=mueve(x,m);let k=1;while(k<=T&&!gana(y,x2,k))k++;return[k*1e4+valor(x2,y)*(n.tipo==="g"?.1:1)+Math.random()*3-(n.tipo==="e"&&k>T?movs(y,x2).filter(j=>!gana(x2,mueve(y,j),Math.max(1,K-1))).length*8:0),m];}).sort((p,q)=>q[0]-p[0]);return L[0][1];}
+const buenas=(s,n)=>{limpia();const M=movs(s.a,s.b);if(n.tipo==="e")return M.filter(m=>!gana(s.b,mueve(s.a,m),n.k-s.w));for(let k=1;k<=5;k++){const g=M.filter(m=>{const x=mueve(s.a,m);return cuatro(x)||k>1&&pierde(s.b,x,k-1);});if(g.length)return g;}return[];};
+window.J={clave:"teeko",titulo:"Teeko",ancho:470,espera:750,dur:300,
+ lema:"Cuatro fichas. Una fila o un cuadrado.",
+ niveles:[
+ nv("Dos turnos",1,"g",2,"1,3,13,18","4,5,10,12","figuras",["Hay cuatro maneras de amenazar. Fíjate en cuáles puede tapar la máquina.","Cuenta los pasos que le faltan a cada ficha azul para llegar a tu hueco."]),
+ nv("Tres turnos",2,"g",3,"0,7,18,24","8,9,10,20","tranquila",["El primer movimiento no amenaza nada todavía.","Busca una figura a la que tus fichas lleguen con pocos pasos."]),
+ nv("Aguanta",2,"e",3,"3,8,9,20","2,6,11,18","aguantar",["Mira primero qué quiere hacer la máquina.","Una ficha tuya en medio de sus figuras vale más que dos lejos."]),
+ nv("Los primeros pasos",2,"p",0,"","","colocar",["Las fichas del centro llegan a todas partes.","No dejes que ponga tres que apunten a dos sitios."],{D:1}),
+ nv("Cuatro turnos",3,"g",4,"8,16,18,23","1,3,7,21","tranquila",["Hay dos maneras de amenazar desde el principio, y ninguna gana.","Mira qué ficha está más lejos de las demás y acércala."]),
+ nv("Sin amenazas",3,"g",4,"0,3,9,13","5,10,18,21","tranquila",["No puedes amenazar en la primera jugada: prepárate.","La ficha del rincón es la que menos trabaja."]),
+ nv("Contra las cuerdas",4,"e",5,"5,6,7,19","2,3,12,17","aguantar",["De tus diecisiete jugadas, solo una aguanta.","No te fíes de que no haya ninguna amenaza: la máquina necesita solo un turno para prepararla."]),
+ nv("Cinco turnos",4,"g",5,"6,12,16,24","2,13,14,15","figuras",["Tres jugadas amenazan enseguida y ninguna basta.","Cuenta en cuántas figuras puede entrar cada una de tus fichas."]),
+ nv("El camino largo",5,"g",5,"2,8,14,22","15,19,21,24","tranquila",["Ni una sola amenaza a la vista. Hay que construir.","Empieza por acercar una ficha al centro."]),
+ nv("La partida",4,"p",0,"","","colocar",["La máquina ve lo que puede pasar en los tres turnos siguientes.","Si no ves cómo ganar, no regales el centro."]),
+ nv("Para dos",0,"p",0,"","","figuras",[],{dos:true})],
+ nuevo:n=>({a:de(n.a),b:de(n.b),q:0,sel:-1,u:null,v:0,w:0}),
+ esMaquina:(s,n)=>!n.dos&&s.q===1&&!cuatro(s.a),
+ maquina:(s,n)=>tras(s,mejorMaquina(s,n)),
+ fin(s,n){if(cuatro(s.a))return{gana:true,txt:n.dos?"¡Ganan las amarillas!":n.tipo==="g"?(s.v<=n.k?`¡Conseguido en ${s.v} turnos! No se puede más deprisa. ★`:`Has ganado en ${s.v} turnos. Se puede en ${n.k}.`):"¡Has juntado las cuatro!"};if(cuatro(s.b))return n.dos?{gana:true,txt:"¡Ganan las azules!"}:{gana:false,txt:"La máquina ha juntado sus cuatro fichas."};
+  if(n.tipo==="e"&&s.w>=n.k)return{gana:true,txt:"¡Has aguantado!"};if(n.tipo==="p"&&!n.dos&&s.v>=LIM&&!s.q)return{gana:true,txt:"Tablas. Con dos que juegan perfecto, así acaba siempre."};return null;},
+ pensando:"La máquina mueve sus fichas…",
+ turno:(s,n)=>(n.dos?`Juegan las ${s.q?"azules":"amarillas"}. `:"Te toca. ")+(bits(yo(s))<4?"Pon una ficha en una casilla libre.":s.sel>=0?"Toca la casilla de al lado adonde va.":"Toca la ficha que vas a mover."),
+ info:(s,n)=>n.tipo==="e"?[["Turnos que faltan",n.k-s.w]]:bits(yo(s))<4&&n.tipo==="p"?[["Fichas por poner",4-bits(yo(s))]]:[["Turnos",s.v]],
+ toca(id,s,n){const i=+id.slice(1),x=yo(s),y=otro(s),no=t=>{sonido("no");dice(t);};if(y>>i&1)return no(n.dos?"Esa ficha es del otro.":"Las azules son de la máquina.");
+  if(bits(x)<4){if(x>>i&1)return no("Ahí ya hay una ficha.");jugar(tras(s,[-1,i]),"mover");return;}
+  if(x>>i&1){if(!(VE[i]&~(s.a|s.b)))return no("Esa ficha no se puede mover: está rodeada.");retocar({...s,sel:s.sel===i?-1:i},"subir");return;}
+  if(s.sel<0)return no("Elige primero la ficha que se mueve.");if(!(VE[s.sel]>>i&1))return no("Solo se mueve a una casilla de al lado.");H[H.length-1]={...s,sel:-1};jugar(tras(s,[s.sel,i]),"mover");},
+ pinta(s,n,{libre}){const W=440,q=80,x0=20,Z=440,o=~(s.a|s.b),x=yo(s),pon=bits(x)<4,G=LI.find(m=>m===s.a||m===s.b)||0,P=i=>[x0+(i%5+.5)*q,20+((i/5|0)+.5)*q];
+  let d=`<rect x="1.5" y="1.5" width="${W-3}" height="${Z-3}" rx="18" fill="#ffd9e8" stroke="#1d1147" stroke-width="3"/>`;
+  for(let i=0;i<25;i++)for(const j of[i+1,i+4,i+5,i+6])if(j<25&&VE[i]>>j&1){const[a,b]=P(i),[c,e]=P(j);d+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${e}" stroke="#e89ac0" stroke-width="3"/>`;}
+  for(let i=0;i<25;i++){const[X,Y]=P(i),m=s.a>>i&1,t=s.b>>i&1,va=s.sel>=0&&(VE[s.sel]&o)>>i&1,on=libre&&(pon?!m&&!t:x>>i&1&&VE[i]&o||va),ult=s.u&&(s.u[1]===i||s.u[0]===i);
+   d+=toca("c"+i,`Fila ${(i/5|0)+1}, columna ${i%5+1}: ${m?"amarilla":t?"azul":"libre"}`,`<circle class="foco" cx="${X}" cy="${Y}" r="33" fill="${G>>i&1?"#8df07a":ult?"#fff3b0":"#fff"}" stroke="#1d1147" stroke-width="2.5"/>`+(m||t?pieza((m?"a":"b")+(s.u&&s.u[1]===i?"u":i),X,Y,`<circle cy="3" r="26" fill="${m?"#c98a00":"#1c4fb8"}"/><circle r="26" fill="${m?"#ffd23f":"#4d8dff"}" stroke="${s.sel===i?"#ff2d8a":"#1d1147"}" stroke-width="${s.sel===i?5:3}"/><circle r="16" fill="none" stroke="${m?"#fff2b8":"#bcd6ff"}" stroke-width="4"/>${m?`<path d="M0,-9 L2.6,-3 9,-2.6 4,1.6 5.6,8 0,4.4 -5.6,8 -4,1.6 -9,-2.6 -2.6,-3 Z" fill="#c98a00"/>`:`<rect x="-6" y="-6" width="12" height="12" transform="rotate(45)" fill="#fff"/>`}`):va?`<circle cx="${X}" cy="${Y}" r="11" fill="#2fc45a" stroke="#1d1147" stroke-width="2.5"/>`:""),on);}
+  return svg(W,Z,d,"Tablero de cinco por cinco");},
+ juicio(s,n){limpia();if(n.tipo==="e")return pierde(s.a,s.b,n.k-s.w)?-1:1;const K=n.tipo==="g"?5:bits(s.a)<4?3:4;if(gana(s.a,s.b,K))return 1;return pierde(s.a,s.b,K-1)?-1:null;},
+ sortea(n,az){for(;;){const l=az.baraja([...Array(25).keys()]),a=l.slice(0,4).join(),b=l.slice(4,8).join(),x=de(a),y=de(b),k=3+az.e(2);if(cuatro(x)||cuatro(y)||gana(x,y,k-1)||!gana(x,y,k))continue;if(movs(x,y).filter(m=>pierde(y,mueve(x,m),k-1)).length!==1)continue;limpia();const z=nv("Al azar",0,"g",k,a,b,"tranquila",["Solo hay un primer movimiento bueno."],{azar:true});delete n.ojo;Object.assign(n,z);ponOjo(n);return;}},
+ teoria:[
+ {id:"figuras",t:"Las 44 figuras",h:`<p>En el tablero caben <b>28 filas</b> de cuatro (10 tumbadas, 10 de pie y 8 en diagonal) y <b>16 cuadrados</b>. En total, 44 figuras.</p><p>Las del centro valen más: la casilla central está en <b>8 filas y 4 cuadrados</b>, y la de un rincón, solo en 3 filas y un cuadrado.</p><p>Se gana cuando tres fichas ya están en su sitio y la cuarta puede llegar <b>de un paso</b>. Si eso pasa en dos sitios a la vez, la máquina no puede tapar los dos.</p>`},
+ {id:"tranquila",t:"La jugada tranquila",h:`<p>Es tentador amenazar enseguida. Pero como todas las fichas se mueven, la máquina tapa el hueco y, de paso, coloca mejor la suya.</p><p>Muchas veces lo que gana es una <b>jugada tranquila</b>: mover una ficha sin amenazar nada, a un sitio desde el que después tendrás <b>dos amenazas</b>.</p><p>Solo tienes cuatro fichas y las necesitas <b>todas</b>. Si una está lejos, esa es la que tiene que caminar. Cuenta los pasos: en diagonal también es uno.</p>`},
+ {id:"aguantar",t:"Cómo aguantar",h:`<p>Para tapar una amenaza hay que tener una ficha <b>al lado</b> del hueco. Por eso, defenderse es sobre todo <b>estar cerca</b>.</p><p>Mira sus tres fichas mejor colocadas y piensa qué figuras las contienen. Si todas pasan por una misma casilla, ocúpala.</p><p>Y a veces la mejor defensa es <b>amenazar tú</b>: la máquina tiene que gastar su turno en taparte.</p>`},
+ {id:"colocar",t:"Colocar y mover",h:`<p>El teeko lo inventó el mago estadounidense <b>John Scarne</b>. La gracia está en que las fichas no se quedan quietas: si nadie ha ganado al colocar las ocho, la partida sigue moviéndolas.</p><p><b>¿Quién gana si los dos juegan perfecto? Nadie.</b> Lo averiguó con ordenador Guy Steele, y nosotros lo hemos vuelto a calcular repasando las 75.710.250 maneras de poner cuatro y cuatro fichas.</p><p>Eso no quiere decir que sea aburrido: casi la mitad de las posiciones tienen ganador. En la más larga hacen falta <b>20 turnos</b> para rematar.</p>`}],
+ fuente:`<p>Michael Holt, <i>Matemáticas recreativas 3</i>, § 139. El juego es de John Scarne. Las posiciones son propias.</p>`
+};
+function ponOjo(n){if(n.tipo==="p")return;n.ojoT="Ver la primera jugada";Object.defineProperty(n,"ojo",{configurable:true,enumerable:true,get(){const m=buenas(J.nuevo(n),n)[0],f=i=>`fila ${(i/5|0)+1}, columna ${i%5+1}`;return`Mueve la ficha de la ${f(m[0])}, a la ${f(m[1])}.`;}});}
+J.niveles.forEach(n=>{if(n.dos)n.regla=(G0+G3+G2).replace("Tú llevas las fichas <b>amarillas</b> y la máquina, las <b>azules</b>.","El jugador 1 lleva las fichas <b>amarillas</b> y el 2, las <b>azules</b>.").replace("ponéis una ficha cada uno por turno","se pone una ficha cada uno por turno")+"Para dos jugadores en la misma pantalla.";else ponOjo(n);});
+J.niveles.push({azar:true,t:"Al azar",est:0});
+
+arrancar();
+</script>
+</body>
+</html>
