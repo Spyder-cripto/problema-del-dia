@@ -333,3 +333,11 @@ Sección «📚 Sacados de los libros» de `juego/index.html`: `el-dado-que-gira
 
 - **No editar aquí el `index.html` de cada juego:** se monta desde su taller `C:\Proyectos\<carpeta>` (`juego.js` + `ficha.json`) con la base común `C:\Proyectos\base-puzles-libros` (`montar.js`). Después se copian `index.html` y `preview.png`.
 - **Pruebas:** `node probar.js` en el taller; `node probar.js vivo` contra la web publicada. Reglas decididas y comprobaciones, en `FICHA.md` de cada taller.
+
+## Portada de juegos: buscador y «Mi progreso» (`juego/portada.js`)
+
+Se monta solo sobre las tarjetas `<a class="game">` de `juego/index.html`: **añadir un juego no cambia**. Necesita `.gname`, `.ghook` y `.gtag`.
+
+- **Tipo** (Juegos / Puzles / Acertijos): sale de la etiqueta `.gtag`. Si una nueva cae mal, apuntarla en `TIPO_A_MANO`.
+- **Dificultad:** cuenta las ★ del nombre; los juegos sin estrellas no salen al filtrar por dificultad.
+- **Progreso:** `localStorage`, clave `pdd-progreso-v1`, por `href` de la tarjeta (renombrar una carpeta pierde su marca). «Probado» = se ha abierto desde esta portada; «Hecho» = lo marca el visitante.

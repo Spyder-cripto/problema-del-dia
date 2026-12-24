@@ -20,6 +20,18 @@
   .soongrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:8px;margin:6px 0}
   .soon{background:color-mix(in srgb,var(--card) 55%,var(--bg));border:1px dashed var(--line);border-radius:10px;padding:9px 11px;color:var(--muted);font-size:.86rem}
   .soon b{color:var(--ink);font-weight:600;font-family:var(--display)}
+  .barra input[type=search]{width:100%;font-family:var(--body);font-size:1rem;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);margin-bottom:10px}
+  .barra .grp{margin-bottom:8px}
+  .barra button,.barra select{font-size:.88rem;padding:5px 11px;max-width:100%}
+  .resumen{font-size:.85rem;color:var(--muted);margin:10px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+  .nada{text-align:center;color:var(--muted);font-style:italic}
+  .ficha{position:relative;display:flex;flex-direction:column}
+  .ficha a.game{flex:1;padding-bottom:46px}
+  .ficha button.hecho{position:absolute;right:10px;bottom:9px;font-size:.75rem;padding:3px 9px;color:var(--muted);background:var(--card)}
+  .ficha.es-probado a.game{border-color:var(--accent);border-style:dashed}
+  .ficha.es-hecho a.game{border-color:var(--verde)}
+  .ficha.es-hecho button.hecho{color:var(--verde);border-color:var(--verde);font-weight:bold}
+  [hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -998,5 +1010,6 @@
   if (e && n) e.textContent = n + ' juegos y puzzles clásicos, para jugar en el navegador';
 })();
 </script>
+<script src="portada.js"></script>
 </body>
 </html>
