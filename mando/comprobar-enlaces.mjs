@@ -2,6 +2,7 @@
 // Uso: node mando/comprobar-enlaces.mjs [--informe fichero.md]      (tarda un minuto; no cambia nada)
 // GitHub lo pasa solo el día 1 de cada mes (.github/workflows/enlaces-mando.yml) y abre un aviso si hay algo.
 // Un 403, 402 o 429 casi siempre es que la web no deja entrar a programas: en el navegador abre bien.
+// OJO: dos webs secuestradas por un casino contestaban así (24-dic-2026). Esas se miran con comprobar-cerradas.mjs.
 import { readFileSync, writeFileSync } from 'node:fs';
 const html = readFileSync(new URL('./index.html', import.meta.url), 'utf8');
 const BOTONES = new Function(html.slice(html.indexOf('const CASA'), html.indexOf('const FUNCIONES')) + ';return BOTONES')();
@@ -19,11 +20,12 @@ const espera = ms => new Promise(r => setTimeout(r, ms));
 async function mira(x) {
   try {
     const r = await fetch(x.u, { signal: AbortSignal.timeout(20000), headers: { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/141.0', accept: 'text/html,*/*' } });
-    if ([401, 402, 403, 429].includes(r.status)) { cerradas.push(x.ch); return null; }
     const titulo = ((await r.text()).match(/<title[^>]*>([^<]*)/i) || [])[1]?.replace(/\s+/g, ' ').trim().slice(0, 70) || '';
-    if (!r.ok) return { tipo: 'caida', que: 'error ' + r.status };
+    const cerrada = [401, 402, 403, 429].includes(r.status);
+    if (!r.ok && !cerrada) return { tipo: 'caida', que: 'error ' + r.status };
     if (SOSPECHA.test(titulo)) return { tipo: 'rara', que: 'ahora se titula: ' + titulo };
     if (casa(r.url) !== casa(x.u) && casa(r.url) !== CONOCIDAS[x.ch]) return { tipo: 'rara', que: 'lleva a ' + casa(r.url) };
+    if (cerrada) cerradas.push(x.ch);
     return null;
   } catch (e) { return { tipo: 'caida', que: e.cause?.code || e.name }; }
 }
