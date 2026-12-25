@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bolts Loop: la solución · El problema del día</title>
+<meta name="description" content="Secuencia completa de giros para cerrar el Bolts Loop de Oskar van Deventer, con visor 3D paso a paso.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bolts Loop: la solución, giro a giro">
+<meta property="og:description" content="Seis tornillos en zigzag que entran todos a la vez. Visor 3D y tabla de giros.">
+<meta property="og:url" content="https://spyder-cripto.github.io/problema-del-dia/juego/bolts-loop/">
+<meta property="og:image" content="https://spyder-cripto.github.io/problema-del-dia/juego/bolts-loop/preview.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f3efe6;--card:#fffdf8;--ink:#2b2620;--muted:#6f6759;--line:#ddd3bf;--accent:#1f5fa6;--on:#e6eef8;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1916;--card:#26231f;--ink:#efe9dd;--muted:#aca291;--line:#413b32;--accent:#7fb2ea;--on:#26384c;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,serif}
+main{max-width:760px;margin:0 auto;padding:18px 16px 48px}
+h1,h2{font-family:Palatino,"Iowan Old Style",Georgia,serif;line-height:1.2}
+h1{font-size:1.9rem;margin:.5rem 0 .4rem}h2{font-size:1.3rem;margin:2rem 0 .5rem}
+a{color:var(--accent)}
+.visor{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:1rem 0}
+canvas{display:block;width:100%;height:min(62vh,440px);touch-action:pan-y;cursor:grab}
+.mandos{padding:10px 14px 14px;border-top:1px solid var(--line)}
+.mandos input{width:100%;height:32px;accent-color:var(--accent)}
+.bot{display:flex;gap:8px}
+button{flex:1;min-height:44px;font:inherit;font-size:1rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;cursor:pointer}
+button:focus-visible,tr:focus-visible{outline:3px solid var(--accent)}
+#estado{min-height:3.1em;margin:0 0 6px}
+.tabla{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.97rem;font-variant-numeric:tabular-nums}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:.88rem;color:var(--muted);vertical-align:bottom}
+#fases tr{cursor:pointer}#fases tr.on{background:var(--on)}
+.cambia{font-weight:700;color:var(--accent)}
+.dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:.3em;vertical-align:-.05em;border:1px solid #0003}
+.nota{color:var(--muted);font-size:.95rem}
+li{margin:.45rem 0}
+</style>
+</head>
+<body>
+<main>
+<a href="../">← Todos los juegos</a>
+<h1>Bolts Loop: la solución</h1>
+<p>Los seis tornillos entran <b>a la vez y a la misma profundidad</b>. No se puede meter primero uno y luego otro: el anillo entero se cierra como un solo mecanismo.</p>
+
+<div class="visor">
+  <canvas id="gl" aria-label="Modelo 3D del puzzle. Arrastra para girarlo."></canvas>
+  <div class="mandos">
+    <p id="estado" aria-live="polite"></p>
+    <input id="t" type="range" min="0" max="1000" value="0" aria-label="Avance del montaje">
+    <div class="bot"><button id="ant">◀ Fase</button><button id="play">▶ Montar</button><button id="sig">Fase ▶</button></div>
+  </div>
+</div>
+<p class="nota">Arrastra el dibujo de lado para girarlo. Toca una fila de la tabla para ir a esa fase.</p>
+
+<h2>1. Qué tornillo va en cada cubo</h2>
+<div class="tabla"><table><thead><tr><th>Tornillo</th><th>entra en el cubo</th></tr></thead><tbody id="orden"></tbody></table></div>
+
+<h2>2. Cómo empezar</h2>
+<ol>
+<li>Cada agujero tiene dos dientes, más cerca de una cara que de la otra. El tornillo entra por <b>la cara que tiene los dientes cerca</b>.</li>
+<li>Engancha las seis piezas en cadena por las puntas, solo lo justo para que los dientes entren en las ranuras, y cierra el anillo.</li>
+<li>Coloca las piezas como en el visor con la barra al principio. Cada tornillo admite dos entradas, a media vuelta una de otra, y solo una sirve. Si el anillo no cierra o se atasca enseguida, saca ese tornillo y gíralo media vuelta.</li>
+</ol>
+
+<h2>3. La secuencia de giros</h2>
+<p>El sentido es el del tornillo mirado <b>desde su propio cubo hacia la punta</b>, con la tuerca quieta: ↻ derecha (como al apretar) y ↺ izquierda. Los colores van por parejas que hacen lo mismo. En azul, la pareja que cambia de sentido.</p>
+<div class="tabla"><table><thead><tr><th>Fase</th><th>Hueco entre<br>cubos</th><th id="c0"></th><th id="c1"></th><th id="c2"></th></tr></thead><tbody id="fases"></tbody></table></div>
+<ul>
+<li>El hueco se mide en lados de cubo y es <b>igual en las seis uniones</b>. Si una va adelantada, iguálala antes de seguir.</li>
+<li>Aprieta el conjunto hacia el centro con las dos manos y deja que las ranuras manden. En cada cambio de fase solo una pareja invierte el giro; si se frena, ayuda a esa.</li>
+<li>Para desmontarlo, haz las fases de la 6 a la 1 con los giros al revés.</li>
+</ul>
+
+<h2>4. Cómo queda</h2>
+<p>Tres columnas de dos cubos, en forma de L: verde y amarillo, azul y naranja (la esquina), morado y rojo.</p>
+
+<h2>De dónde sale</h2>
+<p>Las ranuras se midieron en una foto de las piezas y el recorrido se calculó por ordenador, exigiendo que el anillo cierre en todo momento. Solo una disposición coincide con las fotos del puzzle montado. Los tres dibujos de ranura son el mismo zigzag, desplazado un tercio de ciclo.</p>
+<p class="nota">Los ángulos tienen un margen de unos 5°. El recorrido no se ha probado con el puzzle en la mano. Bolts Loop es un diseño de Oskar van Deventer; esta guía no es oficial.</p>
+</main>
+<script>
+"use strict";
+// [separación entre centros, ángulo de ranura rojo/verde, morado/amarillo, azul/naranja, cuaternión del conjunto]
+const DATOS=[[2.82,-44.8,-201.4,-49.3,0.4569,0.296,-0.2449,0.8023],[2.8,-39.1,-200.8,-54.8,0.4687,0.3045,-0.2727,0.7831],[2.78,-33.3,-199.7,-60.1,0.4781,0.3134,-0.3013,0.7632],[2.76,-27.5,-197.8,-65.3,0.4851,0.3223,-0.3308,0.7426],[2.74,-21.7,-195.4,-70.4,0.4899,0.331,-0.3612,0.7211],[2.72,-16.0,-192.4,-75.4,0.4927,0.3391,-0.3927,0.6987],[2.7,-10.3,-188.7,-80.4,0.4936,0.3462,-0.4254,0.675],[2.68,-4.8,-184.4,-85.4,0.4928,0.3519,-0.4592,0.6499],[2.66,0.3,-179.7,-90.3,0.4906,0.3558,-0.4931,0.6242],[2.64,5.0,-174.5,-95.3,0.4872,0.3576,-0.5268,0.5977],[2.62,9.2,-169.0,-100.3,0.4828,0.3571,-0.5598,0.5709],[2.6,12.8,-163.4,-105.2,-0.4778,-0.3543,0.5914,-0.5444],[2.58,15.7,-157.6,-110.2,-0.4721,-0.3494,0.6215,-0.5183],[2.56,18.0,-151.9,-115.2,-0.466,-0.3424,0.6502,-0.4929],[2.54,19.8,-146.1,-120.4,-0.4593,-0.3333,0.6772,-0.4683],[2.52,20.9,-140.4,-125.7,-0.4521,-0.3223,0.7027,-0.4448],[2.5,21.4,-134.8,-131.1,-0.4444,-0.3096,0.7266,-0.4228],[2.48,21.3,-129.3,-136.7,-0.4361,-0.2952,0.7487,-0.4027],[2.46,20.6,-123.8,-142.4,-0.4272,-0.2795,0.769,-0.3849],[2.44,19.2,-118.5,-148.2,-0.4175,-0.2626,0.7875,-0.3696],[2.42,17.3,-113.3,-154.0,-0.4072,-0.2448,0.8041,-0.3573],[2.4,14.6,-108.2,-159.9,-0.396,-0.2265,0.8189,-0.3482],[2.38,11.4,-103.2,-165.7,-0.3838,-0.2079,0.8319,-0.3427],[2.36,7.5,-98.1,-171.4,-0.3706,-0.1895,0.8429,-0.3411],[2.34,2.9,-93.0,-176.9,-0.3562,-0.1715,0.8518,-0.3437],[2.32,-2.1,-87.9,-182.0,-0.3409,-0.1551,0.8584,-0.3505],[2.3,-7.6,-82.8,-186.7,-0.3248,-0.1405,0.8627,-0.3614],[2.28,-13.2,-77.8,-190.7,-0.3081,-0.1284,0.8645,-0.3758],[2.26,-19.0,-72.7,-194.1,-0.2909,-0.119,0.8642,-0.393],[2.24,-24.9,-67.6,-196.8,-0.2733,-0.1123,0.8617,-0.4126],[2.22,-30.7,-62.5,-198.9,-0.255,-0.1082,0.8572,-0.4341],[2.2,-36.5,-57.2,-200.4,-0.236,-0.1067,0.8508,-0.4572],[2.18,-42.2,-51.8,-201.2,-0.2163,-0.1079,0.8425,-0.4813],[2.16,-47.8,-46.3,-201.5,-0.1959,-0.1116,0.8325,-0.5061],[2.14,-53.3,-40.7,-201.1,-0.1747,-0.1177,0.8207,-0.5311],[2.12,-58.6,-35.0,-200.1,-0.1527,-0.126,0.8073,-0.5559],[2.1,-63.8,-29.2,-198.4,-0.1299,-0.1365,0.7924,-0.5802],[2.08,-68.9,-23.4,-196.2,-0.1064,-0.1489,0.7759,-0.6037],[2.06,-73.9,-17.7,-193.4,-0.0822,-0.1632,0.758,-0.6262],[2.04,-78.8,-12.1,-189.9,-0.0573,-0.1792,0.7385,-0.6474],[2.02,-83.8,-6.5,-185.9,-0.0319,-0.197,0.7176,-0.6673],[2.0,-88.7,-1.3,-181.3,-0.0064,-0.2162,0.6954,-0.6853],[1.98,-93.7,3.5,-176.2,-0.0183,0.2362,-0.6724,0.7013],[1.96,-98.7,7.9,-170.8,-0.0423,0.2571,-0.6483,0.7154],[1.94,-103.7,11.7,-165.1,-0.0645,0.278,-0.6238,0.7276],[1.92,-108.7,14.9,-159.4,-0.0846,0.2987,-0.599,0.7381],[1.9,-113.8,17.4,-153.6,-0.1025,0.3191,-0.5736,0.7474],[1.88,-118.9,19.4,-147.8,-0.1183,0.339,-0.5476,0.7558],[1.86,-124.2,20.7,-142.0,-0.1318,0.3583,-0.5206,0.7637],[1.84,-129.6,21.4,-136.3,-0.1431,0.3769,-0.4926,0.7713],[1.82,-135.2,21.4,-130.7,-0.1522,0.3945,-0.4634,0.7788],[1.8,-140.9,20.8,-125.2,-0.1593,0.411,-0.4328,0.7864],[1.78,-146.7,19.7,-119.9,-0.1646,0.4262,-0.401,0.7941],[1.76,-152.5,17.8,-114.7,-0.1684,0.4399,-0.3676,0.8019],[1.74,-158.3,15.4,-109.6,-0.171,0.4521,-0.3326,0.8098],[1.72,-164.0,12.4,-104.6,-0.1729,0.4626,-0.2959,0.8176],[1.7,-169.7,8.7,-99.6,-0.1745,0.4714,-0.2572,0.8253],[1.68,-175.2,4.4,-94.6,-0.1761,0.4784,-0.2165,0.8326],[1.66,-180.3,-0.3,-89.7,-0.1781,0.4832,-0.175,0.8392],[1.64,-185.0,-5.5,-84.7,-0.1807,0.4859,-0.1331,0.8447],[1.62,-189.2,-11.0,-79.7,-0.1843,0.4864,-0.0911,0.8492],[1.6,-192.8,-16.6,-74.8,-0.1887,0.4848,-0.0503,0.8525],[1.58,-195.7,-22.4,-69.8,-0.1941,0.4813,-0.0107,0.8547],[1.56,-198.0,-28.1,-64.8,-0.2005,0.4759,0.0275,0.8559],[1.54,-199.8,-33.9,-59.6,-0.2077,0.4686,0.064,0.8562],[1.52,-200.9,-39.6,-54.3,-0.2157,0.4595,0.0988,0.8559],[1.5,-201.4,-45.2,-48.9,-0.2244,0.4485,0.1314,0.8551],[1.48,-201.3,-50.7,-43.3,-0.2335,0.4357,0.1616,0.8541],[1.46,-200.6,-56.2,-37.6,-0.2429,0.4211,0.1891,0.8532],[1.44,-199.2,-61.5,-31.8,-0.2524,0.4048,0.2137,0.8525],[1.42,-197.3,-66.7,-26.0,-0.2616,0.3869,0.2352,0.8524],[1.4,-194.6,-71.8,-20.1,-0.2704,0.3675,0.2532,0.8531],[1.38,-191.4,-76.8,-14.3,-0.2784,0.3466,0.2677,0.8548],[1.36,-187.5,-81.9,-8.6,-0.2852,0.3243,0.2783,0.8579],[1.34,-182.9,-87.0,-3.1,-0.2906,0.3008,0.2848,0.8625],[1.32,-177.9,-92.1,2.0,-0.2939,0.2769,0.287,0.8687],[1.3,-172.4,-97.2,6.7,-0.2948,0.2528,0.2849,0.8764],[1.28,-166.8,-102.2,10.7,-0.2933,0.2294,0.2789,0.8852],[1.26,-161.0,-107.3,14.1,-0.2891,0.2069,0.2694,0.895],[1.24,-155.1,-112.4,16.8,-0.2824,0.1854,0.2571,0.9054],[1.22,-149.3,-117.5,18.9,-0.2731,0.1648,0.2421,0.9163],[1.2,-143.5,-122.8,20.4,-0.2611,0.1452,0.225,0.9274],[1.18,-137.8,-128.2,21.2,-0.2465,0.1265,0.2061,0.9385],[1.16,-132.2,-133.7,21.5,-0.2293,0.1088,0.1857,0.9493],[1.14,-126.7,-139.3,21.1,-0.2095,0.0922,0.1642,0.9595],[1.12,-121.4,-145.0,20.1,-0.1873,0.0764,0.1419,0.969],[1.1,-116.2,-150.8,18.4,-0.1627,0.0616,0.1192,0.9775],[1.08,-111.1,-156.6,16.2,-0.1359,0.0478,0.0963,0.9849],[1.06,-106.1,-162.3,13.4,-0.107,0.0349,0.0733,0.9909],[1.04,-101.2,-167.9,9.9,-0.076,0.0229,0.0505,0.9956],[1.02,-96.2,-173.5,5.9,-0.043,0.012,0.0278,0.9986],[1.0,-90.0,-180.0,0.0,0.0,0.0,0.0,1.0]];
+const PIEZAS=[['Rojo','#e3170d'],['Morado','#a469d6'],['Azul','#1450d2'],['Verde','#0c9a2c'],['Amarillo','#ffd800'],['Naranja','#ff8800']];
+const FASES=[1.82,1.5,1.16,.82,.5,.16,0], SUELTO=.12; // SUELTO: tramo inicial de la barra, piezas aún separadas
+const $=s=>document.querySelector(s), punto=i=>`<span class="dot" style="background:${PIEZAS[i][1]}"></span>`;
+
+/* ---------- movimiento ---------- */
+function en(d){const u=Math.max(0,Math.min(DATOS.length-1,(DATOS[0][0]-d)/.02)),i=Math.min(DATOS.length-2,Math.floor(u)),f=u-i;
+  return DATOS[i].map((v,k)=>v+(DATOS[i+1][k]-v)*f);}
+const mul=(A,B)=>{const C=[];for(let r=0;r<3;r++)for(let c=0;c<3;c++)C.push(A[r*3]*B[c]+A[r*3+1]*B[3+c]+A[r*3+2]*B[6+c]);return C;};
+const ap=(A,v)=>[0,1,2].map(r=>A[r*3]*v[0]+A[r*3+1]*v[1]+A[r*3+2]*v[2]);
+function cuat(x,y,z,w){const n=Math.hypot(x,y,z,w);x/=n;y/=n;z/=n;w/=n;
+  return [1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w),2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w),2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)];}
+// pose de cada pieza; ejes propios: x = agujero, z = tornillo
+function poses(d,sep){const q=en(d);let R=[1,0,0,0,1,0,0,0,1],p=[0,0,0];const L=[];
+  for(let i=0;i<6;i++){L.push({R,p});const a=q[1+i%3]*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
+    const z=ap(R,[0,0,q[0]]);p=p.map((v,k)=>v+z[k]);R=mul(R,[0,-c,-s,0,-s,c,-1,0,0]);}
+  const m=[0,1,2].map(k=>L.reduce((t,o)=>t+o.p[k],0)/6),Q=cuat(...q.slice(4));
+  return L.map(o=>({R:mul(Q,o.R),p:ap(Q,o.p.map((v,k)=>(v-m[k])*(1+sep)))}));}
+
+/* ---------- mallas ---------- */
+const Rf=.355,Ra=.385,LARGO=2.52;
+function ranura(tipo,D){ // ángulo de la ranura a distancia D del centro del cubo: el zigzag tiene ciclo 2
+  const q=en(D+.303);
+  if(D+.303>=DATOS[DATOS.length-1][0]) return q[1+tipo]*Math.PI/180;
+  return en(D+2.303)[1+tipo]*Math.PI/180;}
+function malla(tipo){const V=[],tri=(a,b,c)=>{const u=b.map((v,k)=>v-a[k]),w=c.map((v,k)=>v-a[k]);let n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];const l=Math.hypot(...n)||1;n=n.map(v=>v/l);for(const P of [a,b,c])V.push(...P,...n);},
+  cua=(a,b,c,d)=>{tri(a,b,c);tri(a,c,d);};
+  const H=.485,n=48,bor=t=>{const c=Math.cos(t),s=Math.sin(t),m=H/Math.max(Math.abs(c),Math.abs(s));return [c*m,s*m];};
+  for(let i=0;i<n;i++){const a=i/n*2*Math.PI,b=(i+1)/n*2*Math.PI,A=bor(a),B=bor(b),a1=[Ra*Math.cos(a),Ra*Math.sin(a)],b1=[Ra*Math.cos(b),Ra*Math.sin(b)];
+    cua([H,...a1],[H,...A],[H,...B],[H,...b1]);cua([-H,...b1],[-H,...B],[-H,...A],[-H,...a1]);
+    cua([-H,...A],[-H,...B],[H,...B],[H,...A]);cua([-H,...b1],[-H,...a1],[H,...a1],[H,...b1]);}
+  for(const s of [1,-1]){const y=s*(Ra+.005),p=s*(Ra-.085),x=.303,e=.055; // dientes
+    const P=[[x-e,y,-e],[x+e,y,-e],[x+e,y,e],[x-e,y,e]],k=[x,p,0];for(let i=0;i<4;i++){const a=P[i],b=P[(i+1)%4];s>0?tri(a,b,k):tri(b,a,k);}}
+  const na=120,nz=130,z0=.48,rad=(a,z)=>{const g=ranura(tipo,z);let dd=((a-g)%Math.PI+Math.PI*1.5)%Math.PI-Math.PI/2;
+      const pend=(ranura(tipo,z+.02)-ranura(tipo,z-.02))/.04*Rf,dist=Math.abs(dd)*Rf/Math.hypot(1,pend);
+      const chaf=Math.max(0,z-(LARGO-.03));return Rf-chaf-.085*Math.max(0,1-Math.max(0,dist-.012)/.075);},
+    pt=(i,j)=>{const a=i/na*2*Math.PI,z=z0+(LARGO-z0)*j/nz,r=rad(a,z);return [r*Math.cos(a),r*Math.sin(a),z];};
+  const G=[];for(let j=0;j<=nz;j++){G.push([]);for(let i=0;i<na;i++)G[j].push(pt(i,j));}
+  for(let j=0;j<nz;j++)for(let i=0;i<na;i++){const k=(i+1)%na;cua(G[j][i],G[j][k],G[j+1][k],G[j+1][i]);}
+  for(let i=0;i<na;i++)tri(G[nz][i],G[nz][(i+1)%na],[0,0,LARGO]);
+  return new Float32Array(V);}
+
+/* ---------- dibujo ---------- */
+const cv=$('#gl'),gl=cv.getContext('webgl',{antialias:true,preserveDrawingBuffer:true});
+let giroX=-.62,giroY=.5,dib=()=>{};
+if(!gl){$('#estado').textContent='Este navegador no puede mostrar el modelo 3D. La tabla de abajo tiene la secuencia completa.';}
+else{
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o;},pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec3 a,n;uniform mat3 R;uniform vec3 p;uniform vec2 e;varying vec3 N;void main(){vec3 q=R*a+p;N=R*n;float w=14.-q.z;gl_Position=vec4(q.xy*e*14.,(-q.z/9.)*w,w);}'));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec3 N;uniform vec3 c;void main(){vec3 n=normalize(N);float l=.42+.5*max(0.,dot(n,normalize(vec3(-.45,.7,.75))))+.18*max(0.,dot(n,normalize(vec3(.8,-.2,.4))));gl_FragColor=vec4(c*l+pow(max(0.,dot(n,normalize(vec3(-.3,.5,1.)))),40.)*.12,1.);}'));
+  gl.linkProgram(pr);gl.useProgram(pr);gl.enable(gl.DEPTH_TEST);
+  const U=k=>gl.getUniformLocation(pr,k),uR=U('R'),up=U('p'),ue=U('e'),uc=U('c'),A=gl.getAttribLocation(pr,'a'),Nn=gl.getAttribLocation(pr,'n');
+  gl.enableVertexAttribArray(A);gl.enableVertexAttribArray(Nn);
+  const B=[0,1,2].map(t=>{const m=malla(t),b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,m,gl.STATIC_DRAW);return [b,m.length/6];});
+  const col=PIEZAS.map(p=>[1,3,5].map(i=>parseInt(p[1].substr(i,2),16)/255));
+  // orienta la vista final: la L de cubos vista desde arriba
+  const BASE=[0,-1,0,-1,0,0,0,0,-1];
+  dib=()=>{const k=Math.min(2,devicePixelRatio||1),W=Math.round(cv.clientWidth*k),H=Math.round(cv.clientHeight*k);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
+    gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    const {d,sep}=donde(),e=1/(2.8+1.25*(d-1)/1.82+sep*2.2),m=Math.min(W,H);gl.uniform2f(ue,e*m/W/1,e*m/H/1);
+    const cx=Math.cos(giroX),sx=Math.sin(giroX),cy=Math.cos(giroY),sy=Math.sin(giroY);
+    const C=mul(mul([1,0,0,0,cx,-sx,0,sx,cx],[cy,-sy,0,sy,cy,0,0,0,1]),BASE);
+    poses(d,sep).forEach((o,i)=>{const R=mul(C,o.R),p=ap(C,o.p);gl.uniformMatrix3fv(uR,false,[R[0],R[3],R[6],R[1],R[4],R[7],R[2],R[5],R[8]]);gl.uniform3fv(up,p);gl.uniform3fv(uc,col[i]);
+      gl.bindBuffer(gl.ARRAY_BUFFER,B[i%3][0]);gl.vertexAttribPointer(A,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(Nn,3,gl.FLOAT,false,24,12);gl.drawArrays(gl.TRIANGLES,0,B[i%3][1]);});};
+  let ult=null;cv.addEventListener('pointerdown',e=>{ult=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointermove',e=>{if(!ult)return;giroY+=(e.clientX-ult[0])*.01;giroX=Math.max(-1.6,Math.min(1.6,giroX+(e.clientY-ult[1])*.01));ult=[e.clientX,e.clientY];dib();});
+  for(const n of ['pointerup','pointercancel'])cv.addEventListener(n,()=>ult=null);
+}
+
+/* ---------- mandos y tabla ---------- */
+const barra=$('#t');
+const donde=()=>{const v=barra.value/1000;return v<SUELTO?{d:2.82,sep:.28*(1-v/SUELTO)}:{d:2.82-1.82*(v-SUELTO)/(1-SUELTO),sep:0};};
+const valor=h=>Math.round(1000*(SUELTO+(1-SUELTO)*(1.82-h)/1.82));
+const giros=FASES.slice(0,-1).map((h,k)=>[0,1,2].map(j=>-(en(FASES[k+1]+1)[1+j]-en(h+1)[1+j]))); // + = derecha
+const fmt=g=>`${g>0?'↻':'↺'} ${Math.round(Math.abs(g)/5)*5}°`,num=h=>h.toFixed(1).replace('.',',');
+const PAR=['rojo y verde','morado y amarillo','azul y naranja'];
+[0,1,2].forEach(j=>$('#c'+j).innerHTML=punto(j)+punto(j+3)+'<br>'+PAR[j].replace(' y ',' y<br>'));
+$('#orden').innerHTML=PIEZAS.map((p,i)=>`<tr><td>${punto(i)}${p[0]}</td><td>${punto((i+1)%6)}${PIEZAS[(i+1)%6][0]}</td></tr>`).join('');
+$('#fases').innerHTML=giros.map((g,k)=>`<tr tabindex="0"><td>${k+1}</td><td>${num(FASES[k])} → ${num(FASES[k+1])}</td>${g.map((x,j)=>`<td class="${k&&Math.sign(x)!==Math.sign(giros[k-1][j])?'cambia':''}">${fmt(x)}</td>`).join('')}</tr>`).join('');
+const fase=()=>{const {d,sep}=donde();if(sep>0)return -1;if(d-1<.002)return 6;return Math.max(0,FASES.findLastIndex(h=>d-1<=h+.004));};
+function pinta(){const f=fase(),est=$('#estado');[...$('#fases').children].forEach((r,k)=>r.classList.toggle('on',k===f));
+  if(gl)est.innerHTML=f<0?'<b>Piezas sueltas.</b> Engancha las seis puntas y cierra el anillo.':f>5?'<b>Montado.</b> Los seis tornillos han llegado al fondo a la vez.':`<b>Fase ${f+1} de 6.</b> `+[0,1,2].map(j=>`${PAR[j]} ${giros[f][j]>0?'↻':'↺'}`).join(' · ');
+  dib();}
+let anim=0;const para=()=>{cancelAnimationFrame(anim);anim=0;$('#play').textContent='▶ Montar';};
+function va(h,ms){para();const a=+barra.value,t0=performance.now();$('#play').textContent='❚❚ Parar';(function p(t){const u=Math.max(0,Math.min(1,(t-t0)/ms));barra.value=a+(h-a)*u;pinta();if(u<1)anim=requestAnimationFrame(p);else para();})(t0);}
+const PASOS=[0,...FASES.map(valor)];
+barra.addEventListener('input',()=>{para();pinta();});
+$('#play').onclick=()=>{if(anim)return para();if(+barra.value>=1000)barra.value=0;va(1000,14*(1000-barra.value));};
+$('#sig').onclick=()=>{const n=PASOS.find(v=>v>+barra.value+1);if(n!==undefined)va(n,1800);};
+$('#ant').onclick=()=>{const n=PASOS.filter(v=>v<+barra.value-1).pop();if(n!==undefined)va(n,1800);};
+[...$('#fases').children].forEach((r,k)=>{const f=()=>{barra.value=valor(FASES[k]);va(valor(FASES[k+1]),1800);$('.visor').scrollIntoView({block:'nearest'});};r.onclick=f;r.onkeydown=e=>{if(e.key==='Enter')f();};});
+addEventListener('resize',dib);pinta();
+</script>
+</body>
+</html>

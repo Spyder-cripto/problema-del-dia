@@ -341,3 +341,7 @@ Se monta solo sobre las tarjetas `<a class="game">` de `juego/index.html`: **añ
 - **Tipo** (Juegos / Puzles / Acertijos): sale de la etiqueta `.gtag`. Si una nueva cae mal, apuntarla en `TIPO_A_MANO`.
 - **Dificultad:** cuenta las ★ del nombre; los juegos sin estrellas no salen al filtrar por dificultad.
 - **Progreso:** `localStorage`, clave `pdd-progreso-v1`, por `href` de la tarjeta (renombrar una carpeta pierde su marca). «Probado» = se ha abierto desde esta portada; «Hecho» = lo marca el visitante.
+
+## Bolts Loop: la solución (`juego/bolts-loop/`)
+
+Guía de montaje del puzzle físico de Oskar van Deventer, con visor 3D (WebGL, sin dependencias). `calcula.py` genera el recorrido a partir de las ranuras medidas en una foto; su salida es la constante `DATOS` de `index.html`. Las seis uniones avanzan a la vez y a la misma profundidad. El recorrido está calculado, no probado con el puzzle físico: si alguien lo prueba, actualizar el aviso del final de la página.
