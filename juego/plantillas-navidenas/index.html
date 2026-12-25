@@ -112,7 +112,7 @@ function game(last){const r=level(),n=r.s.length,h=hintList(r);
  return `<div class="bar"><button data-a="map" aria-label="Niveles">‹</button><b>${PACKS[pk]} ${lv+1}</b><span id="time">⏱ ${clock()}</span>${mute()}</div>
 <div class="boards ${solved?'ok':''}"><div><button class="zoom" data-a="zoom" aria-label="Ampliar el objetivo"><div class="frame">${svg(board(r.b,r.s),'Dibujo objetivo')}</div></button>Objetivo 🔍</div><div><div class="frame" id="mine">${svg(board(base,seq,last),'Tu montaje')}</div>Tu montaje</div></div>
 <div id="msg" aria-live="polite">${solved?'¡Resuelto!':base&&seq.length===n?'No coincide. Prueba otro orden.':`Plantillas: ${seq.length} de ${n} · Colocadas en total: ${moves}`}</div>
-<div id="bases">${D.B.map(x=>`<button class="p" data-a="base" data-k="${x.k}" aria-pressed="${base===x.k}">${svg(rect(x.c))}Base ${x.n.toLowerCase()}</button>`).join('')}</div>
+<div id="bases">${D.B.map(x=>`<button class="p" data-a="base" data-k="${x.k}" aria-pressed="${base===x.k}">${svg(rect(x.c))}${x.n}</button>`).join('')}</div>
 <div id="tray">${D.S.map(x=>{const i=seq.indexOf(x.k);return `<button class="p" data-a="st" data-k="${x.k}" aria-pressed="${i>=0}" ${i<0&&seq.length>=n?'disabled':''}>${svg(rect('#fdf6e3')+layer(x.k))}${x.n}${i>=0?`<span class="num">${i+1}</span>`:''}</button>`}).join('')}</div>
 <div class="row"><button data-a="undo">↶ Quitar</button><button data-a="clear">Vaciar</button>${hints<h.length?`<button data-a="hint">💡 Pista ${hints+1}/${h.length}</button>`:`<button data-a="solve">Ver solución</button>`}</div>
 <ol>${h.slice(0,hints).map(t=>`<li>${t}</li>`).join('')}</ol>`}
