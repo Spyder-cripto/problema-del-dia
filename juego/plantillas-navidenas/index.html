@@ -46,8 +46,7 @@ button:focus-visible{outline:2px solid var(--gold)}
 .ok .frame{animation:glow .8s ease 3 alternate}
 @keyframes glow{to{box-shadow:0 0 28px 8px #ffd766}}
 #msg{min-height:22px;text-align:center;font-weight:600;margin:4px 0}
-#bases{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-#tray{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+#tray{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px}#tray .p{width:calc((100% - 24px)/4)}
 .p{padding:5px;font-size:11px;position:relative}
 .p svg{width:100%;max-width:58px;aspect-ratio:1;display:block;margin:0 auto 2px;border-radius:6px}
 .p[aria-pressed=true]{border-color:var(--gold);background:#f4c95d33;box-shadow:0 0 0 1px var(--gold)}
@@ -71,8 +70,10 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let G={stars:{},mute:false};
 try{const g=JSON.parse(localStorage.getItem('pn4'));if(g&&g.stars)G=g}catch(e){}
 const save=()=>{try{localStorage.setItem('pn4',JSON.stringify(G))}catch(e){}};
-let view='home',pk=0,lv=0,base=null,seq=[],hints=0,moves=0,secs=0,solved=false,peek=false,ord=D.S.map(x=>x.k);
+let view='home',pk=0,lv=0,base=null,seq=[],hints=0,moves=0,secs=0,solved=false,peek=false,ord=[...D.B,...D.S].map(x=>x.k);
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// las once piezas juntas, sin dos colores de base seguidos
+const mezcla=()=>{let o;do o=shuffle([...D.B,...D.S].map(x=>x.k));while(o.some((k,i)=>B[k]&&B[o[i+1]]));return o};
 
 /* sonido */
 let ac;
@@ -113,15 +114,14 @@ function game(last){const r=level(),n=r.s.length,h=hintList(r);
  return `<div class="bar"><button data-a="map" aria-label="Niveles">‹</button><b>${PACKS[pk]} ${lv+1}</b><span id="time">⏱ ${clock()}</span>${mute()}</div>
 <div class="boards ${solved?'ok':''}"><div><button class="zoom" data-a="zoom" aria-label="Ampliar el objetivo"><div class="frame">${svg(board(r.b,r.s),'Dibujo objetivo')}</div></button>Objetivo 🔍</div><div><div class="frame" id="mine">${svg(board(base,seq,last),'Tu montaje')}</div>Tu montaje</div></div>
 <div id="msg" aria-live="polite">${solved?'¡Resuelto!':base&&seq.length===n?'No coincide. Prueba otro orden.':`Plantillas: ${seq.length} de ${n} · Colocadas en total: ${moves}`}</div>
-<div id="bases">${D.B.map(x=>`<button class="p" data-a="base" data-k="${x.k}" aria-pressed="${base===x.k}">${svg(rect(x.c))}${x.n}</button>`).join('')}</div>
-<div id="tray">${ord.map(k=>S[k]).map(x=>{const i=seq.indexOf(x.k);return `<button class="p" data-a="st" data-k="${x.k}" aria-pressed="${i>=0}" ${i<0&&seq.length>=n?'disabled':''}>${svg(rect('#fdf6e3')+layer(x.k))}${x.n}${i>=0?`<span class="num">${i+1}</span>`:''}</button>`}).join('')}</div>
+<div id="tray">${ord.map(k=>{if(B[k]){const x=B[k];return `<button class="p" data-a="base" data-k="${x.k}" aria-pressed="${base===x.k}">${svg(rect(x.c))}${x.n}</button>`}const x=S[k];const i=seq.indexOf(x.k);return `<button class="p" data-a="st" data-k="${x.k}" aria-pressed="${i>=0}" ${i<0&&seq.length>=n?'disabled':''}>${svg(rect('#fdf6e3')+layer(x.k))}${x.n}${i>=0?`<span class="num">${i+1}</span>`:''}</button>`}).join('')}</div>
 <div class="row"><button data-a="undo">↶ Quitar</button><button data-a="clear">Vaciar</button>${hints<h.length?`<button data-a="hint">💡 Pista ${hints+1}/${h.length}</button>`:`<button data-a="solve">Ver solución</button>`}</div>
 <ol>${h.slice(0,hints).map(t=>`<li>${t}</li>`).join('')}</ol>`}
 function hintList(r){return [`La base es la ${B[r.b].n.toLowerCase()}.`,...r.s.slice(0,-1).map((k,i)=>i?`Encima va: ${S[k].n}.`:`Justo sobre la base va: ${S[k].n}.`)]}
 
 function render(last){$('#app').innerHTML=view==='home'?home():view==='map'?map():view==='gal'?gallery():game(last);
  if(last&&!reduce){const e=$('#mine .new');e&&e.animate([{transform:'translateY(-30px) scale(1.12)',opacity:0},{transform:'none',opacity:1}],{duration:280,easing:'ease-out'})}}
-function start(p,l){pk=p;lv=l;base=null;seq=[];hints=0;moves=0;secs=0;solved=false;peek=false;ord=shuffle(D.S.map(x=>x.k));view='game';render();scrollTo(0,0)}
+function start(p,l){pk=p;lv=l;base=null;seq=[];hints=0;moves=0;secs=0;solved=false;peek=false;ord=mezcla();view='game';render();scrollTo(0,0)}
 function dialog(html){const d=$('#dlg');d.innerHTML=html;d.showModal()}
 function confetti(){if(reduce)return;for(let i=0;i<70;i++){const c=document.createElement('i');c.className='cf';c.style.left=Math.random()*100+'%';c.style.background=D.S[i%6].c;document.body.append(c);c.animate([{transform:'none'},{transform:`translate(${Math.random()*120-60}px,105vh) rotate(${Math.random()*900}deg)`}],{duration:1400+Math.random()*1500,delay:Math.random()*300}).onfinish=()=>c.remove()}}
 function check(){const r=level();if(base!==r.b||seq.length!==r.s.length)return false;return seq.join()===r.s.join()}
@@ -137,7 +137,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||
  if(a==='view'){const r=D.P[d.p][d.l];dialog(`<div class="reveal"><div class="frame art">${svg(board(r.b,r.s),'Mosaico')}</div></div><p>${PACKS[d.p]} ${+d.l+1}</p><button class="big gold" data-a="go" data-p="${d.p}" data-l="${d.l}">Jugar otra vez</button><button class="big" data-a="close">Cerrar</button>`)}
  else if(a==='home'||a==='map'||a==='gal'){view=a;render();scrollTo(0,0)}
  else if(a==='mute'){G.mute=!G.mute;save();render()}
- else if(a==='help')dialog(`<h2 style="justify-content:center">Cómo se juega</h2><p>Toca primero un color de fondo y después las plantillas en orden, de abajo arriba: cada una tapa todo menos sus huecos.</p><p>Toca el objetivo para verlo en grande.</p><p>Toca una plantilla puesta para quitarla.</p><p>★★★ sin pistas y sin colocar plantillas de más.</p><button class="big gold" data-a="close">Entendido</button>`);
+ else if(a==='help')dialog(`<h2 style="justify-content:center">Cómo se juega</h2><p>Toca un color liso, que hará de fondo, y después las plantillas en orden, de abajo arriba: cada una tapa todo menos sus huecos.</p><p>Toca el objetivo para verlo en grande.</p><p>Toca una plantilla puesta para quitarla.</p><p>★★★ sin pistas y sin colocar plantillas de más.</p><button class="big gold" data-a="close">Entendido</button>`);
  else if(a==='go')start(+d.p,+d.l);
  else if(a==='zoom'){const r=level();dialog(`<div class="frame art">${svg(board(r.b,r.s),'Objetivo ampliado')}</div><button class="big gold" data-a="close">Volver</button>`)}
  else if(solved)return;
