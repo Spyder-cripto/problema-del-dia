@@ -71,7 +71,8 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let G={stars:{},mute:false};
 try{const g=JSON.parse(localStorage.getItem('pn4'));if(g&&g.stars)G=g}catch(e){}
 const save=()=>{try{localStorage.setItem('pn4',JSON.stringify(G))}catch(e){}};
-let view='home',pk=0,lv=0,base=null,seq=[],hints=0,moves=0,secs=0,solved=false,peek=false;
+let view='home',pk=0,lv=0,base=null,seq=[],hints=0,moves=0,secs=0,solved=false,peek=false,ord=D.S.map(x=>x.k);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* sonido */
 let ac;
@@ -113,14 +114,14 @@ function game(last){const r=level(),n=r.s.length,h=hintList(r);
 <div class="boards ${solved?'ok':''}"><div><button class="zoom" data-a="zoom" aria-label="Ampliar el objetivo"><div class="frame">${svg(board(r.b,r.s),'Dibujo objetivo')}</div></button>Objetivo 🔍</div><div><div class="frame" id="mine">${svg(board(base,seq,last),'Tu montaje')}</div>Tu montaje</div></div>
 <div id="msg" aria-live="polite">${solved?'¡Resuelto!':base&&seq.length===n?'No coincide. Prueba otro orden.':`Plantillas: ${seq.length} de ${n} · Colocadas en total: ${moves}`}</div>
 <div id="bases">${D.B.map(x=>`<button class="p" data-a="base" data-k="${x.k}" aria-pressed="${base===x.k}">${svg(rect(x.c))}${x.n}</button>`).join('')}</div>
-<div id="tray">${D.S.map(x=>{const i=seq.indexOf(x.k);return `<button class="p" data-a="st" data-k="${x.k}" aria-pressed="${i>=0}" ${i<0&&seq.length>=n?'disabled':''}>${svg(rect('#fdf6e3')+layer(x.k))}${x.n}${i>=0?`<span class="num">${i+1}</span>`:''}</button>`}).join('')}</div>
+<div id="tray">${ord.map(k=>S[k]).map(x=>{const i=seq.indexOf(x.k);return `<button class="p" data-a="st" data-k="${x.k}" aria-pressed="${i>=0}" ${i<0&&seq.length>=n?'disabled':''}>${svg(rect('#fdf6e3')+layer(x.k))}${x.n}${i>=0?`<span class="num">${i+1}</span>`:''}</button>`}).join('')}</div>
 <div class="row"><button data-a="undo">↶ Quitar</button><button data-a="clear">Vaciar</button>${hints<h.length?`<button data-a="hint">💡 Pista ${hints+1}/${h.length}</button>`:`<button data-a="solve">Ver solución</button>`}</div>
 <ol>${h.slice(0,hints).map(t=>`<li>${t}</li>`).join('')}</ol>`}
 function hintList(r){return [`La base es la ${B[r.b].n.toLowerCase()}.`,...r.s.slice(0,-1).map((k,i)=>i?`Encima va: ${S[k].n}.`:`Justo sobre la base va: ${S[k].n}.`)]}
 
 function render(last){$('#app').innerHTML=view==='home'?home():view==='map'?map():view==='gal'?gallery():game(last);
  if(last&&!reduce){const e=$('#mine .new');e&&e.animate([{transform:'translateY(-30px) scale(1.12)',opacity:0},{transform:'none',opacity:1}],{duration:280,easing:'ease-out'})}}
-function start(p,l){pk=p;lv=l;base=null;seq=[];hints=0;moves=0;secs=0;solved=false;peek=false;view='game';render();scrollTo(0,0)}
+function start(p,l){pk=p;lv=l;base=null;seq=[];hints=0;moves=0;secs=0;solved=false;peek=false;ord=shuffle(D.S.map(x=>x.k));view='game';render();scrollTo(0,0)}
 function dialog(html){const d=$('#dlg');d.innerHTML=html;d.showModal()}
 function confetti(){if(reduce)return;for(let i=0;i<70;i++){const c=document.createElement('i');c.className='cf';c.style.left=Math.random()*100+'%';c.style.background=D.S[i%6].c;document.body.append(c);c.animate([{transform:'none'},{transform:`translate(${Math.random()*120-60}px,105vh) rotate(${Math.random()*900}deg)`}],{duration:1400+Math.random()*1500,delay:Math.random()*300}).onfinish=()=>c.remove()}}
 function check(){const r=level();if(base!==r.b||seq.length!==r.s.length)return false;return seq.join()===r.s.join()}
@@ -154,7 +155,7 @@ const cv=$('#snow'),x=cv.getContext('2d'),F=Array.from({length:55},()=>[Math.ran
 function size(){cv.width=innerWidth;cv.height=innerHeight}addEventListener('resize',size);size();
 (function snow(t){x.clearRect(0,0,cv.width,cv.height);x.fillStyle='#fff6';for(const f of F){if(!reduce)f[1]=(f[1]+f[2]*.00035)%1;x.beginPath();x.arc(f[0]*cv.width+Math.sin((t||0)/1200+f[2]*9)*8,f[1]*cv.height,f[2],0,7);x.fill()}if(!reduce)requestAnimationFrame(snow)})();
 
-window.claude?.hot?.snapshot(()=>({view,pk,lv,base,seq,hints,moves,secs,solved,peek}));
-const boot=d=>{if(d&&d.view)({view,pk,lv,base,seq,hints,moves,secs,solved,peek}=d);render()};
+window.claude?.hot?.snapshot(()=>({view,pk,lv,base,seq,hints,moves,secs,solved,peek,ord}));
+const boot=d=>{if(d&&d.view)({view,pk,lv,base,seq,hints,moves,secs,solved,peek,ord=ord}=d);render()};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 </script></body></html>
