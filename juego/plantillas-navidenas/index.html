@@ -90,7 +90,7 @@ const layer=(k,cls='')=>`<g class="${cls}"><path fill="url(#g${k})" stroke="url(
 const rect=c=>`<rect width="100" height="100" fill="${c}"/>`;
 const svg=(inner,label='')=>`<svg viewBox="0 0 100 100" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true"'}>${inner}</svg>`;
 const fin='<rect width="100" height="100" fill="url(#shine)"/><rect x="1.6" y="1.6" width="96.8" height="96.8" fill="none" stroke="url(#gold)" stroke-width="1.1"/>';
-const board=(b,s,last)=>(b?rect(`url(#b${b})`):rect('#d9d4c722')+'<text x="50" y="54" text-anchor="middle" font-size="9" fill="#fff9">Elige una base</text>')+s.map((k,i)=>layer(k,i===s.length-1&&last?'new':'')).join('')+fin;
+const board=(b,s,last)=>(b?rect(`url(#b${b})`):rect('#d9d4c722'))+s.map((k,i)=>layer(k,i===s.length-1&&last?'new':'')).join('')+fin;
 
 const key=(p,l)=>p+'-'+l;
 const unlocked=(p,l)=>l===0||G.stars[key(p,l-1)]!==undefined;
@@ -136,7 +136,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||
  if(a==='view'){const r=D.P[d.p][d.l];dialog(`<div class="reveal"><div class="frame art">${svg(board(r.b,r.s),'Mosaico')}</div></div><p>${PACKS[d.p]} ${+d.l+1}</p><button class="big gold" data-a="go" data-p="${d.p}" data-l="${d.l}">Jugar otra vez</button><button class="big" data-a="close">Cerrar</button>`)}
  else if(a==='home'||a==='map'||a==='gal'){view=a;render();scrollTo(0,0)}
  else if(a==='mute'){G.mute=!G.mute;save();render()}
- else if(a==='help')dialog(`<h2 style="justify-content:center">Cómo se juega</h2><p>Elige una base de color. Después toca las plantillas en orden, de abajo arriba: cada una tapa todo menos sus huecos.</p><p>Toca el objetivo para verlo en grande.</p><p>Toca una plantilla puesta para quitarla.</p><p>★★★ sin pistas y sin colocar plantillas de más.</p><button class="big gold" data-a="close">Entendido</button>`);
+ else if(a==='help')dialog(`<h2 style="justify-content:center">Cómo se juega</h2><p>Toca primero un color de fondo y después las plantillas en orden, de abajo arriba: cada una tapa todo menos sus huecos.</p><p>Toca el objetivo para verlo en grande.</p><p>Toca una plantilla puesta para quitarla.</p><p>★★★ sin pistas y sin colocar plantillas de más.</p><button class="big gold" data-a="close">Entendido</button>`);
  else if(a==='go')start(+d.p,+d.l);
  else if(a==='zoom'){const r=level();dialog(`<div class="frame art">${svg(board(r.b,r.s),'Objetivo ampliado')}</div><button class="big gold" data-a="close">Volver</button>`)}
  else if(solved)return;
