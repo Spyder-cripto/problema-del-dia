@@ -334,6 +334,8 @@ Sección «📚 Sacados de los libros» de `juego/index.html`: `el-dado-que-gira
 
 `tangram-eclipse` (26-dic-2026): tarjeta en «🎮 Ya puedes jugar», sin la base común (taller propio). En el mando, al final de su botón para no mover canales.
 
+`cinco-en-raya` (27-dic-2026): tarjeta en «🎮 Ya puedes jugar», sin la base común. Se monta con `python construir.py` en `C:\Proyectos\cinco-en-raya` y se copian `web/index.html` y `web/preview.png`. En el mando, al final de su botón. Es distinto del `gomoku` antiguo, que sigue en su sitio.
+
 - **No editar aquí el `index.html` de cada juego:** se monta desde su taller `C:\Proyectos\<carpeta>` (`juego.js` + `ficha.json`) con la base común `C:\Proyectos\base-puzles-libros` (`montar.js`). Después se copian `index.html` y `preview.png`.
 - **Pruebas:** `node probar.js` en el taller; `node probar.js vivo` contra la web publicada. Reglas decididas y comprobaciones, en `FICHA.md` de cada taller.
 
