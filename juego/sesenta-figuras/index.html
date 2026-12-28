@@ -118,6 +118,23 @@ dialog h2{margin:0 0 6px;font-size:21px}dialog p{margin:0 0 16px}
 @media(max-width:779px) and (max-height:690px){.preg{margin:8px 0 7px;font-size:17px}.mesa{gap:12px}.enun.m3{max-width:min(300px,38vh)}.enun.serie{max-width:min(330px,40vh)}.ops{max-width:min(390px,52vh)}}
 @media(max-width:360px){.barra .bt{padding:4px 10px}.reloj{font-size:21px}}
 </style>
+<style>
+#permiso{max-width:720px;margin:0 auto;padding-top:clamp(18px,4vh,40px)}
+#permiso h2.gr{font-size:clamp(28px,6.5vw,42px);line-height:1.08;letter-spacing:-.02em;font-weight:800;margin:0 0 8px;text-wrap:balance}
+#permiso .lema{margin-bottom:18px}
+#permiso fieldset{border:0;margin:0 0 18px;padding:0}#permiso legend{font-weight:700;font-size:18px;padding:0;margin:0 0 8px}
+.chapas{display:flex;flex-wrap:wrap;gap:8px}
+.chapas label{position:relative;display:block}
+.chapas input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chapas span{display:block;border:2px solid var(--raya);background:var(--papel);border-radius:10px;min-height:46px;padding:9px 16px;font-weight:700}
+.chapas input:checked+span{border-color:var(--sel);background:#dfe9ff}
+.chapas input:focus-visible+span{outline:3px solid var(--sel);outline-offset:2px}
+#permiso .dos{display:grid;gap:10px;margin:4px 0 0}#permiso .dos .bt{width:100%;min-height:54px}
+#pista{margin:0 0 10px;font-weight:600;color:var(--sua)}
+#envio{background:var(--papel);border:1.5px solid var(--raya);border-radius:12px;padding:12px 16px;margin:14px 0;font-weight:600;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+#envio .bt{min-height:44px;padding:4px 14px}
+@media(min-width:620px){#permiso .dos{grid-template-columns:1fr 1fr}}
+</style>
 </head>
 <body>
 <div class="franja" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -135,6 +152,21 @@ dialog h2{margin:0 0 6px;font-size:21px}dialog p{margin:0 0 16px}
     <p>La pieza gira un cuarto de vuelta cada vez, así que la quinta vuelve a estar como la primera.</p></section>
   <div class="acc"><button class="bt fu" id="empezar">Empezar la prueba</button><button class="enl" id="revisar" hidden>Ver los ítems con su solución, sin hacer la prueba</button></div>
   <p class="nota">Test no oficial. No pertenece a ninguna asociación ni sirve para ingresar en ninguna. Los dibujos son originales. No da un cociente intelectual: para eso habría que haberlo pasado antes a mucha gente.</p>
+</main>
+
+<main id="permiso" hidden>
+  <h2 class="gr" id="pT" tabindex="-1">¿Dejas tus respuestas para medir el test?</h2>
+  <p class="lema">Tú decides. La prueba es la misma en los dos casos.</p>
+  <section class="hoja"><h2>Qué se guardaría</h2>
+    <ul><li>Tus 60 respuestas y el tiempo que tardas.</li><li>Tu tramo de edad y si es la primera vez que haces el test.</li></ul>
+    <p>No se guarda tu nombre, ni la fecha, ni nada que diga quién eres. Por eso, una vez enviadas, no se pueden buscar para borrarlas.</p>
+    <p>Sirven para encontrar figuras que fallan y, cuando haya bastantes, para decir cómo queda cada uno frente a los demás participantes.</p></section>
+  <fieldset><legend>¿Qué edad tienes?</legend><div class="chapas"><label><input type="radio" name="edad" value="0"><span>Menos de 16</span></label><label><input type="radio" name="edad" value="1"><span>De 16 a 29</span></label><label><input type="radio" name="edad" value="2"><span>De 30 a 49</span></label><label><input type="radio" name="edad" value="3"><span>50 o más</span></label></div></fieldset>
+  <fieldset><legend>¿Es la primera vez que haces este test?</legend><div class="chapas"><label><input type="radio" name="vez" value="1"><span>Sí</span></label><label><input type="radio" name="vez" value="0"><span>No</span></label></div></fieldset>
+  <p id="pista" role="status"></p>
+  <div class="dos"><button class="bt fu" id="conEnvio" disabled>Empezar y enviarlas al terminar</button><button class="bt" id="sinEnvio">Empezar sin enviar nada</button></div>
+  <div class="acc"><button class="enl" id="pAtras">Volver a la portada</button></div>
+  <p class="nota" style="margin-top:8px">El reloj empieza al pulsar uno de los dos botones. Las respuestas van a una base de datos de Google en Bélgica. Como en cualquier web, Google ve la dirección de internet desde la que te conectas y la conserva unos días, pero no queda guardada con tus respuestas.</p>
 </main>
 
 <main id="prueba" hidden>
@@ -371,6 +403,54 @@ $('filtro').onclick = e => { const b = e.target.closest('button'); if (b) repaso
 $('otra').onclick = () => { try { localStorage.removeItem(LLAVE); } catch (e) {} E = null; ver('portada'); };
 addEventListener('keydown', e => { if ($('prueba').hidden || $('dlg').open || e.ctrlKey || e.metaKey || e.altKey) return; const i = L.indexOf(e.key.toUpperCase()); if (e.key.length === 1 && i >= 0) elige(i); else if (e.key === 'ArrowRight') ve(E.act + 1); else if (e.key === 'ArrowLeft') ve(E.act - 1); });
 E = lee(); if (E && Array.isArray(E.resp) && E.resp.length === N) { if (E.fin) resultado(); else corre(); } else E = null;
+</script>
+<script>
+/* Recogida anónima: solo si la persona lo elige antes de empezar. Lo que se envía cabe en una línea: {r: 60 letras, s: segundos, e: tramo de edad, p: primera vez}.
+   La clave de cada envío es al azar y la pone este aparato: así no lleva la hora escondida y, si se corta la red, repetir el envío no lo duplica. */
+{
+  const SITIO = 'https://macedonia-81bdb-default-rtdb.europe-west1.firebasedatabase.app', COLA = 'sesenta-figuras/cola', HECHA = 'sesenta-figuras/hecha', LETRAS = 'abcdefghijklmnopqrstuvwxyz0123456789';
+  const saca = (k, si) => { try { return JSON.parse(localStorage.getItem(k)) ?? si; } catch (e) { return si; } }, mete = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  let cola = saca(COLA, []), ocupado = false; if (!Array.isArray(cola)) cola = [];
+  const cada = n => { const v = document.querySelector(`#permiso input[name=${n}]:checked`); return v ? +v.value : null; };
+  const caja = document.createElement('div'); caja.id = 'envio'; caja.hidden = true; caja.setAttribute('role', 'status'); $('res').after(caja);
+
+  function revisa() {
+    const e = cada('edad'), v = cada('vez'); $('conEnvio').disabled = !(e >= 1 && v !== null);
+    $('pista').textContent = e === 0 ? 'Las respuestas solo se recogen a partir de 16 años. Puedes hacer el test igual, sin enviar nada.' : e === null || v === null ? 'Para enviarlas, contesta las dos preguntas.' : 'Se enviarán solas al terminar la prueba.';
+  }
+  const arranca = $('empezar').onclick; // el arranque de siempre
+  $('empezar').onclick = () => { document.querySelectorAll('#permiso input').forEach(i => { i.checked = false; }); revisa(); $('portada').hidden = true; $('permiso').hidden = false; scrollTo(0, 0); $('pT').focus({ preventScroll: true }); };
+  $('permiso').addEventListener('change', revisa); $('pAtras').onclick = () => { $('permiso').hidden = true; ver('portada'); };
+  $('sinEnvio').onclick = () => { $('permiso').hidden = true; arranca(); E.rec = { no: true }; guarda(); };
+  $('conEnvio').onclick = () => { const e = cada('edad'), v = cada('vez'); if (!(e >= 1) || v === null) return;
+    const k = [...crypto.getRandomValues(new Uint32Array(20))].map(n => LETRAS[n % 36]).join(''); $('permiso').hidden = true; arranca(); E.rec = { k, e, p: v ? (saca(HECHA, 0) ? 2 : 1) : 0 }; guarda(); };
+
+  function dice() {
+    const r = E && E.fin && !E.solo && E.rec; caja.hidden = !r; if (!r) return; caja.textContent = '';
+    caja.append(r.no ? 'No se ha enviado nada: tus respuestas siguen solo en este aparato.' : r.hecho === 'si' ? 'Respuestas enviadas, sin tu nombre. Gracias por ayudar a medir el test.' : r.hecho === 'no' ? 'La base de datos no ha admitido las respuestas. No tienes que hacer nada.' : r.hecho === 'ya' ? 'Las respuestas ya estaban guardadas o no se han admitido. No tienes que hacer nada.' : ocupado ? 'Enviando tus respuestas…' : 'No se han podido enviar ahora. Se volverá a intentar cuando abras esta página con conexión.');
+    if (!r.no && !r.hecho && !ocupado) { const b = document.createElement('button'); b.className = 'bt'; b.textContent = 'Intentarlo ahora'; b.onclick = envia; caja.append(b); }
+  }
+  async function envia() {
+    if (ocupado) return; ocupado = true; dice();
+    for (const x of [...cola]) {
+      const corta = new AbortController(), t = setTimeout(() => corta.abort(), 8000); let hecho = null;
+      try { const r = await fetch(`${SITIO}/sesenta/${x.id}/${x.k}.json?print=silent`, { method: 'PUT', body: JSON.stringify(x.d), signal: corta.signal, cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' });
+        hecho = r.ok ? 'si' : [400, 401, 403].includes(r.status) ? (x.n ? 'ya' : 'no') : null; } catch (e) {} finally { clearTimeout(t); }
+      if (hecho) { cola = cola.filter(y => y.k !== x.k); if (E && E.rec && E.rec.k === x.k) { E.rec.hecho = hecho; guarda(); } } else x.n = (x.n || 0) + 1;
+      mete(COLA, cola);
+    }
+    ocupado = false; dice();
+  }
+  function termina() { // apunta en la cola la prueba recién terminada, una sola vez
+    if (!E || !E.fin || E.solo) return; mete(HECHA, 1); const r = E.rec;
+    if (r && r.k && !r.hecho && !r.cola) { cola.push({ id: D.id, k: r.k, d: { r: E.resp.map(x => x == null ? 'x' : L[x]).join(''), s: E.fin.seg, e: r.e, p: r.p } }); r.cola = 1; mete(COLA, cola); guarda(); }
+    dice(); if (cola.length) envia();
+  }
+  const acaba0 = acaba; acaba = function (agotado) { acaba0(agotado); termina(); };
+  const otra0 = $('otra').onclick; $('otra').onclick = () => { otra0(); dice(); };
+  addEventListener('online', () => { if (cola.length) envia(); });
+  if (E && E.fin) termina(); else if (cola.length) envia();
+}
 </script>
 </body>
 </html>
