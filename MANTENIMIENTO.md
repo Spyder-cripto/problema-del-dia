@@ -336,6 +336,8 @@ Sección «📚 Sacados de los libros» de `juego/index.html`: `el-dado-que-gira
 
 `cinco-en-raya` (27-dic-2026): tarjeta en «🎮 Ya puedes jugar», sin la base común. Se monta con `python construir.py` en `C:\Proyectos\cinco-en-raya` y se copian `web/index.html` y `web/preview.png`. En el mando, al final de su botón. Es distinto del `gomoku` antiguo, que sigue en su sitio.
 
+`sesenta-figuras` (28-dic-2026): tarjeta en «🎮 Ya puedes jugar», sin la base común. Se monta en `C:\Proyectos\sesenta-figuras\src` con `SF=60 bash todo.sh` y `node web.js`, y se copian `web/index.html` y `web/preview.png`. En el mando, al final de su botón. Es un test no oficial: sin nombres de asociaciones, sin CI y sin percentil.
+
 - **No editar aquí el `index.html` de cada juego:** se monta desde su taller `C:\Proyectos\<carpeta>` (`juego.js` + `ficha.json`) con la base común `C:\Proyectos\base-puzles-libros` (`montar.js`). Después se copian `index.html` y `preview.png`.
 - **Pruebas:** `node probar.js` en el taller; `node probar.js vivo` contra la web publicada. Reglas decididas y comprobaciones, en `FICHA.md` de cada taller.
 
