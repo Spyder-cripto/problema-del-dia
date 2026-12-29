@@ -352,3 +352,7 @@ Se monta solo sobre las tarjetas `<a class="game">` de `juego/index.html`: **añ
 ## La caja de música (29-dic-2026)
 
 Puzle de oído con **web y repositorio propios** (`Spyder-cripto/la-caja-de-musica`, https://spyder-cripto.github.io/la-caja-de-musica/); aquí solo están su tarjeta 🎶 en `juego/index.html` y su canal en el mando. **No editar a mano:** se genera en el taller local `la-caja-de-musica` (`construir.js`; pruebas en `pruebas/`).
+
+## El teatro de las tres sombras (29-dic-2026)
+
+Puzle en tres dimensiones con **web y repositorio propios** (`Spyder-cripto/teatro-de-sombras`, https://spyder-cripto.github.io/teatro-de-sombras/); aquí solo están su tarjeta 🎭 en `juego/index.html` y su canal en el mando. **No editar a mano:** se genera en el taller local `teatro-de-sombras` (`construir.js`; pruebas en `pruebas/`).
