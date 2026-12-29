@@ -348,3 +348,7 @@ Se monta solo sobre las tarjetas `<a class="game">` de `juego/index.html`: **añ
 - **Tipo** (Juegos / Puzles / Acertijos): sale de la etiqueta `.gtag`. Si una nueva cae mal, apuntarla en `TIPO_A_MANO`.
 - **Dificultad:** cuenta las ★ del nombre; los juegos sin estrellas no salen al filtrar por dificultad.
 - **Progreso:** `localStorage`, clave `pdd-progreso-v1`, por `href` de la tarjeta (renombrar una carpeta pierde su marca). «Probado» = se ha abierto desde esta portada; «Hecho» = lo marca el visitante.
+
+## La caja de música (29-dic-2026)
+
+Puzle de oído con **web y repositorio propios** (`Spyder-cripto/la-caja-de-musica`, https://spyder-cripto.github.io/la-caja-de-musica/); aquí solo están su tarjeta 🎶 en `juego/index.html` y su canal en el mando. **No editar a mano:** se genera en el taller local `la-caja-de-musica` (`construir.js`; pruebas en `pruebas/`).
