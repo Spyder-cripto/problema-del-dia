@@ -356,3 +356,11 @@ Puzle de oído con **web y repositorio propios** (`Spyder-cripto/la-caja-de-musi
 ## El teatro de las tres sombras (29-dic-2026)
 
 Puzle en tres dimensiones con **web y repositorio propios** (`Spyder-cripto/teatro-de-sombras`, https://spyder-cripto.github.io/teatro-de-sombras/); aquí solo están su tarjeta 🎭 en `juego/index.html` y su canal en el mando. **No editar a mano:** se genera en el taller local `teatro-de-sombras` (`construir.js`; pruebas en `pruebas/`).
+
+## Desliza las bolas (`juego/desliza-las-bolas/`, 29-dic-2026)
+
+Puzle de bolas que se deslizan todas a la vez, sacado de «Desliza las bolas» (blog *Acertijos y más cosas*, 26-mar-2022; es el nivel 9). Usa la base común de `base-puzles-libros`, pero **se hizo en la nube y no tiene taller en el PC: aquí sí se edita `index.html`**. Lo propio del juego empieza en `=== REGLAS`, después de la base.
+
+- **Tableros:** la lista `TABLEROS`, con las filas separadas por `/` (`#` muro, `o` bola, `T` destino, `X` bola que sale de un destino). El mínimo, la solución, las pistas y «¿Voy bien?» se calculan solos al cargar.
+- **Pruebas:** `node juego/desliza-las-bolas/test.mjs` compara las reglas y los mínimos con una segunda versión independiente.
+- **Récord:** se revisaron todos los tableros de 5 × 5 con tres bolas seguidas en la salida, de 0 a 22 muros. El máximo es 38 movimientos, con 8 muros (nivel 10); con 6 muros es 32, el del blog. Esos números están en `RECORD`; la prueba solo rehace los de 0 a 2 muros.
