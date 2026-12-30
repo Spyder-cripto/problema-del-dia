@@ -393,3 +393,7 @@ Puzle de recorridos con **web y repositorio propios** (`Spyder-cripto/el-rey-que
 ## El truco de las cinco cartas (30-dic-2026)
 
 Juego de códigos con baraja española, con **web y repositorio propios** (`Spyder-cripto/el-truco-de-las-cinco-cartas`, https://spyder-cripto.github.io/el-truco-de-las-cinco-cartas/); aquí solo están su tarjeta 🪄 en `juego/index.html` y su canal en el mando. **No editar a mano:** se genera en el taller local `el-truco-de-las-cinco-cartas` (`construir.js`; pruebas en `pruebas/`).
+
+## Reinas en paz (30-dic-2026)
+
+Puzle de colocar, con **web y repositorio propios** (`Spyder-cripto/reinas-en-paz`, https://spyder-cripto.github.io/reinas-en-paz/); aquí solo están su tarjeta 👸 en `juego/index.html` y su canal en el mando. **No editar a mano:** se genera en el taller local `reinas-en-paz` (`construir.js`; pruebas en `pruebas/`).
