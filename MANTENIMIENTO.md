@@ -407,3 +407,7 @@ Puzle de colocar y duelo, con **web y repositorio propios** (`Spyder-cripto/ni-t
 Repo propio `Spyder-cripto/la-mesa-que-gira`. Tarjeta 🐱 la primera en `juego/index.html` y canal 480 en `mando/index.html`.
 
 El mando se pone al día solo (`alDia`): si se marca un canal que no conoce, o se vuelve a él tras más de diez minutos, mira la fecha de la web publicada y, si es más nueva, se recarga.
+
+## El rastro del caracol (30-dic-2026)
+
+Sudoku con laberinto, con **web y repositorio propios** (`Spyder-cripto/el-rastro-del-caracol`, https://spyder-cripto.github.io/el-rastro-del-caracol/). Tarjeta 🐌 la primera en `juego/index.html` y canal 481 en `mando/index.html`. **No editar a mano:** se genera en el taller local `el-rastro-del-caracol` (`construir.js`; pruebas en `pruebas/`).
