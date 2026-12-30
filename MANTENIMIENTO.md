@@ -377,3 +377,7 @@ El laberinto de números de Sam Loyd (*Back from the Klondike*, 1898), sacado de
 - **Laberintos nuevos:** `fabrica(az, radio, mínimo, cifra mayor, salidas falsas)` traza primero el camino bueno y rellena el resto para que todo desvío caiga en la trampa. Es lo que usan los niveles al azar.
 - **Marcas de colores:** el botón «Marcar» pinta casillas; se guardan en `localStorage` solo para el último tablero pintado.
 - **Pruebas:** `node juego/el-laberinto-del-klondike/test.mjs` compara las reglas y los mínimos con una segunda versión independiente.
+
+## El castillo de los ecos (30-dic-2026)
+
+Puzle de tiempo con **web y repositorio propios** (`Spyder-cripto/el-castillo-de-los-ecos`, https://spyder-cripto.github.io/el-castillo-de-los-ecos/); aquí solo están su tarjeta 🏰 en `juego/index.html` y su canal en el mando. **No editar a mano:** se genera en el taller local `el-castillo-de-los-ecos` (`construir.js`; pruebas en `pruebas/`).
