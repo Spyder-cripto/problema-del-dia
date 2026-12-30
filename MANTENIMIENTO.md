@@ -389,3 +389,7 @@ Laberinto lógico con **web y repositorio propios** (`Spyder-cripto/el-laberinto
 ## El rey que no puede seguir recto (30-dic-2026)
 
 Puzle de recorridos con **web y repositorio propios** (`Spyder-cripto/el-rey-que-no-puede-seguir-recto`, https://spyder-cripto.github.io/el-rey-que-no-puede-seguir-recto/); aquí solo están su tarjeta 🤴 en `juego/index.html` y su canal en el mando. **No editar a mano:** se genera en el taller local `el-rey-que-no-puede-seguir-recto` (`construir.js`; pruebas en `pruebas/`).
+
+## El truco de las cinco cartas (30-dic-2026)
+
+Juego de códigos con baraja española, con **web y repositorio propios** (`Spyder-cripto/el-truco-de-las-cinco-cartas`, https://spyder-cripto.github.io/el-truco-de-las-cinco-cartas/); aquí solo están su tarjeta 🪄 en `juego/index.html` y su canal en el mando. **No editar a mano:** se genera en el taller local `el-truco-de-las-cinco-cartas` (`construir.js`; pruebas en `pruebas/`).
