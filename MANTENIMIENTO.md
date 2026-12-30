@@ -397,3 +397,7 @@ Juego de códigos con baraja española, con **web y repositorio propios** (`Spyd
 ## Reinas en paz (30-dic-2026)
 
 Puzle de colocar, con **web y repositorio propios** (`Spyder-cripto/reinas-en-paz`, https://spyder-cripto.github.io/reinas-en-paz/); aquí solo están su tarjeta 👸 en `juego/index.html` y su canal en el mando. **No editar a mano:** se genera en el taller local `reinas-en-paz` (`construir.js`; pruebas en `pruebas/`).
+
+## Ni tres en línea (30-dic-2026)
+
+Puzle de colocar y duelo, con **web y repositorio propios** (`Spyder-cripto/ni-tres-en-linea`, https://spyder-cripto.github.io/ni-tres-en-linea/); aquí solo están su tarjeta 🐧 en `juego/index.html` y su canal en el mando. **No editar a mano:** se genera en el taller local `ni-tres-en-linea` (`construir.js`; pruebas en `pruebas/`).
