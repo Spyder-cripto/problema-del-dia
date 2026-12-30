@@ -401,3 +401,9 @@ Puzle de colocar, con **web y repositorio propios** (`Spyder-cripto/reinas-en-pa
 ## Ni tres en línea (30-dic-2026)
 
 Puzle de colocar y duelo, con **web y repositorio propios** (`Spyder-cripto/ni-tres-en-linea`, https://spyder-cripto.github.io/ni-tres-en-linea/); aquí solo están su tarjeta 🐧 en `juego/index.html` y su canal en el mando. **No editar a mano:** se genera en el taller local `ni-tres-en-linea` (`construir.js`; pruebas en `pruebas/`).
+
+## La mesa que gira (30-dic-2026)
+
+Repo propio `Spyder-cripto/la-mesa-que-gira`. Tarjeta 🐱 la primera en `juego/index.html` y canal 480 en `mando/index.html`.
+
+El mando se pone al día solo (`alDia`): si se marca un canal que no conoce, o se vuelve a él tras más de diez minutos, mira la fecha de la web publicada y, si es más nueva, se recarga.

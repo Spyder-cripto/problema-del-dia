@@ -349,6 +349,7 @@ const BOTONES = [
   ['El truco de las cinco cartas', 'https://spyder-cripto.github.io/el-truco-de-las-cinco-cartas/', 'Juego de códigos con baraja española: adivina la carta escondida y luego haz tú de ayudante.', 'es'],
   ['Reinas en paz', 'https://spyder-cripto.github.io/reinas-en-paz/', 'Puzle de colocar: sienta a las reinas en el jardín sin que se vean dos de distinta corte.', 'es'],
   ['Ni tres en línea', 'https://spyder-cripto.github.io/ni-tres-en-linea/', 'Puzle de colocar: pon a los pingüinos sin que tres queden en línea recta, y duelo contra la foca.', 'es'],
+  ['La mesa que gira', 'https://spyder-cripto.github.io/la-mesa-que-gira/', 'Puzle a ciegas: iguala las copas tapadas mientras un gato hace girar la mesa.', 'es'],
  ]},
  {n:'Reto diario', i:'<path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5M9 15.500l2 2 4-4"/>', w:[
   ['El problema del día', CASA, 'El acertijo de hoy.', 'es'],
@@ -748,10 +749,21 @@ function marca(n){
   const sigue = todos().some(x => String(x.ch).startsWith(buf) && String(x.ch).length > buf.length);
   if (buf.length > 2 && !sigue) decide(); else tBuf = setTimeout(decide, 1500);
 }
+/* Si esta copia del mando es más vieja que la publicada (se quedó abierta o guardada), se vuelve a cargar sola. */
+let tVer = Date.now();
+async function alDia(q = ''){
+  tVer = Date.now();
+  try {
+    const r = await fetch(location.pathname, {method:'HEAD', cache:'no-store'}), f = Date.parse(r.headers.get('last-modified'));
+    if (r.ok && f && f - Date.parse(document.lastModified) > 2000 && S.open !== 'add') { guarda(); await fetch(location.pathname, {cache:'reload'}); location.replace(location.pathname + (q || '?canal=' + S.ch)); }
+  } catch {}
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - tVer > 6e5) alDia(); });
 function decide(){
   const n = +buf, corto = buf.length < 3; buf = '';
   if (todos().some(x => x.ch === n)) return sintoniza(n);
   if (corto) { lcd(); if (n && n <= BOTONES.length) abre(n-1); return; }
+  alDia('?canal=' + n);
   $('num').textContent = n; $('name').textContent = 'Sin señal'; $('host').textContent = '';
   $('desc').textContent = 'No hay ninguna web en ese canal.'; tBuf = setTimeout(lcd, 1800);
 }
