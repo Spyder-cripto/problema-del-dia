@@ -364,3 +364,7 @@ Puzle de bolas que se deslizan todas a la vez, sacado de «Desliza las bolas» (
 - **Tableros:** la lista `TABLEROS`, con las filas separadas por `/` (`#` muro, `o` bola, `T` destino, `X` bola que sale de un destino). El mínimo, la solución, las pistas y «¿Voy bien?» se calculan solos al cargar.
 - **Pruebas:** `node juego/desliza-las-bolas/test.mjs` compara las reglas y los mínimos con una segunda versión independiente.
 - **Récord:** se revisaron todos los tableros de 5 × 5 con tres bolas seguidas en la salida, de 0 a 22 muros. El máximo es 38 movimientos, con 8 muros (nivel 10); con 6 muros es 32, el del blog. Esos números están en `RECORD`; la prueba solo rehace los de 0 a 2 muros.
+
+## El taller del relojero (30-dic-2026)
+
+Puzle de engranajes con **web y repositorio propios** (`Spyder-cripto/el-taller-del-relojero`, https://spyder-cripto.github.io/el-taller-del-relojero/); aquí solo están su tarjeta ⚙️ en `juego/index.html` y su canal en el mando. **No editar a mano:** se genera en el taller local `el-taller-del-relojero` (`construir.js`; pruebas en `pruebas/`).
