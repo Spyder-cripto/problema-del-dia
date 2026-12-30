@@ -381,3 +381,7 @@ El laberinto de números de Sam Loyd (*Back from the Klondike*, 1898), sacado de
 ## El castillo de los ecos (30-dic-2026)
 
 Puzle de tiempo con **web y repositorio propios** (`Spyder-cripto/el-castillo-de-los-ecos`, https://spyder-cripto.github.io/el-castillo-de-los-ecos/); aquí solo están su tarjeta 🏰 en `juego/index.html` y su canal en el mando. **No editar a mano:** se genera en el taller local `el-castillo-de-los-ecos` (`construir.js`; pruebas en `pruebas/`).
+
+## El laberinto de las vacas (30-dic-2026)
+
+Laberinto lógico con **web y repositorio propios** (`Spyder-cripto/el-laberinto-de-las-vacas`, https://spyder-cripto.github.io/el-laberinto-de-las-vacas/); aquí solo están su tarjeta 🐄 en `juego/index.html` y su canal en el mando. **No editar a mano:** se genera en el taller local `el-laberinto-de-las-vacas` (`construir.js`; pruebas en `pruebas/`).
