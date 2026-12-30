@@ -364,3 +364,12 @@ Puzle de bolas que se deslizan todas a la vez, sacado de «Desliza las bolas» (
 - **Tableros:** la lista `TABLEROS`, con las filas separadas por `/` (`#` muro, `o` bola, `T` destino, `X` bola que sale de un destino). El mínimo, la solución, las pistas y «¿Voy bien?» se calculan solos al cargar.
 - **Pruebas:** `node juego/desliza-las-bolas/test.mjs` compara las reglas y los mínimos con una segunda versión independiente.
 - **Récord:** se revisaron todos los tableros de 5 × 5 con tres bolas seguidas en la salida, de 0 a 22 muros. El máximo es 38 movimientos, con 8 muros (nivel 10); con 6 muros es 32, el del blog. Esos números están en `RECORD`; la prueba solo rehace los de 0 a 2 muros.
+
+## El laberinto del Klondike (`juego/el-laberinto-del-klondike/`, 30-dic-2026)
+
+El laberinto de números de Sam Loyd (*Back from the Klondike*, 1898), sacado de «Klondike difícil» (blog *Acertijos y más cosas*, 6-mar-2014; es el nivel 9). Usa la base común de `base-puzles-libros`, pero **se hizo en la nube y no tiene taller en el PC: aquí sí se edita `index.html`**. Lo propio del juego empieza en `=== REGLAS`, después de la base.
+
+- **Tableros:** la lista `NIV`, con las cifras seguidas, fila a fila. El radio se deduce del número de casillas (37, 57, 89, 121, 161, 213, 325…). El mínimo, la solución, las pistas y «¿Voy bien?» se calculan solos al cargar.
+- **Laberintos nuevos:** `fabrica(az, radio, mínimo, cifra mayor, salidas falsas)` traza primero el camino bueno y rellena el resto para que todo desvío caiga en la trampa. Es lo que usan los niveles al azar.
+- **Marcas de colores:** el botón «Marcar» pinta casillas; se guardan en `localStorage` solo para el último tablero pintado.
+- **Pruebas:** `node juego/el-laberinto-del-klondike/test.mjs` compara las reglas y los mínimos con una segunda versión independiente.
