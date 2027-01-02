@@ -39,6 +39,12 @@ J.PUZLES.forEach(([txt, L], i) => {
   console.log(`  ${n}: ${txt} → ${c}${f ? `, miente${f.length > 1 ? 'n' : ''} ${[...f].join(' y ')}` : ''}`);
 });
 
+// la teoría no destripa ningún nivel: su ejemplo es otro puzle
+const EJ = html.match(/const EJEMPLO="([^"]+)"/)[1], teoria = html.slice(html.indexOf('J.teoria=['), html.indexOf('/* ---- mejoras sobre la base'));
+comprueba(!J.PUZLES.some(([t]) => t === EJ) && !teoria.includes('PUZLES') && !ESPERO.some(([c]) => teoria.includes(c)), 'la teoría destripa un nivel');
+comprueba(soluciones(EJ, 1).join() === '392' && falsas(EJ, '392').join() === '2' && !soluciones(EJ, 0).length, 'ejemplo de la teoría: solución');
+comprueba(soluciones(EJ.slice(0, 13), 0).join() === '792' && J.choques(J.leePistas(EJ)).map(g => g.map(i => i + 1).join('')).join() === '24,123', 'ejemplo de la teoría: choques');
+
 // 3) las partidas al azar: solución única, sin trampa, con su tipo de choque, y se repiten con el mismo número
 for (const [k, L, lim, cif, veces] of [[4, 1, -2, 6, 150], [4, 1, 3, 5, 150]]) { let peor = 0;
   for (let s = 1; s <= veces; s++) { const t0 = performance.now(), t = J.alAzar(J.dado0(s), k, L, lim, cif); peor = Math.max(peor, performance.now() - t0);
