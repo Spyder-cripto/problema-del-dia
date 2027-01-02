@@ -411,3 +411,13 @@ El mando se pone al día solo (`alDia`): si se marca un canal que no conoce, o s
 ## El rastro del caracol (30-dic-2026)
 
 Sudoku con laberinto, con **web y repositorio propios** (`Spyder-cripto/el-rastro-del-caracol`, https://spyder-cripto.github.io/el-rastro-del-caracol/). Tarjeta 🐌 la primera en `juego/index.html` y canal 481 en `mando/index.html`. **No editar a mano:** se genera en el taller local `el-rastro-del-caracol` (`construir.js`; pruebas en `pruebas/`).
+
+## El código y el mentiroso (`juego/el-codigo-y-el-mentiroso/`, 2-ene-2027)
+
+Mastermind de tres cifras en el que miente una pista (o dos). Variante de un «Averigua el código» de Junio Puzzles (31-dic-2026). Usa la base común de `base-puzles-libros`, pero **se hizo en la nube y no tiene taller en el PC: aquí sí se edita `index.html`**. Lo propio del juego empieza en `=== REGLAS`, después de la base; en la base solo cambia una línea de `final()`, que usa `J.txtMin` para hablar de intentos.
+
+- **Puzles:** la lista `PUZLES`. `182:02` es la pista 182 con 0 cifras en su sitio y 2 descolocadas; el número de detrás dice cuántas pistas mienten. El código, quién miente, las pistas de ayuda y la solución explicada se calculan solos al cargar (salvo los textos de «Nadie miente», «Solo dos pistas» y «La trampa»).
+- **Choques:** grupos de pistas que no pueden ser verdad a la vez. El tamaño del más pequeño mide la dificultad, y es lo que pide `alAzar` en las partidas al azar.
+- **Un puzle nuevo con dos mentiras** no puede tener códigos con los que mienta solo una o ninguna: la explicación de la «única pareja» dejaría de ser verdad. La prueba lo comprueba.
+- **Enlace directo al puzle publicado en redes:** `?n=5` («El original»).
+- **Pruebas:** `node juego/el-codigo-y-el-mentiroso/test.mjs` lo repasa todo con una segunda versión independiente, incluida la tabla de mínimos de la teoría.
