@@ -303,8 +303,7 @@ def build(out="balanzas-imposibles.html", web=False):
         head = HEAD_WEB + fonts + f"\n<style>{CSS}{WEB_EXTRA_CSS}</style>\n</head>\n<body>\n"
         volver = '  <nav class="volver" aria-label="Volver"><a href="../">← Juegos</a><a href="../../">El problema del día</a></nav>\n'
         pie = ('  <footer class="pie">Láminas originales dibujadas para El problema del día. '
-               'Cada respuesta se ha comprobado resolviendo el sistema de ecuaciones de la lámina. '
-               '· <a href="../">Más juegos</a></footer>\n')
+               'Cada respuesta se ha comprobado resolviendo el sistema de ecuaciones de la lámina.</footer>\n')
         cierre = "</body>\n</html>\n"
     else:
         head = f"""<title>Balanzas imposibles</title>

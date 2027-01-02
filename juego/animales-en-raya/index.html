@@ -617,8 +617,7 @@ function arrancar(){
  <div class="caja px" id="ojo" style="--f:#ffeae4" hidden></div><div class="caja px" id="sol" style="--f:#ffeae4" hidden></div>
  <div class="caja px" id="pistas" style="--f:#fffbe0"></div></div>
  <article id="teo" class="px" hidden><button class="px" id="bVol" style="--f:#c9f58b;border:0;padding:9px 14px">← Volver al juego</button>${J.teoria.map(t=>`<h2 id="t-${t.id}">${t.t}</h2>${t.h}`).join("")}<h2>Fuente</h2>${J.fuente}</article>
- <div class="bt"><button class="px" id="bVol2" style="--f:#c9f58b" hidden>← Volver al juego</button></div>
- <div class="pie"><a href="../">Más juegos</a></div>`;
+ <div class="bt"><button class="px" id="bVol2" style="--f:#c9f58b" hidden>← Volver al juego</button></div>`;
  $("bDes").onclick=deshacer;$("bReh").onclick=rehacer;$("bVoy").onclick=voyBien;$("bOtro").onclick=()=>{sonido("moneda");elegir(NV);};$("bRei").onclick=()=>{sonido("moneda");empezar(NV);};
  $("bOjo").onclick=()=>{$("ojo").hidden=!$("ojo").hidden;$("bOjo").innerHTML=$("ojo").hidden?"👁 "+(N().ojoT||"Ver el mínimo"):"🙈 Ocultar";};
  $("bSol").onclick=()=>{$("sol").hidden=!$("sol").hidden;$("bSol").innerHTML=$("sol").hidden?"👁 Ver la solución":"🙈 Ocultar la solución";};
